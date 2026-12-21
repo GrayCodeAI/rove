@@ -1,0 +1,35 @@
+[package]
+name = "rove-carly"
+description = "The UI-free engine behind Rove's Carly assistant: an omp RPC agent with host tools, workspace memory and the heartbeat."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rove-filetype.workspace = true
+jiff = { workspace = true, features = ["serde"] }
+serde.workspace = true
+serde_json.workspace = true
+rove-i18n.workspace = true
+rove-os.workspace = true
+rove-time.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+xutf.workspace = true
+
+[build-dependencies]
+rove-cfg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+flume.workspace = true
+parking_lot.workspace = true
+rove-thread.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

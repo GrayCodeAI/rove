@@ -1,0 +1,69 @@
+[package]
+name = "rove-surface"
+description = "Rove Surface Protocol documents rendered natively: a rove-term surface document diffed into retained rove-ui DOM and CSS, every v1 component kind, terminal-clocked motion and pointer events back to the program."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+autotests = false
+
+[dependencies]
+rove-hash.workspace = true
+bytemuck.workspace = true
+jiff.workspace = true
+parking_lot.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rove-cache.workspace = true
+rove-diff.workspace = true
+rove-image.workspace = true
+rove-diagram-view.workspace = true
+rove-effects.workspace = true
+rove-encoding.workspace = true
+rove-filetype.workspace = true
+rove-highlight.workspace = true
+rove-icons.workspace = true
+rove-i18n.workspace = true
+rove-input.workspace = true
+rove-kit.workspace = true
+rove-markdown-view.workspace = true
+rove-math.workspace = true
+rove-media.workspace = true
+rove-markdown = { workspace = true, features = ["editor"] }
+rove-svg.workspace = true
+rove-xml.workspace = true
+rove-term.workspace = true
+rove-termview.workspace = true
+rove-app-icons.workspace = true
+rove-tex.workspace = true
+rove-textbuf.workspace = true
+rove-thread.workspace = true
+rove-time.workspace = true
+rove-ui.workspace = true
+rove-webview.workspace = true
+tiny-skia.workspace = true
+tracing.workspace = true
+xutf.workspace = true
+
+[build-dependencies]
+rove-cfg.workspace = true
+
+[dev-dependencies]
+rove-checkout.workspace = true
+sha2.workspace = true
+# surface-render: the model fences chat fixtures hold.
+rove-model.workspace = true
+# The theme and the product overlay its sheets' --ink-pen comes from.
+rove-theme-geist.workspace = true
+# The examples' documents load local url() images.
+rove-ui-loaders.workspace = true
+
+# One test binary for every file in tests/ (it.rs): see its docs.
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[lints]
+workspace = true

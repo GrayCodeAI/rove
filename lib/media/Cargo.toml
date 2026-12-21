@@ -1,0 +1,24 @@
+[package]
+name = "rove-media"
+description = "App-facing SVG loading, fonts, and a lazily prepared GPU drawing."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+parking_lot.workspace = true
+rove-color.workspace = true
+rove-css.workspace = true
+rove-gfx.workspace = true
+rove-image.workspace = true
+rove-math.workspace = true
+rove-path.workspace = true
+rove-svg.workspace = true
+rove-svg-gfx.workspace = true
+rove-text.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

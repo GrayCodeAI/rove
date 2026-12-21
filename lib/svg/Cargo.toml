@@ -1,0 +1,28 @@
+[package]
+name = "rove-svg"
+description = "SVG document model and evaluator: XML parsing, CSS cascade, vector geometry, host typesetting and serialization."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+bytemuck.workspace = true
+flate2.workspace = true
+kurbo = "0.13.1"
+smallvec.workspace = true
+rove-color.workspace = true
+rove-css.workspace = true
+rove-encoding.workspace = true
+rove-filetype.workspace = true
+rove-hash.workspace = true
+rove-math.workspace = true
+rove-path.workspace = true
+rove-xml.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+unicode-vo.workspace = true
+
+[lints]
+workspace = true

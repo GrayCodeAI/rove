@@ -1,0 +1,23 @@
+[package]
+name = "rove-e2b"
+description = "Blocking E2B sandbox lifecycle and streaming envd file client for Rove."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+name = "rove_e2b"
+
+[dependencies]
+rove-filetype.workspace = true
+ureq.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rove-i18n.workspace = true
+rove-thread = { workspace = true, features = ["ureq"] }
+tracing.workspace = true
+
+[lints]
+workspace = true

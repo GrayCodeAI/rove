@@ -1,0 +1,52 @@
+[package]
+name = "rove-canvas"
+description = "Native infinite canvas: a collaborative-ready document of shapes, pressure ink and arrows, the editor and tools that change it, and a rove-ui widget that draws it through retained gfx paths and cached tile layers."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rove-filetype.workspace = true
+rove-macros.workspace = true
+rove-xml.workspace = true
+rove-i18n.workspace = true
+rove-hash.workspace = true
+# Apple Freeform pasteboard flavors (ink, shapes, text, images) for paste.
+libfreeform.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+smallvec.workspace = true
+rove-color.workspace = true
+rove-encoding.workspace = true
+rove-gfx.workspace = true
+rove-icons.workspace = true
+rove-image.workspace = true
+# Popover menus and retained components of the view's chrome.
+rove-kit.workspace = true
+rove-math = { workspace = true, features = ["serde"] }
+rove-media.workspace = true
+rove-path.workspace = true
+rove-text.workspace = true
+rove-ui.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+rove-checkout.workspace = true
+# The standalone example app (`examples/canvas_app.rs`).
+rove-devtools.workspace = true
+rove-effects.workspace = true
+rove-fonts-symbols.workspace = true
+rove-harness.workspace = true
+rove-spelling.workspace = true
+rove-theme-geist.workspace = true
+# Test threads (`testing::within`, `tests/robustness.rs`).
+rove-thread.workspace = true
+rove-time.workspace = true
+rove-window = { workspace = true, features = ["system"] }
+
+[lints]
+workspace = true

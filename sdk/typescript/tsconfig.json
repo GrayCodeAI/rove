@@ -1,0 +1,25 @@
+{
+   "compilerOptions": {
+      "target": "ES2022",
+      "lib": ["ES2024", "ESNext.Disposable"],
+      "module": "ESNext",
+      "moduleResolution": "Bundler",
+      "strict": true,
+      "noEmit": true,
+      "skipLibCheck": true,
+      "isolatedModules": true,
+      "verbatimModuleSyntax": true,
+      "noUncheckedIndexedAccess": true,
+      "exactOptionalPropertyTypes": true,
+      "resolveJsonModule": true,
+      "jsx": "react-jsx",
+      "jsxImportSource": "@GrayCodeAI/rove",
+      "types": ["node", "bun"],
+      "paths": {
+         "@GrayCodeAI/rove": ["./src/index.ts"],
+         "@GrayCodeAI/rove/jsx-runtime": ["./src/jsx-runtime.ts"],
+         "@GrayCodeAI/rove/jsx-dev-runtime": ["./src/jsx-dev-runtime.ts"]
+      }
+   },
+   "include": ["src", "test", "examples"]
+}

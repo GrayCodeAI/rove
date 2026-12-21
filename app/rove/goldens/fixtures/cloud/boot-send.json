@@ -1,0 +1,11 @@
+{
+  "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "builds": {
+    "linux-x86_64": {"url": "https://build.graycodeai.com/rove/rove-linux-x86_64.tar.gz", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    "linux-arm64": {"url": "https://build.graycodeai.com/rove/rove-linux-arm64.tar.gz", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+  },
+  "mode": {"send": {
+    "authorized_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKMUNxbHgdpCQqBw+zjkG/hBNRvV5naYOZHwyfrfrwpY rove@laptop",
+    "keepalive": {"api": "https://cloud.graycodeai.com/api/e2b", "sandbox": "mch_example", "token": "example-sandbox-access-token"}
+  }}
+}

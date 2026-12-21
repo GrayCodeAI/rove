@@ -1,0 +1,10 @@
+# Profile block: a `sample` report of Rove rendering goldens headless
+# (goldens/fixtures/profile/rove.sample.txt) as a flame graph, top down with
+# the threads parked in waits hidden, colored by crate: the zoom's
+# breadcrumbs, the functions sheet by self time, and the shot runner's call
+# selected with its details at the foot.
+ready
+profile fixture rove
+zoom
+profile select "rove_window::cli::shot"
+shot profile

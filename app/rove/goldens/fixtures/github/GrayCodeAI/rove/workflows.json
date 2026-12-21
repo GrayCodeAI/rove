@@ -1,0 +1,53 @@
+{
+  "total_count": 4,
+  "workflows": [
+    {
+      "id": 446209246,
+      "node_id": "W_kwDOAA",
+      "name": "CI",
+      "path": ".github/workflows/ci.yml",
+      "state": "active",
+      "created_at": "2026-03-09T00:16:05.000+01:00",
+      "updated_at": "2026-09-09T00:16:05.000+01:00",
+      "url": "https://api.github.com/repos/GrayCodeAI/rove/actions/workflows/446209246",
+      "html_url": "https://github.com/GrayCodeAI/rove/blob/main/.github/workflows/ci.yml",
+      "badge_url": "https://github.com/GrayCodeAI/rove/workflows/CI/badge.svg"
+    },
+    {
+      "id": 461627412,
+      "node_id": "W_kwDOAA",
+      "name": "Pull request",
+      "path": ".github/workflows/pr.yml",
+      "state": "active",
+      "created_at": "2026-03-09T00:16:05.000+01:00",
+      "updated_at": "2026-09-09T00:16:05.000+01:00",
+      "url": "https://api.github.com/repos/GrayCodeAI/rove/actions/workflows/461627412",
+      "html_url": "https://github.com/GrayCodeAI/rove/blob/main/.github/workflows/pr.yml",
+      "badge_url": "https://github.com/GrayCodeAI/rove/workflows/Pull%20request/badge.svg"
+    },
+    {
+      "id": 446209248,
+      "node_id": "W_kwDOAA",
+      "name": "Rove",
+      "path": ".github/workflows/rove.yml",
+      "state": "active",
+      "created_at": "2026-03-09T00:16:05.000+01:00",
+      "updated_at": "2026-09-09T00:16:05.000+01:00",
+      "url": "https://api.github.com/repos/GrayCodeAI/rove/actions/workflows/446209248",
+      "html_url": "https://github.com/GrayCodeAI/rove/blob/main/.github/workflows/rove.yml",
+      "badge_url": "https://github.com/GrayCodeAI/rove/workflows/Rove/badge.svg"
+    },
+    {
+      "id": 446209247,
+      "node_id": "W_kwDOAA",
+      "name": "Rove SDK",
+      "path": ".github/workflows/rove-sdk.yml",
+      "state": "active",
+      "created_at": "2026-03-09T00:16:05.000+01:00",
+      "updated_at": "2026-09-09T00:16:05.000+01:00",
+      "url": "https://api.github.com/repos/GrayCodeAI/rove/actions/workflows/446209247",
+      "html_url": "https://github.com/GrayCodeAI/rove/blob/main/.github/workflows/rove-sdk.yml",
+      "badge_url": "https://github.com/GrayCodeAI/rove/workflows/Rove%20SDK/badge.svg"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[package]
+name = "ui-bench"
+description = "ui-bench on RoveKit: the six benchmark pages (../SPEC.md) as a windowed RoveKit app."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ui-bench-rove"
+path = "src/main.rs"
+
+[dependencies]
+serde_json.workspace = true
+rove-harness.workspace = true
+rove-trace.workspace = true
+rove-ui.workspace = true
+rove-window.workspace = true

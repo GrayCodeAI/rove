@@ -1,0 +1,84 @@
+[package]
+name = "rove-editor"
+description = "File views on rove-ui around rove-code's code view: the hex view, image and 3D model views, editorial Markdown editor, Word document view, compare view and the file view that hosts them."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rove-hash.workspace = true
+brotli.workspace = true
+bytemuck.workspace = true
+# The data views' background results (lockfile reads, registry answers).
+flume.workspace = true
+# A workflow's cron picker shows the next runs in local time.
+jiff.workspace = true
+memchr.workspace = true
+miniz_oxide.workspace = true
+plist.workspace = true
+# The document view reads `.docx` parts (XML in a ZIP package via
+# `rove-archive`).
+quick-xml.workspace = true
+skrifa.workspace = true
+# The outline copies and pastes values as JSON (schema instances too).
+serde_json.workspace = true
+smallvec.workspace = true
+rove-archive.workspace = true
+rove-ast.workspace = true
+rove-av.workspace = true
+rove-cache.workspace = true
+rove-code.workspace = true
+rove-color.workspace = true
+rove-data.workspace = true
+rove-deps.workspace = true
+rove-diff.workspace = true
+rove-encoding.workspace = true
+rove-filetype.workspace = true
+rove-gfx.workspace = true
+rove-icons.workspace = true
+rove-image.workspace = true
+# The clipboard image a still copies (`ClipboardData.image`).
+rove-input.workspace = true
+rove-diagram.workspace = true
+rove-diagram-view.workspace = true
+rove-highlight.workspace = true
+rove-i18n.workspace = true
+rove-kit.workspace = true
+rove-macros.workspace = true
+rove-math.workspace = true
+rove-markdown-view.workspace = true
+rove-markdown = { workspace = true, features = ["editor"] }
+rove-media.workspace = true
+rove-mesh.workspace = true
+rove-model.workspace = true
+rove-pdf.workspace = true
+rove-pdf-gfx.workspace = true
+# `Keymap`: the host's keyboard conventions (shortcut labels, ⌃-click, drop
+# copy) and the file manager's label (`reveal_label`); `path::file_url` for the
+# external view's page.
+rove-platform.workspace = true
+rove-os.workspace = true
+rove-sshkey.workspace = true
+rove-tex.workspace = true
+rove-text.workspace = true
+rove-textbuf.workspace = true
+rove-thread.workspace = true
+rove-ui.workspace = true
+rove-webview.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+web-time.workspace = true
+x509-parser.workspace = true
+xutf.workspace = true
+
+[build-dependencies]
+rove-cfg.workspace = true
+
+[dev-dependencies]
+gif.workspace = true
+rove-theme-geist.workspace = true
+
+[lints]
+workspace = true

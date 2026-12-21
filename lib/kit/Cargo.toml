@@ -1,0 +1,47 @@
+[package]
+name = "rove-kit"
+description = "Rove widgets: motion and reusable components built on `rove-ui`, styled through a theme pack's tokens (icons: `rove-icons`), and the runtime's default document chrome (`chrome`: tooltips, drawn context menus, window controls)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+# Serde on the caret's settings (`caret::{CaretShape, Trail, Pulse}`) and the
+# cell's (`cell::CellAdjust`).
+serde = ["dep:serde"]
+
+[dependencies]
+rove-hash.workspace = true
+serde = { workspace = true, optional = true }
+# Browser views: a search engine's predicted searches (`browser::predictions`).
+serde_json.workspace = true
+rove-icons.workspace = true
+rove-i18n.workspace = true
+rove-math.workspace = true
+rove-platform.workspace = true
+rove-textbuf.workspace = true
+rove-ui.workspace = true
+rove-webview.workspace = true
+rove-window.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+rove-cfg.workspace = true
+
+[dev-dependencies]
+rove-checkout.workspace = true
+# The chrome's headless sessions (`tests/chrome.rs`).
+rove-harness.workspace = true
+png.workspace = true
+serde_json.workspace = true
+# The gallery's content page (`examples/gallery.rs`).
+rove-diagram-view.workspace = true
+rove-highlight.workspace = true
+rove-image.workspace = true
+rove-markdown-view.workspace = true
+rove-theme-geist.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "rove-icons-build"
+description = "Build-script helper generating icon set enums (`rove_icons::IconSet`) from directories of SVG files, for rove-icons and apps owning their glyphs."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rove-math.workspace = true
+rove-xml.workspace = true
+
+[lints]
+workspace = true

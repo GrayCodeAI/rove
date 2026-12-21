@@ -1,0 +1,33 @@
+[package]
+name = "rove-lsp"
+description = "Language Server Protocol (LSP 3.17) client, JSON-RPC 2.0 stdio transport, UTF-16 position conversion, server registry, and multi-workspace manager."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rove-filetype.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rove-textbuf.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+flume.workspace = true
+parking_lot.workspace = true
+rove-hash.workspace = true
+rove-os.workspace = true
+rove-thread.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+rove-cfg.workspace = true
+
+[[test]]
+name = "integration"
+harness = false
+
+[lints]
+workspace = true

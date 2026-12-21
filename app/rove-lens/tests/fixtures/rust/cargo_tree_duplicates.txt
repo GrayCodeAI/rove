@@ -1,0 +1,56 @@
+getrandom v0.2.17
+└── ring v0.17.14
+    ├── rustls v0.23.46
+    │   ├── rustls-platform-verifier v0.7.1
+    │   │   └── ureq v3.5.0
+    │   │       └── rove-acp v0.1.0 (/work/rove/crates/acp)
+    │   └── ureq v3.5.0 (*)
+    └── rustls-webpki v0.103.16
+        └── rustls v0.23.46 (*)
+
+getrandom v0.4.3
+├── crypto-common v0.2.2
+│   ├── aead v0.6.1
+│   │   └── aes-gcm v0.11.1
+│   │       └── rove-platform v0.1.0 (/work/rove/crates/platform)
+│   │           └── rove-acp v0.1.0 (/work/rove/crates/acp)
+│   ├── cipher v0.5.2
+│   │   ├── aes v0.9.3
+│   │   │   └── aes-gcm v0.11.1 (*)
+│   │   ├── aes-gcm v0.11.1 (*)
+│   │   └── ctr v0.10.1
+│   │       └── aes-gcm v0.11.1 (*)
+│   ├── digest v0.11.3
+│   │   └── sha2 v0.11.1
+│   │       └── rove-acp v0.1.0 (/work/rove/crates/acp)
+│   └── universal-hash v0.6.1
+│       └── polyval v0.7.3
+│           └── ghash v0.6.0
+│               └── aes-gcm v0.11.1 (*)
+└── tempfile v3.27.0
+    [dev-dependencies]
+    ├── rove-acp v0.1.0 (/work/rove/crates/acp)
+    └── rove-platform v0.1.0 (/work/rove/crates/platform) (*)
+
+miniz_oxide v0.8.9
+└── png v0.18.1
+    ├── rove-image v0.1.0 (/work/rove/crates/image)
+    │   ├── rove-gfx v0.1.0 (/work/rove/crates/gfx)
+    │   │   [dev-dependencies]
+    │   │   └── rove-platform v0.1.0 (/work/rove/crates/platform) (*)
+    │   └── rove-platform v0.1.0 (/work/rove/crates/platform) (*)
+    └── tiny-skia v0.12.0
+        ├── resvg v0.49.0
+        │   ├── rove-gfx v0.1.0 (/work/rove/crates/gfx) (*)
+        │   └── rove-image v0.1.0 (/work/rove/crates/image) (*)
+        └── rove-gfx v0.1.0 (/work/rove/crates/gfx) (*)
+
+miniz_oxide v0.9.1
+├── flate2 v1.1.10
+│   ├── png v0.18.1 (*)
+│   └── usvg v0.49.0
+│       ├── resvg v0.49.0 (*)
+│       ├── rove-gfx v0.1.0 (/work/rove/crates/gfx) (*)
+│       └── rove-image v0.1.0 (/work/rove/crates/image) (*)
+└── rove-image v0.1.0 (/work/rove/crates/image) (*)
+

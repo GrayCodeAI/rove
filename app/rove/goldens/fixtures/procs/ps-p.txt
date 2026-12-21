@@ -1,0 +1,3 @@
+  PID TTY           TIME CMD
+ 1102 ??         2:14.37 /Applications/Rove.app/Contents/MacOS/rove shot crates/rove/goldens/lens-ps.txt --dir /Users/ada/rove --out target/shots/rove
+ 1118 ttys004    0:00.21 /bin/zsh -l

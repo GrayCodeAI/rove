@@ -1,0 +1,210 @@
+.rove-alert-layer {
+	position: fixed;
+	inset: 0;
+	width: auto;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 16px;
+	box-sizing: border-box;
+	border: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: auto;
+	background: rgba(0, 0, 0, 0.2);
+	outline: none;
+	z-index: 2147483647;
+	color-scheme: light dark;
+	animation: rove-alert-fade 0.15s ease-out;
+}
+.rove-alert {
+	box-sizing: border-box;
+	width: 280px;
+	max-width: 100%;
+	margin: auto;
+	padding: 20px 16px 16px;
+	border-radius: 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	font:
+		13px/16px system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		"Segoe UI",
+		Roboto,
+		sans-serif;
+	color: CanvasText;
+	background: color-mix(in srgb, Canvas 86%, transparent);
+	-webkit-backdrop-filter: blur(24px) saturate(1.8);
+	backdrop-filter: blur(24px) saturate(1.8);
+	box-shadow:
+		0 0 0 0.5px rgba(0, 0, 0, 0.18),
+		0 16px 48px rgba(0, 0, 0, 0.25),
+		0 2px 6px rgba(0, 0, 0, 0.08);
+	outline: none;
+	cursor: default;
+	user-select: none;
+	-webkit-user-select: none;
+	animation: rove-alert-in 0.18s ease-out;
+}
+@keyframes rove-alert-fade {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes rove-alert-in {
+	from {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+}
+.rove-alert-icon {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 12px;
+	border-radius: 50%;
+	font:
+		700 24px/1 system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		"Segoe UI",
+		Roboto,
+		sans-serif;
+	color: #fff;
+	background: SelectedItem;
+}
+@supports (color: AccentColor) {
+	.rove-alert-icon[data-kind="info"] {
+		background: AccentColor;
+		color: AccentColorText;
+	}
+}
+.rove-alert-icon[data-kind="question"] {
+	background: GrayText;
+}
+.rove-alert-icon[data-kind="warning"] {
+	color: MarkText;
+	background: Mark;
+}
+.rove-alert-icon[data-kind="error"] {
+	background: tomato;
+}
+.rove-alert-title {
+	margin-bottom: 6px;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+.rove-alert-message {
+	font-weight: 700;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.rove-alert-title + .rove-alert-message {
+	font-weight: 400;
+}
+.rove-alert-detail {
+	margin-top: 6px;
+	font-size: 11px;
+	line-height: 14px;
+	opacity: 0.75;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.rove-alert-check {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 14px;
+	font-size: 11px;
+	line-height: 14px;
+	text-align: left;
+}
+.rove-alert-check input {
+	flex: none;
+	margin: 0;
+}
+.rove-alert-buttons {
+	display: flex;
+	gap: 8px;
+	align-self: stretch;
+	margin-top: 18px;
+}
+.rove-alert-buttons[data-stack] {
+	flex-direction: column;
+}
+.rove-alert-button {
+	flex: 1 1 0;
+	min-width: 0;
+	min-height: 28px;
+	padding: 4px 10px;
+	border: 0;
+	border-radius: 6px;
+	font: inherit;
+	color: inherit;
+	background: color-mix(in srgb, CanvasText 6%, transparent);
+	box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: default;
+}
+.rove-alert-button:active {
+	background: color-mix(in srgb, CanvasText 14%, transparent);
+}
+.rove-alert-button[data-default] {
+	color: #fff;
+	background: SelectedItem;
+	box-shadow: none;
+}
+@supports (color: AccentColor) {
+	.rove-alert-button[data-default] {
+		color: AccentColorText;
+		background: AccentColor;
+	}
+}
+.rove-alert-button[data-default]:active {
+	filter: brightness(0.88);
+}
+.rove-alert-button:focus-visible,
+.rove-alert-check input:focus-visible {
+	outline: 2px solid SelectedItem;
+	outline-offset: 2px;
+}
+@supports (color: AccentColor) {
+	.rove-alert-button:focus-visible,
+	.rove-alert-check input:focus-visible {
+		outline-color: AccentColor;
+	}
+}
+@media (prefers-color-scheme: dark) {
+	.rove-alert-layer {
+		background: rgba(0, 0, 0, 0.4);
+	}
+	.rove-alert {
+		box-shadow:
+			0 0 0 0.5px rgba(0, 0, 0, 0.7),
+			inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+			0 16px 48px rgba(0, 0, 0, 0.5);
+	}
+	.rove-alert-button {
+		background: color-mix(in srgb, CanvasText 10%, transparent);
+		box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+	}
+	.rove-alert-button:active {
+		background: color-mix(in srgb, CanvasText 20%, transparent);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.rove-alert-layer,
+	.rove-alert {
+		animation: none;
+	}
+}

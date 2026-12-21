@@ -1,0 +1,20 @@
+[package]
+name = "rove-app-icons"
+description = "Rove's icon set: rove-icons' glyphs plus Rove's own (app tiles, program and model provider logos, the Rove, omp and Rove marks) as one `Icon` for Rove, its terminal view, surfaces, agent chat and Clawdi."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rove-icons.workspace = true
+
+[build-dependencies]
+rove-icons-build.workspace = true
+
+[dev-dependencies]
+rove-svg.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,8 @@
+# Command lenses: a `just` recipe that builds with cargo, then bundles, signs and installs (a replay of `just rove-install`).
+ready
+run "just -f app/rove/goldens/fixtures/lens-just.just install"
+wait 600
+shot lens-just
+size 520 500
+wait 400
+shot lens-just-narrow

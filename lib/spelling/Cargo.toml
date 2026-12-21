@@ -1,0 +1,27 @@
+[package]
+name = "rove-spelling"
+description = "Spell checking of Rove documents' text fields as a `rove-window` extension: the platform checker on a worker thread in a window, a deterministic dictionary headless, and the Electron-style text-field context menu."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+parking_lot.workspace = true
+serde_json.workspace = true
+rove-i18n.workspace = true
+rove-platform = { workspace = true, features = ["spelling"] }
+rove-thread.workspace = true
+rove-ui.workspace = true
+rove-window.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+rove-cfg.workspace = true
+
+[dev-dependencies]
+rove-harness.workspace = true
+
+[lints]
+workspace = true

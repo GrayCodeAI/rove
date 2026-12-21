@@ -1,0 +1,32 @@
+[package]
+name = "rove-termview"
+description = "Terminal grids on rove-ui: draws a rove-term screen as retained DOM rows and routes keys, text, selection, mouse reports and the wheel back to the program."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rove-hash.workspace = true
+bytemuck.workspace = true
+rove-fonts-symbols.workspace = true
+rove-icons.workspace = true
+rove-i18n.workspace = true
+rove-kit.workspace = true
+rove-math.workspace = true
+rove-term.workspace = true
+rove-ui.workspace = true
+tiny-skia.workspace = true
+tracing.workspace = true
+xutf.workspace = true
+
+[build-dependencies]
+rove-cfg.workspace = true
+
+[dev-dependencies]
+parking_lot.workspace = true
+rove-effects.workspace = true
+
+[lints]
+workspace = true

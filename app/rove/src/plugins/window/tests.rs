@@ -1,0 +1,917 @@
+use super::*;
+use crate::{session::Session, settings::Settings};
+
+/// A Files pane button registered again under its id keeps its place
+/// with the new title and run; an unknown icon reads as `puzzle`; a
+/// click hands the handler the pane's folder, host, tab and selection
+/// and a `cx`, and what it registers meanwhile shows once it returns.
+#[test]
+fn files_buttons_replace_by_id_and_run_with_the_panes_folder_and_selection() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let entry = r#"
+		local rove = require("rove")
+		local function noop() end
+		local ok, err = pcall(rove.files.button, { id = "bad id", title = "x", run = noop })
+		assert(not ok and string.find(tostring(err), "bad id", 1, true))
+		rove.files.button({ id = "probe", title = "First", run = noop })
+		rove.files.button({ id = "plain", title = "Plain", icon = "no-such-icon", run = noop })
+		rove.files.button({
+			id = "probe",
+			title = "Probe",
+			icon = "sparkle",
+			run = function(files, cx)
+				assert(cx ~= nil, "a cx follows the pane")
+				rove.files.button({
+					id = "probe",
+					title = string.format("%s|%s|%s|%s", files.root, files.host, files.tab,
+						table.concat(files.selection, ",")),
+					icon = "sparkle",
+					run = noop,
+				})
+			end,
+		})
+	"#;
+	std::fs::write(dir.path().join("window.luau"), entry).expect("entry");
+	let package = Package {
+		dir: dir.path().to_path_buf(),
+		manifest: manifest::Manifest {
+			schema: 1,
+			id: String::from("probe"),
+			name: String::from("Probe"),
+			version: String::from("0.1.0"),
+			window: Some(String::from("window.luau")),
+			..manifest::Manifest::default()
+		},
+		..Package::default()
+	};
+	let paths = Paths { plugins: dir.path().to_path_buf(), data: dir.path().join("data") };
+	let plugin = WindowPlugin::start(
+		&package,
+		"window.luau",
+		&paths,
+		"test",
+		rove_thread::Wake::Noop,
+		Clock::default(),
+		&Children::default(),
+	)
+	.expect("the entry loads");
+	let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	app.plugins = Window {
+		registry: Registry { plugins: vec![plugin], live: true, ..Registry::default() },
+		..Window::default()
+	};
+	app.plugins.rebuild();
+	let button = |id: &str, title: &str, icon: &str| FilesButton {
+		plugin: String::from("probe"),
+		id:     id.to_owned(),
+		title:  title.to_owned(),
+		icon:   icon.to_owned(),
+	};
+	assert_eq!(app.plugins.files_buttons(), [
+		button("probe", "Probe", "sparkle"),
+		button("plain", "Plain", "puzzle"),
+	]);
+
+	let files = FilesInput {
+		root:      Some(String::from("/work")),
+		host:      String::from("box"),
+		selection: vec![String::from("/work/a.rs"), String::from("/work/docs")],
+		tab:       "files",
+	};
+	assert!(files_button(&mut app, "probe", "probe", &files));
+	assert_eq!(
+		app.plugins.files_buttons()[0].title,
+		"/work|box|files|/work/a.rs,/work/docs",
+		"the handler saw the pane, and its registration took effect when it returned"
+	);
+	assert!(!files_button(&mut app, "probe", "missing", &files), "no such button");
+	assert!(!files_button(&mut app, "nobody", "probe", &files), "no such plugin");
+}
+
+/// Locale callbacks get a fresh context and can replace localized
+/// registrations; the next formatter call uses the new locale even if nothing
+/// re-registered.
+#[test]
+fn locale_change_updates_lua_and_invalidates_cached_chrome() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	let entry = r#"
+		local rove = require("rove")
+		rove.i18n.load({
+			en = {label = "Hello"},
+			ar = {label = "مرحبا"},
+			fr = {label = "Bonjour"},
+		})
+		local function noop() end
+		local function register(keys)
+			local title = rove.i18n.t("label")
+			rove.command({id = "probe", title = title, description = title .. "!", keys = keys, run = noop})
+			rove.files.button({id = "probe", title = title, run = noop})
+		end
+		register({"Alt+1"})
+		rove.bind("Alt+2", "plugin.probe.probe")
+		local reported = ""
+		rove.chrome.window_title(function() return rove.i18n.t("label") .. reported end)
+		local last
+		rove.on("locale", function(ev, cx)
+			assert(cx ~= nil and cx ~= last)
+			last = cx
+			assert(ev.locale == rove.i18n.locale() and ev.dir == rove.i18n.dir())
+			if ev.locale == "ar" then
+				assert(ev.prev == "en" and ev.dir == "rtl")
+				register({"Alt+3"})
+			else
+				assert(ev.prev == "ar" and ev.locale == "fr" and ev.dir == "ltr")
+			end
+			reported = "/" .. ev.locale
+		end)
+	"#;
+	with_locale(Locale::EN, || {
+		load_entry(&mut app, dir.path(), "probe", entry);
+		let win = WinInput::of(&app.session);
+		assert_eq!(app.plugins.window_title(&win).as_deref(), Some("Hello"));
+		assert_eq!(app.plugins.commands()[0].title, "Hello");
+		assert_eq!(app.plugins.files_buttons()[0].title, "Hello");
+
+		let ar = Locale::parse("ar").expect("Arabic locale");
+		locale_changed(&mut app, &Locale::EN, &ar);
+		assert_eq!(app.plugins.window_title(&win).as_deref(), Some("مرحبا/ar"));
+		assert_eq!(app.plugins.commands().len(), 1);
+		assert_eq!(app.plugins.commands()[0].title, "مرحبا");
+		assert_eq!(app.plugins.commands()[0].description.as_deref(), Some("مرحبا!"));
+		assert_eq!(app.plugins.files_buttons().len(), 1);
+		assert_eq!(app.plugins.files_buttons()[0].title, "مرحبا");
+		let chords = app.plugins.binds().iter().map(|(chord, _)| chord.as_str());
+		assert!(chords.eq(["Alt+2", "Alt+3"]));
+
+		let fr = Locale::parse("fr").expect("French locale");
+		locale_changed(&mut app, &ar, &fr);
+		assert!(app.plugins.chrome.redraw);
+		assert_eq!(app.plugins.window_title(&win).as_deref(), Some("Bonjour/fr"));
+	});
+}
+
+/// The vertical sidebar's rows take their titles from
+/// `rove.chrome.tab_title`, as the horizontal tabs do.
+#[test]
+fn the_tab_title_formatter_titles_the_vertical_sidebar() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let entry = r#"
+		local rove = require("rove")
+		rove.chrome.tab_title(function(tab) return "Formatted" end)
+	"#;
+	std::fs::write(dir.path().join("window.luau"), entry).expect("entry");
+	let package = Package {
+		dir: dir.path().to_path_buf(),
+		manifest: manifest::Manifest {
+			schema: 1,
+			id: String::from("titles"),
+			name: String::from("Titles"),
+			version: String::from("0.1.0"),
+			window: Some(String::from("window.luau")),
+			..manifest::Manifest::default()
+		},
+		..Package::default()
+	};
+	let paths = Paths { plugins: dir.path().to_path_buf(), data: dir.path().join("data") };
+	let plugin = WindowPlugin::start(
+		&package,
+		"window.luau",
+		&paths,
+		"test",
+		rove_thread::Wake::Noop,
+		Clock::default(),
+		&Children::default(),
+	)
+	.expect("the entry loads");
+	let settings =
+		Settings { tabs: crate::settings::TabOrientation::Vertical, ..Settings::default() };
+	let mut app = Rove::new(Session::new(settings, std::env::temp_dir(), true));
+	app.plugins = Window {
+		registry: Registry { plugins: vec![plugin], live: true, ..Registry::default() },
+		..Window::default()
+	};
+	app.plugins.rebuild();
+	app.render();
+	let labels: Vec<String> = app
+		.ui
+		.query_all(".tn-vt [aria-label]")
+		.expect("parses")
+		.into_iter()
+		.filter_map(|n| app.ui.attr(n, "aria-label")?.text().map(|t| t.into_owned()))
+		.collect();
+	assert!(
+		labels.iter().any(|l| l.starts_with("Formatted")),
+		"a sidebar row shows the formatted title: {labels:?}"
+	);
+}
+
+fn start(dir: &std::path::Path, id: &str, entry: &str) -> WindowPlugin {
+	let root = dir.join(id);
+	std::fs::create_dir_all(&root).expect("dir");
+	std::fs::write(root.join("window.luau"), entry).expect("entry");
+	let package = Package {
+		dir: root.clone(),
+		manifest: manifest::Manifest {
+			schema: 1,
+			id: id.to_owned(),
+			name: id.to_owned(),
+			version: String::from("0.1.0"),
+			window: Some(String::from("window.luau")),
+			..manifest::Manifest::default()
+		},
+		..Package::default()
+	};
+	let paths = Paths { plugins: dir.to_path_buf(), data: root.join("data") };
+	WindowPlugin::start(
+		&package,
+		"window.luau",
+		&paths,
+		"test",
+		rove_thread::Wake::Noop,
+		Clock::manual(),
+		&Children::default(),
+	)
+	.expect("the entry loads")
+}
+
+#[test]
+fn timer_bursts_yield_to_other_plugins_and_resume_in_order() {
+	let dir = tempfile::tempdir().unwrap();
+	let alpha = start(
+		dir.path(),
+		"alpha",
+		&format!(
+			r#"
+		local rove = require("rove")
+		results = {{}}
+		for i = 1, {} do
+			rove.timer(0, function(cx)
+				table.insert(results, i)
+				if i == 1 then
+					rove.timer(0, function() table.insert(results, -1) end)
+				end
+			end)
+		end
+	"#,
+			2 * READY_BATCH + 1
+		),
+	);
+	let beta = start(
+		dir.path(),
+		"beta",
+		r#"
+		local rove = require("rove")
+		rove.timer(0, function() fired = true end)
+	"#,
+	);
+	let results: Table = alpha.vm.lua().globals().get("results").unwrap();
+	let other = beta.vm.lua().globals();
+	let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	app.plugins.registry.plugins = vec![alpha, beta];
+	app.plugins.registry.live = true;
+
+	assert!(poll(&mut app).is_some());
+	assert!(results.raw_len() > 0 && results.raw_len() < 2 * READY_BATCH + 1);
+	assert!(poll(&mut app).is_some());
+	assert!(other.get::<bool>("fired").unwrap(), "a busy plugin must not starve its neighbour");
+	for _ in 0..5 {
+		if poll(&mut app).is_none() {
+			break;
+		}
+	}
+	let mut expected: Vec<i64> = (1..=2 * READY_BATCH as i64 + 1).collect();
+	expected.push(-1);
+	assert_eq!(
+		results
+			.sequence_values::<i64>()
+			.collect::<mlua::Result<Vec<_>>>()
+			.unwrap(),
+		expected
+	);
+}
+
+/// A burst of session events (busy panes retitling) is handed out a turn per
+/// poll, each poll asking for the next at once, and every event reaches its
+/// handler, in order.
+#[test]
+fn event_bursts_yield_between_polls_and_arrive_in_order() {
+	let dir = tempfile::tempdir().unwrap();
+	let probe = start(
+		dir.path(),
+		"probe",
+		r#"
+		local rove = require("rove")
+		heard = {}
+		rove.on("title", function(ev, cx) table.insert(heard, ev.title) end)
+	"#,
+	);
+	let heard: Table = probe.vm.lua().globals().get("heard").unwrap();
+	let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	app.plugins.registry.plugins = vec![probe];
+	app.plugins.registry.live = true;
+	let pane = app.session.focus_id().expect("a pane");
+	// A new session's own events (its first pane and tab) go out first, so
+	// the burst starts a turn of its own.
+	for _ in 0..5 {
+		if poll(&mut app).is_none() {
+			break;
+		}
+	}
+	assert_eq!(heard.raw_len(), 0);
+	let titles: Vec<String> = (0..=2 * READY_BATCH).map(|n| n.to_string()).collect();
+	app.session.plugin.events.extend(
+		titles
+			.iter()
+			.map(|title| Event::Title { pane, title: title.clone() }),
+	);
+
+	assert!(poll(&mut app).is_some(), "the rest asks for the next poll at once");
+	assert_eq!(heard.raw_len(), READY_BATCH, "one turn of events per poll");
+	for _ in 0..5 {
+		if poll(&mut app).is_none() {
+			break;
+		}
+	}
+	assert_eq!(
+		heard
+			.sequence_values::<String>()
+			.collect::<mlua::Result<Vec<_>>>()
+			.unwrap(),
+		titles
+	);
+}
+
+/// Start with an empty batch, without firing the plugins' first timers.
+fn event_app(plugins: Vec<WindowPlugin>) -> Rove {
+	let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	app.session.plugin.events.clear();
+	app.plugins.registry.plugins = plugins;
+	app.plugins.registry.live = true;
+	app
+}
+
+fn titles(count: usize) -> impl Iterator<Item = Event> {
+	(0..count).map(|n| Event::Title { pane: 1, title: n.to_string() })
+}
+
+fn heard(plugin: &WindowPlugin) -> Vec<String> {
+	plugin
+		.vm
+		.lua()
+		.globals()
+		.get::<Table>("heard")
+		.unwrap()
+		.sequence_values::<String>()
+		.collect::<mlua::Result<_>>()
+		.unwrap()
+}
+
+#[test]
+fn unsubscribed_titles_do_not_delay_focus() {
+	let dir = tempfile::tempdir().unwrap();
+	let probe = start(
+		dir.path(),
+		"probe",
+		r#"
+		local rove = require("rove")
+		heard = {}
+		rove.on("focus", function(ev) table.insert(heard, tostring(ev.pane)) end)
+	"#,
+	);
+	let mut app = event_app(vec![probe]);
+	app.session.plugin.events.extend(titles(2 * EVENT_LIMIT));
+	app.session
+		.plugin
+		.events
+		.push(Event::Focus { pane: 42, tab: 1 });
+	let _ = poll(&mut app);
+	assert_eq!(heard(&app.plugins.registry.plugins[0]), ["42"]);
+}
+
+#[test]
+fn event_pressure_keeps_the_latest_state_per_pane_in_place() {
+	let dir = tempfile::tempdir().unwrap();
+	let probe = start(
+		dir.path(),
+		"probe",
+		r#"
+		local rove = require("rove")
+		heard = {}
+		rove.on("title", function(ev) table.insert(heard, ev.title) end)
+		rove.on("cwd", function(ev) table.insert(heard, ev.path) end)
+		rove.on("focus", function() table.insert(heard, "focus") end)
+		rove.on("pane_closed", function() table.insert(heard, "closed") end)
+	"#,
+	);
+	let mut app = event_app(vec![probe]);
+	app.session.plugin.events.extend(titles(3 * EVENT_LIMIT));
+	app.session.plugin.events.extend([
+		Event::Cwd { pane: 1, path: "old".into() },
+		Event::Title { pane: 2, title: "other".into() },
+		Event::Focus { pane: 1, tab: 1 },
+		Event::Cwd { pane: 1, path: "new".into() },
+		Event::Title { pane: 1, title: "last".into() },
+		Event::PaneClosed { pane: 1 },
+	]);
+	let _ = poll(&mut app);
+	assert_eq!(heard(&app.plugins.registry.plugins[0]), ["other", "focus", "new", "last", "closed"]);
+}
+
+#[test]
+fn command_flood_is_bounded_and_yields_to_timers_and_lifecycle() {
+	let dir = tempfile::tempdir().unwrap();
+	let probe = start(
+		dir.path(),
+		"probe",
+		r#"
+		local rove = require("rove")
+		heard = {}
+		rove.on("command_started", function(ev) table.insert(heard, ev.line) end)
+		rove.on("tab_closed", function() table.insert(heard, "tab") end)
+		rove.on("pane_closed", function() table.insert(heard, "pane") end)
+		rove.timer(0, function() fired = #heard end)
+	"#,
+	);
+	let mut app = event_app(vec![probe]);
+	app.session
+		.plugin
+		.events
+		.extend((0..3 * EVENT_LIMIT).map(|n| Event::CommandStarted { pane: 1, line: n.to_string() }));
+	app.session
+		.plugin
+		.events
+		.extend([Event::TabClosed { tab: 1 }, Event::PaneClosed { pane: 1 }]);
+	assert!(poll(&mut app).is_some());
+	let globals = app.plugins.registry.plugins[0].vm.lua().globals();
+	assert_eq!(globals.get::<usize>("fired").unwrap(), READY_BATCH);
+	for _ in 1..EVENT_LIMIT / READY_BATCH {
+		let _ = poll(&mut app);
+	}
+	let mut expected: Vec<_> = (0..EVENT_LIMIT - 2).map(|n| n.to_string()).collect();
+	expected.extend([String::from("tab"), String::from("pane")]);
+	assert_eq!(heard(&app.plugins.registry.plugins[0]), expected);
+}
+
+#[test]
+fn paused_listener_does_not_inherit_the_other_listeners_backlog() {
+	let dir = tempfile::tempdir().unwrap();
+	let entry = r#"
+		local rove = require("rove")
+		heard = {}
+		rove.on("title", function(ev) table.insert(heard, ev.title) end)
+		rove.on("focus", function() table.insert(heard, "focus") end)
+	"#;
+	let alpha = start(dir.path(), "alpha", entry);
+	let beta = start(dir.path(), "beta", entry);
+	let mut app = event_app(vec![alpha, beta]);
+	let failure = app.plugins.registry.plugins[0]
+		.vm
+		.call("title", Duration::ZERO, |lua| lua.load("while true do end").exec())
+		.unwrap_err();
+	assert!(failure.tripped);
+	app.session.plugin.events.extend(titles(3 * READY_BATCH));
+	assert!(poll(&mut app).is_some());
+	assert_eq!(heard(&app.plugins.registry.plugins[1]).len(), READY_BATCH);
+	// Remove the only eligible listener. Even before the pause expires,
+	// stale titles queued for alpha would cost it the next two turns.
+	app.plugins.registry.plugins.remove(1);
+	app.plugins.after_reload(Some("beta"), 0);
+	app.session
+		.plugin
+		.events
+		.push(Event::Focus { pane: 2, tab: 1 });
+	let _ = poll(&mut app);
+	assert_eq!(heard(&app.plugins.registry.plugins[0]), ["focus"]);
+}
+
+#[test]
+fn deferred_events_belong_to_original_handlers_across_partial_reload() {
+	let dir = tempfile::tempdir().unwrap();
+	let entry = r#"
+		local rove = require("rove")
+		heard = {}
+		rove.on("title", function(ev) table.insert(heard, ev.title) end)
+		rove.on("pane_closed", function() table.insert(heard, "closed") end)
+	"#;
+	let alpha = start(dir.path(), "alpha", entry);
+	let beta = start(
+		dir.path(),
+		"beta",
+		r#"
+		local rove = require("rove")
+		heard = {}
+		rove.on("title", function(ev)
+			if ev.title == "0" then
+				rove.on("title", function(next) table.insert(heard, "late " .. next.title) end)
+			else
+				table.insert(heard, ev.title)
+			end
+		end)
+	"#,
+	);
+	let mut app = event_app(vec![alpha, beta]);
+	app.session.plugin.events.extend(titles(READY_BATCH));
+	app.session
+		.plugin
+		.events
+		.push(Event::Title { pane: 1, title: "deferred".into() });
+	app.session
+		.plugin
+		.events
+		.extend(std::iter::repeat_n(Event::PaneClosed { pane: 1 }, READY_BATCH));
+	assert!(poll(&mut app).is_some());
+	app.session
+		.plugin
+		.events
+		.push(Event::Title { pane: 1, title: "between".into() });
+	app.plugins.registry.plugins[0] = start(dir.path(), "alpha", entry);
+	app.plugins
+		.after_reload(Some("alpha"), app.session.plugin.events.len());
+	app.session
+		.plugin
+		.events
+		.push(Event::Title { pane: 1, title: "after".into() });
+	let _ = poll(&mut app);
+	assert_eq!(heard(&app.plugins.registry.plugins[0]), ["after"]);
+	let mut expected: Vec<_> = (1..READY_BATCH).map(|n| n.to_string()).collect();
+	expected
+		.extend(["deferred", "between", "late between", "after", "late after"].map(String::from));
+	assert_eq!(heard(&app.plugins.registry.plugins[1]), expected);
+}
+
+/// `rove.chrome.program_icon` choices reach the session once read, the
+/// first plugin's (in id order) for a program winning; nil takes one
+/// back, and an unknown icon or an empty program raises.
+#[test]
+fn program_icons_reach_the_session_first_plugin_first() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let alpha = start(
+		dir.path(),
+		"alpha",
+		r#"
+		local rove = require("rove")
+		local ok, err = pcall(rove.chrome.program_icon, "codex", "no-such-icon")
+		assert(not ok and string.find(tostring(err), "unknown icon", 1, true))
+		ok, err = pcall(rove.chrome.program_icon, " ", "sparkle")
+		assert(not ok and string.find(tostring(err), "empty program", 1, true))
+		rove.chrome.program_icon("Codex", "provider:openai")
+		rove.chrome.program_icon("vim", "sparkle")
+		rove.chrome.program_icon("vim", nil)
+	"#,
+	);
+	let beta = start(
+		dir.path(),
+		"beta",
+		r#"
+		local rove = require("rove")
+		rove.chrome.program_icon("codex", "sparkle")
+		rove.chrome.program_icon("npm", "box")
+	"#,
+	);
+	let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	app.plugins = Window {
+		registry: Registry { plugins: vec![alpha, beta], live: true, ..Registry::default() },
+		..Window::default()
+	};
+	app.plugins.rebuild();
+	settle(&mut app);
+	assert_eq!(app.session.plugin.icons, [
+		(String::from("codex"), rove_app_icons::Icon::ProviderOpenai),
+		(String::from("npm"), rove_app_icons::Icon::Box),
+	]);
+}
+
+#[test]
+fn canvas_drag_actions_tell_the_owner_which_child_moved() {
+	use serde_json::{Value as Json, json};
+
+	let dir = tempfile::tempdir().unwrap();
+	let mut app = Rove::new(Session::new(Settings::default(), dir.path().to_path_buf(), true));
+	load_entry(
+		&mut app,
+		dir.path(),
+		"probe",
+		r#"
+		local rove = require("rove")
+		local ui = rove.ui
+		rove.command({id = "open", title = "Open", run = function(cx)
+			assert(cx.canvas:open({title = "Layers", how = "tab", view = ui.col({
+				ui.node("col", {key = "list", drag = "reorder"}, {
+					ui.node("text", {key = "a", text = "A"}),
+					ui.node("text", {key = "b", text = "B"}),
+				}),
+				ui.node("text", {key = "target", text = "Drop here", drop = "drop"}),
+			})}))
+		end})
+		heard = {}
+		rove.on("canvas_action", function(ev)
+			table.insert(heard, rove.json.encode({node = ev.node, item = ev.item, value = ev.value}))
+			return true
+		end)
+		"#,
+	);
+	assert!(run_action(&mut app, "plugin.probe.open"));
+	let pane = app.session.focus_id().expect("the canvas pane");
+	for action in [
+		json!({"ev": "action", "id": "main.1.list", "act": "reorder", "item": "main.1.list.b", "value": 0}),
+		json!({"ev": "action", "id": "main.1.target", "act": "drop", "item": "main.1.list.a", "value": "after"}),
+		json!({"ev": "action", "id": "main.1.target", "act": "open"}),
+	] {
+		crate::plugins::canvas_event(&mut app, pane, action);
+	}
+	let heard: Table = app.plugins.registry.plugins[0]
+		.vm
+		.lua()
+		.globals()
+		.get("heard")
+		.unwrap();
+	let heard: Vec<Json> = heard
+		.sequence_values::<String>()
+		.map(|event| serde_json::from_str(&event.unwrap()).unwrap())
+		.collect();
+	assert_eq!(heard, [
+		json!({"node": "main.1.list", "item": "main.1.list.b", "value": 0}),
+		json!({"node": "main.1.target", "item": "main.1.list.a", "value": "after"}),
+		json!({"node": "main.1.target"}),
+	]);
+}
+
+/// A canvas split the user let go of keeps its shares as its `sizes`
+/// (what `cx.canvas:get` reads and a recreated canvas draws), and every
+/// `canvas_resized` handler of its owner hears of it with them.
+#[test]
+fn a_canvas_split_let_go_of_keeps_its_shares_and_tells_its_owner() {
+	use serde_json::json;
+	use rove_plugins::{
+		block::canvas::{self, Change},
+		catalog::CANVAS,
+	};
+
+	let dir = tempfile::tempdir().expect("tmp");
+	let entry = r#"
+		local rove = require("rove")
+		local seen
+		rove.on("canvas_resized", function(ev, cx)
+			local kept = cx.canvas:get(ev.pane).view.p.sizes
+			seen = string.format("%s %s %s %s %s", ev.owner, ev.node, ev.sizes[1],
+				ev.sizes[2], kept[1])
+		end)
+		rove.on("canvas_resized", function(ev, cx)
+			cx:toast("info", seen .. ", also heard")
+		end)
+	"#;
+	std::fs::write(dir.path().join("window.luau"), entry).expect("entry");
+	let package = Package {
+		dir: dir.path().to_path_buf(),
+		manifest: manifest::Manifest {
+			schema: 1,
+			id: String::from("probe"),
+			name: String::from("Probe"),
+			version: String::from("0.1.0"),
+			window: Some(String::from("window.luau")),
+			..manifest::Manifest::default()
+		},
+		..Package::default()
+	};
+	let paths = Paths { plugins: dir.path().to_path_buf(), data: dir.path().join("data") };
+	let plugin = WindowPlugin::start(
+		&package,
+		"window.luau",
+		&paths,
+		"test",
+		rove_thread::Wake::Noop,
+		Clock::default(),
+		&Children::default(),
+	)
+	.expect("the entry loads");
+	let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	app.plugins = Window {
+		registry: Registry { plugins: vec![plugin], live: true, ..Registry::default() },
+		..Window::default()
+	};
+	app.plugins.rebuild();
+	let pane = app
+		.session
+		.new_plugin_block(
+			crate::session::hosts::LOCAL,
+			CANVAS,
+			Vec::new(),
+			None,
+			crate::session::file::Where::Beside,
+		)
+		.expect("a canvas");
+	let open = Change::from_value(&json!({
+		"owner": "probe", "title": "Tasks",
+		"view": {"k": "split", "p": {"key": "regions", "dir": "col", "sizes": [0.4, 0.6]},
+			"c": [{"k": "col"}, {"k": "col"}]},
+	}))
+	.expect("a canvas change");
+	app.session.write_canvas(pane, canvas::envelope(&open));
+	// Handlers' toasts as the window shows them (rendering takes them out
+	// of the session's queue).
+	let shown = |app: &Rove| -> Vec<String> {
+		let ui = &app.ui;
+		ui.children(ui.body())
+			.iter()
+			.copied()
+			.filter(|&node| ui.has_class(node, "toast"))
+			.map(|node| ui.text_content(node))
+			.collect()
+	};
+	let before = shown(&app).len();
+	// What the split sends as the user lets go of its handle.
+	let release = json!({"ev": "change", "id": "main.regions", "value": [0.55, 0.45]});
+	crate::plugins::canvas_event(&mut app, pane, release);
+	let kept = crate::plugins::cx::canvas::get(&app.session, pane)
+		.and_then(|c| c.view)
+		.expect("the canvas's view");
+	assert_eq!(kept["p"]["sizes"], json!([0.55, 0.45]));
+	assert_eq!(kept["p"]["dir"], "col", "the rest of the split as it was");
+	assert_eq!(shown(&app)[before..], ["probe main.regions 0.55 0.45 0.55, also heard"]);
+	// A `change` of a node that is no split: nothing kept, nobody told.
+	let other = json!({"ev": "change", "id": "main.regions.0", "value": [1.0]});
+	crate::plugins::canvas_event(&mut app, pane, other);
+	assert_eq!(shown(&app).len(), before + 1);
+}
+
+/// A plugin handler runs plugin actions, its own included (#548): they run
+/// once the handler hands the runtime back, in the order it asked for them.
+#[test]
+fn a_plugin_handler_runs_plugin_actions() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	let entry = r#"
+		local rove = require("rove")
+		local ran = ""
+		rove.chrome.window_title(function() return ran end)
+		rove.command({id = "own", title = "Own", run = function() ran ..= "own;" end})
+		rove.command({id = "again", title = "Again", run = function() ran ..= "again;" end})
+		rove.command({id = "call", title = "Call", run = function(cx)
+			cx:action("plugin.probe.own")
+			cx.actions:run("plugin.probe.again")
+			ran ..= "call;"
+			rove.chrome.refresh()
+		end})
+	"#;
+	load_entry(&mut app, dir.path(), "probe", entry);
+	assert!(run_action(&mut app, "plugin.probe.call"));
+	let win = WinInput::of(&app.session);
+	assert_eq!(app.plugins.window_title(&win).as_deref(), Some("call;own;again;"));
+}
+
+/// An `editor_hover` handler hears the word under the pointer with its
+/// position in UTF-16 units, reads the unsaved text and answers once; after
+/// an edit the hover is stale: no text to read and no reply taken.
+#[test]
+fn editor_hover_reports_the_word_and_takes_one_reply_until_the_text_changes() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let entry = r#"
+		local rove = require("rove")
+		rove.on("editor_hover", function(ev, cx)
+			local text = ev:read()
+			local first = ev:reply("**" .. ev.word .. "**")
+			local again = ev:reply("again")
+			cx:toast("info", string.format("%s %d:%d %d-%d %s %s %s %s", ev.word, ev.position.line,
+				ev.position.character, ev.range.start.character, ev.range["end"].character,
+				tostring(text ~= nil and string.find(text, "crab", 1, true) ~= nil), tostring(first),
+				tostring(again), ev.path))
+		end)
+	"#;
+	std::fs::write(dir.path().join("window.luau"), entry).expect("entry");
+	let package = Package {
+		dir: dir.path().to_path_buf(),
+		manifest: manifest::Manifest {
+			schema: 1,
+			id: String::from("probe"),
+			name: String::from("Probe"),
+			version: String::from("0.1.0"),
+			window: Some(String::from("window.luau")),
+			..manifest::Manifest::default()
+		},
+		..Package::default()
+	};
+	let paths = Paths { plugins: dir.path().to_path_buf(), data: dir.path().join("data") };
+	let plugin = WindowPlugin::start(
+		&package,
+		"window.luau",
+		&paths,
+		"test",
+		rove_thread::Wake::Noop,
+		Clock::default(),
+		&Children::default(),
+	)
+	.expect("the entry loads");
+	let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	app.plugins = Window {
+		registry: Registry { plugins: vec![plugin], live: true, ..Registry::default() },
+		..Window::default()
+	};
+	app.plugins.rebuild();
+	assert!(app.plugins.editor_hover(), "file editors report the pointer");
+	let shown = |app: &Rove| -> Vec<String> {
+		let ui = &app.ui;
+		ui.children(ui.body())
+			.iter()
+			.copied()
+			.filter(|&node| ui.has_class(node, "toast"))
+			.map(|node| ui.text_content(node))
+			.collect()
+	};
+	let before = shown(&app).len();
+	// "🦀" is two UTF-16 units and four bytes: `crab` starts at character 3.
+	let source = "let a = 1;\n🦀 crab = 2;\n";
+	let meta = rove_code::FileMeta::new(
+		"/src/main.rs",
+		rove_code::Kind::Code,
+		source.len() as u64,
+		rove_textbuf::encoding::Meta::default(),
+		false,
+	);
+	let text = Rc::new(RefCell::new(rove_code::Document::new(
+		rove_textbuf::Rope::from(source),
+		meta,
+		&rove_thread::Wake::Noop,
+	)));
+	let sink = super::super::HoverSink::default();
+	let hover = |seq: u64, text: &Rc<RefCell<rove_code::Document>>| EditorHover {
+		pane: 7,
+		host: String::from("local"),
+		path: String::from("/src/main.rs"),
+		uri: String::from("file:///src/main.rs"),
+		language: Some("rust"),
+		revision: text.borrow().version,
+		byte: 11 + 4 + 1 + 2,
+		position: (1, 5),
+		range: ((1, 3), (1, 7)),
+		word: String::from("crab"),
+		text: Rc::clone(text),
+		seq,
+		sink: sink.clone(),
+	};
+	sink.open(1);
+	let first = hover(1, &text);
+	editor_hover(&mut app, &first);
+	assert!(!sink.waits(1), "the reply closed the round");
+	assert_eq!(shown(&app)[before..], ["crab 1:5 3-7 true true false /src/main.rs"]);
+	// The text changes while the next round is open: the hover is stale.
+	sink.open(2);
+	let second = hover(2, &text);
+	text.borrow_mut().version += 1;
+	editor_hover(&mut app, &second);
+	assert!(sink.waits(2), "a stale reply leaves the round open");
+	// The plugin's toast replaces its last one.
+	assert_eq!(
+		shown(&app).last().map(String::as_str),
+		Some("crab 1:5 3-7 false false false /src/main.rs")
+	);
+}
+
+/// A package's `[ui.<name>] styles` reach the native window's sheet with
+/// its top-level `styles`, as the web tab installs them from the catalog.
+#[test]
+fn ui_entry_styles_install_with_the_package_sheet() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let scoped = "\n@scope (.plugin-mount[data-plugin=\"styled\"][data-ui=\"main\"]) {\np { color: \
+	              rgb(0, 200, 0); }\n}\n";
+	let package = Package {
+		dir: dir.path().to_path_buf(),
+		manifest: manifest::Manifest {
+			schema: 1,
+			id: String::from("styled"),
+			name: String::from("Styled"),
+			version: String::from("0.1.0"),
+			..manifest::Manifest::default()
+		},
+		ui: vec![
+			rove_plugins::catalog::UiBundle {
+				name: String::from("main"),
+				source: String::from("return {}"),
+				styles: String::from(scoped),
+				..rove_plugins::catalog::UiBundle::default()
+			}
+			.sealed(),
+		],
+		..Package::default()
+	};
+	let paths = Paths { plugins: dir.path().to_path_buf(), data: dir.path().join("data") };
+	let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	let mut window = Window::default();
+	let mut toasts = Vec::new();
+	start_package(
+		&mut app,
+		&mut window,
+		&package,
+		&paths,
+		&manifest::Switches::default(),
+		&rove_thread::Wake::Noop,
+		&mut toasts,
+	);
+	let sheets = app.ui.sheets();
+	let sheet = sheets
+		.iter()
+		.find(|s| s.name == "plugin:local:styled:styles")
+		.expect("the entry's styles install without top-level styles");
+	assert!(sheet.source.contains("rgb(0, 200, 0)"), "{}", sheet.source);
+	assert!(sheet.rules > 0, "the scoped rule parses");
+}

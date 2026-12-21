@@ -1,0 +1,50 @@
+[package]
+name = "rove-harness"
+description = "The Rove app harness: scenario scripts, the headless session on a virtual clock, the control protocol and live control hub, layout dumps, accessibility audits, recordings and the `shot`, `serve` and `ctl` commands every app's command line can add."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+default = ["dev-fixtures"]
+reduce-transparency = ["rove-window/reduce-transparency", "rove-ui/reduce-transparency", "rove-platform/reduce-transparency"]
+# `fixture_root!` falls back to the calling crate's directory, found at run
+# time, when `ROVE_FIXTURE_ROOT` is unset (never under
+# `cfg(rove_shipping)`). Without it the variable is required.
+dev-fixtures = []
+
+[dependencies]
+rove-checkout.workspace = true
+bytemuck.workspace = true
+flume.workspace = true
+jiff.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rove-i18n.workspace = true
+rove-image.workspace = true
+rove-math = { workspace = true, features = ["serde"] }
+rove-platform.workspace = true
+rove-os.workspace = true
+rove-thread.workspace = true
+rove-time.workspace = true
+rove-trace.workspace = true
+rove-ui = { workspace = true, features = ["inspect"] }
+rove-window.workspace = true
+tracing.workspace = true
+
+[target.'cfg(any(target_os = "macos", target_os = "linux", windows))'.dependencies]
+rove-color.workspace = true
+rove-film.workspace = true
+rove-hash.workspace = true
+rove-media.workspace = true
+
+[build-dependencies]
+rove-cfg.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

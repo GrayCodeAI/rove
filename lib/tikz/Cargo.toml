@@ -1,0 +1,19 @@
+[package]
+name = "rove-tikz"
+description = "TikZ pictures drawn natively: a TikZ subset (paths, nodes, styles, foreach, calc) interpreted into SVG, labels typeset by rove-tex."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rove-color.workspace = true
+rove-hash.workspace = true
+rove-math.workspace = true
+rove-tex.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

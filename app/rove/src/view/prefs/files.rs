@@ -1,0 +1,571 @@
+//! The Files & Editor page: how the Files pane lists and opens files, how file
+//! blocks read text (Markdown, line numbers, wrapping), when they save, and
+//! which editor "Open in editor" starts. These settings used to be spread
+//! over General, Appearance and Git.
+
+use rove_kit::prefs::{self as kit, Steps, section, segmented, stepper, switch, text};
+use rove_ui::Document;
+
+use super::RovePrefsModel;
+use crate::{
+	settings::{self, AutoSave, LineNumberSetting, WhitespaceSetting, format_rulers, parse_rulers},
+	view::{
+		commands::Command,
+		keymap::{chord_label, command_label as key},
+	},
+};
+
+/// The page's sections, by what the person is doing: finding files, reading
+/// them, saving them, sending them elsewhere.
+pub fn build(doc: &mut Document, prefs: kit::Prefs, model: &mut RovePrefsModel) {
+	opening(doc, prefs, model);
+	reading(doc, prefs, model);
+	ai(doc, prefs, model);
+	saving(doc, prefs, model);
+	language_servers(doc, prefs, model);
+	#[cfg(desktop)]
+	editor(doc, prefs, model);
+}
+
+/// `settings` without free-form text fields edited live while typing so
+/// keystrokes never rebuild the page and drop focus.
+pub fn discrete_lsp(
+	settings: &crate::settings::lsp::LspSettings,
+) -> crate::settings::lsp::LspSettings {
+	crate::settings::lsp::LspSettings { custom_commands: String::new(), ..settings.clone() }
+}
+
+/// Language servers, their launch commands and the features they provide.
+fn language_servers(doc: &mut Document, prefs: kit::Prefs, model: &mut RovePrefsModel) {
+	let sec = section(doc, prefs, &rove_i18n::tr!("prefs.files.lsp"));
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.lsp_enabled"),
+		&rove_i18n::tr!("prefs.files.lsp_enabled_hint"),
+		|s| s.lsp.enabled,
+		|s, v| s.lsp.enabled = v,
+	);
+	if model.settings.lsp.enabled {
+		switch(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.files.lsp_completion"),
+			&rove_i18n::tr!("prefs.files.lsp_completion_hint"),
+			|s| s.lsp.completion,
+			|s, v| s.lsp.completion = v,
+		);
+		switch(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.files.lsp_hover"),
+			&rove_i18n::tr!("prefs.files.lsp_hover_hint"),
+			|s| s.lsp.hover,
+			|s, v| s.lsp.hover = v,
+		);
+		switch(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.files.lsp_signature_help"),
+			&rove_i18n::tr!("prefs.files.lsp_signature_help_hint"),
+			|s| s.lsp.signature_help,
+			|s, v| s.lsp.signature_help = v,
+		);
+		switch(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.files.lsp_inlay_hints"),
+			&rove_i18n::tr!("prefs.files.lsp_inlay_hints_hint"),
+			|s| s.lsp.inlay_hints,
+			|s, v| s.lsp.inlay_hints = v,
+		);
+		switch(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.files.lsp_semantic_tokens"),
+			&rove_i18n::tr!("prefs.files.lsp_semantic_tokens_hint"),
+			|s| s.lsp.semantic_tokens,
+			|s, v| s.lsp.semantic_tokens = v,
+		);
+		switch(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.files.lsp_diagnostics"),
+			&rove_i18n::tr!("prefs.files.lsp_diagnostics_hint"),
+			|s| s.lsp.diagnostics,
+			|s, v| s.lsp.diagnostics = v,
+		);
+		text(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.files.lsp_custom_commands"),
+			&rove_i18n::tr!("prefs.files.lsp_custom_commands_hint"),
+			"rust=rust-analyzer; python=basedpyright-langserver --stdio",
+			|s| s.lsp.custom_commands.clone(),
+			|s, v| s.lsp.custom_commands = v,
+		);
+	}
+}
+
+/// Files pane: what it lists and what a click does.
+fn opening(doc: &mut Document, prefs: kit::Prefs, model: &mut RovePrefsModel) {
+	let sec = section(doc, prefs, &rove_i18n::tr!("prefs.files.files_pane"));
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.pages.show_hidden_files"),
+		&rove_i18n::tr!(
+			"prefs.pages.dotfiles_show_in_files_shortcut_there",
+			shortcut = rove_i18n::Arg::display(&(chord_label("cmd+shift+.")))
+		),
+		|s| s.file_tree.hidden,
+		|s, v| s.file_tree.hidden = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.pages.show_ignored_files"),
+		&rove_i18n::tr!("prefs.pages.what_git_ignores_shows_dimmed"),
+		|s| s.file_tree.ignored,
+		|s, v| s.file_tree.ignored = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.pages.search_ignored_files"),
+		&rove_i18n::tr!(
+			"prefs.pages.the_filter_shortcut_also_looks_inside_node",
+			shortcut = rove_i18n::Arg::display(&(key(Command::Find, "cmd+f")))
+		),
+		|s| s.file_tree.search_ignored,
+		|s, v| s.file_tree.search_ignored = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.pages.compact_folders"),
+		&rove_i18n::tr!("prefs.pages.a_lone_subfolder_joins_its_parent_s"),
+		|s| s.file_tree.compact,
+		|s, v| s.file_tree.compact = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.pages.view_tabs"),
+		&rove_i18n::tr!("prefs.pages.view_tabs_hint"),
+		|s| s.file_tree.view_tabs,
+		|s, v| s.file_tree.view_tabs = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.pages.reveal_the_active_file"),
+		&rove_i18n::tr!("prefs.pages.files_follows_the_editor_block_you_work"),
+		|s| s.file_tree.reveal,
+		|s, v| s.file_tree.reveal = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.pages.open_on_click"),
+		&rove_i18n::tr!("prefs.pages.a_click_previews_a_file_otherwise_double"),
+		|s| s.file_tree.preview_click,
+		|s, v| s.file_tree.preview_click = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.pages.move_focus_left_into_files"),
+		&rove_i18n::tr!("prefs.pages.from_a_block_on_the_left_edge"),
+		|s| s.focus_enters_files,
+		|s, v| s.focus_enters_files = v,
+	);
+}
+
+/// Reading: how file blocks show text.
+fn reading(doc: &mut Document, prefs: kit::Prefs, model: &mut RovePrefsModel) {
+	let sec = section(doc, prefs, &rove_i18n::tr!("prefs.files.reading"));
+	let (min, max) = rove_code::FONT_RANGE;
+	stepper(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.font_size"),
+		&rove_i18n::tr!("prefs.files.font_size_hint"),
+		|s| i64::from(s.files.font_size),
+		|s, v| s.files.font_size = u16::try_from(v).unwrap_or(settings::DEFAULT_FONT),
+		Steps::new(i64::from(min), i64::from(max), 1).unit(rove_i18n::tr!("prefs.units.px")),
+	);
+	let (min, max) = settings::CODE_LINE_HEIGHT;
+	stepper(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.line_height"),
+		&rove_i18n::tr!("prefs.files.line_height_hint"),
+		|s| i64::from(s.files.line_height),
+		|s, v| s.files.line_height = u16::try_from(v).unwrap_or(settings::CODE_LINE_HEIGHT.0),
+		Steps::new(i64::from(min), i64::from(max), 5).unit(rove_i18n::tr!("prefs.units.percent")),
+	);
+	if cfg!(target_os = "macos") {
+		stepper(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.files.font_thicken"),
+			&rove_i18n::tr!("prefs.files.font_thicken_hint"),
+			|s| i64::from(s.files.font_thicken),
+			|s, v| s.files.font_thicken = u8::try_from(v).unwrap_or(u8::MAX),
+			Steps::new(0, i64::from(u8::MAX), 15),
+		);
+	}
+	segmented(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.markdown_opens_as"),
+		&rove_i18n::tr!(
+			"prefs.files.markdown_opens_as_hint",
+			shortcut = rove_i18n::Arg::display(&key(Command::ToggleSource, "cmd+e"))
+		),
+		&[
+			(true, &rove_i18n::tr!("prefs.files.rendered")),
+			(false, &rove_i18n::tr!("prefs.files.source")),
+		],
+		|s| s.files.markdown_rendered,
+		|s, v| s.files.markdown_rendered = v,
+	);
+	segmented(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.line_numbers"),
+		&rove_i18n::tr!("prefs.files.line_numbers_hint"),
+		&[
+			(LineNumberSetting::Off, &rove_i18n::tr!("prefs.files.line_number_off")),
+			(LineNumberSetting::Absolute, &rove_i18n::tr!("prefs.files.line_number_absolute")),
+			(LineNumberSetting::Relative, &rove_i18n::tr!("prefs.files.line_number_relative")),
+			(LineNumberSetting::Hybrid, &rove_i18n::tr!("prefs.files.line_number_hybrid")),
+		],
+		|s| s.files.effective_line_number_mode(),
+		|s, v| {
+			s.files.line_number_mode = v;
+			s.files.line_numbers = v.is_on();
+		},
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.font_ligatures"),
+		&rove_i18n::tr!("prefs.files.font_ligatures_hint"),
+		|s| s.files.font_ligatures,
+		|s, v| s.files.font_ligatures = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.minimap"),
+		&rove_i18n::tr!("prefs.files.minimap_hint"),
+		|s| s.files.minimap,
+		|s, v| s.files.minimap = v,
+	);
+	segmented(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.whitespace"),
+		&rove_i18n::tr!("prefs.files.whitespace_hint"),
+		&[
+			(WhitespaceSetting::None, &rove_i18n::tr!("prefs.files.whitespace_none")),
+			(WhitespaceSetting::Selection, &rove_i18n::tr!("prefs.files.whitespace_selection")),
+			(WhitespaceSetting::Boundary, &rove_i18n::tr!("prefs.files.whitespace_boundary")),
+			(WhitespaceSetting::Trailing, &rove_i18n::tr!("prefs.files.whitespace_trailing")),
+			(WhitespaceSetting::All, &rove_i18n::tr!("prefs.files.whitespace_all")),
+		],
+		|s| s.files.render_whitespace,
+		|s, v| s.files.render_whitespace = v,
+	);
+	text(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.rulers"),
+		&rove_i18n::tr!("prefs.files.rulers_hint"),
+		&rove_i18n::tr!("prefs.files.rulers_placeholder"),
+		|s| format_rulers(&s.files.rulers),
+		|s, v| s.files.rulers = parse_rulers(&v),
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.git_blame_inline"),
+		&rove_i18n::tr!("prefs.files.git_blame_inline_hint"),
+		|s| s.files.git_blame_inline,
+		|s, v| s.files.git_blame_inline = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.git_blame_gutter"),
+		&rove_i18n::tr!("prefs.files.git_blame_gutter_hint"),
+		|s| s.files.git_blame_gutter,
+		|s, v| s.files.git_blame_gutter = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.sticky_scroll"),
+		&rove_i18n::tr!("prefs.files.sticky_scroll_hint"),
+		|s| s.files.sticky_scroll,
+		|s, v| s.files.sticky_scroll = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.wrap_code"),
+		&rove_i18n::tr!(
+			"prefs.files.wrap_code_hint",
+			shortcut = rove_i18n::Arg::display(&key(Command::ToggleWrap, "alt+z"))
+		),
+		|s| s.files.wrap_code,
+		|s, v| s.files.wrap_code = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.wrap_prose"),
+		&rove_i18n::tr!("prefs.files.wrap_prose_hint"),
+		|s| s.files.wrap_prose,
+		|s, v| s.files.wrap_prose = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.structured"),
+		&rove_i18n::tr!("prefs.files.structured_hint"),
+		|s| s.files.structured,
+		|s, v| s.files.structured = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.online"),
+		&rove_i18n::tr!("prefs.files.online_hint"),
+		|s| s.files.online,
+		|s, v| s.files.online = v,
+	);
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.vim_mode"),
+		&rove_i18n::tr!("prefs.files.vim_mode_hint"),
+		|s| s.files.vim_mode,
+		|s, v| s.files.vim_mode = v,
+	);
+}
+
+/// AI & Edit Predictions: inline ghost-text completions and custom FIM
+/// endpoint.
+fn ai(doc: &mut Document, prefs: kit::Prefs, model: &mut RovePrefsModel) {
+	let sec = section(doc, prefs, &rove_i18n::tr!("prefs.files.ai"));
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.edit_predictions"),
+		&rove_i18n::tr!(
+			"prefs.files.edit_predictions_hint",
+			shortcut = rove_i18n::Arg::display(&key(Command::TriggerEditPrediction, "alt+\\"))
+		),
+		|s| s.files.edit_predictions,
+		|s, v| s.files.edit_predictions = v,
+	);
+	#[cfg(desktop)]
+	{
+		text(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.files.prediction_endpoint"),
+			&rove_i18n::tr!("prefs.files.prediction_endpoint_hint"),
+			"http://localhost:11434/api/generate",
+			|s| s.files.edit_prediction_endpoint.clone(),
+			|s, v| s.files.edit_prediction_endpoint = v,
+		);
+		text(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.files.prediction_model"),
+			&rove_i18n::tr!("prefs.files.prediction_model_hint"),
+			"@smol",
+			|s| s.files.edit_prediction_model.clone(),
+			|s, v| s.files.edit_prediction_model = v,
+		);
+	}
+}
+
+/// Saving: auto-save and its delay.
+fn saving(doc: &mut Document, prefs: kit::Prefs, model: &mut RovePrefsModel) {
+	let sec = section(doc, prefs, &rove_i18n::tr!("prefs.pages.saving"));
+	segmented(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.pages.auto_save"),
+		&rove_i18n::tr!(
+			"prefs.pages.file_blocks_save_without_shortcut_never_over",
+			shortcut = rove_i18n::Arg::display(&(key(Command::Save, "cmd+s")))
+		),
+		&[
+			(AutoSaveKind::Off, &rove_i18n::tr!("prefs.pages.off")),
+			(AutoSaveKind::Delay, &rove_i18n::tr!("prefs.pages.after_a_delay")),
+			(AutoSaveKind::Focus, &rove_i18n::tr!("prefs.pages.on_focus_change")),
+		],
+		|s| AutoSaveKind::of(s.files.auto_save),
+		|s, v| s.files.auto_save = v.with(s.files.auto_save),
+	);
+	if let AutoSave::AfterDelay(_) = model.settings.files.auto_save {
+		stepper(
+			doc,
+			prefs,
+			model,
+			sec,
+			&rove_i18n::tr!("prefs.pages.delay"),
+			&rove_i18n::tr!("prefs.pages.how_long_after_typing_stops_a_file"),
+			|s| match s.files.auto_save {
+				AutoSave::AfterDelay(ms) => i64::from(ms),
+				_ => i64::from(settings::AUTO_SAVE_MS),
+			},
+			|s, v| {
+				s.files.auto_save =
+					AutoSave::AfterDelay(u32::try_from(v).unwrap_or(settings::AUTO_SAVE_MS));
+			},
+			Steps::new(250, 10_000, 250).unit(rove_i18n::tr!("prefs.units.ms")),
+		);
+	}
+	switch(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.files.format_on_save"),
+		&rove_i18n::tr!("prefs.files.format_on_save_hint"),
+		|s| s.files.format_on_save,
+		|s, v| s.files.format_on_save = v,
+	);
+}
+
+/// Open in editor: the program "Open in <editor>" starts (also what Git
+/// blocks open), this machine's.
+#[cfg(desktop)]
+fn editor(doc: &mut Document, prefs: kit::Prefs, model: &mut RovePrefsModel) {
+	let sec = section(doc, prefs, &rove_i18n::tr!("prefs.git.external_editor"));
+	text(
+		doc,
+		prefs,
+		model,
+		sec,
+		&rove_i18n::tr!("prefs.git.editor"),
+		&rove_i18n::tr!("prefs.files.editor_hint"),
+		&rove_i18n::tr!("prefs.git.code_wait"),
+		|s| s.git.external_editor.clone(),
+		|s, v| s.git.external_editor = v,
+	);
+}
+
+/// The auto-save choices the segmented control shows (the delay has its
+/// own row).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum AutoSaveKind {
+	/// [`AutoSave::Off`].
+	Off,
+	/// [`AutoSave::AfterDelay`].
+	Delay,
+	/// [`AutoSave::OnFocusChange`].
+	Focus,
+}
+
+impl AutoSaveKind {
+	/// The choice `auto_save` is.
+	const fn of(auto_save: AutoSave) -> Self {
+		match auto_save {
+			AutoSave::Off => Self::Off,
+			AutoSave::AfterDelay(_) => Self::Delay,
+			AutoSave::OnFocusChange => Self::Focus,
+		}
+	}
+
+	/// This choice, keeping the delay `was` had.
+	const fn with(self, was: AutoSave) -> AutoSave {
+		match (self, was) {
+			(Self::Off, _) => AutoSave::Off,
+			(Self::Focus, _) => AutoSave::OnFocusChange,
+			(Self::Delay, AutoSave::AfterDelay(ms)) => AutoSave::AfterDelay(ms),
+			(Self::Delay, _) => AutoSave::AfterDelay(settings::AUTO_SAVE_MS),
+		}
+	}
+}

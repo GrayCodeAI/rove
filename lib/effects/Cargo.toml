@@ -1,0 +1,26 @@
+[package]
+name = "rove-effects"
+description = "Optional native effects for `rove-ui`: vendor `-rove-*` CSS properties, procedural paints, analytic filters, snapshot and screen transitions and the GPU passes behind them, registered at boot by the `Effects` plugin."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+reduce-transparency = ["rove-ui/reduce-transparency"]
+
+[dependencies]
+rove-hash.workspace = true
+smallvec.workspace = true
+rove-color.workspace = true
+rove-i18n.workspace = true
+rove-math.workspace = true
+rove-ui.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+rove-theme-geist.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,9 @@
+# Plugin chrome: the hello fixture's `rove.chrome.tab_title` names the tab after its pane count
+# ("Hello · 2 panes"), its `rove.chrome.status` adds a "hello" segment to the status widget, and its
+# `rove.css` sheet paints that segment as a yellow pill.
+ready
+plugins fixtures
+widgets classic
+split right
+ready
+shot plugin-chrome

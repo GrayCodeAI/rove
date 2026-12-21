@@ -1,0 +1,21 @@
+[package]
+name = "rove-tray"
+description = "Rove's menu bar icon as an app of its own: `rove-tray`, the executable of Rove.app's helper app Rove Tray. A package of its own so building rove links only `rove`; the helper links rove again (ThinLTO in release)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rove-tray"
+path = "src/main.rs"
+
+[dependencies]
+rove-platform.workspace = true
+rove.workspace = true
+rove-trace.workspace = true
+rove-window.workspace = true
+
+[lints]
+workspace = true

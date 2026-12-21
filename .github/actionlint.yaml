@@ -1,0 +1,10 @@
+# Runner labels outside GitHub's own: vmon runners (one microVM per job;
+# tools/ci/vmon/rove_ci_template.py builds `rove-ci`) and Blacksmith
+# (blacksmith.sh) for the arm64 and macOS jobs.
+self-hosted-runner:
+   labels:
+      - vmon-small
+      - vmon-large
+      - vmon-large/from=rove-ci
+      - vmon-xlarge/from=rove-ci
+      - blacksmith-*

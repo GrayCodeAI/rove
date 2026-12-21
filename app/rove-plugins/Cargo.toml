@@ -1,0 +1,82 @@
+[package]
+name = "rove-plugins"
+description = "Rove plugins: plugin.toml packages, the catalog every replica shares, Luau VMs with the rove API, and the host runtime that runs plugin blocks and command lenses on worker threads."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rove-hash.workspace = true
+rove-i18n.workspace = true
+rove-time.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rove-lens.workspace = true
+rove-term.workspace = true
+rove-ui.workspace = true
+# Verify UI bundle identities on every receiving platform.
+sha2.workspace = true
+rove-encoding.workspace = true
+rove-kit.workspace = true
+rove-icons.workspace = true
+rove-math.workspace = true
+rove-path.workspace = true
+rove-diagram-view.workspace = true
+rove-markdown-view.workspace = true
+rove-tex.workspace = true
+rove-xml.workspace = true
+postcard.workspace = true
+rove-sdk.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+# The VM and the shared `rove` API: desktop and iOS (mlua has no
+# wasm32-unknown-unknown backend).
+[build-dependencies]
+rove-cfg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# `os.time` reads a date table in the system time zone.
+jiff.workspace = true
+mlua.workspace = true
+parking_lot.workspace = true
+rove-surface.workspace = true
+rove-os.workspace = true
+rove-thread = { workspace = true, features = ["ureq"] }
+tokio.workspace = true
+toml.workspace = true
+# Unused: the features build-time code enables on toml's parsing crates and
+# on mlua's either, so they build once ("One build", workspace manifest).
+either.workspace = true
+toml_datetime.workspace = true
+toml_parser.workspace = true
+winnow.workspace = true
+# `rove.fetch`: blocking HTTP/1.1, one thread per request.
+ureq.workspace = true
+
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))'.dependencies]
+flume.workspace = true
+
+# Watching the children of `rove.process.run` a daemon handover passed on:
+# reaping and killing them by pid.
+[target.'cfg(all(unix, not(any(target_os = "ios", target_os = "android"))))'.dependencies]
+libc.workspace = true
+
+[features]
+# Luau's native code generator, the workspace's one member-selected dependency
+# feature: release builds of Rove turn it on (`rove/luau-jit`); dev
+# builds interpret and skip compiling its C++. Desktop targets only: iOS
+# forbids executable memory and runs the interpreter.
+luau-jit = ["mlua/luau-jit"]
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# The bounded-read tests make FIFOs.
+[target.'cfg(unix)'.dev-dependencies]
+libc.workspace = true
+
+[lints]
+workspace = true

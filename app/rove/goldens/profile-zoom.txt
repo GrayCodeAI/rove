@@ -1,0 +1,12 @@
+# Profile block zoomed into the document's style flush: its callers fade
+# above it, the search lights every style function (the count says their
+# share of the samples), and the pointer rests on the style visit's heaviest
+# call inside the zoom with its hover card.
+ready
+profile fixture rove
+zoom
+profile zoom "<rove_ui::tree::Document>::flush"
+profile find "rove_ui::style"
+profile hover "rove_ui::style::visit_children"
+wait 300
+shot profile-zoom

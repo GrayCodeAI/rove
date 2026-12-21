@@ -1,0 +1,20 @@
+[package]
+name = "app"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+rove-harness = { path = "@ROVEKIT@/lib/harness" }
+rove-ui = { path = "@ROVEKIT@/lib/ui" }
+rove-window = { path = "@ROVEKIT@/lib/window" }
+
+[profile.dev]
+opt-level = 1
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[workspace]

@@ -1,0 +1,21 @@
+[package]
+name = "rove-ask"
+description = "`rove ask`: a `?` line at the shell prompt answered by omp through one host tool, `drive` (a question back, a reply, or a command for the next prompt), drawn over the Rove Surface Protocol or as plain text."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+flume.workspace = true
+serde_json.workspace = true
+rove-docs.workspace = true
+rove-i18n.workspace = true
+rove-thread.workspace = true
+rove-sdk.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,77 @@
+[package]
+name = "rove-ui"
+description = "Retained UI toolkit: document tree, CSS cascade, layout, paint and layers, events, animation, scrolling and text input."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+autotests = false
+
+[features]
+default = ["capture"]
+reduce-transparency = ["rove-css/reduce-transparency"]
+# Screenshots (`rove_ui::screenshot`, `Ui::screenshot`): the document as
+# it shows, rendered offscreen at the next paint and read back from the GPU.
+# On by default; apps taking screenshots enable it explicitly.
+capture = []
+# Introspection only devtools use: cascade traces (`Document::cascade`),
+# animation listing (`Document::animations`), the accessibility audit
+# (`a11y::audit`) and the restyle/layout work trace (`WorkTrace`).
+inspect = []
+# Value types sent by developer tools. Keys keep both slot and generation.
+serde = ["dep:serde", "slotmap/serde", "rove-css/serde", "rove-input/serde", "rove-math/serde", "rove-gfx/serde"]
+# Embeds `sheet!` stylesheets as shipping builds (`cfg(rove_shipping)`) do:
+# without comments and without their source file, which devtools' save and
+# `css reload` need. Off by default.
+strip-css = []
+
+[dependencies]
+rove-filetype.workspace = true
+rove-hash.workspace = true
+accesskit.workspace = true
+bytemuck.workspace = true
+flume.workspace = true
+hashbrown.workspace = true
+parking_lot.workspace = true
+serde = { workspace = true, optional = true }
+slotmap.workspace = true
+smallvec.workspace = true
+rove-color.workspace = true
+rove-css.workspace = true
+rove-encoding.workspace = true
+rove-gfx.workspace = true
+rove-i18n.workspace = true
+rove-image.workspace = true
+rove-input.workspace = true
+rove-layout.workspace = true
+rove-macros.workspace = true
+rove-math.workspace = true
+rove-media.workspace = true
+rove-path.workspace = true
+rove-svg.workspace = true
+rove-xml.workspace = true
+rove-svg-gfx.workspace = true
+rove-text = { workspace = true, features = ["gfx"] }
+rove-textbuf.workspace = true
+rove-thread.workspace = true
+tiny-skia.workspace = true
+tracing.workspace = true
+web-time.workspace = true
+
+[build-dependencies]
+rove-cfg.workspace = true
+
+[dev-dependencies]
+rove-checkout.workspace = true
+accesskit_consumer.workspace = true
+rove-image.workspace = true
+rove-ui = { workspace = true, features = ["inspect"] }
+
+# One test binary for every file in tests/ (it.rs): see its docs.
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[lints]
+workspace = true
