@@ -622,7 +622,7 @@ mod tests {
 		let next = complete(&typed, &found[0]);
 		assert_eq!(next, format!("{root}/work/"));
 		let found = completions(&next, Kind::Dir, None);
-		assert_eq!(names(&found), ["scratch", "rove", "tools"]);
+		assert_eq!(names(&found), ["rove", "scratch", "tools"]);
 		assert!(found[2].repo);
 		let home = tree.0.clone();
 		let found = completions("~/mu", Kind::Dir, Some(&home));

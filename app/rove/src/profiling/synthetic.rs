@@ -17,7 +17,7 @@ const MAIN: &[(&str, &str)] = &[
 	("start", "dyld"),
 	("main", "rove"),
 	("std::rt::lang_start_internal", "rove"),
-	("rove::main", "rove"),
+	("tern::main", "rove"),
 	("rove_window::app::run", "rove"),
 ];
 

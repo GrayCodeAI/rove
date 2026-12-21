@@ -7,14 +7,14 @@ use std::borrow::Cow;
 ///
 /// Legacy `_ZN…E` and v0 `_R…` names, with or without Mach-O's extra
 /// underscore and `.llvm.…` suffixes, are demangled; a hash a tool's own
-/// demangler left (`rove::main::h0123456789abcdef`) is dropped. Anything
+/// demangler left (`tern::main::h0123456789abcdef`) is dropped. Anything
 /// else comes back as it is.
 ///
 /// ```
 /// use rove::profiling::demangle;
 ///
-/// assert_eq!(demangle("_RNvCsii7vCWDu1Iz_4tern4main"), "rove::main");
-/// assert_eq!(demangle("_ZN4tern4main17h0123456789abcdefE"), "rove::main");
+/// assert_eq!(demangle("_RNvCsii7vCWDu1Iz_4tern4main"), "tern::main");
+/// assert_eq!(demangle("_ZN4tern4main17h0123456789abcdefE"), "tern::main");
 /// assert_eq!(demangle("-[NSApplication run]"), "-[NSApplication run]");
 /// ```
 pub fn demangle(raw: &str) -> Cow<'_, str> {

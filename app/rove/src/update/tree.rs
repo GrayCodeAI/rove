@@ -639,11 +639,11 @@ pub mod tests {
 	const VECTOR: [(&[u8], &str); 2] = [
 		(
 			include_bytes!("../../tests/fixtures/update/tree-vector.tar.gz.treepatch"),
-			"ab1d0b3e6dc0006090d00ee1711a824e47fa6e9ec93aea0eb6cc8a4645d8ef68",
+			"3948dac65243a4b7b4da52e867a1e26b1a1e31747baf3ed3472975744a55a154",
 		),
 		(
 			include_bytes!("../../tests/fixtures/update/tree-vector.zip.treepatch"),
-			"2f156bd6f63df4cddefb09e9e744e6e08d124fb61b4a4c189e3a223baa672de8",
+			"d77292cbf8addbcb98563fa5b79b8fd6113d09aae75986c9dcb1281028473d1a",
 		),
 	];
 

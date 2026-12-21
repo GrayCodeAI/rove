@@ -2762,11 +2762,11 @@ mod tests {
 		// comma and the brackets around it stay out.
 		assert_eq!(
 			link_at(&text, 8),
-			Some((4..27, OpenTarget::Url("https://graycodeai.com/docs".into())))
+			Some((4..31, OpenTarget::Url("https://graycodeai.com/docs".into())))
 		);
 		assert_eq!(
-			link_at(&text, 34),
-			Some((32..47, OpenTarget::Path {
+			link_at(&text, 38),
+			Some((36..51, OpenTarget::Path {
 				path:     "src/lib.rs".into(),
 				line:     Some(12),
 				col:      Some(4),
@@ -2774,15 +2774,15 @@ mod tests {
 			}))
 		);
 		assert_eq!(
-			link_at(&text, 55),
-			Some((53..57, OpenTarget::Path {
+			link_at(&text, 59),
+			Some((57..61, OpenTarget::Path {
 				path:     "x.py".into(),
 				line:     None,
 				col:      None,
 				fragment: None,
 			}))
 		);
-		assert_eq!(link_at(&text, 62), None);
+		assert_eq!(link_at(&text, 66), None);
 		// Comment markers and lone slashes open nothing.
 		let text = rope("//! docs\n/* x */ a / b\n");
 		assert_eq!(link_at(&text, 1), None);

@@ -1907,14 +1907,14 @@ mod tests {
 							assert!(!lower.contains("authorization:"));
 							if index == 1 {
 								assert!(headers.starts_with(
-									"POST /files?path=%2Fhome%2Fuser%2F.config%2Ftern%2Fboot.json&\
+									"POST /files?path=%2Fhome%2Fuser%2F.config%2Frove%2Fboot.json&\
 									 username=user HTTP/1.1\r\n",
 								));
 								assert_eq!(body, expected_boot);
 								response(&mut stream, 200, b"");
 							} else {
 								assert!(headers.starts_with(
-									"GET /files?path=%2Fhome%2Fuser%2F.config%2Ftern%2Fhost-key.json&\
+									"GET /files?path=%2Fhome%2Fuser%2F.config%2Frove%2Fhost-key.json&\
 									 username=user HTTP/1.1\r\n",
 								));
 								assert!(body.is_empty());
@@ -2006,7 +2006,7 @@ mod tests {
 					let (mut stream, _) = listener.accept().unwrap();
 					let (headers, _) = request(&mut stream);
 					assert!(headers.starts_with(
-						"POST /files?path=%2Fhome%2Fuser%2F.config%2Ftern%2Fboot.json&username=user \
+						"POST /files?path=%2Fhome%2Fuser%2F.config%2Frove%2Fboot.json&username=user \
 						 HTTP/1.1\r\n",
 					));
 					response(&mut stream, 200, b"");
@@ -2014,7 +2014,7 @@ mod tests {
 					let (mut stream, _) = listener.accept().unwrap();
 					let (headers, _) = request(&mut stream);
 					assert!(headers.starts_with(
-						"GET /files?path=%2Fhome%2Fuser%2F.config%2Ftern%2Fhost-key.json&username=user \
+						"GET /files?path=%2Fhome%2Fuser%2F.config%2Frove%2Fhost-key.json&username=user \
 						 HTTP/1.1\r\n",
 					));
 					response(&mut stream, 200, b"{not valid json");

@@ -417,7 +417,7 @@ mod tests {
 			.iter()
 			.find(|s| s.weight == 10_000)
 			.expect("work stack");
-		assert_eq!(names(work), ["main:10", "rove::work:42:5"]);
+		assert_eq!(names(work), ["main:10", "tern::work:42:5"]);
 		assert_eq!(p.module(p.calls(work)[1]), Some("src/work.rs"));
 		let helper = p
 			.stacks

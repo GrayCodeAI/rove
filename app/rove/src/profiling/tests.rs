@@ -39,8 +39,8 @@ fn a_sample_report_reads_into_stacks_of_what_ended_in_each_frame() {
 	assert_eq!(profile.meta.interval_us, 1000);
 	assert_eq!(profile.threads, ["Main thread", "rove-log"]);
 	assert_eq!(profile.samples(), 110, "every sample ends in exactly one stack");
-	let main = frame(&profile, "rove::main");
-	let walk = frame(&profile, "rove::walk");
+	let main = frame(&profile, "tern::main");
+	let walk = frame(&profile, "tern::walk");
 	let unknown = frame(&profile, "rove + 0x47b8");
 	let start = frame(&profile, "start");
 	assert_eq!(profile.module(unknown), Some("rove"));
@@ -117,8 +117,8 @@ fn an_inverted_tree_starts_from_the_innermost_frames_of_one_thread() {
 	assert_eq!(names, [
 		(String::from("mach_msg2_trap"), 60),
 		(String::from("rove + 0x47b8"), 20),
-		(String::from("rove::walk"), 15),
-		(String::from("rove::main"), 5),
+		(String::from("tern::walk"), 15),
+		(String::from("tern::main"), 5),
 	]);
 }
 
@@ -126,7 +126,7 @@ fn an_inverted_tree_starts_from_the_innermost_frames_of_one_thread() {
 fn function_totals_count_a_recursive_function_once_per_stack() {
 	let profile = parse(REPORT).expect("report");
 	let functions = profile.functions(Shape { hide_idle: true, ..Shape::default() });
-	let walk = frame(&profile, "rove::walk");
+	let walk = frame(&profile, "tern::walk");
 	let row = functions.iter().find(|f| f.frame == walk).expect("walk");
 	assert_eq!((row.own, row.total), (15, 35), "the recursive stack counts once in its total");
 	assert_eq!(functions[0].frame, frame(&profile, "rove + 0x47b8"), "most self time first");
@@ -158,7 +158,7 @@ fn folded_stacks_read_back_as_they_were_written() {
 	assert_eq!(profile.meta, meta);
 	assert_eq!(profile.threads, ["io:worker", "main"], "separators in names are replaced");
 	assert_eq!(profile.samples(), 12, "identical stacks add up");
-	let main = frame(&profile, "rove::main");
+	let main = frame(&profile, "tern::main");
 	assert_eq!(profile.module(main), Some("rove"));
 	assert!(profile.frames[frame(&profile, "epoll_wait") as usize].idle);
 }
@@ -199,7 +199,7 @@ fn same(a: &Profile, b: &Profile, what: &str) {
 fn a_profile_fed_in_pieces_of_any_size_reads_as_it_does_whole() {
 	let report = include_str!("../../../rove/goldens/fixtures/profile/rove.sample.txt");
 	let mut folder = Folder::new();
-	folder.add("main", [("_start", Some("rove")), ("rove::main", Some("rove"))], 3);
+	folder.add("main", [("_start", Some("rove")), ("tern::main", Some("rove"))], 3);
 	folder.add("main", [("_start", Some("rove")), ("größe→ƒ", Some("libü"))], 2);
 	folder.add("worker", [("thread_start", None), ("epoll_wait", None)], 7);
 	let meta = Meta {

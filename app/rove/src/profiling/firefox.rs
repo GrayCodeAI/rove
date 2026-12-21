@@ -622,7 +622,7 @@ mod tests {
 		let render = p
 			.stacks
 			.iter()
-			.find(|s| names(s) == ["main", "rove::render (src/render.rs:77:3)"])
+			.find(|s| names(s) == ["main", "tern::render (src/render.rs:77:3)"])
 			.expect("render stack");
 		assert_eq!(render.weight, 5);
 		assert_eq!(p.module(p.calls(render)[1]), Some("libxul.so"));

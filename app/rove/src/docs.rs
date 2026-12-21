@@ -630,7 +630,7 @@ mod tests {
 		assert_eq!(plain(&out), text);
 		for styled in [
 			"\x1b[1;35m# Remote hosts\x1b[0m",
-			"\x1b[2m- \x1b[0mRun \x1b[2m`\x1b[0m\x1b[36mtern remote update HOST\x1b[0m\x1b[2m`\x1b[0m",
+			"\x1b[2m- \x1b[0mRun \x1b[2m`\x1b[0m\x1b[36mrove remote update HOST\x1b[0m\x1b[2m`\x1b[0m",
 			"\x1b[2m``\x1b[0m\x1b[36ma ` b\x1b[0m\x1b[2m``\x1b[0m",
 			"\x1b[2m**\x1b[0m\x1b[1mBold\x1b[0m\x1b[2m**\x1b[0m",
 			"\x1b[2m[\x1b[0m\x1b[4mthe guide\x1b[0m\x1b[2m](guide/remote.md)\x1b[0m",

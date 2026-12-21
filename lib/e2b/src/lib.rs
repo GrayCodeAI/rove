@@ -502,7 +502,7 @@ mod tests {
 		assert!(client.list(&BTreeMap::new(), &[]).unwrap().is_empty());
 		let requests = fixture.finish();
 		let paths = [
-			("GET", "/api/e2b/templates/aliases/team%2Ftern"),
+			("GET", "/api/e2b/templates/aliases/team%2Frove"),
 			("GET", "/api/e2b/templates/aliases/missing"),
 			("POST", "/api/e2b/v2/sandboxes"),
 			(

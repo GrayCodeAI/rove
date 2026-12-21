@@ -364,7 +364,7 @@ mod tests {
 		assert_eq!(folders("~", home, list), ["~/code", "~/Downloads"]);
 		assert_eq!(folders("d", home, list), ["~/Downloads"]);
 		assert_eq!(folders("~/.c", home, list), ["~/.config"]);
-		assert_eq!(folders("~/code/st", home, list), ["~/code/rove"]);
+		assert_eq!(folders("~/code/r", home, list), ["~/code/rove"]);
 		assert_eq!(folders("code/", home, list), ["code/rove", "code/site"]);
 		assert_eq!(folders("/usr/", home, list), ["/usr/bin", "/usr/lib"]);
 		assert!(folders("/nowhere/x", home, list).is_empty());
