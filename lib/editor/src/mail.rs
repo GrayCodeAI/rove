@@ -615,9 +615,7 @@ fn parse_entity(
 
 	// Any other part (explicit attachment, named file, non-text payload):
 	// collect as attachment.
-	if is_explicit_attachment
-		|| filename.is_some()
-		|| !rove_filetype::mime::is_family(&mime, "text")
+	if is_explicit_attachment || filename.is_some() || !rove_filetype::mime::is_family(&mime, "text")
 	{
 		if state.attachments.len() < MAX_ATTACHMENTS && !decoded.is_empty() {
 			state.att_seq += 1;

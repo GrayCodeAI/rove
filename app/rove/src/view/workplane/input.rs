@@ -271,14 +271,7 @@ fn on_plane_doc(doc: &Document, stage: NodeId, target: NodeId) -> bool {
 
 /// A press on the plane: the Workplane takes the focus and the keys; the
 /// primary button starts a pan, the secondary opens the block's menu.
-fn press(
-	app: &mut Rove,
-	id: u64,
-	button: PointerButton,
-	mods: rove_ui::Modifiers,
-	x: f32,
-	y: f32,
-) {
+fn press(app: &mut Rove, id: u64, button: PointerButton, mods: rove_ui::Modifiers, x: f32, y: f32) {
 	if app.session.focus_id() != Some(id) {
 		app.session.focus(id);
 		app.render();

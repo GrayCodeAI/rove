@@ -1670,8 +1670,7 @@ fn clip_shape<'i>(input: &mut Parser<'i>, dpi: f32) -> ResultAt<'i, values::Clip
 			"path" => {
 				let rule = rule(i)?;
 				let data = i.expect_string()?;
-				let Some(path) =
-					rove_path::PathData::parse(data).filter(|_| !data.trim().is_empty())
+				let Some(path) = rove_path::PathData::parse(data).filter(|_| !data.trim().is_empty())
 				else {
 					return reject!("error.invalid_clip_path_data");
 				};

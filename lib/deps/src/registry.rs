@@ -3,8 +3,8 @@
 
 use std::time::Duration;
 
-use serde_json::{Map, Value};
 use rove_data::net::{self, Fetch, NetError};
+use serde_json::{Map, Value};
 
 use crate::{Ecosystem, semver::Version};
 

@@ -16,6 +16,7 @@
 
 use std::path::{Path, PathBuf};
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	ops::Op,
 	project::{self as sqbpro, Project},
@@ -25,7 +26,6 @@ use rove_i18n::tr;
 use rove_kit::{MenuItem, ToastLevel};
 use rove_ui::Document;
 use rove_window::system::{DialogResult, FileFilter, MessageBox, MessageKind};
-use rove_app_icons::Icon;
 
 use super::{Reload, SqliteView, execute, structure, tools};
 use crate::{

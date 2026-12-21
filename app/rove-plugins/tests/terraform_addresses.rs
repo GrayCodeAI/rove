@@ -8,8 +8,6 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde_json::{Value, json};
-use rove_term::SurfaceId;
 use rove_lens::{Invocation, OutputLine, Registry};
 use rove_plugins::{
 	clock::Clock,
@@ -17,6 +15,8 @@ use rove_plugins::{
 	host::{Out, Runtime, Target},
 	manifest::{Paths, Switches},
 };
+use rove_term::SurfaceId;
+use serde_json::{Value, json};
 
 fn collect(rt: &Runtime, done: impl Fn(&[Out]) -> bool) -> Vec<Out> {
 	let until = Instant::now() + Duration::from_secs(5);

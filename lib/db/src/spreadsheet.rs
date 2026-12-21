@@ -216,9 +216,8 @@ pub fn parse_options(options: &[(String, String)]) -> Result<OpenArgs, Error> {
 				args.index = Some(idx);
 			},
 			"header" => {
-				let yes = rusqlite::vtab::parse_boolean(value).ok_or_else(|| {
-					Error::Usage(rove_i18n::tr!("csv.invalid_header", value = value))
-				})?;
+				let yes = rusqlite::vtab::parse_boolean(value)
+					.ok_or_else(|| Error::Usage(rove_i18n::tr!("csv.invalid_header", value = value)))?;
 				args.header = yes;
 			},
 			_ => return Err(Error::Usage(format!("unknown spreadsheet option '{name}'"))),
@@ -2097,8 +2096,8 @@ fn push_ods_cell(
 
 #[cfg(test)]
 mod tests {
-	use rusqlite::{Connection, types::Value};
 	use rove_archive::zip::Builder;
+	use rusqlite::{Connection, types::Value};
 
 	use super::*;
 	use crate::{

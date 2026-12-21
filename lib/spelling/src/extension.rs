@@ -6,8 +6,6 @@
 use std::{ops::Range, sync::Arc};
 
 #[cfg(native)]
-use serde_json::Value as Json;
-#[cfg(native)]
 use rove_platform::Host;
 #[cfg(native)]
 use rove_thread::Wake;
@@ -20,6 +18,8 @@ use rove_window::{
 	grammar::{Args, CommandSet, Form, Token},
 };
 use rove_window::{Extension, Synced};
+#[cfg(native)]
+use serde_json::Value as Json;
 
 #[cfg(native)]
 use crate::{dictionary::Dictionary, worker::Worker};

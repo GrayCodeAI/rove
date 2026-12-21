@@ -5,8 +5,8 @@
 //! naming events (`M`: `thread_name`, `process_name`), `Profile`/`ProfileChunk`
 //! V8 CPU profile events, and `P`/top-level `samples` + `stackFrames` events.
 
-use serde::Deserialize;
 use rove_hash::{HashMap, HashSet};
+use serde::Deserialize;
 
 use super::{Builder, Error, Meta, Profile, demangle};
 

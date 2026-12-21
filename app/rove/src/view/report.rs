@@ -34,7 +34,7 @@ use std::{
 	time::Duration,
 };
 
-use serde::Deserialize;
+use rove_app_icons::Icon;
 use rove_color::{Rgb8, Rgba};
 use rove_i18n::tr;
 use rove_image::{Bitmap, PremulBitmap};
@@ -50,7 +50,7 @@ use rove_ui::{
 	gfx::{self, ImageData, ImageFormat},
 	ui,
 };
-use rove_app_icons::Icon;
+use serde::Deserialize;
 
 use super::{Rove, stage};
 use crate::{
@@ -1232,8 +1232,7 @@ fn report_redaction_blacks_out_full_pixels_in_the_uploaded_png() {
 	Mask { start: [0.74, 0.73], end: [0.26, 0.27] }.apply(&mut image);
 	Mask { start: [0.875, 0.75], end: [1.0, 1.0] }.apply(&mut image);
 	let png = report::screenshot_png(&image).unwrap();
-	let saved =
-		rove_image::decode(rove_image::Format::Png, &png, rove_image::Limits::NONE).unwrap();
+	let saved = rove_image::decode(rove_image::Format::Png, &png, rove_image::Limits::NONE).unwrap();
 	for (i, &pixel) in saved.pixels.iter().enumerate() {
 		let covered = ((2..6).contains(&(i % 8)) && (1..3).contains(&(i / 8))) || i == 31;
 		assert_eq!(pixel, if covered { Rgb8::BLACK.opaque() } else { white }, "pixel {i}");

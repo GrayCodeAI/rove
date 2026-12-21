@@ -51,6 +51,7 @@
 //! The pane's app icon wearing the alert's badge ([`icon`]) is shared with
 //! the Notification Center's cards.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	MenuItem,
@@ -64,7 +65,6 @@ use rove_ui::{
 	css::{Property as P, TimingFunction, Transform},
 	sheet, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

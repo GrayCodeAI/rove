@@ -12,7 +12,6 @@ use std::{
 	sync::Arc,
 };
 
-use smallvec::SmallVec;
 use rove_css::{
 	AttrSelector, ClipShape, CssWide, DeclValue, Declaration, FilterFn, FontFamily,
 	FontLengthMetrics, GenericFamily, Keyword as K, Length, MediaEnv, MediaQuery,
@@ -24,6 +23,7 @@ use rove_css::{
 use rove_hash::HashMap;
 use rove_math::{Affine2, Size};
 use rove_xml::{Node, RootTag, SVG_NS, XML_NS};
+use smallvec::SmallVec;
 
 use crate::{
 	Typesetter,

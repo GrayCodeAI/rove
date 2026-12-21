@@ -20,8 +20,7 @@ use objc2_foundation::{NSData, NSDictionary, NSString};
 use rove_thread::Qos;
 
 use super::{
-	app::RoveViewController, photos, uikit::UIImagePickerControllerOriginalImage,
-	view::RoveView,
+	app::RoveViewController, photos, uikit::UIImagePickerControllerOriginalImage, view::RoveView,
 };
 use crate::{Blob, DialogId, OpenDialog};
 
@@ -135,11 +134,7 @@ impl CaptureDelegate {
 /// Shows the camera for `dialog`; the answer arrives once the picture
 /// taken is encoded. Without a camera, the Photos picker
 /// ([`photos::open`]).
-pub fn open(
-	view: &RoveView,
-	controller: &RoveViewController,
-	dialog: &OpenDialog,
-) -> DialogId {
+pub fn open(view: &RoveView, controller: &RoveViewController, dialog: &OpenDialog) -> DialogId {
 	let Some(class) = AnyClass::get(c"UIImagePickerController") else {
 		return photos::open(view, controller, dialog);
 	};

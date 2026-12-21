@@ -22,8 +22,8 @@ use std::{
 
 #[cfg(native)]
 pub(crate) use file::{head, open};
-use serde::{Deserialize, Serialize};
 use rove_encoding::base64::{Engine as _, STANDARD};
+use serde::{Deserialize, Serialize};
 
 /// How far a long operation got: `done` units (bytes, rows) out of `total`
 /// when known. Long operations take `&mut dyn FnMut(Progress) -> bool`

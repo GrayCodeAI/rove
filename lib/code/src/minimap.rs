@@ -7,8 +7,8 @@
 
 use std::{cell::RefCell, rc::Rc};
 
-use smallvec::SmallVec;
 use rove_ui::{ComputedStyle, PaintCx, Painted, VarColor, color::Rgba, gfx};
+use smallvec::SmallVec;
 
 use crate::{
 	CodeView, Document, Layout,

@@ -134,9 +134,9 @@ mod shape;
 
 use std::sync::Arc;
 
+use rove_color::Rgb8;
 use serde::Deserialize;
 use serde_json::Value;
-use rove_color::Rgb8;
 
 use self::model::{PromptConfig, ShellState, Values};
 pub(crate) use self::redact::public_state;

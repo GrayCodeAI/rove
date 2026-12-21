@@ -17,6 +17,7 @@
 //! DOM: the row in `.kd-head` (`div.kp-dctl`), the pinned bar `.kp-hpin`
 //! over `.kd-cols`, the thumb bar in `.kd-foot` (`div.kp-thumb`).
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{DiffRequest, Scope},
 	ops::Op,
@@ -25,7 +26,6 @@ use rove_git::{
 use rove_i18n::tr;
 use rove_kit::{Segmented, SegmentedAction};
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{body, head, open, split};
 use crate::view::{

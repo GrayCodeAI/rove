@@ -18,9 +18,9 @@ mod gfx_shape;
 mod gfx_turbulence;
 mod model_background;
 mod model_model;
-mod smoke;
 mod rove_monochrome;
 mod rove_power_off;
+mod smoke;
 
 use crate::harness::Case;
 

@@ -1297,10 +1297,9 @@ pub fn apply(app: &mut Rove) {
 	if let Some(first) = errors.first() {
 		let more = match errors.len() {
 			1 => String::new(),
-			n => rove_i18n::tr!(
-				"core.keys.and_value1_more",
-				value1 = rove_i18n::Arg::display(&(n - 1))
-			),
+			n => {
+				rove_i18n::tr!("core.keys.and_value1_more", value1 = rove_i18n::Arg::display(&(n - 1)))
+			},
 		};
 		rove_kit::toast_level(
 			&mut app.ui,
@@ -2660,9 +2659,11 @@ mod tests {
 		type_key(&mut app, &copy);
 		let mut requests = Vec::new();
 		app.ui.drain_host_requests(&mut requests);
-		assert!(requests.iter().any(
-			|r| matches!(r, rove_ui::HostRequest::Clipboard { text, .. } if text == "ls\nfile")
-		));
+		assert!(
+			requests.iter().any(
+				|r| matches!(r, rove_ui::HostRequest::Clipboard { text, .. } if text == "ls\nfile")
+			)
+		);
 		assert!(!super::super::transcript::takes(&app, &copy));
 	}
 

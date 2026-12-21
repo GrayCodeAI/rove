@@ -2,8 +2,8 @@
 //! its own revision: changing an animation does not copy the Console log or
 //! a Performance recording. Queued updates keep the newest copy per domain.
 
-use serde::{Deserialize, Serialize};
 use rove_ui::NodeId;
+use serde::{Deserialize, Serialize};
 
 use crate::Model;
 

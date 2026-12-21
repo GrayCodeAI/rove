@@ -1,12 +1,12 @@
 //! The agent's answers to our requests, its refusals, and withdrawing
 //! requests the user gave up on.
 
-use serde_json::Value;
 use rove_acp::{
 	ProtocolVersion, RpcError, acp,
 	catalog::Source,
 	ext::{self, SteerOutcome, legacy},
 };
+use serde_json::Value;
 
 use super::{
 	App, Ui,

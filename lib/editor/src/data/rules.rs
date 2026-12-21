@@ -927,9 +927,7 @@ impl RulesView {
 					.rules
 					.as_ref()
 					.zip(self.facts())
-					.map_or((0, 0), |(r, f)| {
-						model::lfs_totals(r, &f.rules, &rove_data::rules::is_lfs)
-					});
+					.map_or((0, 0), |(r, f)| model::lfs_totals(r, &f.rules, &rove_data::rules::is_lfs));
 				doc.set_text(
 					t,
 					&tr!(

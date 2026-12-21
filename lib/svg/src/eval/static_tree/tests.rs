@@ -1599,10 +1599,7 @@ fn recursive_dtd_entities_hit_the_xml_expansion_limit() {
 		</svg>"#;
 	let options = Options::default();
 	for result in [Tree::from_str(source, &options), Tree::from_data(source.as_bytes(), &options)] {
-		assert!(matches!(
-			result,
-			Err(Error::Xml(rove_xml::Error::EntityExpansionLimitExceeded(_)))
-		));
+		assert!(matches!(result, Err(Error::Xml(rove_xml::Error::EntityExpansionLimitExceeded(_)))));
 	}
 }
 

@@ -327,8 +327,7 @@ fn a_changed_view_or_transform_attribute_parses_again() {
 	doc.set_attr(svg, "viewBox", "0 0 32 8");
 	assert_eq!(view(&doc), Some((Rect::new(0.0, 0.0, 32.0, 8.0), meet)));
 	doc.set_attr(svg, "preserveAspectRatio", "none");
-	let stretch =
-		PreserveAspectRatio { defer: false, align: rove_svg::Align::None, slice: false };
+	let stretch = PreserveAspectRatio { defer: false, align: rove_svg::Align::None, slice: false };
 	assert_eq!(view(&doc), Some((Rect::new(0.0, 0.0, 32.0, 8.0), stretch)));
 	doc.remove_attr(svg, "viewBox");
 	assert_eq!(view(&doc), None);

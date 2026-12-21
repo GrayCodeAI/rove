@@ -913,10 +913,8 @@ impl Graphics {
 			FORMAT_RGB | FORMAT_RGBA => {
 				let size = cmd.data_width as usize * cmd.data_height as usize * (format / 8) as usize;
 				if size == 0 {
-					reply.fail(
-						Code::EInval,
-						rove_i18n::tr!("graphics_mod.zero_width_height_not_allowed"),
-					);
+					reply
+						.fail(Code::EInval, rove_i18n::tr!("graphics_mod.zero_width_height_not_allowed"));
 					return false;
 				}
 				self.loading.data_size = size;
@@ -1190,9 +1188,7 @@ impl Graphics {
 					if parent_image == image_id && parent_ref == existing_id {
 						reply.fail(
 							Code::EInval,
-							rove_i18n::tr!(
-								"graphics_mod.put_command_refers_to_itself_as_its_own_parent"
-							),
+							rove_i18n::tr!("graphics_mod.put_command_refers_to_itself_as_its_own_parent"),
 						);
 						return cmd.id;
 					}
@@ -1698,10 +1694,7 @@ impl Graphics {
 			let Some(base) = image.frame_for_number(cmd.num_cells) else {
 				reply.fail(
 					Code::EInval,
-					rove_i18n::tr!(
-						"graphics_mod.no_frame_with_number_found",
-						num_cells = cmd.num_cells
-					),
+					rove_i18n::tr!("graphics_mod.no_frame_with_number_found", num_cells = cmd.num_cells),
 				);
 				outcome.reply = reply.finish(*header, false);
 				return;

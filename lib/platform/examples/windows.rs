@@ -27,9 +27,7 @@ mod mac {
 	use std::rc::Rc;
 
 	use rove_color::{Rgb8, Rgba};
-	use rove_gfx::{
-		GlyphImage, GlyphKey, GlyphSource, Gpu, Paint, Radii, Renderer, Scene, Surface,
-	};
+	use rove_gfx::{GlyphImage, GlyphKey, GlyphSource, Gpu, Paint, Radii, Renderer, Scene, Surface};
 	use rove_platform::{
 		App, Chrome, Event, FrameTime, Host, Level, Material, Rect, Size, Vec2, Window, WindowOptions,
 	};
@@ -232,9 +230,8 @@ mod mac {
 			}
 			let scene = self.scene();
 			if let Some(surface) = &mut self.surface {
-				surface.set_presentation_mode(rove_gfx::PresentationMode::for_resize(
-					host.live_resizing(),
-				));
+				surface
+					.set_presentation_mode(rove_gfx::PresentationMode::for_resize(host.live_resizing()));
 				if self.renderer.draw(
 					&self.gpu,
 					surface,

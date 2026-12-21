@@ -39,8 +39,8 @@
 
 use std::collections::VecDeque;
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use crate::{
 	Document, Node, NodeId,

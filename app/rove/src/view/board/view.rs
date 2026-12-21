@@ -5,11 +5,11 @@
 //! board's keys through Rove's keymap ([`super::applies`]), and focus/scroll
 //! requests land here once the renderer's nodes exist.
 
-use serde_json::{Map, Value, json};
 use rove_board::LaneId;
 use rove_i18n::tr;
-use rove_ui::{Document, EventKind, NodeId, ScrollBlock};
 use rove_plugins::replica::{UiEvent, cap::Access};
+use rove_ui::{Document, EventKind, NodeId, ScrollBlock};
+use serde_json::{Map, Value, json};
 
 use super::{BOARD, model::Phase};
 use crate::{
@@ -200,10 +200,7 @@ pub(super) fn props_json(
 	if let Phase::Failed(reason) = phase {
 		map.insert(
 			"errorTitle".into(),
-			json!(tr!(
-				"blocks.board.can_t_open_name",
-				name = rove_i18n::Arg::display(&block.name())
-			)),
+			json!(tr!("blocks.board.can_t_open_name", name = rove_i18n::Arg::display(&block.name()))),
 		);
 		map.insert("error".into(), json!(reason));
 	}
@@ -425,11 +422,11 @@ pub(super) fn focus_filter(app: &mut Rove, id: u64) {
 mod tests {
 	use std::{cell::Cell, rc::Rc};
 
-	use rove_ui::InputEvent;
 	use rove_plugins::replica::{
 		Instance,
 		cap::{Access, Caps},
 	};
+	use rove_ui::InputEvent;
 
 	use super::{
 		super::{

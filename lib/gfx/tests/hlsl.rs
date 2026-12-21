@@ -254,13 +254,9 @@ fn every_entry_point_translates_to_shader_model_5_hlsl() {
 	}
 	#[cfg(windows)]
 	{
-		rove_thread::fan_out(
-			rove_thread::Qos::User,
-			&mut compiles,
-			|(_, stage, out, error)| {
-				*error = rove_gfx::gpu::d3d11::compile_hlsl(&out.source, &out.entry, *stage).err();
-			},
-		);
+		rove_thread::fan_out(rove_thread::Qos::User, &mut compiles, |(_, stage, out, error)| {
+			*error = rove_gfx::gpu::d3d11::compile_hlsl(&out.source, &out.entry, *stage).err();
+		});
 		failures.extend(
 			compiles
 				.into_iter()

@@ -25,6 +25,7 @@ use std::{
 
 use flume::{Receiver, Sender, TryRecvError};
 use jiff::Timestamp;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	Chip, Dialog, DialogHandle, DialogSize, Empty, EmptyKind, FieldAction, FieldHandle, Segmented,
@@ -33,7 +34,6 @@ use rove_kit::{
 };
 use rove_thread::Wake;
 use rove_ui::{Document, NodeId, TimerId, sheet, ui};
-use rove_app_icons::Icon;
 
 use super::{Rove, account, git::fmt, services::Capability};
 use crate::{
@@ -325,16 +325,13 @@ fn chip_text(status: &EnvStatus, commit: Option<&str>, now: Timestamp) -> String
 		EnvStatus::Building => tr!("stage.cloud_env.building").into_owned(),
 		EnvStatus::Failed { .. } => tr!("stage.cloud_env.failed").into_owned(),
 		EnvStatus::Ready { built_at } => {
-			let age = match rove_time::ago(
-				now.as_second(),
-				built_at.as_second(),
-				rove_time::Format::COMPACT,
-			)
-			.as_str()
-			{
-				"now" => tr!("stage.cloud_env.just_now").into_owned(),
-				age => tr!("stage.cloud_env.ago", age = AsRef::<str>::as_ref(&age)),
-			};
+			let age =
+				match rove_time::ago(now.as_second(), built_at.as_second(), rove_time::Format::COMPACT)
+					.as_str()
+				{
+					"now" => tr!("stage.cloud_env.just_now").into_owned(),
+					age => tr!("stage.cloud_env.ago", age = AsRef::<str>::as_ref(&age)),
+				};
 			if let Some(short) = commit.map(|c| c.get(..7).unwrap_or(c)) {
 				tr!(
 					"stage.cloud_env.ready",

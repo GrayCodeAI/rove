@@ -23,9 +23,9 @@
 
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 use rove_kit::{MenuItem, prefs::section};
 use rove_ui::{Document, Event, EventKind, NodeId, PointerButton, Tag, TimerId, ui};
-use rove_app_icons::Icon;
 use web_time::Instant;
 
 use super::{HostSnapshot, RovePrefsModel, kit};
@@ -668,8 +668,7 @@ fn status(doc: &mut Document, prefs: kit::Prefs, item: &Item) -> NodeId {
 			rove_i18n::tr!("prefs.host.disconnected"),
 			Some(error.clone()),
 			Some(
-				rove_i18n::tr!("prefs.host.rove_stopped_retrying_retry_now_tries_again")
-					.into_owned(),
+				rove_i18n::tr!("prefs.host.rove_stopped_retrying_retry_now_tries_again").into_owned(),
 			),
 		),
 	};
@@ -939,10 +938,7 @@ pub fn confirm_forget_saved(app: &mut Rove, spec: crate::daemon::remote::HostSpe
 			"prefs.host.removes_name_and_its_pinned_host_key",
 			name = rove_i18n::Arg::display(&name)
 		),
-		rove_i18n::tr!(
-			"prefs.host.forget_name_action",
-			name = rove_i18n::Arg::display(&(name))
-		),
+		rove_i18n::tr!("prefs.host.forget_name_action", name = rove_i18n::Arg::display(&(name))),
 		move |app| hostview::forget_now(app, &spec, &name),
 	);
 }
@@ -956,19 +952,13 @@ pub fn confirm_forget(app: &mut Rove, id: HostId) {
 	let sessions = app.session.host_spaces(id).len();
 	confirm(
 		app,
-		&rove_i18n::tr!(
-			"prefs.host.forget_name_question",
-			name = rove_i18n::Arg::display(&(name))
-		),
+		&rove_i18n::tr!("prefs.host.forget_name_question", name = rove_i18n::Arg::display(&(name))),
 		&rove_i18n::tr!(
 			"prefs.host.forget_connected_host_description_plural",
 			sessions = sessions,
 			name = name.as_str()
 		),
-		rove_i18n::tr!(
-			"prefs.host.forget_name_action",
-			name = rove_i18n::Arg::display(&(name))
-		),
+		rove_i18n::tr!("prefs.host.forget_name_action", name = rove_i18n::Arg::display(&(name))),
 		move |app| forget(app, id),
 	);
 }

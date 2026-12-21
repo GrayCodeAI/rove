@@ -18,10 +18,10 @@
 //! of the repository in its `data-repo`; [`attach`] makes one draggable
 //! too.
 
+use rove_app_icons::Icon;
 use rove_kit::drag::{self, Arm, AutoScroll, Axis};
 use rove_math::Vec2;
 use rove_ui::{Document, Event, EventKind, NodeId, PointerButton, Tag, css::Property as P, ui};
-use rove_app_icons::Icon;
 
 use super::{Origin, menus::RefTarget};
 use crate::view::Rove;

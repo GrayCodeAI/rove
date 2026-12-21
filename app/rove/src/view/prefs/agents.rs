@@ -21,17 +21,17 @@ use std::{collections::BTreeMap, rc::Rc};
 
 #[cfg(desktop)]
 use rove_acp::catalog::{Agent, Launch, Source};
+use rove_app_icons::Icon;
 use rove_kit::{
 	MenuItem,
 	prefs::{self as kit, Steps, row, section, segmented, stepper, switch, text},
 };
 #[cfg(desktop)]
 use rove_kit::{Switch, SwitchAction, prefs::actions};
+use rove_surface::Chat;
 use rove_ui::{Document, EventKind, Tag, ui};
 #[cfg(desktop)]
 use rove_ui::{Event, NodeId};
-use rove_app_icons::Icon;
-use rove_surface::Chat;
 
 use super::{At, RovePrefsModel};
 #[cfg(desktop)]

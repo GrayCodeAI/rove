@@ -27,13 +27,13 @@
 
 use std::{cell::Cell, rc::Rc};
 
-use serde_json::Value;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Document, Kind, Node};
 use rove_ui::{
 	Document as UiDoc, EditCommand, Event, EventKind, NodeId, PointerButton, Tag, css::Length,
 };
-use rove_app_icons::Icon;
+use serde_json::Value;
 
 use super::{chips::append_icon, editing::Op, editor, phone_sheet};
 use crate::{

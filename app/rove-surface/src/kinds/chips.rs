@@ -10,11 +10,11 @@
 //! (`.sf-kbd-tap`: Send's arrow for ⏎, else a chevron) and one without is
 //! hidden (`.sf-phone-hint`), as a touch screen has no keys to press.
 
+use rove_app_icons::Icon;
 use rove_icons::IconHandle;
 use rove_kit::{Badge, Kbds, spoken_key};
 use rove_term::{Kind, Node};
 use rove_ui::{Document, NodeId, css::Property};
-use rove_app_icons::Icon;
 
 use crate::{
 	files, icons,

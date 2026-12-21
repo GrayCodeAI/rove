@@ -23,8 +23,8 @@ use std::{
 	path::Path,
 };
 
-use serde_json::{Value, json};
 use rove_ui::{Document, color::Rgba8, gfx};
+use serde_json::{Value, json};
 
 use crate::{dump, session::write_shot};
 
@@ -436,11 +436,8 @@ pub fn report(name: &str, diff: &Diff, zoom: Option<(&Path, &Zoom)>) -> String {
 	}
 	if let Some(rest) = diff.regions.get(LISTED..).filter(|rest| !rest.is_empty()) {
 		let pixels: usize = rest.iter().map(|r| r.pixels).sum();
-		let _ = write!(
-			out,
-			"\n  {}",
-			rove_i18n::tr!("compare.more", count = rest.len(), pixels = pixels)
-		);
+		let _ =
+			write!(out, "\n  {}", rove_i18n::tr!("compare.more", count = rest.len(), pixels = pixels));
 	}
 	if let Some((path, zoom)) = zoom {
 		let scale = if zoom.scale >= 1.0 {
@@ -467,9 +464,8 @@ pub fn report(name: &str, diff: &Diff, zoom: Option<(&Path, &Zoom)>) -> String {
 /// # Errors
 /// The file cannot be read or is no PNG.
 fn read_reference(path: &Path) -> Result<rove_image::Bitmap, String> {
-	let failed = |error: String| {
-		rove_i18n::tr!("compare.read", path = path.to_string_lossy(), error = error)
-	};
+	let failed =
+		|error: String| rove_i18n::tr!("compare.read", path = path.to_string_lossy(), error = error);
 	let bytes = std::fs::read(path).map_err(|e| failed(e.to_string()))?;
 	rove_image::decode(rove_image::Format::Png, &bytes, rove_image::Limits::NONE)
 		.map_err(|e| failed(e.to_string()))

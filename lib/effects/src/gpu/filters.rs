@@ -4,9 +4,9 @@
 
 use std::{borrow::Cow, sync::LazyLock};
 
-use smallvec::smallvec;
 use rove_math::Vec2;
 use rove_ui::gfx;
+use smallvec::smallvec;
 
 /// A propagating, exponentially decaying radial distortion in local px.
 #[derive(Clone, Copy, Debug, PartialEq)]

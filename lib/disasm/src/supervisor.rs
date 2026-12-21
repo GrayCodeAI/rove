@@ -22,9 +22,9 @@ use std::{
 
 use flume::{Receiver, RecvTimeoutError, Sender};
 use parking_lot::Mutex;
+use rove_thread::{Builder, Qos, Wake};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use rove_thread::{Builder, Qos, Wake};
 
 use crate::{
 	binja,

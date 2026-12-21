@@ -22,8 +22,8 @@
 
 use std::{fmt::Write as _, time::Duration};
 
-use serde_json::{Value, json};
 use rove_i18n::tr;
+use serde_json::{Value, json};
 
 /// The gateway path chat completions are posted to.
 pub const CHAT_PATH: &str = "/v1/chat/completions";

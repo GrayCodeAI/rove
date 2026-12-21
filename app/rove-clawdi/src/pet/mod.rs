@@ -39,7 +39,6 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde_json::json;
 use rove_color::Rgba;
 use rove_math::{DRect, DSize, DVec2, Vec2};
 use rove_ui::{Document, Sheet, gfx::RenderOptions, sheet, text::FontSystem};
@@ -49,6 +48,7 @@ use rove_window::{
 };
 #[cfg(any(target_os = "macos", target_os = "linux", windows))]
 use rove_window::{Display, Host};
+use serde_json::json;
 
 pub use self::{agents::Agents, chrome::Chrome, sound::SoundPlayer, tick::Motion, world::World};
 use self::{
@@ -659,8 +659,7 @@ impl GpuPolicy for Pet {
 }
 
 impl Doc for Pet {
-	const SERVICES: &'static [rove_window::Service] =
-		&[rove_window::system::service::<Self>()];
+	const SERVICES: &'static [rove_window::Service] = &[rove_window::system::service::<Self>()];
 
 	fn ui(&mut self) -> &mut Document {
 		&mut self.ui

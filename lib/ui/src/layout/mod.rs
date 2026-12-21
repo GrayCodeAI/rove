@@ -84,8 +84,8 @@ mod tests;
 mod tree;
 use std::{cell::Cell, rc::Rc};
 
-use slotmap::SlotMap;
 pub use rove_layout::AvailableSpace;
+use slotmap::SlotMap;
 pub(crate) use tree::{place_layer_anchors, place_over, release_placement};
 
 use self::inline::AnonBox;

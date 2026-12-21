@@ -69,7 +69,7 @@ use std::{
 	rc::{Rc, Weak},
 };
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_markdown::edit::{
 	Editor, EditorEvent, Node as MdNode, NodeType,
@@ -84,7 +84,7 @@ use rove_ui::{
 	css::{Length, Property as P},
 	gfx, ui,
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use self::history::{History, Snap};
 use crate::{

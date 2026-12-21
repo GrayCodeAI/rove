@@ -1,12 +1,12 @@
 use std::{cell::RefCell, mem, rc::Rc};
 
-use smallvec::SmallVec;
 use rove_color::Rgba;
 use rove_math::{Affine2, Rect, Size, Vec2};
 use rove_svg::eval::{
 	FilterImage, FilterImageBinding, FilterOperation, FilterSpec, ResolvedFilter,
 };
 use rove_svg_gfx::emit;
+use smallvec::SmallVec;
 
 use super::{Content, Emitter, Frame, Scratch};
 use crate::{

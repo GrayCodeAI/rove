@@ -427,12 +427,9 @@ impl Conn {
 					.iter()
 					.filter(|&&(px, _)| px <= TOPLEVEL_ICON_MAX)
 					.filter_map(|&(_, png)| {
-						let image = rove_image::decode(
-							rove_image::Format::Png,
-							png,
-							rove_image::Limits::NONE,
-						)
-						.ok()?;
+						let image =
+							rove_image::decode(rove_image::Format::Png, png, rove_image::Limits::NONE)
+								.ok()?;
 						if image.width != image.height {
 							return None;
 						}

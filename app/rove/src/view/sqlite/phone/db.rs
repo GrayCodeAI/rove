@@ -4,6 +4,7 @@
 //! table swipes left to Export and Drop (the long-press menu holds both);
 //! the pill holds ⋯ (the database sheet), New and **Run SQL**.
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{ObjectId, schema::Objects};
 use rove_i18n::tr;
 use rove_kit::MenuItem;
@@ -13,7 +14,6 @@ use rove_ui::{
 	css::{Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::super::{SqliteView, dialogs, phone_query, structure, tools};
 use crate::view::{

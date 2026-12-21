@@ -6,8 +6,8 @@
 use std::path::{Path, PathBuf};
 
 use regex::{Regex, RegexBuilder};
-use serde_json::json;
 use rove_term::{Color, Lens, OutputLine};
+use serde_json::json;
 
 use crate::{
 	Builtin, Family, Incremental,
@@ -986,8 +986,8 @@ fn group(file: &File, cwd: Option<&Path>, budget: &mut usize, hidden: &mut usize
 mod tests {
 	use std::path::Path;
 
-	use serde_json::Value;
 	use rove_term::{Invocation, Lenses};
+	use serde_json::Value;
 
 	use super::{Search, mode};
 	use crate::{

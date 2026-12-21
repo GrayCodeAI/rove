@@ -180,12 +180,7 @@ impl Hits {
 			Some(c) => {
 				let i = self.starts.partition_point(|&s| s < c.start);
 				let more = if self.done { "" } else { "…" };
-				rove_i18n::tr!(
-					"find.position",
-					current = thousands(i + 1),
-					total = total,
-					more = more
-				)
+				rove_i18n::tr!("find.position", current = thousands(i + 1), total = total, more = more)
 			},
 			None => total,
 		}

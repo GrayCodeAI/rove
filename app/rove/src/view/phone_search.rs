@@ -8,10 +8,10 @@
 //! show it, the desktop's dim under it (`was Split right`). Return runs the
 //! top hit; a row runs on a tap; Cancel (or Esc) gives the list back.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_icons::AnyIcon;
 use rove_ui::{Document, Event, Key, NodeId, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

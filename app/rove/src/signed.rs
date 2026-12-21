@@ -36,12 +36,12 @@
 
 use std::{str, sync::LazyLock, time::Duration};
 
-use rsa::{RsaPublicKey, pkcs1v15, pkcs8::DecodePublicKey as _, signature::Verifier as _};
-use sha2::{Digest as _, Sha256};
 use rove_encoding::{
 	base64::{Engine as _, STANDARD},
 	hex,
 };
+use rsa::{RsaPublicKey, pkcs1v15, pkcs8::DecodePublicKey as _, signature::Verifier as _};
+use sha2::{Digest as _, Sha256};
 
 use crate::{account, managed::compare_versions};
 

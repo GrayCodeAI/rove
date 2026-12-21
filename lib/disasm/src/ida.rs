@@ -12,9 +12,9 @@ use std::{
 	process::{Command, Stdio},
 };
 
-use serde_json::Value;
 use rove_hash::HashSet;
 use rove_os::path::{executable, which};
+use serde_json::Value;
 use tracing::{debug, warn};
 
 use crate::{

@@ -236,20 +236,18 @@ impl Ready {
 		if !matches!(provider.id, super::machines::ProviderId::SelfHosted { .. }) {
 			return;
 		}
-		let refresh =
-			rove_thread::Builder::new("rove-cloud-refresh", rove_thread::Qos::Background).spawn(
-				move || {
-					let result = Environments::new(&provider).and_then(|environments| {
-						if environments.stale(&environment, jiff::Timestamp::now()) {
-							environments.rebuild(&environment.project, &root)?;
-						}
-						Ok(())
-					});
-					if let Err(error) = result {
-						tracing::warn!(%error, "cannot refresh the cloud environment");
+		let refresh = rove_thread::Builder::new("rove-cloud-refresh", rove_thread::Qos::Background)
+			.spawn(move || {
+				let result = Environments::new(&provider).and_then(|environments| {
+					if environments.stale(&environment, jiff::Timestamp::now()) {
+						environments.rebuild(&environment.project, &root)?;
 					}
-				},
-			);
+					Ok(())
+				});
+				if let Err(error) = result {
+					tracing::warn!(%error, "cannot refresh the cloud environment");
+				}
+			});
 		if let Err(error) = refresh {
 			tracing::warn!(%error, "cannot start the cloud environment refresh");
 		}
@@ -733,8 +731,7 @@ fn send_tab(
 				omp_version: version.clone(),
 			}),
 	};
-	let key =
-		device::key(&rove_secrets::secrets()).map_err(|error| device::unavailable(&error))?;
+	let key = device::key(&rove_secrets::secrets()).map_err(|error| device::unavailable(&error))?;
 	let key_line = device::public_line(&key);
 	watch.check()?;
 
@@ -1196,9 +1193,8 @@ fn pack(ended: &[Ended], plan: &Plan, sign_ins: bool, runs_omp: bool) -> Result<
 /// Runs this machine's omp with `args` (`what` names the call): its
 /// standard output.
 fn omp(args: &[&OsStr], what: &str) -> Result<Vec<u8>, String> {
-	let mut command = crate::omp::command().ok_or_else(|| {
-		rove_i18n::tr!("daemon.cloud_job.omp_isn_installed_computer",).into_owned()
-	})?;
+	let mut command = crate::omp::command()
+		.ok_or_else(|| rove_i18n::tr!("daemon.cloud_job.omp_isn_installed_computer",).into_owned())?;
 	command.args(args).stdin(Stdio::null());
 	let output = command.output().map_err(|error| {
 		rove_i18n::tr!(
@@ -1383,10 +1379,7 @@ fn provision(
 fn seed() -> Result<Seed, String> {
 	let mut bytes = [0; 32];
 	getrandom::fill(&mut bytes).map_err(|error| {
-		rove_i18n::tr!(
-			"daemon.cloud_job.generate_boot_seed",
-			error = rove_i18n::Arg::display(&error),
-		)
+		rove_i18n::tr!("daemon.cloud_job.generate_boot_seed", error = rove_i18n::Arg::display(&error),)
 	})?;
 	Ok(Seed(bytes))
 }
@@ -1526,10 +1519,7 @@ fn upload_job(
 		done += size;
 	}
 	let json = serde_json::to_vec_pretty(manifest).map_err(|error| {
-		rove_i18n::tr!(
-			"daemon.cloud_job.encode_manifest",
-			error = rove_i18n::Arg::display(&error),
-		)
+		rove_i18n::tr!("daemon.cloud_job.encode_manifest", error = rove_i18n::Arg::display(&error),)
 	})?;
 	send(client, dir, MANIFEST, json.as_slice(), watch, &mut |_: u64| {})
 }

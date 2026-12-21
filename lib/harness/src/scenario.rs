@@ -68,8 +68,8 @@
 //!   finish: virtual time advances a frame at a time (at least one) while a
 //!   document has a finite CSS transition or CSS/WAAPI animation that ends
 //!   within 2 s
-//!   ([`Document::finishing_motion`](rove_ui::Document::finishing_motion):
-//!   kit `glide`, `.closing` exits), while an app timer comes due within 50 ms
+//!   ([`Document::finishing_motion`](rove_ui::Document::finishing_motion): kit
+//!   `glide`, `.closing` exits), while an app timer comes due within 50 ms
 //!   after that motion ends (the timer ending an exit; a periodic one re-arming
 //!   later is not chased), and for up to 600 ms while the app's tick asks for
 //!   frames (Rust-ticked motion), an element extension moves (an island morph)
@@ -102,13 +102,12 @@
 //!   motion, which its tick drives from the document clock (`ui.now`: Rove's
 //!   peek, Mission Control, park hand), follows: headless, the app and document
 //!   clocks first move to `ms` past the last input or world command, frame by
-//!   frame, its timers
-//!   ([`Document::after_for`](rove_ui::Document::after_for)) firing as they
-//!   come due, while style motion holds still
-//!   ([`Document::hold_animations`](rove_ui::Document::hold_animations)).
-//!   The clocks only move forward: a smaller `ms` after a larger one for the
-//!   same trigger puts the style motion back but leaves the app's where it is.
-//!   Put a `freeze-anims` before the trigger when a command in between (a world
+//!   frame, its timers ([`Document::after_for`](rove_ui::Document::after_for))
+//!   firing as they come due, while style motion holds still
+//!   ([`Document::hold_animations`](rove_ui::Document::hold_animations)). The
+//!   clocks only move forward: a smaller `ms` after a larger one for the same
+//!   trigger puts the style motion back but leaves the app's where it is. Put a
+//!   `freeze-anims` before the trigger when a command in between (a world
 //!   command's settle after its shell prompt) would otherwise let the motion
 //!   finish first. A live window seeks the style motion alone: its app clock is
 //!   the wall clock.
@@ -174,8 +173,8 @@
 //!   system's) holds exactly those flavors; a raw flavor `TYPE` (a UTI such as
 //!   `com.apple.drawing`, a MIME type) holds the bytes of the file at `PATH`,
 //!   read when the command runs. Paste it with the paste key (`key Meta+v`),
-//!   which runs [`Doc::paste`](rove_window::Doc::paste) before a text
-//!   field's paste.
+//!   which runs [`Doc::paste`](rove_window::Doc::paste) before a text field's
+//!   paste.
 //!
 //! The app's extensions bring words of their own (`rove_window::system`'s
 //! `dialog`, `notification-click`, …; `rove-spelling`'s `spelling`),
@@ -890,9 +889,7 @@ impl Op {
 }
 
 /// Resolves a locale command's tag, or `None` to restore the default.
-pub(crate) fn locale_override(
-	tag: &str,
-) -> Result<Option<rove_i18n::Locale>, crate::CommandError> {
+pub(crate) fn locale_override(tag: &str) -> Result<Option<rove_i18n::Locale>, crate::CommandError> {
 	if tag.eq_ignore_ascii_case("auto") {
 		return Ok(None);
 	}
@@ -1445,9 +1442,9 @@ fn a11y(a: &Args<'_>) -> Result<Op, String> {
 	let (_, action) = A11Y_ACTIONS
 		.iter()
 		.find(|(n, _)| *n == name.text)
-		.ok_or_else(|| {
-			rove_i18n::tr!("scenario.a11y_action", action = format!("{:?}", name.text),)
-		})?;
+		.ok_or_else(
+			|| rove_i18n::tr!("scenario.a11y_action", action = format!("{:?}", name.text),),
+		)?;
 	let name = name.text.as_str();
 	let data = match action {
 		Action::SetScrollOffset => {
@@ -1724,18 +1721,14 @@ pub fn parse_line<W: World>(commands: &Commands, raw: &str) -> Result<Option<Com
 	match commands.owner(a.head) {
 		Some(Owner::Scenario) => match Op::parse(&a)? {
 			Some(op) => Ok(Some(Command::Op(op))),
-			None => {
-				Err(rove_i18n::tr!("control.unknown_command", command = format!("{:?}", a.head),))
-			},
+			None => Err(rove_i18n::tr!("control.unknown_command", command = format!("{:?}", a.head),)),
 		},
 		Some(Owner::Extension(set)) => {
 			Ok(Some(Command::Extension { set, line: raw.trim().to_owned() }))
 		},
 		Some(Owner::World) => match W::from_tokens(&tokens) {
 			Some(world) => world.map(|w| Some(Command::World(w))),
-			None => {
-				Err(rove_i18n::tr!("control.unknown_command", command = format!("{:?}", a.head),))
-			},
+			None => Err(rove_i18n::tr!("control.unknown_command", command = format!("{:?}", a.head),)),
 		},
 		Some(Owner::Control) => Err(rove_i18n::tr!("scenario.control_only", command = a.head)),
 		None => Err(rove_i18n::tr!("control.unknown_command", command = format!("{:?}", a.head))),
@@ -1975,11 +1968,7 @@ mod tests {
 				".list",
 				A11yData::Offset(rove_math::DVec2::new(0.0, -12.5))
 			),
-			a11y(
-				Action::SetScrollOffset,
-				".list",
-				A11yData::Offset(rove_math::DVec2::new(3.0, 4.0))
-			),
+			a11y(Action::SetScrollOffset, ".list", A11yData::Offset(rove_math::DVec2::new(3.0, 4.0))),
 			a11y(Action::SetTextSelection, "#f input", A11yData::Selection(2, 5)),
 			a11y(Action::Expand, "[role=tree] > .row", A11yData::None),
 		]);

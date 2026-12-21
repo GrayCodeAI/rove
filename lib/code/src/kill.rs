@@ -5,9 +5,9 @@
 
 use std::cell::RefCell;
 
-use smallvec::SmallVec;
 use rove_textbuf::Selections;
 use rove_ui::NodeId;
+use smallvec::SmallVec;
 
 /// Where a kill leaves its view: the next kill appends when it starts
 /// there.

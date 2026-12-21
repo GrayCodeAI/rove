@@ -11,9 +11,9 @@
 //! the highlighted answer, which is not necessarily a checked answer.
 //! Styles: `omp-phone.css`.
 
-use serde_json::json;
 use rove_term::{Document, Kind, Node};
 use rove_ui::Tag;
+use serde_json::json;
 
 use crate::{
 	Haptic,

@@ -5,9 +5,9 @@
 //! child shows where it landed until the program's frame answers (or goes
 //! home when none does, or when a frame redraws the container mid-drag).
 
-use serde_json::{Value, json};
 use rove_math::Vec2;
 use rove_surface::{Haptic, Output};
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

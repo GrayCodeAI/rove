@@ -388,8 +388,8 @@ pub fn fit(cx: &mut Cx<'_>, node: &Node, m: &mut Mounted) {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::{Value, json};
 	use rove_ui::{Tag, css::Property};
+	use serde_json::{Value, json};
 
 	use super::*;
 

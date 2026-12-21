@@ -1,9 +1,9 @@
 //! Surface slider props and change-event mapping.
 
-use serde_json::{Value, json};
 use rove_kit::{RangeFormat, RangeSlider, RangeSpec, slider_decimals, slider_default_step};
 use rove_term::Node;
 use rove_ui::EventKind;
+use serde_json::{Value, json};
 
 use crate::{
 	kinds::button,

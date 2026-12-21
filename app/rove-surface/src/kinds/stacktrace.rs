@@ -39,11 +39,11 @@
 
 use std::{fmt::Write as _, rc::Rc};
 
-use serde_json::{Value, json};
 use rove_highlight::{Grammar, Spans};
 use rove_i18n::tr;
 use rove_term::Node;
 use rove_ui::{Document, EventKind, NodeId, PointerButton, Tag};
+use serde_json::{Value, json};
 
 use crate::{
 	Output, icons,

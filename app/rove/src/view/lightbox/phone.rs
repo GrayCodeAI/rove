@@ -26,14 +26,14 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_code::work::{self, Budget, Handle, Task};
 use rove_editor::{ImageView, MediaFacts, Zoom, media::copy_image};
 use rove_highlight::Grammar;
 use rove_kit::{Segmented, SegmentedAction};
 use rove_ui::{Document, NodeId, RetainedComponent, Tag, gfx::Rect, ui};
 use rove_window::ShareData;
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{
 	super::{

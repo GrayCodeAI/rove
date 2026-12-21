@@ -15,8 +15,8 @@ use std::{
 	time::Duration,
 };
 
-use serde_json::Value as Json;
 use rove_term::prompt_bar::model::Generic;
+use serde_json::Value as Json;
 use yaml_rust::{Yaml, YamlLoader};
 
 use crate::{Cx, Family, Out, Segment, Watch};
@@ -254,13 +254,7 @@ impl Segment for Kubecontext {
 	}
 
 	fn sample(&self) -> Out {
-		one(
-			"",
-			"magenta",
-			"white",
-			"KUBERNETES_ICON",
-			rove_i18n::tr!("cloud_preview.prod_default"),
-		)
+		one("", "magenta", "white", "KUBERNETES_ICON", rove_i18n::tr!("cloud_preview.prod_default"))
 	}
 }
 

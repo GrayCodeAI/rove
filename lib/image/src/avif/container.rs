@@ -673,10 +673,7 @@ impl<'a> Meta<'a> {
 			.and_then(|at| self.locations.get(at))
 			.map(|(_, location)| location.clone())
 			.ok_or_else(|| {
-				malformed(rove_i18n::tr!(
-					"error.avif_item_has_no_data_location",
-					id = id.to_string()
-				))
+				malformed(rove_i18n::tr!("error.avif_item_has_no_data_location", id = id.to_string()))
 			})
 	}
 
@@ -834,9 +831,7 @@ impl<'a> Meta<'a> {
 						Property::Size(width, height) => Some((width, height)),
 						_ => None,
 					})
-					.ok_or_else(|| {
-						malformed(rove_i18n::tr!("error.the_avif_image_has_no_size_ispe"))
-					})?,
+					.ok_or_else(|| malformed(rove_i18n::tr!("error.the_avif_image_has_no_size_ispe")))?,
 			};
 			(width, height, first)
 		} else {
@@ -910,16 +905,12 @@ impl<'a> Meta<'a> {
 				};
 				let ids: Vec<u32> = self.referenced(*b"dimg", id).collect();
 				if ids.len() != (rows * columns) as usize {
-					return Err(malformed(rove_i18n::tr!(
-						"error.the_avif_grid_s_tiles_do_not_match"
-					)));
+					return Err(malformed(rove_i18n::tr!("error.the_avif_grid_s_tiles_do_not_match")));
 				}
 				let mut tiles = Vec::with_capacity(ids.len());
 				for &tile in &ids {
 					if self.kind(tile) != Some(*b"av01") {
-						return Err(malformed(rove_i18n::tr!(
-							"error.an_avif_grid_tile_is_not_an_av1"
-						)));
+						return Err(malformed(rove_i18n::tr!("error.an_avif_grid_tile_is_not_an_av1")));
 					}
 					tiles.push(self.location(tile)?);
 				}
@@ -930,10 +921,9 @@ impl<'a> Meta<'a> {
 				"error.the_avif_image_item_is_of_unsupported_type",
 				detail = String::from_utf8_lossy(kind).to_string()
 			))),
-			None => Err(malformed(rove_i18n::tr!(
-				"error.avif_item_is_not_declared",
-				id = id.to_string()
-			))),
+			None => {
+				Err(malformed(rove_i18n::tr!("error.avif_item_is_not_declared", id = id.to_string())))
+			},
 		}
 	}
 }

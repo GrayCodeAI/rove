@@ -35,10 +35,10 @@
 
 use std::sync::OnceLock;
 
-use smallvec::SmallVec;
 use rove_ui::{
 	Document, ElementExtension, ExtensionDesc, ExtensionId, color::Rgba, gfx, register_extension,
 };
+use smallvec::SmallVec;
 
 /// Share of a [`ScreenTransition::Fade`]'s run by which the old frame is
 /// gone, so it never sits over the incoming content for the tail.

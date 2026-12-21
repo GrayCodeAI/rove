@@ -5,11 +5,11 @@
 //! unknown and malformed fields are ignored by the protocol
 //! (`docs/src/protocol/transport.md`).
 
-use serde_json::{Map, Value};
 use rove_ui::{
 	InlineStyle, Style,
 	css::{Length, Property},
 };
+use serde_json::{Map, Value};
 
 use crate::text::Span;
 

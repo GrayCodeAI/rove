@@ -5,10 +5,10 @@
 //! Replay marked output from the top row so the finger lands on the same
 //! text regardless of the machine's shell, prompt and startup notices.
 
-use serde_json::json;
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_window::Json;
-use rove::view::Rove;
+use serde_json::json;
 
 /// Runs control line `line`; panics on an error.
 fn run(session: &mut Session<Rove>, line: &str) -> Option<Json> {

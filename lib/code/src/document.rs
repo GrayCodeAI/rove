@@ -22,7 +22,6 @@
 use std::cell::RefCell;
 use std::{collections::VecDeque, ops::Range, sync::Arc};
 
-use smallvec::SmallVec;
 use rove_ast::{FoldRange, Lang, OutlineSymbol, Runnable, ScopeHeader, TreeTracker};
 use rove_highlight::{Grammar, Lines, Tracker};
 use rove_textbuf::{
@@ -31,6 +30,7 @@ use rove_textbuf::{
 	lines,
 };
 use rove_thread::Wake;
+use smallvec::SmallVec;
 
 use crate::{Kind, limits};
 

@@ -152,8 +152,7 @@ pub fn traffic_light_metrics(
 /// icon for [`WindowOptions::accessory`]) and runs the AppKit event loop;
 /// exits the process when it stops.
 pub fn run(options: WindowOptions, app: Box<dyn App>) -> ! {
-	let mtm =
-		MainThreadMarker::new().expect("rove_platform::run must be called on the main thread");
+	let mtm = MainThreadMarker::new().expect("rove_platform::run must be called on the main thread");
 	rove_thread::set(rove_thread::Qos::Interactive);
 	// Started from a terminal, not Launch Services, the app has no role and
 	// macOS keeps its threads in the default class until it takes one.

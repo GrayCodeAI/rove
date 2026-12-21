@@ -1133,8 +1133,7 @@ pub(super) fn encoded(
 }
 
 /// The largest picture a pasted one decodes at ([`Encode::Decode`]).
-const LIMITS: rove_image::Limits =
-	rove_image::Limits { side: 16_384, pixels: 64 * 1024 * 1024 };
+const LIMITS: rove_image::Limits = rove_image::Limits { side: 16_384, pixels: 64 * 1024 * 1024 };
 
 /// Runs `job` ([`Encode`]): the picture it makes (MIME type, bytes), `None`
 /// when it does not encode.
@@ -2048,12 +2047,7 @@ impl HasSystem for Rove {
 			},
 			_ => rove_i18n::tr!("core.window.the_system_refused"),
 		};
-		rove_kit::toast_level(
-			&mut self.ui,
-			rove_kit::ToastLevel::Error,
-			&title,
-			&error.to_string(),
-		);
+		rove_kit::toast_level(&mut self.ui, rove_kit::ToastLevel::Error, &title, &error.to_string());
 	}
 }
 
@@ -2536,10 +2530,7 @@ mod tests {
 		let copied = vec![(String::from("public.jpeg"), jpeg)];
 		let (mime, bytes) = paste(copied, None).expect("it encodes");
 		assert_eq!(mime, "image/png");
-		assert_eq!(
-			rove_image::decode(rove_image::Format::Png, &bytes, LIMITS).expect("a PNG"),
-			back
-		);
+		assert_eq!(rove_image::decode(rove_image::Format::Png, &bytes, LIMITS).expect("a PNG"), back);
 	}
 
 	/// Lossless PNG wins over JPEG in either order, even for a big picture.
@@ -2582,10 +2573,7 @@ mod tests {
 			assert_eq!((back.width, back.height), (width, height));
 			assert_eq!(back.pixels, pixels);
 		};
-		round_trip(2, &[
-			rove_color::Rgba8([200, 10, 10, 123]),
-			rove_color::Rgba8([0, 0, 0, 0]),
-		]);
+		round_trip(2, &[rove_color::Rgba8([200, 10, 10, 123]), rove_color::Rgba8([0, 0, 0, 0])]);
 		let mut seed = 0x2545_f491_u32;
 		let noise: Vec<_> = (0..1400 * 1400)
 			.map(|_| {

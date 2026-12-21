@@ -565,10 +565,7 @@ mod tests {
 		});
 		app.drain_deferred();
 		assert!(!app.park.hand.raised(), "Esc puts the hand away");
-		let grid = app
-			.stage
-			.grid(&app.ui, left)
-			.map(rove_termview::Grid::root);
+		let grid = app.stage.grid(&app.ui, left).map(rove_termview::Grid::root);
 		let focused = app.ui.focused().expect("focus");
 		assert!(
 			grid.is_some_and(|g| app.ui.closest(focused, ".tv").is_some_and(|tv| tv == g)),
@@ -610,9 +607,7 @@ mod tests {
 	/// nothing by itself; the pile refuses its own card.
 	#[test]
 	fn a_card_dragged_out_of_the_pile_lands_where_it_is_dropped() {
-		use rove_ui::{
-			DragData, DragOps, DropOp, InputEvent, Modifiers, Pointer, input::DragKinds,
-		};
+		use rove_ui::{DragData, DragOps, DropOp, InputEvent, Modifiers, Pointer, input::DragKinds};
 
 		use crate::view::panedrag::{Dragged, PAYLOAD};
 

@@ -498,12 +498,8 @@ impl Task for Crop {
 
 	fn run(&mut self, budget: &Budget, out: &mut Vec<Self::Out>) -> bool {
 		while let Some((col, row)) = self.want.pop() {
-			let rect = rove_image::PixelRect::new(
-				col * IMAGE_TILE,
-				row * IMAGE_TILE,
-				IMAGE_TILE,
-				IMAGE_TILE,
-			);
+			let rect =
+				rove_image::PixelRect::new(col * IMAGE_TILE, row * IMAGE_TILE, IMAGE_TILE, IMAGE_TILE);
 			out.push((col, row, self.full.crop(rect).premultiply()));
 			if budget.over() {
 				return self.want.is_empty();

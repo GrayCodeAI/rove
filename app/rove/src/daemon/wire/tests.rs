@@ -1430,12 +1430,12 @@ fn prompt_messages_round_trip_and_ride_their_panes_stream() {
 		assert_eq!(Reply::decode(Bytes::from(reply.encode())), Ok(reply));
 	}
 	let mut values = Values { cwd: String::from("/srv/ü"), ..Values::default() };
-	values.extra.insert(String::from("kubecontext"), vec![
-		rove_term::prompt_bar::model::Generic {
+	values
+		.extra
+		.insert(String::from("kubecontext"), vec![rove_term::prompt_bar::model::Generic {
 			content: String::from("prod"),
 			..Default::default()
-		},
-	]);
+		}]);
 	for values in [values, Values::default()] {
 		let reply = Reply::PromptValues { pane: 7, values: Arc::new(values) };
 		assert_eq!(reply.route(), Some(Route::Pane(7)));

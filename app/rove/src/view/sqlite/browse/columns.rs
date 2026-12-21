@@ -22,6 +22,7 @@
 
 use std::{convert::Infallible, fmt, str::FromStr};
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	conn::Source,
 	ident::{self, ObjectId},
@@ -41,7 +42,6 @@ use rove_kit::{
 use rove_math::Vec2;
 use rove_ui::{Document, EventKind, Key, Modifiers, NodeId, Signal, Tag, ui};
 use rove_window::grammar::{Arg, Grammar, OnOff};
-use rove_app_icons::Icon;
 
 use super::{
 	super::{SqliteView, dialogs},
@@ -1392,11 +1392,7 @@ pub fn run(app: &mut Rove, id: u64, chord: Chord) {
 
 /// The column tools' part of `state.sqlite_blocks.blocks[].browse`: the shown
 /// table's settings as the user set them, plus what the tools show.
-pub fn state(
-	ui: &rove_ui::Document,
-	view: &SqliteView,
-	block: &SqliteBlock,
-) -> serde_json::Value {
+pub fn state(ui: &rove_ui::Document, view: &SqliteView, block: &SqliteBlock) -> serde_json::Value {
 	let Some(tab) = super::tab(view) else {
 		return serde_json::json!({});
 	};
@@ -1413,12 +1409,11 @@ pub fn state(
 			"bold": f.bold, "italic": f.italic, "underline": f.underline, "align": f.align.label(),
 		})
 	};
-	let map =
-		|m: &std::collections::BTreeMap<usize, Vec<rove_db::sqlite::format::CondFormat>>| {
-			m.iter()
-				.map(|(k, v)| (k.to_string(), serde_json::Value::Array(v.iter().map(fmt).collect())))
-				.collect::<serde_json::Map<_, _>>()
-		};
+	let map = |m: &std::collections::BTreeMap<usize, Vec<rove_db::sqlite::format::CondFormat>>| {
+		m.iter()
+			.map(|(k, v)| (k.to_string(), serde_json::Value::Array(v.iter().map(fmt).collect())))
+			.collect::<serde_json::Map<_, _>>()
+	};
 	serde_json::json!({
 		"filters": s.filters,
 		"global": s.global_filters,
@@ -1881,23 +1876,11 @@ mod tests {
 	#[test]
 	fn sort_marks_number_columns_only_when_several_sort() {
 		let mut q = Query::new(ObjectId::new("main", "t"), vec!["a".into(), "b".into()]);
-		rove_db::sqlite::query::click_sort(
-			&mut q.order,
-			"b",
-			rove_db::sqlite::query::Additive::No,
-		);
+		rove_db::sqlite::query::click_sort(&mut q.order, "b", rove_db::sqlite::query::Additive::No);
 		let s = header_sort(&q, 2).unwrap();
 		assert_eq!((s.descending, s.ordinal), (false, None));
-		rove_db::sqlite::query::click_sort(
-			&mut q.order,
-			"a",
-			rove_db::sqlite::query::Additive::Yes,
-		);
-		rove_db::sqlite::query::click_sort(
-			&mut q.order,
-			"a",
-			rove_db::sqlite::query::Additive::Yes,
-		);
+		rove_db::sqlite::query::click_sort(&mut q.order, "a", rove_db::sqlite::query::Additive::Yes);
+		rove_db::sqlite::query::click_sort(&mut q.order, "a", rove_db::sqlite::query::Additive::Yes);
 		let a = header_sort(&q, 1).unwrap();
 		assert_eq!((a.descending, a.ordinal), (true, Some(2)));
 		assert!(header_sort(&q, 0).is_none());

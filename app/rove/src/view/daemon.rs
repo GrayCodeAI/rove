@@ -60,13 +60,13 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
+#[cfg(target_os = "macos")]
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::ToastLevel;
 #[cfg(target_os = "macos")]
 use rove_ui::{NodeId, ui};
 use rove_window::system::{DialogResult, MessageBox, MessageKind};
-#[cfg(target_os = "macos")]
-use rove_app_icons::Icon;
 
 use super::Rove;
 use crate::daemon::client::Programs;
@@ -298,8 +298,8 @@ fn probe(app: &mut Rove, intent: Intent) {
 	};
 	let idle = idle && !super::windows::restoring(app);
 	let activity = activity(&app.session);
-	let started = rove_thread::Builder::new("rove-daemon-probe", rove_thread::Qos::User)
-		.spawn(move || {
+	let started =
+		rove_thread::Builder::new("rove-daemon-probe", rove_thread::Qos::User).spawn(move || {
 			if tx.send(inspect(idle, end)).is_ok() {
 				wake.wake();
 			}

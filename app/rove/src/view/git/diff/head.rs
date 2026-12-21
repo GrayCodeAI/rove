@@ -1,5 +1,6 @@
 //! The surface header, the find bar and the floating bar for picked lines.
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{Scope, Whitespace},
 	ops::Op,
@@ -8,7 +9,6 @@ use rove_git::{
 use rove_i18n::tr;
 use rove_kit::{Segmented, SegmentedAction};
 use rove_ui::{Document, Event, Key, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	super::patch_view::{self, Zeros},

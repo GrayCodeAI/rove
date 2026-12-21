@@ -52,8 +52,7 @@ pub(super) fn refocus(cx: &mut Cx<'_>) -> bool {
 		let Some((key, mut m)) = cx.st.nodes.remove_entry(&id) else {
 			continue;
 		};
-		if matches!(cx.ui.node(m.el).tag(), Some(rove_ui::Tag::Input | rove_ui::Tag::Textarea))
-		{
+		if matches!(cx.ui.node(m.el).tag(), Some(rove_ui::Tag::Input | rove_ui::Tag::Textarea)) {
 			if cx.st.editing.focus.as_deref() == Some(id.as_str()) {
 				cx.ui.focus(m.el);
 			} else if cx.ui.focused() == Some(m.el) {

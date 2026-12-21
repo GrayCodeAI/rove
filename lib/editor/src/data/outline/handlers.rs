@@ -23,7 +23,6 @@
 
 use std::{rc::Rc, sync::Arc};
 
-use serde_json::{Map as JsonMap, Value as Json};
 use rove_code::{CodePolicy, Mode};
 use rove_data::{Format, NodeId, Seg, Tree, Value, schema::Fix};
 use rove_i18n::tr;
@@ -31,6 +30,7 @@ use rove_textbuf::{ChangeSet, EditKind, Rope};
 use rove_ui::{
 	BeforeInput, Document, EditCommand, Event, EventKind, Key, NodeId as El, PointerButton, Tag,
 };
+use serde_json::{Map as JsonMap, Value as Json};
 
 use super::{
 	Drag, EditStart, Editing, Like, OutlineView, PopValue, Target,

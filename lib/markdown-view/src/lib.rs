@@ -16,12 +16,12 @@
 //! - Headings carry GitHub's anchor of their text in `data-anchor`
 //!   ([`rove_markdown::anchor`]), which `#fragment` links find them by.
 //! - Lists: `ol[start]` when an ordered list does not start at 1 (its items'
-//!   markers numbered by an inline `list-style-type` string, as rove-ui
-//!   counts from 1); each item is `li > span.li-t`, where a tight item's
-//!   leading paragraph is inline text and every other block (a loose item's
-//!   paragraphs too) renders as a block. Task boxes are read-only checkboxes
-//!   unless [`Hooks::on_task`] is set: then they are focusable toggles (click,
-//!   Space) reporting a [`TaskToggle`].
+//!   markers numbered by an inline `list-style-type` string, as rove-ui counts
+//!   from 1); each item is `li > span.li-t`, where a tight item's leading
+//!   paragraph is inline text and every other block (a loose item's paragraphs
+//!   too) renders as a block. Task boxes are read-only checkboxes unless
+//!   [`Hooks::on_task`] is set: then they are focusable toggles (click, Space)
+//!   reporting a [`TaskToggle`].
 //! - Hard breaks (rove-ui has no `br`): an empty block `span.br` (a direct
 //!   child of the block holding the text: breaks nested in emphasis or links
 //!   split that element in two); soft breaks are a space.
@@ -70,8 +70,8 @@
 //!   `.md-gh-light`). With [`Hooks::on_image_zoom`], a click on a drawn image
 //!   outside a link (`.md-img-zoom.framed`) reports it, for the host to show it
 //!   large.
-//! - README HTML draws as GitHub draws it ([`rove_markdown::markup`]): an
-//!   HTML block it reads is a `div.md-markup` of Markdown's elements, boxes
+//! - README HTML draws as GitHub draws it ([`rove_markdown::markup`]): an HTML
+//!   block it reads is a `div.md-markup` of Markdown's elements, boxes
 //!   (`div.md-div`) aligned by `.md-center` / `.md-right` / `.md-left`, and
 //!   details (`div.md-details`, closed unless its `open` attribute says, its
 //!   summary a toggle). A top-level HTML block leaving an aligned element open
@@ -100,11 +100,11 @@
 //!   `div.md-html`, inline tags and comments `span.md-ihtml`.
 //! - Prose text is a text node unless [`MarkdownView::on_prose`] draws it.
 //! - Math: `span.math` (`.display` for display spans) or `div.math-display`
-//!   around an `svg` typeset by [`rove_tex::render`], painted in
-//!   `currentColor` unless the TeX colors it; a formula that does not typeset
-//!   shows its source as `code.math-err`, titled with the error. The wrapper
-//!   holds the TeX in `data-tex`; the svg copies as `$tex$` / `$$tex$$` in a
-//!   text selection (its copy text, `Document::set_copy_text`).
+//!   around an `svg` typeset by [`rove_tex::render`], painted in `currentColor`
+//!   unless the TeX colors it; a formula that does not typeset shows its source
+//!   as `code.math-err`, titled with the error. The wrapper holds the TeX in
+//!   `data-tex`; the svg copies as `$tex$` / `$$tex$$` in a text selection (its
+//!   copy text, `Document::set_copy_text`).
 //! - Fences of math and pictures ([`Drawing`]): ```` ```math ```` fences, and
 //!   ```` ```latex ```` / ```` ```tex ```` ones that read as math, typeset as
 //!   display math; ```` ```tikz ```` fences, and LaTeX ones holding a
@@ -1637,9 +1637,7 @@ fn update_local_text(doc: &mut Document, node: NodeId) {
 			doc.set_text(label, &rove_i18n::tr!("controls.source"));
 			doc.set_attr(node, "title", title);
 		},
-		Some(LocalText::SvgLabel) => {
-			doc.set_attr(node, "aria-label", rove_i18n::tr!("figure.svg"))
-		},
+		Some(LocalText::SvgLabel) => doc.set_attr(node, "aria-label", rove_i18n::tr!("figure.svg")),
 		Some(LocalText::TikzLabel) => {
 			doc.set_attr(node, "aria-label", rove_i18n::tr!("figure.tikz"));
 		},

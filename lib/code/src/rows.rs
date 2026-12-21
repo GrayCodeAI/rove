@@ -4,10 +4,10 @@
 
 use std::{ops::Range, rc::Rc};
 
-use smallvec::SmallVec;
 use rove_highlight::overlay;
 use rove_textbuf::encoding::Indent;
 use rove_ui::css::Property as P;
+use smallvec::SmallVec;
 
 use crate::{
 	Anchor, CodeView, Document, Layout, LongRows, LongRowsRun, Metrics, Slot,

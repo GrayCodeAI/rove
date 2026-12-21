@@ -3,8 +3,8 @@
 
 use std::path::PathBuf;
 
-use serde::{Deserialize, Serialize};
 use rove_settings::settings;
+use serde::{Deserialize, Serialize};
 
 /// The longest autosave interval (s).
 pub const MAX_AUTOSAVE_SECS: u32 = 3600;

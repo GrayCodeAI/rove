@@ -1,9 +1,9 @@
 //! `trace`: opening lines and the head locally, the program's `open`
 //! winning when it changes, inert surfaces, source chips.
 
-use serde_json::{Value, json};
-use rove_ui::{Modifiers, NodeId};
 use rove_surface::Output;
+use rove_ui::{Modifiers, NodeId};
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

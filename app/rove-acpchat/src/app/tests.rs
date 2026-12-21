@@ -6,12 +6,12 @@ use std::{
 };
 
 use jiff::Timestamp;
-use serde_json::json;
 use rove_acp::{
 	Event, RpcError,
 	catalog::{Launch as Via, Source},
 	ext::{SteerOutcome, cursor},
 };
+use serde_json::json;
 
 use super::{
 	agent::{client_caps, thinking, thinking_meta},

@@ -564,19 +564,17 @@ impl Job {
 		let (tx, events) = flume::unbounded();
 		let (answers, rx) = flume::unbounded();
 		let (finish, finished) = flume::unbounded();
-		rove_thread::Builder::new("rove-cloud-back", rove_thread::Qos::User).spawn(
-			move || {
-				let emit = |event| {
-					let _ = tx.send(event);
-					wake.wake();
-				};
-				match return_run(order, &flag, &rx, &finished, &emit) {
-					Ok(()) => emit(Event::Complete),
-					Err(_) if flag.load(std::sync::atomic::Ordering::Relaxed) => emit(Event::Canceled),
-					Err(why) => emit(Event::Failed(why)),
-				}
-			},
-		)?;
+		rove_thread::Builder::new("rove-cloud-back", rove_thread::Qos::User).spawn(move || {
+			let emit = |event| {
+				let _ = tx.send(event);
+				wake.wake();
+			};
+			match return_run(order, &flag, &rx, &finished, &emit) {
+				Ok(()) => emit(Event::Complete),
+				Err(_) if flag.load(std::sync::atomic::Ordering::Relaxed) => emit(Event::Canceled),
+				Err(why) => emit(Event::Failed(why)),
+			}
+		})?;
 		Ok(Self { name, cancel, events, answers, finish })
 	}
 
@@ -881,9 +879,7 @@ fn return_run(
 		download_file(&conversation.archive)?;
 	}
 	check()?;
-	emit(Event::Step(
-		rove_i18n::tr!("daemon.cloud_back.restoring_checkouts_locally",).into_owned(),
-	));
+	emit(Event::Step(rove_i18n::tr!("daemon.cloud_back.restoring_checkouts_locally",).into_owned()));
 	let landed = integrate(&order.machine, &back, &local, order.git)?;
 	let mut sessions = std::collections::BTreeMap::new();
 	for conversation in &back.conversations {

@@ -1,8 +1,8 @@
 //! Fences drawn as what they describe rather than as code:
 //!
 //! - ```` ```math ```` fences, and ```` ```latex ```` / ```` ```tex ```` fences
-//!   that read as math ([`rove_tex::parse::is_math`]), typeset as display
-//!   math ([`Builder::math_block`]).
+//!   that read as math ([`rove_tex::parse::is_math`]), typeset as display math
+//!   ([`Builder::math_block`]).
 //! - ```` ```tikz ```` fences, and LaTeX fences holding a `tikzpicture`, drawn
 //!   by [`rove_tikz`] as SVG figures (`figure.mfig.sfig` headed `tikz`, its
 //!   Source toggle and Copy showing the TikZ); one that draws nothing shows as

@@ -64,7 +64,6 @@
 use std::{ops::Range, sync::Arc};
 
 use bytes::Bytes;
-use serde::{Deserialize, Serialize};
 use rove_files::{search, symbols};
 use rove_lsp::{
 	LspConfig, ServerStatus,
@@ -75,6 +74,7 @@ use rove_textbuf::{
 	change::ChangeSet,
 	encoding::{Encoding, Eol, Meta as TextMeta},
 };
+use serde::{Deserialize, Serialize};
 
 use crate::{daemon::wire::DecodeError, pb::files as pb};
 

@@ -4,8 +4,8 @@
 //! Supports both `"sampled"` profiles (`samples` + `weights`) and `"evented"`
 //! profiles (`O` open / `C` close timestamp events).
 
-use serde::Deserialize;
 use rove_hash::HashMap;
+use serde::Deserialize;
 
 use super::{Builder, Error, Meta, Profile, demangle};
 

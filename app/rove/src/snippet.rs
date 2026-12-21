@@ -27,8 +27,8 @@ use std::{
 use flume::{Receiver, Sender};
 use parking_lot::Mutex;
 use rove_os::process::{self, Signal};
-use rove_thread::Wake;
 use rove_surface::Shell;
+use rove_thread::Wake;
 
 /// How long an interrupted run gets to end before its group is killed.
 pub const GRACE: Duration = if cfg!(test) {
@@ -152,8 +152,8 @@ impl Snippet {
 		group.interrupted = true;
 		drop(group);
 		let shared = Arc::clone(&self.group);
-		let timer = rove_thread::Builder::new("rove-snippet-kill", rove_thread::Qos::User)
-			.spawn(move || {
+		let timer =
+			rove_thread::Builder::new("rove-snippet-kill", rove_thread::Qos::User).spawn(move || {
 				thread::sleep(GRACE);
 				shared.lock().signal(Signal::Kill);
 			});

@@ -13,12 +13,12 @@ use std::{
 };
 
 use mlua::{Error, Lua, LuaSerdeExt, LuaString, Table, Value};
-use sha2::{Digest, Sha256};
 use rove_encoding::{
 	base64::{Engine as _, STANDARD},
 	hex,
 };
 use rove_os::fs::{open_no_follow, private_dirs, private_files};
+use sha2::{Digest, Sha256};
 use tempfile::{NamedTempFile, TempDir};
 
 fn at(path: &Path) -> impl FnOnce(std::io::Error) -> Error + '_ {
@@ -188,12 +188,9 @@ fn data(lua: &Lua, host: &Table) -> mlua::Result<()> {
 /// Clip a captured page inside its window's lower right corner. Only the
 /// corner tile needs coverage sampling; leave existing alpha intact.
 fn round_corner(lua: &Lua, (bytes, radius): (LuaString, f64)) -> mlua::Result<LuaString> {
-	let mut image = rove_image::decode(
-		rove_image::Format::Png,
-		&bytes.as_bytes(),
-		rove_image::Limits::EMBEDDED,
-	)
-	.map_err(Error::external)?;
+	let mut image =
+		rove_image::decode(rove_image::Format::Png, &bytes.as_bytes(), rove_image::Limits::EMBEDDED)
+			.map_err(Error::external)?;
 	if !(0.0..=f64::from(image.width.min(image.height))).contains(&radius) {
 		return Err(Error::runtime("corner radius outside the image"));
 	}

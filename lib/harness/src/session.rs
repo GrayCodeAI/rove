@@ -73,7 +73,6 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde_json::{Value, json};
 use rove_platform as platform;
 use rove_thread::Wake;
 use rove_trace::{errln, outln};
@@ -90,6 +89,7 @@ use rove_window::{
 	perf::{self, Perf},
 	swallowed_release,
 };
+use serde_json::{Value, json};
 
 use crate::{
 	Awaiting, CommandError, Harness, Settle,
@@ -114,8 +114,8 @@ mod input;
 mod run;
 
 use driver::SessionDriver;
-pub use run::{run_file, run_file_observed};
 use rove_math::Vec2;
+pub use run::{run_file, run_file_observed};
 
 /// The wall clock headless sessions pin ([`rove_time::clock`]): the
 /// reference harness's fixed `Date`, 2026-09-27T12:00:00Z.

@@ -227,7 +227,7 @@
 
 use std::{collections::HashSet, fmt::NumBuffer, ops::Range};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Document, Kind, Node};
 use rove_ui::{
@@ -235,7 +235,7 @@ use rove_ui::{
 	ScrollBlock, Tag,
 	css::{Keyword, Length, Property},
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	clock::Format,

@@ -137,6 +137,8 @@ pub use path::{Edges, PreparedStroke, prepare_stroke, stretch};
 pub use plan::filter_margin;
 pub use raster::{axis_aligned, raster_scale, raster_stretch, transform_scale};
 pub use renderer::{PreparedImage, Renderer};
+pub use rove_math::{Insets, Rect, Size, Vec2};
+pub use rove_path::{FillRule, LineCap, LineJoin, Path, PathBuilder, StrokeStyle};
 pub use scene::{
 	BackdropScope, BlendMode, Dash, Filter, Fragment, FragmentId, GlyphEffect, GlyphImage,
 	GlyphInstance, GlyphKey, GlyphScene, GlyphSource, ImageId, ImageLease, Layer, LayerOutputClip,
@@ -149,8 +151,6 @@ pub use shader_patch::patch_wgsl;
 #[cfg(feature = "shader-patch")]
 pub use shader_patch::{ShaderPatch, set_shader_patch};
 pub use slots::{SlotId, SlotValue};
-pub use rove_math::{Insets, Rect, Size, Vec2};
-pub use rove_path::{FillRule, LineCap, LineJoin, Path, PathBuilder, StrokeStyle};
 pub use surface::{PresentationMode, Presented, Surface};
 pub use timing::FrameTimings;
 pub use turbulence::{Turbulence, TurbulenceColorMatrix, TurbulenceDesc};

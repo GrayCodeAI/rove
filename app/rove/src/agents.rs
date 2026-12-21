@@ -244,10 +244,7 @@ impl Agents {
 		let path = self.path.clone().unwrap_or_default();
 		self.spawn_job(
 			id,
-			rove_i18n::tr!(
-				"cli.agents.installing",
-				value_1 = rove_i18n::Arg::display(&agent.name),
-			),
+			rove_i18n::tr!("cli.agents.installing", value_1 = rove_i18n::Arg::display(&agent.name),),
 			move |dirs, progress| {
 				install::ensure(&agent, dirs, &path, progress)
 					.map(drop)

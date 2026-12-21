@@ -140,7 +140,6 @@ pub mod wrap;
 
 use std::{cell::RefCell, ops::Range, rc::Rc};
 
-use smallvec::SmallVec;
 pub use rove_ast::{Runnable, RunnableKind};
 use rove_highlight::{Grammar, Lines, Tracker};
 use rove_kit::{
@@ -158,6 +157,7 @@ use rove_ui::{
 	Sheet, TimerId, WheelScroll, css::Value, gfx, sheet, ui,
 };
 pub use rove_vim::{ExCommand as VimExCommand, VimMode, VimStatus};
+use smallvec::SmallVec;
 
 pub use self::{
 	atom::{Atom, AtomKind},

@@ -28,12 +28,12 @@
 
 use std::{borrow::Cow, rc::Rc};
 
-use serde_json::Value;
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_icons::Entry;
 use rove_term::Document;
 use rove_ui::{Document as UiDocument, NodeId, Tag};
-use rove_app_icons::Icon;
+use serde_json::Value;
 
 use crate::{
 	kinds::chips,

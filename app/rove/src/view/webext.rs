@@ -21,6 +21,7 @@ use std::{
 	time::Duration,
 };
 
+use rove_app_icons::Icon;
 use rove_encoding::base64::{Engine as _, STANDARD};
 use rove_i18n::tr;
 use rove_kit::{
@@ -36,7 +37,6 @@ use rove_ui::{
 	sheet, ui,
 };
 use rove_window::system::{DialogResult, MessageBox, MessageKind, OpenDialog, Pick};
-use rove_app_icons::Icon;
 
 use super::{Rove, services::Capability};
 use crate::webext::Installed;

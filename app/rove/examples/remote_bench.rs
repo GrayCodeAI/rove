@@ -60,15 +60,15 @@ mod bench {
 	};
 
 	use parking_lot::Mutex;
-	use serde_json::Value;
-	use rove_net::pins::KnownHosts;
-	use rove_sshkey::PrivateKey;
-	use rove_term::{Config, SurfaceEnv, Terminal};
 	use rove::daemon::{
 		client::{Client, LinkState, Update},
 		remote::{Auth, HostSpec, Options, connect_with},
 		wire::{Spawn, Until},
 	};
+	use rove_net::pins::KnownHosts;
+	use rove_sshkey::PrivateKey;
+	use rove_term::{Config, SurfaceEnv, Terminal};
+	use serde_json::Value;
 
 	/// The window key the session's panes belong to.
 	const WINDOW: &str = "bench";

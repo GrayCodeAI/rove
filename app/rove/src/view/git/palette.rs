@@ -20,6 +20,7 @@
 
 use std::borrow::Cow;
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{
 		Branch, Commit, DiffRequest, Head, LfsOp, Oid, OperationKind, PullMode, ResetMode,
@@ -34,7 +35,6 @@ use rove_hash::HashSet;
 use rove_i18n::tr;
 use rove_textbuf::fuzzy::{fuzzy, long_match};
 use rove_ui::{NodeId, Shortcut, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Origin, changes, dialog, dialog::Form, diff::Zoom, editor, graph, menus, toolbar, travel,

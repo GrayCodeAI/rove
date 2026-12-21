@@ -73,6 +73,7 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_i18n::{LanguagePref, Locale, available_locales, system_locales, tr};
 use rove_kit::{
 	AttachedPopover, Empty, EmptyKind, EmptySize, Kbd, Listbox, ListboxAction, ListboxHandle,
@@ -85,7 +86,6 @@ use rove_ui::{
 	ui,
 };
 use rove_window::grammar::Grammar;
-use rove_app_icons::Icon;
 
 use super::{
 	Rove, deck,

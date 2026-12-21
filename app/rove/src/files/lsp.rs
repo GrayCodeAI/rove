@@ -12,8 +12,6 @@ use std::{
 
 use flume::{Receiver, Sender};
 use parking_lot::Mutex;
-use serde::Serializer;
-use serde_json::{Value, json, value::Serializer as ValueSerializer};
 use rove_hash::HashMap;
 use rove_lsp::{
 	LspConfig, LspError, LspManager, ManagerEvent,
@@ -28,6 +26,8 @@ use rove_lsp::{
 };
 use rove_textbuf::{ChangeSet, Rope};
 use rove_thread::Qos;
+use serde::Serializer;
+use serde_json::{Value, json, value::Serializer as ValueSerializer};
 
 use super::{
 	disk,
@@ -47,8 +47,7 @@ pub(crate) struct HubLsp {
 /// Use the same host environment as programs in a terminal pane. Unix login
 /// capture runs in the user's home, not the project. Evaluated off the hub.
 fn host_env(program: &str) -> HostEnvironment {
-	rove_login::env::pane(program, &[])
-		.map_or_else(HostEnvironment::default, HostEnvironment::Login)
+	rove_login::env::pane(program, &[]).map_or_else(HostEnvironment::default, HostEnvironment::Login)
 }
 
 pub(super) fn status_reply(handle: u64, info: DocumentStatus) -> Reply {
@@ -164,17 +163,16 @@ impl HubLsp {
 		if method == "restart" {
 			let mgr = Arc::clone(&self.manager);
 			let replies = sink.clone();
-			let worker =
-				rove_thread::Builder::new("rove-lsp-restart", Qos::User).spawn(move || {
-					let target = (!path.as_os_str().is_empty()).then_some(path.as_path());
-					let ok = mgr.restart(target);
-					let payload = if ok {
-						Value::Null
-					} else {
-						Value::String("No server to restart".to_owned())
-					};
-					replies.send(Reply::LspResponse { id, ok, payload_json: payload.to_string() });
-				});
+			let worker = rove_thread::Builder::new("rove-lsp-restart", Qos::User).spawn(move || {
+				let target = (!path.as_os_str().is_empty()).then_some(path.as_path());
+				let ok = mgr.restart(target);
+				let payload = if ok {
+					Value::Null
+				} else {
+					Value::String("No server to restart".to_owned())
+				};
+				replies.send(Reply::LspResponse { id, ok, payload_json: payload.to_string() });
+			});
 			if let Err(err) = worker {
 				sink.send(Reply::LspResponse {
 					id,

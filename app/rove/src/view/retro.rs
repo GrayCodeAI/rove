@@ -23,12 +23,12 @@
 
 use std::sync::{LazyLock, Once};
 
-use smallvec::smallvec;
 use rove_ui::{
 	FilterCx, Plugin,
 	css::{Length, PResult, Parser, Value, grammar, invalid},
 	gfx,
 };
+use smallvec::smallvec;
 
 /// The grid pixel when `retro()` names none.
 const PIXEL: Length = Length::Px(2.0);

@@ -19,9 +19,9 @@ use std::{
 	sync::LazyLock,
 };
 
-use serde_json::Value;
 use rove_acp::{acp, ext::cursor};
 use rove_sdk::{Key, Node, ui};
+use serde_json::Value;
 
 use crate::{
 	composer::{Composer, KeyResult},
@@ -581,16 +581,10 @@ impl TextRules {
 				Some(acp::StringFormat::Date) => {
 					rove_i18n::tr!("overlays_ask.a_date_yyyy_mm_dd").into_owned()
 				},
-				_ => {
-					rove_i18n::tr!("overlays_ask.a_date_and_time_with_an_offset_yyyy_mm_ddthh_mm_ssz")
-						.into_owned()
-				},
+				_ => rove_i18n::tr!("overlays_ask.a_date_and_time_with_an_offset_yyyy_mm_ddthh_mm_ssz")
+					.into_owned(),
 			};
-			return Err(rove_i18n::tr!(
-				"overlays_ask.must_be",
-				label = label,
-				what = what.as_str()
-			));
+			return Err(rove_i18n::tr!("overlays_ask.must_be", label = label, what = what.as_str()));
 		}
 		Ok(())
 	}
@@ -699,9 +693,10 @@ impl Ask {
 			fields.insert(at, note);
 		}
 		let message = if message.trim().is_empty() {
-			schema.title.clone().unwrap_or_else(|| {
-				rove_i18n::tr!("overlays_ask.the_agent_has_a_question").into_owned()
-			})
+			schema
+				.title
+				.clone()
+				.unwrap_or_else(|| rove_i18n::tr!("overlays_ask.the_agent_has_a_question").into_owned())
 		} else {
 			message
 		};
@@ -732,9 +727,7 @@ impl Ask {
 		let message = request
 			.title
 			.filter(|t| !t.trim().is_empty())
-			.unwrap_or_else(|| {
-				rove_i18n::tr!("overlays_ask.the_agent_has_a_question").into_owned()
-			});
+			.unwrap_or_else(|| rove_i18n::tr!("overlays_ask.the_agent_has_a_question").into_owned());
 		Self { id, reply: Reply::Cursor, message, fields, at: 0, submitted: false }
 	}
 

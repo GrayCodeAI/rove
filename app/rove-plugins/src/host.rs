@@ -30,10 +30,10 @@ use std::{
 
 use flume::{RecvTimeoutError, Sender};
 use parking_lot::{Mutex, RwLock};
-use serde_json::Value;
 use rove_i18n::{Locale, active_locale, tr};
-use rove_thread::Wake;
 use rove_lens::{Invocation, OutputLine, Registry, command::Command};
+use rove_thread::Wake;
+use serde_json::Value;
 
 #[cfg(unix)]
 use crate::vm::{ProcessExit, Running};

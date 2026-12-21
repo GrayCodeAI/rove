@@ -18,6 +18,7 @@
 //! - a blank (nothing to show yet, or a widget this build doesn't know):
 //!   `span.wg-v` with what the editor calls it.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_icons::{AnyIcon, IconHandle};
 use rove_kit::{DotState, StatusDot};
@@ -27,7 +28,6 @@ use rove_ui::{
 	css::{Length, Property, Value as CssValue},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{super::place::GitPart, pane::Run, tree::El};
 use crate::{

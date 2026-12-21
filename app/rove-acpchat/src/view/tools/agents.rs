@@ -7,8 +7,8 @@
 //! (`subagent_spawned`) is a synthetic `task` call (`rawInput {name,
 //! prompt}`, titled by its name) drawn as Claude's agent card.
 
-use serde_json::Value;
 use rove_sdk::ui::{self, AgentStats, AgentStatus, AgentTool, BadgeSpec, Node, Span};
+use serde_json::Value;
 
 use super::{
 	Action, Card, Clamp, Cx, context_text, error_message, error_text, fail, input, input_bool,
@@ -756,8 +756,7 @@ pub(super) fn plan_mode(tool: &Tool, _cx: &Cx<'_>) -> Card {
 	} else {
 		(
 			rove_i18n::tr!("view_tools_agents.yes_implement_this_plan").into_owned(),
-			rove_i18n::tr!("view_tools_agents.no_and_tell_codex_what_to_do_differently")
-				.into_owned(),
+			rove_i18n::tr!("view_tools_agents.no_and_tell_codex_what_to_do_differently").into_owned(),
 		)
 	};
 	card.target = Some(
@@ -1088,18 +1087,16 @@ pub(super) fn review(tool: &Tool, _cx: &Cx<'_>) -> Card {
 			"high" | "critical" => Some("error"),
 			_ => None,
 		};
-		card.badges.push(badge(
-			&rove_i18n::tr!("view_tools_agents.risk", risk = risk.to_lowercase()),
-			tone,
-		));
+		card
+			.badges
+			.push(badge(&rove_i18n::tr!("view_tools_agents.risk", risk = risk.to_lowercase()), tone));
 	}
 	if let Some(rationale) = field("rationale").or_else(|| line("Rationale")) {
 		card.body.push(ui::md(rationale).key("rationale").into());
 	}
 	if let Some(auth) = field("userAuthorization").or_else(|| line("Authorization")) {
 		card.body.push(context_text(vec![
-			Span::new(rove_i18n::tr!("view_tools_agents.authorization").into_owned())
-				.style("muted"),
+			Span::new(rove_i18n::tr!("view_tools_agents.authorization").into_owned()).style("muted"),
 			Span::new(auth).style("muted"),
 		]));
 	}
@@ -1182,8 +1179,8 @@ fn words(camel: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::{Value, json};
 	use rove_sdk::ui::Node;
+	use serde_json::{Value, json};
 
 	use super::super::testkit::{CWD, all, apply, live, render, tool};
 	use crate::{msg::Msg, transcript::Transcript};

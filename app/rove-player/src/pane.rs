@@ -14,15 +14,15 @@
 use std::{cell::RefCell, rc::Rc};
 
 use rove_math::{Size, Vec2};
+use rove_surface::{
+	Chat, ChatWidth, Env, Hosts, Intro, Output, Place, Tags, View, view::TAB_WIDTH,
+};
 use rove_term::{
 	CellSize, Config, Inbox, Link, RevealAt, Screen, SurfaceClock, SurfaceId, SurfaceMode, Terminal,
 	surface::EpochId,
 };
 use rove_termview::{Align, Cover, Grid, GridHandle, Options, Target, TermSource};
 use rove_ui::{Document, ItemsRevision, NodeId, Tag, css::Length, text::LineHeight};
-use rove_surface::{
-	Chat, ChatWidth, Env, Hosts, Intro, Output, Place, Tags, View, view::TAB_WIDTH,
-};
 /// Rove's default terminal and interface font size (px).
 const FONT: u16 = 13;
 /// Rove's default padding around the cells (px).
@@ -266,8 +266,7 @@ impl Pane {
 				term.resize_pixels(cols, rows, CellSize::new(px(w), px(h)));
 			}
 			let screen = term.screen();
-			let n =
-				natural(screen.cols(), screen.rows(), grid.cell().map(rove_termview::Cell::size));
+			let n = natural(screen.cols(), screen.rows(), grid.cell().map(rove_termview::Cell::size));
 			size_el(doc, self.el, &mut self.sized, n);
 			if remeasured || !grid.laid_out(doc) || fit.draw {
 				grid.draw(doc, term);

@@ -3,9 +3,7 @@
 
 use rove_color::Rgba;
 use rove_effects::gpu;
-use rove_gfx::{
-	Gpu, ImageData, ImageFormat, ImageId, Layer, Paint, Radii, Rect, Renderer, Scene,
-};
+use rove_gfx::{Gpu, ImageData, ImageFormat, ImageId, Layer, Paint, Radii, Rect, Renderer, Scene};
 use rove_math::Mat4;
 
 use crate::harness::Case;

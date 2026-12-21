@@ -13,8 +13,8 @@
 //! Gutter Runnables mark runnable tests, suites, benchmarks, and entry points
 //! (`▶`) in the leading gutter lane so clicking executes the target directly.
 
-use smallvec::SmallVec;
 use rove_ast::Runnable;
+use smallvec::SmallVec;
 
 use crate::{CodeView, Document, Layout, Slot, paint};
 
@@ -173,11 +173,7 @@ impl CodeView {
 
 	/// Returns `(sticky_index, document_line)` if viewport `y` lies inside the
 	/// Sticky Scroll header band.
-	pub(crate) fn sticky_hit(
-		&self,
-		ui: &mut rove_ui::Document,
-		y: f32,
-	) -> Option<(usize, usize)> {
+	pub(crate) fn sticky_hit(&self, ui: &mut rove_ui::Document, y: f32) -> Option<(usize, usize)> {
 		let m = self.font.metrics?;
 		let frame = self.rows.frame.borrow();
 		if frame.sticky_len == 0 || m.h <= 0.0 {

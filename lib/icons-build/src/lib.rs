@@ -137,13 +137,13 @@ pub fn extend(svg_dirs: &[&Path], enum_name: &str) {
 	s.push_str("\t\t}\n\t}\n}\n\n");
 	let _ = writeln!(
 		s,
-		"impl Default for {enum_name} {{\n\t/// `rove_icons::Icon::default()`.\n\tfn default() \
-		 -> Self {{\n\t\tSelf::from(::rove_icons::Icon::default())\n\t}}\n}}\n"
+		"impl Default for {enum_name} {{\n\t/// `rove_icons::Icon::default()`.\n\tfn default() -> \
+		 Self {{\n\t\tSelf::from(::rove_icons::Icon::default())\n\t}}\n}}\n"
 	);
 	let _ = writeln!(
 		s,
-		"impl From<::rove_icons::Icon> for {enum_name} {{\n\tfn from(icon: \
-		 ::rove_icons::Icon) -> Self {{\n\t\tmatch icon {{"
+		"impl From<::rove_icons::Icon> for {enum_name} {{\n\tfn from(icon: ::rove_icons::Icon) -> \
+		 Self {{\n\t\tmatch icon {{"
 	);
 	for b in &base {
 		let _ = writeln!(s, "\t\t\t::rove_icons::Icon::{v} => Self::{v},", v = b.variant);

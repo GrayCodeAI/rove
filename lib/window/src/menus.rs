@@ -4,14 +4,14 @@
 
 use std::any::Any;
 
-#[cfg(native)]
-use serde_json::{Value, json};
 #[cfg(feature = "tray")]
 use rove_platform::Tray;
 use rove_platform::{Action, Host, Menu, Vec2};
 #[cfg(native)]
 use rove_platform::{Check, MenuItem, Role, Submenu, SubmenuKind};
 use rove_ui::{Document, InputEvent, Modifiers};
+#[cfg(native)]
+use serde_json::{Value, json};
 
 /// The menus a document shows through its window: its menu bar, Dock menu
 /// and tray icon (the `tray` feature), and context-menu requests.

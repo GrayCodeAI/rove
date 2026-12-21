@@ -2,12 +2,12 @@
 //! number of device px with a square kernel, in the outline color, under
 //! the content, past the layer's bounds.
 
+use rove_clawdi::render::outline::outline;
 use rove_color::{Rgba, Rgba8};
 use rove_ui::gfx::{
 	GlyphImage, GlyphKey, GlyphSource, Gpu, Image, Layer, Paint, Radii, Rect, Renderer, Scene,
 	filter_margin,
 };
-use rove_clawdi::render::outline::outline;
 
 struct NoGlyphs;
 

@@ -6,8 +6,8 @@
 //! git-ignored files go along with the checkout, and when self-hosted
 //! environment snapshots rebuild.
 
-use serde::{Deserialize, Deserializer, Serialize};
 use rove_settings::settings;
+use serde::{Deserialize, Deserializer, Serialize};
 
 /// Secret-store account (`rove_secrets::secrets()`) holding the
 /// self-hosted E2B API key.

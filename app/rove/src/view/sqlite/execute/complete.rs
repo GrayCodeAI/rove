@@ -16,6 +16,7 @@
 //! [`word_at`] and [`candidates`] are the pure part (tested below); the
 //! rest mounts and drives the popover.
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	keywords::{FUNCTIONS, KEYWORDS},
 	lexer::{self, Kind as TokenKind},
@@ -24,7 +25,6 @@ use rove_db::sqlite::{
 use rove_i18n::tr;
 use rove_kit::{Completion as CompletionList, ListboxAction, ListboxReveal, ListboxRow};
 use rove_ui::Document;
-use rove_app_icons::Icon;
 
 use crate::{settings::sqlite::KeywordCase, view::Rove};
 
@@ -205,9 +205,7 @@ fn alias_target(text: &str, alias: &str) -> Option<(Option<String>, String)> {
 }
 
 /// The schemas of `schema`, `main` first.
-fn schemas(
-	schema: &Schema,
-) -> impl Iterator<Item = (&String, &rove_db::sqlite::schema::Objects)> {
+fn schemas(schema: &Schema) -> impl Iterator<Item = (&String, &rove_db::sqlite::schema::Objects)> {
 	let main = schema.schemata.iter().filter(|(n, _)| n.as_str() == "main");
 	main.chain(schema.schemata.iter().filter(|(n, _)| n.as_str() != "main"))
 }

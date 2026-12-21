@@ -10,10 +10,7 @@ mod tests {
 	#[test]
 	fn english_values_keep_original_spelling_and_spacing() {
 		with_locale(Locale::EN, || {
-			assert_eq!(
-				rove_i18n::tr!("selection.shapes", count = 1234, digits = 1234),
-				"1234 shapes"
-			);
+			assert_eq!(rove_i18n::tr!("selection.shapes", count = 1234, digits = 1234), "1234 shapes");
 			assert_eq!(
 				rove_i18n::tr!("chrome.rectangle_hint", key = "R"),
 				"Draw, or press R for a rectangle"

@@ -142,9 +142,9 @@ impl ImageFacts {
 
 	/// `812, 330  #3B6CFFFF` for the pixel under the pointer.
 	pub fn readout(&self) -> Option<String> {
-		self.pointer.map(|(x, y, c)| {
-			rove_i18n::tr!("media_image.pixel_readout", x = x, y = y, color = hex(c))
-		})
+		self
+			.pointer
+			.map(|(x, y, c)| rove_i18n::tr!("media_image.pixel_readout", x = x, y = y, color = hex(c)))
 	}
 }
 

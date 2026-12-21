@@ -14,7 +14,6 @@ mod common;
 
 use std::{cell::RefCell, fmt, rc::Rc};
 
-use serde_json::{Value, json};
 use rove_canvas::{
 	editor::{CLIP_TYPE, Command, Editor, MenuFacts},
 	export,
@@ -36,6 +35,7 @@ use rove_window::{
 	grammar::{Arg, Grammar},
 	system::{DialogResult, FileFilter, HasSystem, OpenDialog, SaveDialog, System},
 };
+use serde_json::{Value, json};
 
 /// The scenario pen's pointer id.
 const PEN_ID: u32 = 2;
@@ -182,8 +182,7 @@ impl App {
 }
 
 impl Doc for App {
-	const SERVICES: &'static [rove_window::Service] =
-		&[rove_window::system::service::<Self>()];
+	const SERVICES: &'static [rove_window::Service] = &[rove_window::system::service::<Self>()];
 
 	fn ui(&mut self) -> &mut Document {
 		&mut self.ui

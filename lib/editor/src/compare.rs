@@ -402,10 +402,7 @@ impl CompareView {
 			items.sort_by_key(|(disk, _)| disk.start);
 			ui.set_text(self.count, &rove_i18n::tr!("data_compare.summary", count = items.len()));
 		} else {
-			ui.set_text(
-				self.count,
-				&rove_i18n::tr!("data_compare.differences", count = items.len()),
-			);
+			ui.set_text(self.count, &rove_i18n::tr!("data_compare.differences", count = items.len()));
 		}
 		let total = items.len();
 		let list = self.list;
@@ -540,16 +537,12 @@ impl CompareView {
 			(0, false) => rove_i18n::tr!("data_compare.after_disk", line = h.mine.start),
 			(1, true) => rove_i18n::tr!("data_compare.line_yours", line = h.mine.start + 1),
 			(1, false) => rove_i18n::tr!("data_compare.line_disk", line = h.mine.start + 1),
-			(_, true) => rove_i18n::tr!(
-				"data_compare.lines_yours",
-				first = h.mine.start + 1,
-				last = h.mine.end,
-			),
-			(_, false) => rove_i18n::tr!(
-				"data_compare.lines_disk",
-				first = h.mine.start + 1,
-				last = h.mine.end,
-			),
+			(_, true) => {
+				rove_i18n::tr!("data_compare.lines_yours", first = h.mine.start + 1, last = h.mine.end,)
+			},
+			(_, false) => {
+				rove_i18n::tr!("data_compare.lines_disk", first = h.mine.start + 1, last = h.mine.end,)
+			},
 		};
 		let (mut disk, mut mine) = (NodeId::default(), NodeId::default());
 		ui!(patch ui, card =>

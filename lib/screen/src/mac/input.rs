@@ -169,10 +169,7 @@ impl Injector {
 			},
 		};
 		trusted.ok_or_else(|| {
-			Failure::new(
-				FailureKind::InputPermission,
-				rove_i18n::tr!("mac.accessibility_permission"),
-			)
+			Failure::new(FailureKind::InputPermission, rove_i18n::tr!("mac.accessibility_permission"))
 		})
 	}
 

@@ -17,8 +17,8 @@ use std::{
 	sync::atomic::{AtomicBool, Ordering},
 };
 
-use serde::{Deserialize, Serialize};
 use rove_platform::{AgentError, Daemon};
+use serde::{Deserialize, Serialize};
 
 /// A tab's resource ceilings; both `None` ([`Limits::is_none`]): its panes
 /// run as any other's.
@@ -165,9 +165,7 @@ fn register_helper_sync() {
 /// ([`crate::session::Session::limit_tab`]).
 pub fn register_helper() {
 	#[cfg(target_os = "macos")]
-	if let Err(error) =
-		rove_thread::blocking::run(rove_thread::Qos::User, register_helper_sync)
-	{
+	if let Err(error) = rove_thread::blocking::run(rove_thread::Qos::User, register_helper_sync) {
 		tracing::warn!(%error, "could not register limits helper");
 	}
 	#[cfg(not(target_os = "macos"))]
@@ -187,10 +185,8 @@ pub(crate) fn refresh_helper() {
 		return;
 	}
 	if let Err(error) = rove_thread::blocking::run(rove_thread::Qos::Utility, || {
-		let held = matches!(
-			rove_platform::daemon_registered(&HELPER),
-			Ok(false) | Err(AgentError::Disabled)
-		);
+		let held =
+			matches!(rove_platform::daemon_registered(&HELPER), Ok(false) | Err(AgentError::Disabled));
 		HELD_BACK.store(held, Ordering::Relaxed);
 		CHECKING.store(false, Ordering::Release);
 	}) {

@@ -136,7 +136,7 @@ mod markdown;
 
 use std::{borrow::Cow, cmp::Ordering, ops::Range, rc::Rc, sync::Arc};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_highlight::{Grammar, Spans, Token};
 use rove_i18n::tr;
@@ -151,7 +151,7 @@ use rove_ui::{
 	gfx,
 	input::{Preedit, selection_range},
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 use xutf::Text as _;
 
 pub use self::clip::{Copied, CopiedDecor, OMP_RICHTEXT_FLAVOR, OMP_RICHTEXT_MIME};

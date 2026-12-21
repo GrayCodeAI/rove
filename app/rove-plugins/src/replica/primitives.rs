@@ -680,12 +680,8 @@ impl Tree {
 					"math" => {
 						// Rejected formulas append a readable code element instead of
 						// SVG.
-						let math = rove_markdown_view::mount_formula(
-							doc,
-							n,
-							source,
-							rove_tex::Style::Display,
-						);
+						let math =
+							rove_markdown_view::mount_formula(doc, n, source, rove_tex::Style::Display);
 						Some(math.map_or_else(
 							|| {
 								doc.children(n)

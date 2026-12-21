@@ -16,11 +16,11 @@ mod detail;
 
 use std::{fmt, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_git::{model::WorktreeKind, repo::Selection, repos::Place};
 use rove_i18n::tr;
 use rove_kit::Chip;
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	changes::{

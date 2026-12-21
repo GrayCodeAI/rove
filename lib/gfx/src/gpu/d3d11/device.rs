@@ -812,9 +812,7 @@ impl backend::Device<Direct3D11> for Device {
 			.checked_add(bytes.len() as u64)
 			.is_none_or(|end| end > buffer.0.size)
 		{
-			return Err(Error::Gpu(
-				rove_i18n::tr!("error.buffer_write_past_the_buffer").into_owned(),
-			));
+			return Err(Error::Gpu(rove_i18n::tr!("error.buffer_write_past_the_buffer").into_owned()));
 		}
 		if bytes.is_empty() {
 			return Ok(());

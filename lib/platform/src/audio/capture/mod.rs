@@ -106,10 +106,7 @@ fn start_failure(error: &(impl std::fmt::Display + ?Sized)) -> AudioError {
 
 #[cfg(any(target_os = "linux", target_os = "macos", windows))]
 fn capture_stopped(error: &(impl std::fmt::Display + ?Sized)) -> AudioError {
-	AudioError::Failed(rove_i18n::tr!(
-		"audio.stopped",
-		error = rove_i18n::Arg::display(&error)
-	))
+	AudioError::Failed(rove_i18n::tr!("audio.stopped", error = rove_i18n::Arg::display(&error)))
 }
 
 #[cfg(any(target_os = "linux", windows))]

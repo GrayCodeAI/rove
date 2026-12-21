@@ -29,6 +29,7 @@
 
 use std::sync::Arc;
 
+use rove_app_icons::Icon;
 use rove_hash::HashSet;
 use rove_i18n::tr;
 use rove_term::{
@@ -36,7 +37,6 @@ use rove_term::{
 	surface::part::{self, Chat},
 };
 use rove_ui::{Document as UiDocument, EventKind, NodeId, Tag};
-use rove_app_icons::Icon;
 
 use crate::{
 	clock::{self, Format},

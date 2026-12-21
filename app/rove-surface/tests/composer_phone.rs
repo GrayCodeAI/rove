@@ -2,9 +2,9 @@
 //! agents on a menu rising out of it (Paste without agents), and folded to
 //! its pill it carries what omp is doing in place of the session's name.
 
-use serde_json::{Value, json};
-use rove_ui::NodeId;
 use rove_surface::Output;
+use rove_ui::NodeId;
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

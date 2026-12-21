@@ -15,8 +15,8 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use sha2::{Digest, Sha256};
 use rove_hash::HashMap;
+use sha2::{Digest, Sha256};
 
 use crate::{
 	error::{DisasmError, Result},

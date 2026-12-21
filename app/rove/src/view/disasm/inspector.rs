@@ -10,9 +10,9 @@
 //! 5. Live Data Interpreter (`u8`..`u64`, `i8`..`i64`, `f32`, `f64`, UTF-8,
 //!    UTF-16LE in LE & BE, click-to-copy on every value)
 
+use rove_app_icons::Icon;
 use rove_disasm::{EaInfo, XrefEntry, XrefTreeNode};
 use rove_ui::{Document, NodeId, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{ActiveModal, DisasmView, InspectorState};
 use crate::session::disasm::DisasmBlock;

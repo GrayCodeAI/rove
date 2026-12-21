@@ -29,8 +29,8 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use serde_json::Value;
 use rove_i18n::tr;
+use serde_json::Value;
 use web_time::Instant;
 
 use crate::{
@@ -349,8 +349,7 @@ impl Repos {
 	/// builds.
 	#[cfg(desktop)]
 	pub fn run_here(&mut self, cache: Option<PathBuf>, launch: omp::Launcher) {
-		let local =
-			omp::Local::new(Omp::new(launch), rove_thread::Wake::Later(self.waker.clone()));
+		let local = omp::Local::new(Omp::new(launch), rove_thread::Wake::Later(self.waker.clone()));
 		self.gateways.insert(LOCAL, Ok(Box::new(local)));
 		self.here = Some(Here { cache, avatars: Mutex::new(None) });
 		self
@@ -835,8 +834,7 @@ impl Repos {
 			if self.runs_here(host)
 				&& let Some(here) = &self.here
 			{
-				let (cache, wake) =
-					(here.cache.clone(), rove_thread::Wake::Later(self.waker.clone()));
+				let (cache, wake) = (here.cache.clone(), rove_thread::Wake::Later(self.waker.clone()));
 				here
 					.avatars
 					.lock()

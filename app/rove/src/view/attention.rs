@@ -35,6 +35,7 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_ui::{
@@ -42,7 +43,6 @@ use rove_ui::{
 	css::{Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove, carly,
@@ -59,8 +59,7 @@ use crate::{
 	session::{Alert, Session},
 };
 
-pub(in crate::view) const ATTENTION: rove_ui::Sheet =
-	rove_ui::sheet!("../../styles/attention.css");
+pub(in crate::view) const ATTENTION: rove_ui::Sheet = rove_ui::sheet!("../../styles/attention.css");
 
 pub(in crate::view) fn install(app: &mut Rove) {
 	let top = phone::top_bar(app);

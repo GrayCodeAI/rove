@@ -19,11 +19,11 @@
 //! a fiftieth of it, with a rigid tap at either limit; the Reset zoom chip is
 //! its twin.
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::project::{LineStyle, PointShape};
 use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_ui::{Document, NodeId, PointerButton, RetainedComponent, Tag, css::Length, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	PlotView, Toggle,

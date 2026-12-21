@@ -18,6 +18,7 @@ mod phone;
 
 use std::{borrow::Cow, collections::HashMap, hash::BuildHasher};
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	Value,
 	conn::{JOURNAL_MODES, LOCKING_MODES},
@@ -35,7 +36,6 @@ use rove_window::{
 	grammar::Grammar,
 	system::{MessageBox, MessageKind},
 };
-use rove_app_icons::Icon;
 
 use super::{Inbox, Reload, SqliteView, tools};
 use crate::{

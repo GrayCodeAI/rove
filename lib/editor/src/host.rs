@@ -201,9 +201,8 @@ pub struct EditorPolicy {
 	/// Window waker handed to background decode/parse workers.
 	pub waker:              Option<Rc<dyn Fn(&rove_ui::Document, NodeId) -> Wake>>,
 	/// Opens a scratch editor for a structured string from an outline view.
-	pub open_value_editor: Option<
-		Rc<dyn Fn(&mut rove_ui::Document, NodeId, crate::data::outline::ValueDraft) -> bool>,
-	>,
+	pub open_value_editor:
+		Option<Rc<dyn Fn(&mut rove_ui::Document, NodeId, crate::data::outline::ValueDraft) -> bool>>,
 	/// Opens an inline image view's picture large (lightbox); `false` toggles
 	/// fit ↔ 100% in place.
 	pub view_image:         Option<Rc<dyn Fn(&mut rove_ui::Document, NodeId) -> bool>>,
@@ -221,7 +220,7 @@ pub struct EditorPolicy {
 	/// Offers a file picker for an image in rendered Markdown.
 	pub pick_image:         Option<Rc<dyn Fn(&mut rove_ui::Document, NodeId) -> bool>>,
 	/// Resolves a dropped file `path` into a document link target.
-	pub link_path: Option<Rc<dyn Fn(&rove_ui::Document, NodeId, &Path) -> Option<String>>>,
+	pub link_path:          Option<Rc<dyn Fn(&rove_ui::Document, NodeId, &Path) -> Option<String>>>,
 	/// Whether `[[` in rendered Markdown lists notes to link: the host
 	/// answers [`EditorAction::WikiNotes`] and opens
 	/// [`EditorAction::OpenWiki`].
@@ -1057,12 +1056,7 @@ impl FileAction {
 /// conversion, trimming at save, "Take disk"): the block's code view's
 /// selections map through it, the views follow, and [`EditorAction::Edited`] /
 /// [`EditorAction::SelectionChanged`] emit from `root`.
-pub fn apply_edit(
-	doc: &mut rove_ui::Document,
-	root: NodeId,
-	changes: ChangeSet,
-	kind: EditKind,
-) {
+pub fn apply_edit(doc: &mut rove_ui::Document, root: NodeId, changes: ChangeSet, kind: EditKind) {
 	let tx = FileHandle::from_root(root)
 		.with(doc, |ui, view, data| {
 			let data = data?;

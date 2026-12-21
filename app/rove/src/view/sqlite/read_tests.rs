@@ -1,5 +1,5 @@
-use serde_json::json;
 use rove_db::sqlite::Value;
+use serde_json::json;
 
 use super::{
 	Inbox,

@@ -17,8 +17,8 @@
 //! - [`Side::BOTH`]: each machine applies its own (checking for updates, which
 //!   plugins load); in a remote tab the Settings screen edits either.
 
-use serde_json::{Map, Value};
 use rove_settings::{Schema, Side};
+use serde_json::{Map, Value};
 
 use super::Settings;
 

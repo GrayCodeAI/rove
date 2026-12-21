@@ -2,14 +2,14 @@
 //! pinch, hover card, box menu), the functions sheet (pick, sort), the
 //! search, the thread picker and the bar's switches.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_ui::{
 	Document, Event, Key, Modifiers, NodeId, PointerButton, RetainedComponent, ScrollBlock, Tag, ui,
 };
-use rove_app_icons::Icon;
 
-use super::{ProfilerPane, ProfilerView, Show, Sort, Rove, functions};
+use super::{ProfilerPane, ProfilerView, Rove, Show, Sort, functions};
 use crate::{
 	profiling::{Label, short},
 	session::Pane,

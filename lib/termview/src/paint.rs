@@ -605,9 +605,7 @@ pub fn paint_retained(frame: &mut Frame, cx: &mut PaintCx<'_>) {
 	));
 	let content = cx.content.raw();
 	let bounds = gfx::Rect::new(content.x, content.y, content.w, h);
-	cx.retained(CELLS_KEY, version, rove_ui::PxRect::new(bounds), |cx| {
-		paint(frame, cx, window_y)
-	});
+	cx.retained(CELLS_KEY, version, rove_ui::PxRect::new(bounds), |cx| paint(frame, cx, window_y));
 }
 
 /// Paints `frame` into the content box of `cx`, whose top lies at

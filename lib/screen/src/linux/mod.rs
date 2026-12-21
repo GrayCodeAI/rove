@@ -92,9 +92,6 @@ mod tests {
 		assert_eq!(*hosted(None), SessionEnv::current());
 		// A session without the variable keeps the user's default directory.
 		let bare = SessionEnv::default();
-		assert_eq!(
-			runtime_dir(&bare),
-			PathBuf::from(format!("/run/user/{}", rove_os::user::uid()))
-		);
+		assert_eq!(runtime_dir(&bare), PathBuf::from(format!("/run/user/{}", rove_os::user::uid())));
 	}
 }

@@ -35,6 +35,7 @@
 
 use std::{rc::Rc, sync::Arc};
 
+use rove_app_icons::Icon;
 use rove_editor::{
 	EditorAction, EditorPolicy, Handoff, ImageHandle, ImageView, Media, MediaHandle, MediaView,
 	VideoFocus, VideoHandle, VideoView, Zoom,
@@ -44,7 +45,6 @@ use rove_i18n::tr;
 use rove_kit::{MenuItem, Popover, PopoverDismiss, PopoverFocus, PopoverHandle};
 use rove_markdown_view::MarkdownView;
 use rove_ui::{Document, Key, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{Rove, file};
 
@@ -677,14 +677,22 @@ pub fn menu(app: &mut Rove, x: f32, y: f32, pixel: bool) {
 		}),
 	};
 	items.push(MenuItem::separator());
-	items.push(super::menus::icon_row(tr!("stage.lightbox.zoom"), rove_app_icons::Icon::ZoomIn, vec![
-		zoom(
-			rove_app_icons::Icon::Fit,
-			format!("{}  {}", tr!("stage.lightbox.fit"), super::keymap::chord_label("cmd+0")),
-			Zoom::Fit,
-		),
-		zoom(rove_app_icons::Icon::ZoomIn, tr!("stage.lightbox.actual_size").into_owned(), Zoom::Hundred),
-	]));
+	items.push(super::menus::icon_row(
+		tr!("stage.lightbox.zoom"),
+		rove_app_icons::Icon::ZoomIn,
+		vec![
+			zoom(
+				rove_app_icons::Icon::Fit,
+				format!("{}  {}", tr!("stage.lightbox.fit"), super::keymap::chord_label("cmd+0")),
+				Zoom::Fit,
+			),
+			zoom(
+				rove_app_icons::Icon::ZoomIn,
+				tr!("stage.lightbox.actual_size").into_owned(),
+				Zoom::Hundred,
+			),
+		],
+	));
 	let href = app
 		.lightbox
 		.open

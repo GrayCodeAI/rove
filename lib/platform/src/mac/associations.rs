@@ -749,7 +749,8 @@ mod tests {
 			)
 		);
 		let layout = LauncherLayout::new(&launcher_path(home, &app()), "example");
-		let root = "/Users/me/Library/Application Support/com.graycodeai.example/Example.app/Contents";
+		let root =
+			"/Users/me/Library/Application Support/com.graycodeai.example/Example.app/Contents";
 		assert_eq!(layout.info_plist, PathBuf::from(format!("{root}/Info.plist")));
 		assert_eq!(layout.executable, PathBuf::from(format!("{root}/MacOS/example")));
 		assert_eq!(layout.resources, PathBuf::from(format!("{root}/Resources")));

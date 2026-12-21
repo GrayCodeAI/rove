@@ -43,9 +43,7 @@
 use std::{borrow::Cow, marker::PhantomData, rc::Rc};
 
 use rove_icons::{AnyIcon, Icon, IconHandle, IconSet};
-use rove_ui::{
-	Document, Handle, NodeId, RetainedComponent, Sheet, Tag, css::Property as P, sheet,
-};
+use rove_ui::{Document, Handle, NodeId, RetainedComponent, Sheet, Tag, css::Property as P, sheet};
 
 use super::{
 	Avatar, Badge, Kbds, Meter, StatusDot,

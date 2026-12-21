@@ -17,10 +17,10 @@
 //! The label is text, not an HTML `label`: a click on it does nothing, so
 //! the program's focus (and its keys) stay where they are.
 
+use rove_app_icons::Icon;
 use rove_kit::form::FormSlots;
 use rove_term::Node;
 use rove_ui::{NodeId, css::Property};
-use rove_app_icons::Icon;
 
 use crate::{
 	kinds::chips,

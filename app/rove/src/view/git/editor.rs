@@ -22,7 +22,7 @@
 
 use std::{cell::RefCell, rc::Rc};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_code::{
 	CodeAction, Document, FileMeta, Kind, MenuContext, Mode,
 	git::{self as code_git, Bases},
@@ -40,7 +40,7 @@ use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_textbuf::encoding;
 use rove_ui::{Document as UiDocument, Key, KeyPress};
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{Origin, diff};
 use crate::view::{

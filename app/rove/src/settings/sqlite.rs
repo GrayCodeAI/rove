@@ -10,9 +10,9 @@
 
 use std::path::Path;
 
-use serde::{Deserialize, Serialize};
 use rove_db::{format, sqlite::ident::Quotes};
 use rove_settings::settings;
+use serde::{Deserialize, Serialize};
 
 /// Where New database… and Open database… start (DB4S
 /// `db/savedefaultlocation`).
@@ -48,9 +48,9 @@ impl Location {
 		match self {
 			Self::Remember => rove_i18n::tr!("core.settings_location_label.remember_last_location"),
 			Self::Always => rove_i18n::tr!("core.settings_location_label.always_use_this_location"),
-			Self::Session => rove_i18n::tr!(
-				"core.settings_location_label.remember_last_location_for_this_session"
-			),
+			Self::Session => {
+				rove_i18n::tr!("core.settings_location_label.remember_last_location_for_this_session")
+			},
 		}
 	}
 
@@ -600,10 +600,7 @@ mod tests {
 			assert!(!opens(&s, &path), "missing JSON Lines opens in a file block");
 			std::fs::write(&path, b"{\"id\":1}\n").expect("write");
 			assert!(!opens(&s, &path), "existing JSON Lines also opens in a file block");
-			assert!(
-				rove_db::format::is_text_table(&path),
-				"an explicit Table selection still works"
-			);
+			assert!(rove_db::format::is_text_table(&path), "an explicit Table selection still works");
 		}
 		let mut configured = s.clone();
 		configured.file_types[0]

@@ -113,11 +113,11 @@ use std::{
 pub use engine::Occupant;
 use flume::{Receiver, RecvTimeoutError, Sender};
 pub use global::{Origin, Other};
-use serde::{Deserialize, Serialize};
-use sha2::{Digest, Sha256};
 use rove_encoding::hex;
 use rove_os::user::Env;
 use rove_thread::Wake;
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 
 use crate::{account, signed, update};
 
@@ -1068,9 +1068,7 @@ fn written(out: Hashing<BufWriter<File>>, size: u64, offer: &Offer) -> Result<()
 	let file = inner.into_inner().map_err(|e| e.into_error().to_string())?;
 	file.sync_all().map_err(io)?;
 	if size != offer.size || hex::encode(&hasher.finalize()) != offer.sha256 {
-		return Err(
-			rove_i18n::tr!("cli.managed.the_executable_made_doesn_t_match_its").into_owned(),
-		);
+		return Err(rove_i18n::tr!("cli.managed.the_executable_made_doesn_t_match_its").into_owned());
 	}
 	Ok(())
 }
@@ -1424,8 +1422,7 @@ fn apply_patch(
 		let mut old = File::open(old).map_err(io)?;
 		let mut patch = File::open(&file).map_err(io)?;
 		let mut out = staging(staged).map_err(io)?;
-		let size =
-			rove_hpatch::apply(&mut old, &mut patch, &mut out).map_err(|e| e.to_string())?;
+		let size = rove_hpatch::apply(&mut old, &mut patch, &mut out).map_err(|e| e.to_string())?;
 		written(out, size, offer)
 	})();
 	let _ = fs::remove_file(&file);
@@ -1860,10 +1857,11 @@ impl Manager {
 	pub fn start(tool: &'static Tool, auto: bool, wake: Wake) -> io::Result<Self> {
 		let (jobs, rx) = flume::unbounded();
 		let (tx, events) = flume::unbounded();
-		rove_thread::Builder::new(format!("rove-{}", tool.name), rove_thread::Qos::User)
-			.spawn(move || {
+		rove_thread::Builder::new(format!("rove-{}", tool.name), rove_thread::Qos::User).spawn(
+			move || {
 				run(Root::locate(tool), &update::build_url(), SYSTEM, auto, &rx, &tx, &wake);
-			})?;
+			},
+		)?;
 		Ok(Self { jobs, events })
 	}
 

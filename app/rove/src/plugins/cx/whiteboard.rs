@@ -9,8 +9,8 @@ use std::{
 };
 
 use mlua::{Table, UserData, UserDataMethods, Value};
-use serde_json::{Map, Value as Json, json};
 use rove_plugins::api::json as luajson;
+use serde_json::{Map, Value as Json, json};
 
 use super::{Caller, Shared, borrow, layout_ext, lua_id, read::resolve};
 use crate::{
@@ -50,8 +50,7 @@ impl UserData for WhiteboardCx<'_> {
 			let shown = layout_ext::Shown::capture(&app.session);
 			let id = app.session.new_canvas(place).ok_or_else(|| {
 				mlua::Error::runtime(
-					rove_i18n::tr!("cli.plugins_cx_whiteboard.this_host_is_not_attached")
-						.into_owned(),
+					rove_i18n::tr!("cli.plugins_cx_whiteboard.this_host_is_not_attached").into_owned(),
 				)
 			})?;
 			if !reveal {

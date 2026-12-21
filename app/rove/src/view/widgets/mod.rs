@@ -37,13 +37,13 @@ mod script;
 mod skins;
 mod tree;
 
-use smallvec::SmallVec;
 use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_math::Vec2;
 use rove_ui::{
 	Atom, Document, Event, EventKind, Key, NodeId, PointerButton, Retention, Sheet, Tag, sheet, ui,
 };
+use smallvec::SmallVec;
 
 #[cfg(native)]
 pub use self::script::{Script, state};

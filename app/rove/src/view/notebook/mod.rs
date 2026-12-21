@@ -68,6 +68,7 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_code::{CodeAction, CodeHandle, CodePolicy};
 use rove_i18n::tr;
 use rove_kit::{
@@ -79,7 +80,6 @@ use rove_ui::{
 	Document, Event, EventKind, Key, NodeId, PointerButton, RetainedComponent, Tag, css::Length,
 	sheet, ui,
 };
-use rove_app_icons::Icon;
 
 pub(crate) use self::io::reattach;
 pub use self::io::{new_notebook, open_dialog};
@@ -91,7 +91,7 @@ use self::{
 /// The keymap's notebook module, by a name that reads here.
 use super::keymap::notebook as keymap_notebook;
 use super::{
-	ShellMode, Rove, guard,
+	Rove, ShellMode, guard,
 	keymap::{self, NotebookChord},
 	menus,
 	services::Capability,
@@ -323,8 +323,7 @@ impl RetainedComponent for NotebookPane {
 	type Props<'a> = NotebookProps;
 	type State = NotebookProps;
 
-	const SHEET: Option<(&'static str, &'static rove_ui::Sheet)> =
-		Some(("tn-notebook", &NOTEBOOK));
+	const SHEET: Option<(&'static str, &'static rove_ui::Sheet)> = Some(("tn-notebook", &NOTEBOOK));
 	const SKINS: &'static [rove_ui::Sheet] = &[OUTPUT, super::block_pill::BLOCK_PILL, PHONE];
 
 	fn mount(doc: &mut Document, parent: NodeId, props: NotebookProps) -> (NodeId, NotebookProps) {
@@ -783,18 +782,12 @@ fn kind_of(key: &str) -> Option<CellKind> {
 /// The kind select's choices under their stable ids.
 fn kind_options() -> Vec<rove_kit::SelectOption<String>> {
 	vec![
-		rove_kit::SelectOption::new(
-			kind_key(CellKind::Code).to_owned(),
-			tr!("blocks.notebook.code"),
-		),
+		rove_kit::SelectOption::new(kind_key(CellKind::Code).to_owned(), tr!("blocks.notebook.code")),
 		rove_kit::SelectOption::new(
 			kind_key(CellKind::Markdown).to_owned(),
 			tr!("blocks.notebook.markdown"),
 		),
-		rove_kit::SelectOption::new(
-			kind_key(CellKind::Raw).to_owned(),
-			tr!("blocks.notebook.raw"),
-		),
+		rove_kit::SelectOption::new(kind_key(CellKind::Raw).to_owned(), tr!("blocks.notebook.raw")),
 	]
 }
 
@@ -2029,8 +2022,8 @@ pub fn open_file(app: &mut Rove, file: FileRef, how: Where) -> Option<u64> {
 /// Reads loaded notebook cells, retaining source and textual output under the
 /// read caps.
 pub fn read(app: &Rove, id: u64, caps: &super::read::Caps) -> serde_json::Value {
-	use serde_json::json;
 	use rove_notebook::Output;
+	use serde_json::json;
 	let Some(view) = app
 		.stage
 		.registered::<crate::view::notebook::NotebookView>(id)

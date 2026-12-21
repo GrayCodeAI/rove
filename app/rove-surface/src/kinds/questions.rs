@@ -34,10 +34,10 @@
 //! that changes from what was last drawn wins over the local one. Inert
 //! surfaces draw and send nothing.
 
-use serde_json::{Map, Value, json};
 use rove_i18n::tr;
 use rove_term::{Node, surface::Derived};
 use rove_ui::{Document, Event, EventKind, NodeId, PointerButton, Tag};
+use serde_json::{Map, Value, json};
 
 use crate::{
 	icons,

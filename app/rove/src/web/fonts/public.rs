@@ -13,8 +13,8 @@ use std::{
 	sync::{Arc, Weak},
 };
 
-use sha2::{Digest as _, Sha256};
 use rove_hash::HashMap;
+use sha2::{Digest as _, Sha256};
 use wasm_bindgen::JsCast as _;
 use wasm_bindgen_futures::{JsFuture, spawn_local};
 use web_sys::{

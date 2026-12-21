@@ -1,8 +1,8 @@
 //! `rule` markers: the `end` child (a Restore button) draws inside the rule,
 //! survives prop changes and sends its own events.
 
-use serde_json::{Value, json};
 use rove_surface::Output;
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

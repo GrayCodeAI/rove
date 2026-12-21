@@ -5,8 +5,8 @@
 //! `hsla(...)`, `oklch(...)`), converting them through `rove-color` so the
 //! painter can draw a crisp rounded inline color preview beside each token.
 
-use smallvec::SmallVec;
 use rove_ui::color::{ColorSpace, Hsl, Oklch, Rgba, Rgba8, Srgb, css};
+use smallvec::SmallVec;
 
 use crate::cells::{Clusters, advance};
 

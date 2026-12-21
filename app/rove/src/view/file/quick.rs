@@ -4,9 +4,9 @@
 //! Files · Add to message · Copy path · Share. A tap on the card's Open, or
 //! a plain tap on the path, opens the file as a page.
 
+use rove_app_icons::Icon;
 use rove_kit::MenuItem;
 use rove_ui::gfx::Rect;
-use rove_app_icons::Icon;
 
 use super::{FileRef, Return, open_page, phone::show_in_files};
 use crate::{

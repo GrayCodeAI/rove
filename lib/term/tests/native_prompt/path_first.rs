@@ -8,9 +8,7 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use rove_term::{
-	Config, PATH_PREPEND_ENV, Prompt, ShellIntegration, SpawnOptions, Tee, Terminal,
-};
+use rove_term::{Config, PATH_PREPEND_ENV, Prompt, ShellIntegration, SpawnOptions, Tee, Terminal};
 
 use crate::support::{Home, PATIENCE, reading, run, screen_text, wait_until, which};
 

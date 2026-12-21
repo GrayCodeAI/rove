@@ -407,8 +407,7 @@ fn encode_glyph(pixels: &Pixels) -> Vec<u8> {
 		.map(|pixel| pixel.unpremultiply())
 		.collect();
 	let mut encoded = Vec::new();
-	if let Err(error) =
-		rove_image::encode_png(pixels.width, pixels.height, &straight, &mut encoded)
+	if let Err(error) = rove_image::encode_png(pixels.width, pixels.height, &straight, &mut encoded)
 	{
 		tracing::debug!(%error, "cannot encode OpenType color glyph");
 		encoded.clear();

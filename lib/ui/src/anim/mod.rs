@@ -70,9 +70,9 @@ mod waapi;
 
 use std::{rc::Rc, time::Duration};
 
-use smallvec::SmallVec;
 use rove_hash::{HashMap, HashSet};
 use rove_math::DVec2;
+use smallvec::SmallVec;
 
 use self::effect::{Effect, Kind};
 pub(crate) use self::events::Motion;

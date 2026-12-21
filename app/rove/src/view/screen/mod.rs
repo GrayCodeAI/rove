@@ -66,6 +66,7 @@ pub mod world;
 
 use std::{cell::RefCell, fmt::Write as _, num::NonZeroU32, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{MenuChild, MenuItem, Slider, SliderAction};
 use rove_math::Vec2;
@@ -75,7 +76,6 @@ use rove_screen::{
 	translate::{Convention, Translator},
 };
 use rove_ui::{Document, EventKind, NodeId, RetainedComponent, Tag, gfx, ui};
-use rove_app_icons::Icon;
 use web_time::Instant;
 
 use self::paint::{Scene, Shape, Zoom};
@@ -1727,10 +1727,7 @@ fn zoom_menu(app: &mut Rove, id: u64, anchor: NodeId) {
 	for scale in [0.5, 1.0, 1.5, 2.0, 4.0] {
 		let zoom = Zoom::Scale(scale);
 		let label = if (scale - 1.0_f32).abs() < f32::EPSILON {
-			tr!(
-				"widgets.screen.actual_size_value",
-				value = rove_i18n::Arg::display(&zoom_label(zoom))
-			)
+			tr!("widgets.screen.actual_size_value", value = rove_i18n::Arg::display(&zoom_label(zoom)))
 		} else {
 			zoom_label(zoom)
 		};

@@ -3,11 +3,11 @@
 
 use std::sync::Arc;
 
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use rove_textbuf::{
 	Rope,
 	encoding::{Encoding, Eol, Meta, UTF_8},
 };
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::asset::Side;
 
@@ -134,8 +134,8 @@ pub mod meta {
 pub mod bytes {
 	use std::sync::Arc;
 
-	use serde::de::Error as _;
 	use rove_encoding::base64::{Engine as _, STANDARD};
+	use serde::de::Error as _;
 
 	use super::{Deserialize, Deserializer, Serializer};
 
@@ -227,9 +227,9 @@ impl From<SideWire> for Side {
 /// Premultiplied pixels ([`crate::avatars::Avatar`]) as their bytes in
 /// base64.
 pub mod pixels {
-	use serde::de::Error as _;
 	use rove_color::PremulRgba8;
 	use rove_encoding::base64::{Engine as _, STANDARD};
+	use serde::de::Error as _;
 
 	use super::{Deserialize, Deserializer, Serializer};
 

@@ -1579,18 +1579,16 @@ impl Store {
 			let (tx, rx) = flume::unbounded();
 			let path = path.clone();
 			let seed = std::mem::take(&mut self.seed);
-			let thread = match rove_thread::Builder::new(
-				"rove-daemon-state",
-				rove_thread::Qos::Background,
-			)
-			.spawn(move || write_all(&path, &rx, seed))
-			{
-				Ok(thread) => thread,
-				Err(error) => {
-					tracing::error!(error = %error, "cannot start daemon state writer");
-					return;
-				},
-			};
+			let thread =
+				match rove_thread::Builder::new("rove-daemon-state", rove_thread::Qos::Background)
+					.spawn(move || write_all(&path, &rx, seed))
+				{
+					Ok(thread) => thread,
+					Err(error) => {
+						tracing::error!(error = %error, "cannot start daemon state writer");
+						return;
+					},
+				};
 			self.tx = Some(tx);
 			self.thread = Some(thread);
 		}

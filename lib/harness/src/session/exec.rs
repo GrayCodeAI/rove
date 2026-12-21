@@ -294,10 +294,7 @@ impl<A: Harness> Session<A> {
 				let performed = self.a11y(&request);
 				self.frame();
 				if !performed {
-					return Err(rove_i18n::tr!(
-						"control.a11y_not_performed",
-						command = op.to_string(),
-					));
+					return Err(rove_i18n::tr!("control.a11y_not_performed", command = op.to_string(),));
 				}
 			},
 			Op::Drop { target, data, op, hold } => {

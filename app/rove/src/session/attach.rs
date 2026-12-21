@@ -42,7 +42,6 @@ use bytes::Bytes;
 use flume::Receiver;
 #[cfg(native)]
 use parking_lot::Mutex;
-use serde::{Deserialize, Serialize};
 use rove_kit::{
 	ToastLevel,
 	browser::{Page, Tabs},
@@ -51,6 +50,7 @@ use rove_math::{DSize, DVec2};
 #[cfg(native)]
 use rove_thread::Wake;
 use rove_webview::WebProfile;
+use serde::{Deserialize, Serialize};
 use web_time::Instant;
 
 use super::{
@@ -446,21 +446,19 @@ impl<T: Send + 'static, E: Send + 'static> Dial<T, E> {
 	) -> std::io::Result<Self> {
 		let state = Arc::new(Mutex::new(Delivery::Waiting));
 		let window = Arc::clone(&state);
-		rove_thread::Builder::new("rove-daemon-attach", rove_thread::Qos::User).spawn(
-			move || {
-				let result = dial();
-				let mut slot = window.lock();
-				if let Delivery::Left { close, closing } = &mut *slot {
-					let (close, closing) = (*close, closing.take());
-					drop(slot);
-					discard(result, close, closing);
-				} else {
-					*slot = Delivery::Ready(result);
-					drop(slot);
-					wake.wake();
-				}
-			},
-		)?;
+		rove_thread::Builder::new("rove-daemon-attach", rove_thread::Qos::User).spawn(move || {
+			let result = dial();
+			let mut slot = window.lock();
+			if let Delivery::Left { close, closing } = &mut *slot {
+				let (close, closing) = (*close, closing.take());
+				drop(slot);
+				discard(result, close, closing);
+			} else {
+				*slot = Delivery::Ready(result);
+				drop(slot);
+				wake.wake();
+			}
+		})?;
 		Ok(Self { state, closing: None })
 	}
 
@@ -1101,8 +1099,7 @@ impl Session {
 		self.out.toasts.push(Toast {
 			level: ToastLevel::Info,
 			text:  rove_i18n::tr!("cli.session_attach.waiting_for_the_session_daemon").into_owned(),
-			sub:   rove_i18n::tr!("cli.session_attach.it_is_busy_this_window_s_sessions")
-				.into_owned(),
+			sub:   rove_i18n::tr!("cli.session_attach.it_is_busy_this_window_s_sessions").into_owned(),
 			pane:  None,
 		});
 	}
@@ -3057,8 +3054,7 @@ impl Session {
 						}
 						self.out.toasts.push(Toast {
 							level: ToastLevel::Error,
-							text:  rove_i18n::tr!("cli.session_attach.couldn_t_restart_rove")
-								.into_owned(),
+							text:  rove_i18n::tr!("cli.session_attach.couldn_t_restart_rove").into_owned(),
 							sub:   error,
 							pane:  None,
 						});
@@ -3446,8 +3442,7 @@ impl Session {
 				self.attach(client, welcome);
 				self.out.toasts.push(Toast {
 					level: ToastLevel::Success,
-					text:  rove_i18n::tr!("cli.session_attach.the_session_daemon_answered")
-						.into_owned(),
+					text:  rove_i18n::tr!("cli.session_attach.the_session_daemon_answered").into_owned(),
 					sub:   rove_i18n::tr!("cli.session_attach.this_window_s_sessions_are_open")
 						.into_owned(),
 					pane:  None,
@@ -3492,16 +3487,15 @@ impl Session {
 	fn inspect_later(&self, host: HostId, client: Client) -> Option<Receiver<Inspect>> {
 		let (tx, rx) = flume::unbounded();
 		let wake = self.wakes.wake.clone();
-		let spawned = rove_thread::Builder::new("rove-presence", rove_thread::Qos::User).spawn(
-			move || {
+		let spawned =
+			rove_thread::Builder::new("rove-presence", rove_thread::Qos::User).spawn(move || {
 				if let Ok(inspect) = client.inspect().inspect_err(|error| {
 					tracing::warn!(host, error = %error, "cannot inspect daemon");
 				}) && tx.send(inspect).is_ok()
 				{
 					wake.wake();
 				}
-			},
-		);
+			});
 		if let Err(error) = &spawned {
 			tracing::warn!(host, error = %error, "cannot start daemon presence worker");
 		}
@@ -4475,8 +4469,8 @@ fn redial_with(
 	let (tx, rx) = flume::unbounded();
 	let closed = Arc::new(Mutex::new(false));
 	let closing = Arc::clone(&closed);
-	let spawned = rove_thread::Builder::new("rove-daemon-redial", rove_thread::Qos::User)
-		.spawn(move || {
+	let spawned =
+		rove_thread::Builder::new("rove-daemon-redial", rove_thread::Qos::User).spawn(move || {
 			let mut delay = REDIAL_FIRST;
 			let mut launch = Some(launch);
 			loop {

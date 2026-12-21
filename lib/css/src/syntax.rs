@@ -440,11 +440,7 @@ impl Extensions {
 		]);
 		self.add("none | <dashed-ident>", &["-rove-bridge-name"]);
 		self.add("<number>", &["-rove-progress", "-rove-text-stagger"]);
-		self.add("<time>", &[
-			"-rove-snapshot-duration",
-			"-rove-text-duration",
-			"-rove-time",
-		]);
+		self.add("<time>", &["-rove-snapshot-duration", "-rove-text-duration", "-rove-time"]);
 		self.add(
 			"none | fade | blur | wipe-left | wipe-right | wipe-up | wipe-down | genie | poof",
 			&["-rove-snapshot-transition"],

@@ -1374,11 +1374,7 @@ fn render_layout(ui: &mut Document, dt: &FrontState) {
 				kv(doc, wrap, k, v, false);
 			}
 		} else {
-			empty(
-				doc,
-				wrap,
-				&rove_i18n::tr!("inspect.elements.select_an_element_to_see_its_layout"),
-			);
+			empty(doc, wrap, &rove_i18n::tr!("inspect.elements.select_an_element_to_see_its_layout"));
 		}
 		for (grid, title) in [
 			(true, rove_i18n::tr!("inspect.elements.grid")),

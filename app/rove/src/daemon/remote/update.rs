@@ -142,10 +142,7 @@ pub(super) fn main(args: &[String]) -> ExitCode {
 	let fail = |message: &str| {
 		rove_trace::errln!(
 			"{}",
-			rove_i18n::tr!(
-				"daemon.remote_update.update",
-				message = rove_i18n::Arg::display(&message),
-			)
+			rove_i18n::tr!("daemon.remote_update.update", message = rove_i18n::Arg::display(&message),)
 		);
 		ExitCode::FAILURE
 	};
@@ -163,10 +160,7 @@ pub(super) fn main(args: &[String]) -> ExitCode {
 		let exe = std::env::current_exe()
 			.and_then(|exe| exe.canonicalize())
 			.map_err(|e| {
-				rove_i18n::tr!(
-					"daemon.remote_update.find_itself",
-					e = rove_i18n::Arg::display(&e),
-				)
+				rove_i18n::tr!("daemon.remote_update.find_itself", e = rove_i18n::Arg::display(&e),)
 			});
 		(user, exe)
 	};

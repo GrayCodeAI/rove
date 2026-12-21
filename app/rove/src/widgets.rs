@@ -22,10 +22,10 @@
 //! where it is and draws nothing, except in the editor, which offers to
 //! remove it.
 
+use rove_app_icons::Icon;
+use rove_window::grammar::Grammar;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
-use rove_window::grammar::Grammar;
-use rove_app_icons::Icon;
 
 /// A style a widget offers: its word and its name in the widget's menu.
 ///

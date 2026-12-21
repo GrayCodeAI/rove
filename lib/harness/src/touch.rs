@@ -21,13 +21,13 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use serde::Serialize;
 use rove_platform::Rect;
 use rove_ui::{
 	Document,
 	a11y::touch::{self, Kind},
 };
 use rove_window::MAIN;
+use serde::Serialize;
 
 use crate::{
 	Harness, Session, dump,
@@ -127,11 +127,10 @@ pub fn overlay(png: &Path, out: &Path, width: f32, lines: &[Line]) -> Result<(),
 	let bytes = fs::read(png).map_err(|e| {
 		rove_i18n::tr!("cli.path_error", path = png.to_string_lossy(), error = e.to_string(),)
 	})?;
-	let mut image =
-		rove_image::decode(rove_image::Format::Png, &bytes, rove_image::Limits::NONE)
-			.map_err(|e| {
-				rove_i18n::tr!("cli.path_error", path = png.to_string_lossy(), error = e.to_string(),)
-			})?;
+	let mut image = rove_image::decode(rove_image::Format::Png, &bytes, rove_image::Limits::NONE)
+		.map_err(|e| {
+			rove_i18n::tr!("cli.path_error", path = png.to_string_lossy(), error = e.to_string(),)
+		})?;
 	let scale = image.width as f32 / width.max(1.0);
 	let (w, h) = (image.width as i64, image.height as i64);
 	for line in lines {
@@ -211,10 +210,7 @@ pub fn run_file<A: Harness>(
 		};
 		let json = dir.join(format!("{}.touch.json", shot.shot));
 		if let Err(e) = serde_json::to_string_pretty(&shot).map(|s| fs::write(&json, s)) {
-			rove_trace::errln!(
-				"{}",
-				rove_i18n::tr!("audit.report_failed", error = e.to_string()),
-			);
+			rove_trace::errln!("{}", rove_i18n::tr!("audit.report_failed", error = e.to_string()),);
 		}
 		shots.push(shot);
 	};

@@ -1035,11 +1035,7 @@ pub enum BasicClipGeometry {
 
 impl ClipShape {
 	/// Resolves lengths in `reference`, rebasing percentages for each axis.
-	pub fn resolve(
-		&self,
-		reference: rove_math::Rect,
-		context: LengthContext,
-	) -> BasicClipGeometry {
+	pub fn resolve(&self, reference: rove_math::Rect, context: LengthContext) -> BasicClipGeometry {
 		use rove_math::{Affine2, Rect};
 		use rove_path::{FillRule, PathBuilder};
 

@@ -1178,8 +1178,7 @@ fn icon() -> Option<Vec<u32>> {
 	let art = app_identity().icon?;
 	let mut data = Vec::new();
 	for &(px, png) in art.png.iter().filter(|&&(px, _)| px <= ICON_MAX) {
-		let Ok(image) =
-			rove_image::decode(rove_image::Format::Png, png, rove_image::Limits::NONE)
+		let Ok(image) = rove_image::decode(rove_image::Format::Png, png, rove_image::Limits::NONE)
 		else {
 			continue;
 		};

@@ -40,10 +40,7 @@ pub fn inflate_zlib(data: &[u8], expected: usize) -> Result<Vec<u8>, (Code, Stri
 			};
 			Err((
 				Code::EInval,
-				rove_i18n::tr!(
-					"graphics_media.failed_to_inflate_image_data_with_error",
-					name = name
-				),
+				rove_i18n::tr!("graphics_media.failed_to_inflate_image_data_with_error", name = name),
 			))
 		},
 	}

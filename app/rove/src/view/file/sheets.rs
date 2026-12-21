@@ -11,11 +11,11 @@
 //! - **Leaving unsaved** ([`ask_leave`], auto-save off): Save and go back ·
 //!   Discard N edits · Keep editing.
 
+use rove_app_icons::Icon;
 use rove_code::Mode;
 use rove_editor::FileAction;
 use rove_textbuf::encoding::Eol;
 use rove_ui::{Document, Key, NodeId, RetainedComponent, ui};
-use rove_app_icons::Icon;
 
 use super::{Leave, outline};
 use crate::{
@@ -65,8 +65,7 @@ pub fn phone_more(app: &mut Rove, pane: u64, page: NodeId) {
 	let auto = app.session.settings.files.auto_save;
 	let ui = &mut app.ui;
 
-	let group =
-		phone_sheet::group(ui, page, &rove_i18n::tr!("files_carly.file_sheets.this_file"));
+	let group = phone_sheet::group(ui, page, &rove_i18n::tr!("files_carly.file_sheets.this_file"));
 	if covered {
 		Row::new(rove_i18n::tr!("files_carly.file_sheets.keep_as_tab"))
 			.icon(Icon::Pin)
@@ -271,33 +270,29 @@ fn copy_page(app: &mut Rove, pane: u64) {
 		.to_string_lossy()
 		.into_owned();
 	let abs = file.path.to_string_lossy().into_owned();
-	phone_sheet::push(
-		app,
-		rove_i18n::tr!("files_carly.file_sheets.copy_path"),
-		move |app, page| {
-			let ui = &mut app.ui;
-			let group =
-				phone_sheet::group(ui, page, &rove_i18n::tr!("files_carly.file_sheets.copy_path"));
-			for (label, path) in [
-				(rove_i18n::tr!("files_carly.file_sheets.relative"), rel),
-				(rove_i18n::tr!("files_carly.file_sheets.absolute"), abs),
-			] {
-				let copy = path.clone();
-				Row::new(label)
-					.value(path)
-					.tall()
-					.on_click(move |doc| {
-						let copy = copy.clone();
-						crate::view::defer(doc, move |app| {
-							phone_sheet::close(app);
-							touch::haptic(app, Haptic::Success);
-							super::copy_text(app, &copy);
-						});
-					})
-					.mount(ui, group);
-			}
-		},
-	);
+	phone_sheet::push(app, rove_i18n::tr!("files_carly.file_sheets.copy_path"), move |app, page| {
+		let ui = &mut app.ui;
+		let group =
+			phone_sheet::group(ui, page, &rove_i18n::tr!("files_carly.file_sheets.copy_path"));
+		for (label, path) in [
+			(rove_i18n::tr!("files_carly.file_sheets.relative"), rel),
+			(rove_i18n::tr!("files_carly.file_sheets.absolute"), abs),
+		] {
+			let copy = path.clone();
+			Row::new(label)
+				.value(path)
+				.tall()
+				.on_click(move |doc| {
+					let copy = copy.clone();
+					crate::view::defer(doc, move |app| {
+						phone_sheet::close(app);
+						touch::haptic(app, Haptic::Success);
+						super::copy_text(app, &copy);
+					});
+				})
+				.mount(ui, group);
+		}
+	});
 }
 
 /// Line endings' (`eol`) or Encoding's page: the choices, the current one
@@ -343,39 +338,32 @@ fn entries_page(app: &mut Rove, pane: u64, eol: bool) {
 /// Auto-save's page: Off, after a second, on leaving the file.
 fn auto_save_page(app: &mut Rove) {
 	let now = app.session.settings.files.auto_save;
-	phone_sheet::push(
-		app,
-		rove_i18n::tr!("files_carly.file_sheets.auto_save"),
-		move |app, page| {
-			let ui = &mut app.ui;
-			let group =
-				phone_sheet::group(ui, page, &rove_i18n::tr!("files_carly.file_sheets.auto_save"));
-			for (label, value) in [
-				(rove_i18n::tr!("files_carly.file_sheets.off"), AutoSave::Off),
-				(
-					rove_i18n::tr!("files_carly.file_sheets.a_second_after_typing_stops"),
-					AutoSave::AfterDelay(AUTO_SAVE_MS),
-				),
-				(
-					rove_i18n::tr!("files_carly.file_sheets.on_leaving_the_file"),
-					AutoSave::OnFocusChange,
-				),
-			] {
-				let mut row = Row::new(label).on_click(move |doc| {
-					crate::view::defer(doc, move |app| {
-						touch::haptic(app, Haptic::Selection);
-						app.session.settings.files.auto_save = value;
-						phone_sheet::pop(app);
-						app.render();
-					});
+	phone_sheet::push(app, rove_i18n::tr!("files_carly.file_sheets.auto_save"), move |app, page| {
+		let ui = &mut app.ui;
+		let group =
+			phone_sheet::group(ui, page, &rove_i18n::tr!("files_carly.file_sheets.auto_save"));
+		for (label, value) in [
+			(rove_i18n::tr!("files_carly.file_sheets.off"), AutoSave::Off),
+			(
+				rove_i18n::tr!("files_carly.file_sheets.a_second_after_typing_stops"),
+				AutoSave::AfterDelay(AUTO_SAVE_MS),
+			),
+			(rove_i18n::tr!("files_carly.file_sheets.on_leaving_the_file"), AutoSave::OnFocusChange),
+		] {
+			let mut row = Row::new(label).on_click(move |doc| {
+				crate::view::defer(doc, move |app| {
+					touch::haptic(app, Haptic::Selection);
+					app.session.settings.files.auto_save = value;
+					phone_sheet::pop(app);
+					app.render();
 				});
-				if now == value {
-					row = row.value("✓");
-				}
-				row.mount(ui, group);
+			});
+			if now == value {
+				row = row.value("✓");
 			}
-		},
-	);
+			row.mount(ui, group);
+		}
+	});
 }
 
 /// Reverts file block `id` to the saved file (one undoable edit) and offers

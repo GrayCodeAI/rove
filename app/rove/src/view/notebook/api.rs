@@ -1,9 +1,9 @@
 //! The shared window API for notebook cells and asynchronous kernel work.
 
 use mlua::{AnyUserData, Lua};
-use serde_json::{Value, json};
 use rove_i18n::tr;
 use rove_notebook::{CellKind, Output};
+use serde_json::{Value, json};
 
 use super::{
 	NotebookView, Phase, kernel,

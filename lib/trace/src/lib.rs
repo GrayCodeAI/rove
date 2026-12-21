@@ -13,17 +13,17 @@
 //!
 //! # Outputs
 //!
-//! - **Log file** `<dir>/<role>.log`: our targets (`rove_*` and the app's
-//!   own, [`Config::with_targets`]) from `info`, dependencies from `warn`.
-//!   `<dir>` is `~/Library/Logs/<App>` on Apple systems,
-//!   `%LOCALAPPDATA%\<App>\Logs` on Windows, `$XDG_STATE_HOME/<app>/logs`
-//!   elsewhere, the app's own ([`Config::with_log_dir`]), or `ROVE_LOG_DIR`.
-//!   A line is formatted on the thread that logs it into memory; a background
-//!   thread writes it (at once for warnings and errors, within a second
-//!   otherwise), and [`flush`] does on demand: the panic hook and process exit
-//!   call it ([`flush_soon`] asks the thread without waiting). The file moves
-//!   to `<role>.1.log` at 16 MiB (`<role>.2.log` is the oldest kept). Each line
-//!   carries local time and the process id.
+//! - **Log file** `<dir>/<role>.log`: our targets (`rove_*` and the app's own,
+//!   [`Config::with_targets`]) from `info`, dependencies from `warn`. `<dir>`
+//!   is `~/Library/Logs/<App>` on Apple systems, `%LOCALAPPDATA%\<App>\Logs` on
+//!   Windows, `$XDG_STATE_HOME/<app>/logs` elsewhere, the app's own
+//!   ([`Config::with_log_dir`]), or `ROVE_LOG_DIR`. A line is formatted on the
+//!   thread that logs it into memory; a background thread writes it (at once
+//!   for warnings and errors, within a second otherwise), and [`flush`] does on
+//!   demand: the panic hook and process exit call it ([`flush_soon`] asks the
+//!   thread without waiting). The file moves to `<role>.1.log` at 16 MiB
+//!   (`<role>.2.log` is the oldest kept). Each line carries local time and the
+//!   process id.
 //! - **Standard error**: warnings and errors. A command's own output for the
 //!   person running it (a server's per-connection lines among them) stays
 //!   [`errln!`], with an `info!` of the same line for the file.
@@ -61,10 +61,9 @@
 //! - `ROVE_LOG=DIRECTIVES` replaces the filter of the log file and standard
 //!   error: comma-separated `target=level` (a target prefix: `rove` is every
 //!   workspace crate, `rove_term::vt` one module) and a bare level for the
-//!   rest. `ROVE_LOG=debug`,
-//!   `ROVE_LOG=warn,rove_harness::control=trace`.
-//! - `ROVE_TRACE=1` records a profile from launch with the default
-//!   directives ([`profile::start`]); `ROVE_TRACE=DIRECTIVES` chooses what.
+//!   rest. `ROVE_LOG=debug`, `ROVE_LOG=warn,rove_harness::control=trace`.
+//! - `ROVE_TRACE=1` records a profile from launch with the default directives
+//!   ([`profile::start`]); `ROVE_TRACE=DIRECTIVES` chooses what.
 //! - `ROVE_LOG_DIR=DIR` moves the log files and profiles.
 //!
 //! # Conventions
@@ -420,10 +419,7 @@ mod tests {
 	fn defaults_name_every_own_target() {
 		let framework = ours(&Config::new("App", "app"));
 		assert_eq!(directives(&framework, "info", None), "warn,rove=info");
-		assert_eq!(
-			directives(&framework, "trace", Some("hyper=info")),
-			"warn,rove=trace,hyper=info"
-		);
+		assert_eq!(directives(&framework, "trace", Some("hyper=info")), "warn,rove=trace,hyper=info");
 		let app = ours(&Config::new("App", "app").with_targets(&["myapp"]));
 		assert_eq!(directives(&app, "info", None), "warn,rove=info,myapp=info");
 	}

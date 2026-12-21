@@ -3,10 +3,10 @@
 //! requests, the section switches lists), Reload, and ↗ in the corner,
 //! which opens the page in the default browser.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_ui::{Document, Event, NodeId, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::Rove;
 use crate::{

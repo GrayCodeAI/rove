@@ -9,6 +9,7 @@
 //! Deleting asks nothing: every record job sets an undo point first, so
 //! ⌘Z brings the rows back.
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	ObjectId, Value,
 	ops::{Op, Reply, Ticket},
@@ -16,7 +17,6 @@ use rove_db::sqlite::{
 use rove_i18n::tr;
 use rove_kit::{MenuItem, ToastLevel};
 use rove_ui::NodeId;
-use rove_app_icons::Icon;
 
 use super::{Chord, chord_item, tab, tab_mut};
 use crate::view::{Rove, menus};
@@ -209,9 +209,7 @@ pub fn delete(app: &mut Rove, id: u64) {
 		let rows: Vec<usize> = grid
 			.map(|g| g.selection().touched_rows().into_iter().flatten().collect())
 			.unwrap_or_default();
-		let col = grid
-			.and_then(rove_kit::Grid::current)
-			.map_or(1, |p| p.col);
+		let col = grid.and_then(rove_kit::Grid::current).map_or(1, |p| p.col);
 		let rowids: Vec<Value> = rows
 			.iter()
 			.filter_map(|&r| tab.model.lead(r, 0).cloned())

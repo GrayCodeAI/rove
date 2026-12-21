@@ -129,11 +129,7 @@ pub struct Panel {
 impl Panel {
 	/// Mounts the panel into its host and the Changes drawer into its pane.
 	pub fn mount(ui: &mut UiDocument, hosts: &Hosts) -> Self {
-		if !ui
-			.sheets()
-			.iter()
-			.any(|s| s.name == rove_code::SHEET.name)
-		{
+		if !ui.sheets().iter().any(|s| s.name == rove_code::SHEET.name) {
 			rove_kit::add_sheets(ui, &[rove_code::SHEET]);
 		}
 		let root = ui.create(Tag::Div);

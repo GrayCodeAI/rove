@@ -152,10 +152,7 @@ impl<'a> XarArchive<'a> {
 			return Ok(Cow::Borrowed(&[]));
 		}
 		let comp_len = usize::try_from(rec.compressed).map_err(|_| {
-			Error::TooLarge(rove_i18n::tr!(
-				"error.entry_exceeds_size_limit",
-				name = rec.path.as_str()
-			))
+			Error::TooLarge(rove_i18n::tr!("error.entry_exceeds_size_limit", name = rec.path.as_str()))
 		})?;
 		let end = rec
 			.offset

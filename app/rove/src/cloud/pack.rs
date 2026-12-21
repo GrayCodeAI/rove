@@ -8,8 +8,8 @@ use std::{
 	process::{Command, ExitCode, Stdio},
 };
 
-use serde::{Deserialize, Serialize};
 use rove_git::{GitConfig, Repo};
+use serde::{Deserialize, Serialize};
 
 use super::capture::Capture;
 
@@ -97,9 +97,8 @@ pub fn run(dir: &Path) -> ExitCode {
 /// `back.json`.
 pub fn execute(dir: &Path) -> Result<Back, String> {
 	execute_with(dir, &crate::session::home_dir(), || {
-		crate::omp::command().ok_or_else(|| {
-			rove_i18n::tr!("daemon.cloud_pack.omp_isn_installed_machine",).into_owned()
-		})
+		crate::omp::command()
+			.ok_or_else(|| rove_i18n::tr!("daemon.cloud_pack.omp_isn_installed_machine",).into_owned())
 	})
 }
 

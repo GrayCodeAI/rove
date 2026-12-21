@@ -386,8 +386,8 @@ pub fn grouped(n: u64) -> String {
 mod tests {
 	use std::path::Path;
 
-	use serde_json::json;
 	use rove_acp::acp;
+	use serde_json::json;
 
 	use super::{Context, Main};
 	use crate::transcript::{End, Transcript};

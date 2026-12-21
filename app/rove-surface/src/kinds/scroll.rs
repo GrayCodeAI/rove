@@ -36,7 +36,7 @@
 
 use std::rc::Rc;
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_hash::HashSet;
 use rove_i18n::tr;
 use rove_kit::scrollbar;
@@ -44,7 +44,7 @@ use rove_term::Node;
 use rove_ui::{
 	Document, EventKind, NodeId, PointerButton, ScrollBehavior, Tag, TimerId, css::Property as P,
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	kinds::chips,

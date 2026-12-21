@@ -499,8 +499,7 @@ impl Differ {
 		}
 		if !self.header_ok {
 			return Err(invalid(
-				rove_i18n::tr!("transfer_rsync.no_header_was_found_in_the_signature_data")
-					.into_owned(),
+				rove_i18n::tr!("transfer_rsync.no_header_was_found_in_the_signature_data").into_owned(),
 			));
 		}
 		self.buf = vec![0; self.block_size * (DATA_SIZE_MULTIPLE + 1) + 1];
@@ -662,14 +661,12 @@ impl Differ {
 		}
 		if u16::from_le_bytes(header[2..4].try_into().unwrap()) != 0 {
 			return Err(invalid(
-				rove_i18n::tr!("transfer_rsync.invalid_checksum_type_in_signature_header")
-					.into_owned(),
+				rove_i18n::tr!("transfer_rsync.invalid_checksum_type_in_signature_header").into_owned(),
 			));
 		}
 		if u16::from_le_bytes(header[4..6].try_into().unwrap()) != 0 {
 			return Err(invalid(
-				rove_i18n::tr!("transfer_rsync.invalid_strong_hash_in_signature_header")
-					.into_owned(),
+				rove_i18n::tr!("transfer_rsync.invalid_strong_hash_in_signature_header").into_owned(),
 			));
 		}
 		if u16::from_le_bytes(header[6..8].try_into().unwrap()) != 0 {
@@ -711,8 +708,7 @@ impl Differ {
 			self.num_blocks += 1;
 			if self.num_blocks as usize > MAX_SIGNATURE_BLOCKS {
 				result = Err(invalid(
-					rove_i18n::tr!("transfer_rsync.too_many_blocks_in_the_signature_data")
-						.into_owned(),
+					rove_i18n::tr!("transfer_rsync.too_many_blocks_in_the_signature_data").into_owned(),
 				));
 				break;
 			}

@@ -36,12 +36,12 @@
 //! fails, a selection tick per ↑ ↓ move and segment, impact medium as a
 //! cell lifts for its menu, success when a restarted kernel is back.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{MenuItem, Segmented, SegmentedAction, ToastLevel};
 use rove_notebook::{CellKind, kernel::RequestId};
 use rove_platform::Key;
 use rove_ui::{Document, InputEvent, NodeId, Physical, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	NotebookView, Phase, chord_in, contents, kernel,
@@ -806,8 +806,7 @@ pub fn cell_menu(app: &mut Rove, id: u64, key: u32, held: bool) {
 	};
 	let vh = app.ui.viewport.h;
 	if r.y + r.h + 8.0 + size.h > vh - 16.0 && r.y - 8.0 - size.h < 8.0 {
-		app.ui
-			.scroll_into_view(cell, rove_ui::ScrollBlock::Start);
+		app.ui.scroll_into_view(cell, rove_ui::ScrollBlock::Start);
 		r = app.ui.rect(cell).raw();
 	}
 	let y = if r.y + r.h + 8.0 + size.h <= vh - 16.0 {

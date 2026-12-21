@@ -10,11 +10,11 @@ use std::{
 	path::Path,
 };
 
-use serde::{Deserialize, Serialize};
 use rove_color::Rgba8;
 use rove_gfx as gfx;
 use rove_hash::{HashMap, StableHasher, stable_hash};
 use rove_os::fs::{open_no_follow, private_dirs};
+use serde::{Deserialize, Serialize};
 use tempfile::NamedTempFile;
 
 const FILE: &str = "take.bin";

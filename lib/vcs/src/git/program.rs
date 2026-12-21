@@ -82,9 +82,7 @@ impl ProbeError {
 		match self {
 			Self::Reported(message) => Cow::Borrowed(message),
 			Self::TimedOut => rove_i18n::tr!("git.probe_timed_out"),
-			Self::Exited(status) => {
-				rove_i18n::tr!("git.exited", status = status.to_string()).into()
-			},
+			Self::Exited(status) => rove_i18n::tr!("git.exited", status = status.to_string()).into(),
 		}
 	}
 }

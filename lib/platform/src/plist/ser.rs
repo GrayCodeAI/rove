@@ -8,8 +8,8 @@
 
 use std::fmt::{self, Write};
 
-use serde::{Serialize, ser};
 use rove_encoding::base64::{Engine as _, STANDARD};
+use serde::{Serialize, ser};
 
 /// A value that XML property lists cannot represent.
 #[derive(Debug, thiserror::Error)]

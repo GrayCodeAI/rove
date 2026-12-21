@@ -2,12 +2,12 @@
 
 use std::cell::{Cell, RefCell};
 
-use smallvec::SmallVec;
 use rove_color::Rgba;
 use rove_css::{BasicClipGeometry, ClipBox, ClipPath, Property as P, Value};
 use rove_hash::HashMap;
 use rove_math::{Affine2, Rect, Size, Vec2};
 use rove_path::{Path, PathBuilder, Polylines, Seg, StrokeStyle};
+use smallvec::SmallVec;
 
 use super::{
 	self as eval, Attr, Blend, BoundsSink, ClipStep, Draw, Element, ElementRef, GroupKind,

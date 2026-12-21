@@ -32,7 +32,6 @@
 
 use std::{cell::RefCell, rc::Rc};
 
-use serde_json::{Value, json};
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_term::Node;
@@ -40,6 +39,7 @@ use rove_ui::{
 	Document, EventKind, NodeId, PointerButton, Tag, gfx,
 	top_layer::{InputTrap, LayerTier},
 };
+use serde_json::{Value, json};
 
 pub use crate::view::{MenuItem as Item, MenuRow as Row};
 use crate::{

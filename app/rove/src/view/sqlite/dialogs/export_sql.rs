@@ -26,6 +26,7 @@ use std::{
 	path::{Path, PathBuf},
 };
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	export::{DumpOptions, DumpWhat},
 	ident::{self, ObjectId},
@@ -43,7 +44,6 @@ use rove_ui::{Document, NodeId, ui};
 #[cfg(native)]
 use rove_window::grammar::{Grammar, OnOff};
 use rove_window::system::{DialogResult, FileFilter, SaveDialog};
-use rove_app_icons::Icon;
 
 use super::{
 	Open,

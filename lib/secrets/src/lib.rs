@@ -15,9 +15,9 @@
 //!   keyring the files hold everything);
 //! - a window of a development build the system cannot recognize across
 //!   rebuilds (ad-hoc signed or unsigned on macOS, see
-//!   [`rove_platform::secrets::stable_identity`]): the same files under
-//!   `<state dir>/<app name>/dev-secrets` only, so rebuilds neither prompt for
-//!   keychain access nor lose what earlier builds stored;
+//!   [`rove_platform::secrets::stable_identity`]): the same files under `<state
+//!   dir>/<app name>/dev-secrets` only, so rebuilds neither prompt for keychain
+//!   access nor lose what earlier builds stored;
 //! - a headless session (`shot`, `serve`, tests): a fresh in-memory store per
 //!   boot that never touches the system.
 //!
@@ -52,12 +52,12 @@ use std::{
 #[cfg(native)]
 use parking_lot::Mutex;
 #[cfg(native)]
-use serde_json::{Value, json};
-#[cfg(native)]
 use rove_encoding::hex;
 use rove_platform::HostError;
 #[cfg(native)]
 use rove_window::Mode;
+#[cfg(native)]
+use serde_json::{Value, json};
 
 mod extension;
 mod i18n;
@@ -527,8 +527,7 @@ pub fn boot(mode: Mode) {
 #[cfg(native)]
 pub fn use_window_store() {
 	WINDOW.get_or_init(|| {
-		let state =
-			rove_os::user::Env::current().state_dir(&rove_platform::app_identity().name);
+		let state = rove_os::user::Env::current().state_dir(&rove_platform::app_identity().name);
 		match (rove_platform::secrets::stable_identity(), state) {
 			(true, Some(dir)) => Secrets(Store::Fallback(Files(dir.join("secrets").into()))),
 			(true, None) => Secrets::platform(),

@@ -12,8 +12,8 @@ use std::{
 	},
 };
 
-use sha1::{Digest as _, Sha1};
 use rove_encoding::base64::{Engine as _, STANDARD};
+use sha1::{Digest as _, Sha1};
 use tokio::{
 	io::{AsyncRead, AsyncReadExt as _, AsyncWriteExt as _},
 	net::tcp::OwnedWriteHalf,

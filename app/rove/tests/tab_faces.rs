@@ -3,9 +3,9 @@
 //! on it, at any interface size: fitted at the size it first shows at, and
 //! again when the size changes.
 
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_window::Json;
-use rove::view::Rove;
 
 /// How much of its face an icon's ink spans (`deck::FACE_INK`).
 const FACE_INK: f32 = 0.78;

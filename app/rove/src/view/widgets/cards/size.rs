@@ -17,6 +17,7 @@
 //! panes, the stage's measured cells and boxes, the settings): reading is
 //! cheap, so it runs on every sync.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::Kbds;
 use rove_math::Size;
@@ -25,7 +26,6 @@ use rove_ui::{
 	css::{BgSize, Length, Value},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{Card, Cx};
 use crate::{layout::Rect, settings::DEFAULT_FONT, view::commands::Command, widgets::Builtin};

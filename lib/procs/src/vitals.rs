@@ -12,9 +12,9 @@ use std::{
 
 #[cfg(desktop)]
 use parking_lot::{Condvar, Mutex};
-use serde::{Deserialize, Serialize};
 #[cfg(desktop)]
 use rove_thread::{Builder, Qos, Wake};
+use serde::{Deserialize, Serialize};
 #[cfg(not(any(target_os = "macos", wasm, target_os = "ios", target_os = "android")))]
 use sysinfo::Networks;
 #[cfg(desktop)]

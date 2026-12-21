@@ -4,9 +4,9 @@
 //! and in Mission Control, while a double click, ⏎ and the session
 //! switcher still switch.
 
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_window::Json;
-use rove::view::Rove;
 
 /// Runs control line `line`; panics on an error.
 fn run(session: &mut Session<Rove>, line: &str) -> Option<Json> {
@@ -41,13 +41,7 @@ fn stay_keeps_the_session_for_single_presses_and_switch_switches() {
 	let mut session = Session::<Rove>::new(args).expect("a GPU and a boot");
 	let viewport = Viewport { width: 1200.0, height: 800.0, scale: 1.0 };
 	session
-		.open(
-			"cross-session",
-			std::env::temp_dir().join("rove-cross-session"),
-			viewport,
-			false,
-			"",
-		)
+		.open("cross-session", std::env::temp_dir().join("rove-cross-session"), viewport, false, "")
 		.expect("rove boots");
 	for line in [
 		"tabs vertical",

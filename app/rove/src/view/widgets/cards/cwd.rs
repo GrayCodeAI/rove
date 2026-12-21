@@ -30,9 +30,9 @@ use std::{
 };
 
 use jiff::{SignedDuration, Timestamp};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{Card, Cx};
 use crate::{

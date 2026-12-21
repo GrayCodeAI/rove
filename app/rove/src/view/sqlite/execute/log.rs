@@ -13,6 +13,7 @@
 
 use std::{cell::RefCell, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_code::{
 	CodeAction, CodeData, CodeHandle, CodeSource, Document, FileMeta, Kind, Layout, MenuContext,
 	WrapMode, keys::Chord as CodeChord,
@@ -25,7 +26,6 @@ use rove_i18n::tr;
 use rove_kit::{MenuItem, Segmented, SegmentedAction, Toolbar};
 use rove_textbuf::Rope;
 use rove_ui::{Document as UiDocument, NodeId, PointerButton, Tag, ui};
-use rove_app_icons::Icon;
 
 use crate::{
 	session::{Pane, sqlite::SqliteBlock},

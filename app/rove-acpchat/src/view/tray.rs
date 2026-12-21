@@ -1,8 +1,8 @@
 //! Child transcripts on the host's agent tray. A card opens
 //! the full conversation directly; the ACP session stays on the parent.
 
-use serde_json::Value;
 use rove_sdk::ui::{self, Actions, Node};
+use serde_json::Value;
 
 use super::dock::Action;
 use crate::{

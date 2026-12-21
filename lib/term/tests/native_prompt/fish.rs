@@ -9,11 +9,11 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde_json::{Value, json};
 use rove_term::{
 	Config, PromptConfig, PromptStyle, ShellIntegration, SpawnOptions, Tee, Terminal,
 	prompt_bar::{BarLook, BarState, StyledRun},
 };
+use serde_json::{Value, json};
 
 use crate::support::{
 	Home, PATIENCE, bars, columns, dump, fifo, live_bar, run, screen_text, which,

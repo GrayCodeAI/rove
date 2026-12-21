@@ -71,7 +71,7 @@ use std::{
 	sync::LazyLock,
 };
 
-use smallvec::SmallVec;
+use rove_app_icons::Icon;
 use rove_effects::shape::{self, RoundRect, ShapeUnion};
 use rove_hash::{HashMap, HashSet};
 use rove_kit::{
@@ -88,7 +88,7 @@ use rove_ui::{
 	gfx::Rect,
 	sheet, ui,
 };
-use rove_app_icons::Icon;
+use smallvec::SmallVec;
 
 use super::{
 	Rove,
@@ -1192,8 +1192,7 @@ pub fn follow(app: &mut Rove) {
 		None => false,
 	};
 	if reveal && let Some(root) = active_root(app) {
-		app.ui
-			.scroll_into_view(root, rove_ui::ScrollBlock::Nearest);
+		app.ui.scroll_into_view(root, rove_ui::ScrollBlock::Nearest);
 	}
 	let host = app.tabbar.tabs;
 	let at = app.ui.node(host).scroll;
@@ -1539,8 +1538,7 @@ fn animate_tabs(
 	// Reveal lays out the new strip. Snapshot the destination before any
 	// animations dirty it again; never flush between individual buttons.
 	let zoom = if let Some(root) = to_root {
-		app.ui
-			.scroll_into_view(root, rove_ui::ScrollBlock::Nearest);
+		app.ui.scroll_into_view(root, rove_ui::ScrollBlock::Nearest);
 		strip_zoom(app)
 	} else {
 		app.ui.zoom_of(host)

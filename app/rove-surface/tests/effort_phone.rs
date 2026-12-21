@@ -2,8 +2,8 @@
 //! effort chip's pull-down both set it with the chip's `thinking.set` action,
 //! the level as its value.
 
-use serde_json::{Value, json};
 use rove_ui::NodeId;
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

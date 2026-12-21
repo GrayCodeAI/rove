@@ -28,6 +28,7 @@
 
 use std::time::Duration;
 
+use rove_app_icons::Icon;
 use rove_kit::{Kbds, shortcut_keys};
 use rove_math::Vec2;
 use rove_ui::{
@@ -38,7 +39,6 @@ use rove_ui::{
 	top_layer::{Anchor, AnchorPlacement, AnchorSizing, InputTrap, LayerTier},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

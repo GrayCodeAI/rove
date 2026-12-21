@@ -100,12 +100,7 @@ fn start(
 	};
 	if read_only {
 		if !quiet {
-			rove_kit::toast_level(
-				&mut app.ui,
-				rove_kit::ToastLevel::Info,
-				"File is read-only",
-				"",
-			);
+			rove_kit::toast_level(&mut app.ui, rove_kit::ToastLevel::Info, "File is read-only", "");
 		}
 		return false;
 	}

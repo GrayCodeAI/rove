@@ -3,9 +3,7 @@
 //! the plain kind, and the stroked kind at the deck's 1px and a wide stroke.
 
 use rove_color::Rgba;
-use rove_gfx::{
-	Filter, FilterDesc, FilterKind, Gpu, Layer, Paint, Radii, Rect, Renderer, Scene,
-};
+use rove_gfx::{Filter, FilterDesc, FilterKind, Gpu, Layer, Paint, Radii, Rect, Renderer, Scene};
 use rove_math::{Size, Vec2};
 
 use crate::harness::Case;

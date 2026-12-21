@@ -1403,12 +1403,8 @@ fn shapes_menu(doc: &mut Document, inner: &Inner) {
 			highlight_first: false,
 		},
 	);
-	let rect = rove_ui::PxRect::new(gfx::Rect::new(
-		at.x,
-		bar_top,
-		at.w,
-		(at.y + at.h - bar_top).max(at.h),
-	));
+	let rect =
+		rove_ui::PxRect::new(gfx::Rect::new(at.x, bar_top, at.w, (at.y + at.h - bar_top).max(at.h)));
 	doc.set_layer_anchor_sizing(
 		handle.root,
 		Some(AnchorPlacement {

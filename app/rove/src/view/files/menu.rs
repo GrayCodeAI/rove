@@ -4,9 +4,9 @@
 
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 use rove_kit::MenuItem;
 use rove_ui::NodeId;
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,
@@ -190,28 +190,24 @@ pub fn rows(app: &mut Rove, x: f32, y: f32) {
 				row(&rove_i18n::tr!("files_carly.files_menu.open"), Icon::File, "enter", |app| {
 					input::open_selection(app, Where::Default, true);
 				}),
-				menus::icon_row(
-					rove_i18n::tr!("files_carly.files_menu.open_in"),
-					Icon::Columns,
-					vec![
-						button(
-							&rove_i18n::tr!("files_carly.files_menu.open_to_the_side"),
-							Icon::Split,
-							"cmd+enter",
-							|app| {
-								input::open_selection(app, Where::Beside, true);
-							},
-						),
-						button(
-							&rove_i18n::tr!("files_carly.files_menu.open_in_new_tab"),
-							Command::NewTab.icon(),
-							"alt+cmd+enter",
-							|app| {
-								input::open_selection(app, Where::Tab, true);
-							},
-						),
-					],
-				),
+				menus::icon_row(rove_i18n::tr!("files_carly.files_menu.open_in"), Icon::Columns, vec![
+					button(
+						&rove_i18n::tr!("files_carly.files_menu.open_to_the_side"),
+						Icon::Split,
+						"cmd+enter",
+						|app| {
+							input::open_selection(app, Where::Beside, true);
+						},
+					),
+					button(
+						&rove_i18n::tr!("files_carly.files_menu.open_in_new_tab"),
+						Command::NewTab.icon(),
+						"alt+cmd+enter",
+						|app| {
+							input::open_selection(app, Where::Tab, true);
+						},
+					),
+				]),
 			]);
 			if target == Target::File
 				&& let Some(file) = &first
@@ -347,12 +343,9 @@ pub fn rows(app: &mut Rove, x: f32, y: f32) {
 		row(&rove_i18n::tr!("files_carly.files_menu.cut"), Icon::Scissors, "cmd+x", |app| {
 			ops::copy(app, true);
 		}),
-		row(
-			&rove_i18n::tr!("files_carly.files_menu.copy"),
-			Command::Copy.icon(),
-			"cmd+c",
-			|app| ops::copy(app, false),
-		),
+		row(&rove_i18n::tr!("files_carly.files_menu.copy"), Command::Copy.icon(), "cmd+c", |app| {
+			ops::copy(app, false)
+		}),
 	]);
 	if paste && one {
 		edit.push(row(
@@ -378,12 +371,9 @@ pub fn rows(app: &mut Rove, x: f32, y: f32) {
 /// New: a file and a folder, one row.
 fn new_row() -> MenuItem {
 	menus::icon_row(rove_i18n::tr!("files_carly.file_context_menu.new"), Icon::Plus, vec![
-		button(
-			&rove_i18n::tr!("files_carly.files_menu.new_file"),
-			Icon::FilePlus,
-			"cmd+n",
-			|app| ops::new_entry(app, false),
-		),
+		button(&rove_i18n::tr!("files_carly.files_menu.new_file"), Icon::FilePlus, "cmd+n", |app| {
+			ops::new_entry(app, false)
+		}),
 		button(
 			&rove_i18n::tr!("files_carly.files_menu.new_folder"),
 			Icon::FolderPlus,
@@ -461,14 +451,9 @@ fn general(app: &Rove) -> Vec<MenuItem> {
 			},
 		)
 		.checked(s.hidden),
-		row(
-			&rove_i18n::tr!("files_carly.files_menu.show_ignored_files"),
-			Icon::FunnelX,
-			"",
-			|app| {
-				toggle(app, |s| s.ignored = !s.ignored);
-			},
-		)
+		row(&rove_i18n::tr!("files_carly.files_menu.show_ignored_files"), Icon::FunnelX, "", |app| {
+			toggle(app, |s| s.ignored = !s.ignored);
+		})
 		.checked(s.ignored),
 		row(
 			&rove_i18n::tr!("files_carly.files_menu.search_ignored_files"),
@@ -536,11 +521,7 @@ fn sort_rows(s: &FileTreeSettings) -> Vec<MenuItem> {
 	};
 	vec![
 		key(rove_i18n::tr!("files_carly.files_menu.sort_name"), Icon::Type, FilesSort::Name),
-		key(
-			rove_i18n::tr!("files_carly.files_menu.sort_modified"),
-			Icon::Clock,
-			FilesSort::Modified,
-		),
+		key(rove_i18n::tr!("files_carly.files_menu.sort_modified"), Icon::Clock, FilesSort::Modified),
 		key(
 			rove_i18n::tr!("files_carly.files_menu.sort_created"),
 			Icon::Calendar,

@@ -11,10 +11,10 @@ use std::{
 	time::Duration,
 };
 
+use rove_carly::Answer;
+use rove_settings::{Schema, Side};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
-use rove_settings::{Schema, Side};
-use rove_carly::Answer;
 use web_time::Instant;
 
 use crate::{
@@ -304,10 +304,8 @@ fn validate_parts(parts: &Value) -> Result<(), String> {
 		match part.as_str() {
 			"collapse" if !value.is_boolean() => {
 				return Err(
-					rove_i18n::tr!(
-						"cli.plugins_ops_settings.prompt_parts_collapse_must_be_a_boolean"
-					)
-					.into_owned(),
+					rove_i18n::tr!("cli.plugins_ops_settings.prompt_parts_collapse_must_be_a_boolean")
+						.into_owned(),
 				);
 			},
 			"line_end" | "icons" | "spaced" if !(value.is_null() || value.is_boolean()) => {
@@ -436,10 +434,8 @@ fn validate_special(value: &Value, app: &Rove) -> Result<(), String> {
 		.is_none_or(|name| rove_term::PromptStyle::parse(name).is_none())
 	{
 		return Err(
-			rove_i18n::tr!(
-				"cli.plugins_ops_settings.unknown_prompt_style_describe_lists_its_values"
-			)
-			.into_owned(),
+			rove_i18n::tr!("cli.plugins_ops_settings.unknown_prompt_style_describe_lists_its_values")
+				.into_owned(),
 		);
 	}
 	validate_parts(&value["prompt_parts"])?;

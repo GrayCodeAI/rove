@@ -19,11 +19,11 @@ use std::{
 
 use flume::{Receiver, Sender};
 use parking_lot::Mutex;
-use serde::de::DeserializeOwned;
-use serde_json::{Value, json};
 use rove_hash::HashMap;
 use rove_textbuf::{ChangeSet, Rope};
 use rove_thread::Qos;
+use serde::de::DeserializeOwned;
+use serde_json::{Value, json};
 
 use crate::{
 	LspError,

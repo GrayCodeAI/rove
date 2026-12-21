@@ -16,6 +16,7 @@
 
 use std::path::{Path, PathBuf};
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	conn::default_alias,
 	ops::{Op, Reply, Ticket},
@@ -32,7 +33,6 @@ use rove_window::{
 	grammar::{Grammar, OnOff},
 	system::{DialogResult, FileFilter, MessageBox, MessageKind},
 };
-use rove_app_icons::Icon;
 
 use super::{Reload, SqliteView, execute, project, structure};
 use crate::{
@@ -690,10 +690,7 @@ pub fn detach(app: &mut Rove, id: u64, alias: &str) {
 	}
 	let message = MessageBox {
 		kind:     MessageKind::Warning,
-		title:    Some(tr!(
-			"sqlite.tools.detach_alias",
-			alias = rove_i18n::Arg::display(&(alias))
-		)),
+		title:    Some(tr!("sqlite.tools.detach_alias", alias = rove_i18n::Arg::display(&(alias)))),
 		message:  tr!(
 			"sqlite.tools.detach_the_database_attached_as_alias",
 			alias = rove_i18n::Arg::display(&(alias))

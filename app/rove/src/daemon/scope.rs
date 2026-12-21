@@ -25,8 +25,8 @@ const SCOPE: &str = "app-com.graycodeai.rove.daemon-";
 const SETTLE: Duration = Duration::from_millis(500);
 
 /// Moves this process into a transient scope of its own
-/// (`app-com.graycodeai.rove.daemon-<pid>.scope` in `app.slice`) when it runs in
-/// a unit a launcher made ([`leaves`]). Where that fails (no user service
+/// (`app-com.graycodeai.rove.daemon-<pid>.scope` in `app.slice`) when it runs
+/// in a unit a launcher made ([`leaves`]). Where that fails (no user service
 /// manager on the bus, no `busctl`) it stays where it is, as before, which
 /// is logged.
 pub(super) fn leave_launcher() {

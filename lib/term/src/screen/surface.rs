@@ -29,8 +29,8 @@
 
 use std::sync::{Arc, atomic::Ordering};
 
-use serde_json::{Map, Value, json};
 use rove_encoding::base64::{Engine as _, STANDARD};
+use serde_json::{Map, Value, json};
 
 use super::Screen;
 use crate::{

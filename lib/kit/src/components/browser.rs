@@ -136,7 +136,6 @@ mod tabs;
 
 use std::{cell::Cell, fmt::Write as _, rc::Rc};
 
-use serde_json::Value as Json;
 use rove_hash::{HashMap, HashSet};
 use rove_icons::{Icon, IconHandle};
 use rove_math::Vec2;
@@ -150,6 +149,7 @@ use rove_ui::{
 use rove_webview::{
 	WebCapture, WebDocument as _, WebEvent, WebInspector, WebNav, WebProfile, WebProxy,
 };
+use serde_json::Value as Json;
 
 pub use self::tabs::{TabEdit, Tabs};
 use super::{

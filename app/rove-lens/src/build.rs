@@ -7,8 +7,8 @@ use std::{
 	path::{Component, Path, PathBuf},
 };
 
-use serde_json::{Map, Value, json};
 use rove_os::path::PathStyle;
+use serde_json::{Map, Value, json};
 
 /// A TSP wire node.
 pub type Node = Value;

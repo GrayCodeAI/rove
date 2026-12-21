@@ -1,10 +1,10 @@
 //! One needs-you card: what it shows ([`Face`]), the answers it offers
 //! ([`Choice`]) and its clock ([`Tone`], [`clock`]).
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Capture, CaptureFormat};
 use rove_ui::{Document, NodeId, PointerButton, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	super::{Rove, banners, deck, inbox::child, tabbar},

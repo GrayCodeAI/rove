@@ -1143,9 +1143,7 @@ impl DestFile {
 				*written = patcher.total_data();
 				Ok(())
 			},
-			_ => {
-				Err(io::Error::other(rove_i18n::tr!("transfer_mod.no_writable_sink").into_owned()))
-			},
+			_ => Err(io::Error::other(rove_i18n::tr!("transfer_mod.no_writable_sink").into_owned())),
 		}
 	}
 
@@ -1320,10 +1318,7 @@ impl SourceFile {
 		})?;
 		if is_last {
 			differ.finish_signature_data().map_err(|err| {
-				TransferError::from_io(
-					&err,
-					&rove_i18n::tr!("transfer_mod.failed_to_read_signature"),
-				)
+				TransferError::from_io(&err, &rove_i18n::tr!("transfer_mod.failed_to_read_signature"))
 			})?;
 			self.waiting_for_signature = false;
 		}
@@ -2010,11 +2005,8 @@ impl Transfers {
 		if session.file_specs.len() > MAX_FILE_SPECS || session.spec_complete() {
 			if session.errors {
 				out.reply(
-					&TransferError::new(
-						"EINVAL",
-						&rove_i18n::tr!("transfer_mod.too_many_file_specs"),
-					)
-					.reply(&cmd.id),
+					&TransferError::new("EINVAL", &rove_i18n::tr!("transfer_mod.too_many_file_specs"))
+						.reply(&cmd.id),
 				);
 			}
 			self.drop_send(&cmd.id, false, out);
@@ -2393,11 +2385,8 @@ fn list_files(specs: &[(String, String)], home: &Path) -> Vec<Result<Ftc, Transf
 		};
 		if !is_readable(&path) {
 			errors.push(Err(
-				TransferError::new(
-					"EPERM",
-					&rove_i18n::tr!("transfer_mod.no_permission_to_read_spec"),
-				)
-				.for_file(file_id),
+				TransferError::new("EPERM", &rove_i18n::tr!("transfer_mod.no_permission_to_read_spec"))
+					.for_file(file_id),
 			));
 			continue;
 		}

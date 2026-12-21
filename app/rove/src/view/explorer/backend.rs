@@ -512,8 +512,7 @@ fn start_engine(session: &Session, host: HostId, wake: rove_thread::Wake) -> Opt
 			} else {
 				rove_files::ops::Trash::System
 			};
-			let config =
-				rove_files::worker::Config { trash, ..rove_files::worker::Config::default() };
+			let config = rove_files::worker::Config { trash, ..rove_files::worker::Config::default() };
 			return rove_files::worker::Worker::start(config, wake)
 				.ok()
 				.map(Engine::Local);

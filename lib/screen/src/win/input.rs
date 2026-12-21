@@ -182,10 +182,7 @@ impl Source for Host {
 			let _ = GlobalUnlock(memory);
 			let Some(open) = Opened::open() else {
 				let _ = GlobalFree(Some(memory));
-				return Err(Failure::new(
-					FailureKind::Other,
-					rove_i18n::tr!("windows.clipboard_held"),
-				));
+				return Err(Failure::new(FailureKind::Other, rove_i18n::tr!("windows.clipboard_held")));
 			};
 			let set = EmptyClipboard()
 				.and_then(|()| SetClipboardData(u32::from(CF_UNICODETEXT.0), Some(HANDLE(memory.0))));
@@ -232,10 +229,7 @@ impl Drop for Opened {
 fn clipboard_failure(error: &windows::core::Error) -> Failure {
 	Failure::new(
 		FailureKind::Other,
-		rove_i18n::tr!(
-			"windows.clipboard_write_error",
-			error = rove_i18n::Arg::display(&error)
-		),
+		rove_i18n::tr!("windows.clipboard_write_error", error = rove_i18n::Arg::display(&error)),
 	)
 }
 

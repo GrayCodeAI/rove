@@ -20,12 +20,12 @@
 
 use std::sync::{LazyLock, Once};
 
-use smallvec::smallvec;
 use rove_ui::{
 	FilterCx, Plugin,
 	css::{Keyword, Length, PResult, Parser, Property, Value, grammar, invalid},
 	gfx,
 };
+use smallvec::smallvec;
 
 /// `monochrome()` as a [`Plugin`] of Rove's (`#[app(plugins = [..])]`):
 /// registers the filter function with the CSS engine, before the first

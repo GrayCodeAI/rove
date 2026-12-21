@@ -126,9 +126,7 @@ fn rejected(json: &[u8], error: &serde_json::Error) -> Error {
 		Ok(probe) if probe.asset.version.starts_with('1') => {
 			Error::Unsupported(format!("glTF {}", probe.asset.version))
 		},
-		_ => {
-			Error::Malformed(rove_i18n::tr!("error.invalid_gltf_json", error = error.to_string()))
-		},
+		_ => Error::Malformed(rove_i18n::tr!("error.invalid_gltf_json", error = error.to_string())),
 	}
 }
 

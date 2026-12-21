@@ -36,8 +36,7 @@ pub(super) fn methods<'a, M: UserDataMethods<Cx<'a>>>(methods: &mut M) {
 			}
 			.ok_or_else(|| {
 				mlua::Error::runtime(
-					rove_i18n::tr!("cli.plugins_cx_carly.id_expected_an_integer_from_to")
-						.into_owned(),
+					rove_i18n::tr!("cli.plugins_cx_carly.id_expected_an_integer_from_to").into_owned(),
 				)
 			})?;
 			let mut app = borrow(&cx.app)?;

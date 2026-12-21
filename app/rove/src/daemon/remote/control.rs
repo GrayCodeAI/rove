@@ -137,10 +137,7 @@ pub(super) fn stop(wait: Duration) -> Result<bool, String> {
 		rove_i18n::tr!("daemon.remote_control.s_service", e = rove_i18n::Arg::display(&e),)
 	})?;
 	stream.write_all(STOP).map_err(|e| {
-		rove_i18n::tr!(
-			"daemon.remote_control.ask_s_service_stop",
-			e = rove_i18n::Arg::display(&e),
-		)
+		rove_i18n::tr!("daemon.remote_control.ask_s_service_stop", e = rove_i18n::Arg::display(&e),)
 	})?;
 	drop(stream);
 	if rove_os::process::exited_within(pid, wait) {

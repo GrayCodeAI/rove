@@ -504,8 +504,8 @@ impl LspManager {
 		let config = inner.config.clone();
 		let host_env = self.host_env;
 		let worker_key = key.clone();
-		let started = rove_thread::Builder::new(format!("lsp-{}", key.group), Qos::Utility).spawn(
-			move || {
+		let started =
+			rove_thread::Builder::new(format!("lsp-{}", key.group), Qos::Utility).spawn(move || {
 				if stop.is_disconnected() {
 					return;
 				}
@@ -522,8 +522,7 @@ impl LspManager {
 						Err(err) => (worker_key.group.clone(), Err(err)),
 					};
 				Self::serve(&owner, &worker_key, instance, lang, launch, &rx);
-			},
-		);
+			});
 		if let Err(err) = started {
 			inner.servers.get_mut(&key).expect("new slot").state = State::Failed(err.to_string());
 			self.publish_group(inner, &key);

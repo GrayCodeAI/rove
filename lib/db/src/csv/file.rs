@@ -88,9 +88,8 @@ pub fn open(path: &Path, options: &[(String, String)]) -> Result<Arc<dyn Table>,
 		match name.as_str() {
 			"separator" => separator = Some(separator_option(value)?),
 			"header" => {
-				let yes = rusqlite::vtab::parse_boolean(value).ok_or_else(|| {
-					Error::Usage(rove_i18n::tr!("csv.invalid_header", value = value))
-				})?;
+				let yes = rusqlite::vtab::parse_boolean(value)
+					.ok_or_else(|| Error::Usage(rove_i18n::tr!("csv.invalid_header", value = value)))?;
 				header = Some(yes);
 			},
 			_ => {

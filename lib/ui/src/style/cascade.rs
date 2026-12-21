@@ -7,8 +7,8 @@ use std::{
 	rc::{Rc, Weak},
 };
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use super::{
 	ComputedStyle, InlineStyle, Longhands, Vars, font_selection, for_each_longhand,

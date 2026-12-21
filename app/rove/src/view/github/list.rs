@@ -16,13 +16,13 @@
 
 use std::borrow::Cow;
 
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_ui::{
 	Document, Event, Key, NodeId, RetainedComponent, ScrollBehavior, ScrollBlock, Tag, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{FRESH_LIST, FRESH_LIVE, GitHubView, Rove, parts};
 use crate::{

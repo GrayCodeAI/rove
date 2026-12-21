@@ -158,11 +158,10 @@ async fn handle(server: Arc<Server>, direct: Option<Direct>, arriving: Arriving)
 		// Closing its input ends the login; reap it off the loop.
 		drop(child.stdin.take());
 		let pid = child.id();
-		let reaped = rove_os::unblock_long(
-			"rove-login-reaper",
-			rove_thread::Qos::Background,
-			move || child.wait(),
-		);
+		let reaped =
+			rove_os::unblock_long("rove-login-reaper", rove_thread::Qos::Background, move || {
+				child.wait()
+			});
 		match reaped.await {
 			Ok(Ok(status)) => {
 				tracing::debug!(program = "rove", pid, status = %status, "login helper exited");

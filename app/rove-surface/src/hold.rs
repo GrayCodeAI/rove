@@ -33,6 +33,7 @@
 //! `(button.sf-hold-row > i.ico + span.sf-hold-label + span.sf-hold-value)…`
 //! `+ div.sf-hold-foot | div.sf-hold-text)`.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{
 	Document, Kind, Node,
@@ -43,7 +44,6 @@ use rove_ui::{
 	css::{Length, Property},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use crate::{
 	Haptic,

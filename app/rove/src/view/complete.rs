@@ -59,6 +59,7 @@
 
 use std::cmp::Ordering;
 
+use rove_app_icons::Icon;
 use rove_effects::glyph::DocumentGlyphEffects as _;
 use rove_files::sort::natural_cmp;
 use rove_i18n::tr;
@@ -76,7 +77,6 @@ use rove_ui::{
 	top_layer::{Anchor, AnchorPlacement, AnchorSizing},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove, phone,
@@ -135,8 +135,7 @@ impl Reaction for Complete {
 	type Props = ();
 
 	const PHASE: Phase = Phase::Effects;
-	const SHEET: Option<(&'static str, &'static rove_ui::Sheet)> =
-		Some(("tn-complete", &COMPLETE));
+	const SHEET: Option<(&'static str, &'static rove_ui::Sheet)> = Some(("tn-complete", &COMPLETE));
 
 	fn react(app: &mut Rove, _: NodeId, _: &(), _: Change) {
 		sync(app);

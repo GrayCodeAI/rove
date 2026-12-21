@@ -7,7 +7,7 @@ use std::{
 };
 
 use mlua::{AnyUserData, ObjectLike, Table, UserData, UserDataFields, UserDataMethods, Value};
-use serde_json::{Value as Json, json};
+use rove_plugins::api::json as wire;
 use rove_term::{
 	status::State,
 	surface::{
@@ -15,7 +15,7 @@ use rove_term::{
 		part::{self, Chat},
 	},
 };
-use rove_plugins::api::json as wire;
+use serde_json::{Value as Json, json};
 
 use super::{Caller, Shared, app_id, borrow, lua_id, resolve_spec};
 use crate::{
@@ -406,8 +406,7 @@ fn wait_idle(
 				Some(Ok(json!(message)))
 			},
 			"exited" => Some(Err(
-				rove_i18n::tr!("cli.plugins_cx_agents.agent_exited_before_becoming_idle")
-					.into_owned(),
+				rove_i18n::tr!("cli.plugins_cx_agents.agent_exited_before_becoming_idle").into_owned(),
 			)),
 			_ => None,
 		}

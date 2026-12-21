@@ -9,8 +9,8 @@
 //! output, else the text as `ansi`; images and links from the content as
 //! they come. MCP bodies clamp to 4 lines; a pending MCP call is inline.
 
-use serde_json::Value;
 use rove_sdk::ui::{self, Node};
+use serde_json::Value;
 
 use super::{
 	Card, Clamp, Cx, args, args_summary, content_body, json_view, note_text, plain_title, texts,

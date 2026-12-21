@@ -10,10 +10,10 @@
 //! extension sits out of its driver's other calls meanwhile, so the commands
 //! it runs through [`Driver::run`] never reach it again.
 
-use serde_json::Value as Json;
 use rove_platform::WindowOptions;
 use rove_thread::Wake;
 use rove_ui::{Document, EventKind, InputEvent, NodeId, gfx};
+use serde_json::Value as Json;
 
 use crate::{Doc, Extensions, Pane, Synced, perf};
 

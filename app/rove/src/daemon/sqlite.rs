@@ -12,11 +12,11 @@
 //! connection adopts it ([`SqliteRequest::Resume`]). Built on every target:
 //! the window side runs everywhere.
 
-use serde::{Deserialize, Serialize};
 use rove_db::sqlite::{
 	conn::Entry,
 	ops::{Event, Op, PageCaps, Ticket},
 };
+use serde::{Deserialize, Serialize};
 
 /// Bytes of cell data one page carries at most from another host.
 pub const REMOTE_PAGE_BYTES: usize = 4 << 20;

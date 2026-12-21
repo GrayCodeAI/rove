@@ -2,8 +2,8 @@
 //! land in the domain, what their tooltips say, gaps, clamping, live updates
 //! and the scatter's frontier and clicks.
 
-use serde_json::{Value, json};
 use rove_ui::NodeId;
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

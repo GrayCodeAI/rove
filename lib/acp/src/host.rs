@@ -23,9 +23,9 @@ use std::{
 
 use flume::{Receiver, Sender};
 use parking_lot::Mutex;
+use rove_thread::{Qos, Wake};
 use serde::Serialize;
 use serde_json::Value;
-use rove_thread::{Qos, Wake};
 use tokio::{
 	io::{AsyncRead, AsyncReadExt as _},
 	process::{Child, ChildStderr, ChildStdout},
@@ -689,8 +689,7 @@ fn signal_name(number: i32) -> String {
 fn shell(command: &str, args: &[String]) -> Command {
 	use std::os::unix::process::CommandExt as _;
 
-	let bash =
-		std::env::var_os("PATH").and_then(|path| rove_os::path::which("bash", &path, None));
+	let bash = std::env::var_os("PATH").and_then(|path| rove_os::path::which("bash", &path, None));
 	let mut shell = Command::new(bash.as_deref().unwrap_or_else(|| Path::new("/bin/sh")));
 	shell
 		.env_remove("OSC7577_TOKEN")
@@ -704,8 +703,7 @@ fn shell(command: &str, args: &[String]) -> Command {
 /// PowerShell) with `-Command`, without a console window.
 #[cfg(windows)]
 fn shell(command: &str, args: &[String]) -> Command {
-	let pwsh =
-		std::env::var_os("PATH").and_then(|path| rove_os::path::which("pwsh", &path, None));
+	let pwsh = std::env::var_os("PATH").and_then(|path| rove_os::path::which("pwsh", &path, None));
 	let (program, quote): (&Path, fn(&str) -> Cow<'_, str>) = match &pwsh {
 		Some(pwsh) => (pwsh, quote_pwsh),
 		None => (Path::new("powershell"), quote_powershell),

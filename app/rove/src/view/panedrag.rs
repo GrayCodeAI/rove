@@ -52,6 +52,7 @@
 //! Move pane to session… are the drops onto a tab and a session (see
 //! `keys`).
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::drag::{self, Arm, Axis, Zone};
 use rove_math::{Size, Vec2};
@@ -60,7 +61,6 @@ use rove_ui::{
 	css::{Length, Property as P},
 	ui,
 };
-use rove_app_icons::Icon;
 
 /// Current drag payload stored on `doc.body()` so dragover/drop listeners
 /// answer drop operations synchronously inside document callbacks.

@@ -64,17 +64,15 @@ impl HostUpdate {
 	/// The thread could not start.
 	pub fn start(spec: HostSpec, target: String, wake: rove_thread::Wake) -> io::Result<Self> {
 		let (tx, events) = flume::unbounded();
-		rove_thread::Builder::new("rove-remote-update", rove_thread::Qos::User).spawn(
-			move || {
-				let _span = tracing::debug_span!("remote_host_update", host = %spec.name()).entered();
-				let mut emit = |event| {
-					let _ = tx.send(event);
-					wake.wake();
-				};
-				let ended = run(&spec, &target, &mut emit);
-				emit(ended);
-			},
-		)?;
+		rove_thread::Builder::new("rove-remote-update", rove_thread::Qos::User).spawn(move || {
+			let _span = tracing::debug_span!("remote_host_update", host = %spec.name()).entered();
+			let mut emit = |event| {
+				let _ = tx.send(event);
+				wake.wake();
+			};
+			let ended = run(&spec, &target, &mut emit);
+			emit(ended);
+		})?;
 		Ok(Self { events })
 	}
 
@@ -153,10 +151,7 @@ pub(super) fn main(args: &[String]) -> ExitCode {
 		Err(why) => {
 			rove_trace::errln!(
 				"{}",
-				rove_i18n::tr!(
-					"daemon.remote_upgrade.update_2",
-					why = rove_i18n::Arg::display(&why),
-				)
+				rove_i18n::tr!("daemon.remote_upgrade.update_2", why = rove_i18n::Arg::display(&why),)
 			);
 			return ExitCode::from(2);
 		},

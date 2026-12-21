@@ -16,13 +16,13 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde_json::{Value, json};
-use rove_term::Config;
 use rove::daemon::{
 	client::{Client, Update, Welcome},
 	identity::{Hop, Identity, Method},
 	wire::{self, ClientKind, Reply, Request, Spawn},
 };
+use rove_term::Config;
+use serde_json::{Value, json};
 
 use crate::{
 	checkout,
@@ -643,8 +643,8 @@ fn a_profile_session_over_the_websocket_reaches_the_daemon() {
 
 #[test]
 fn a_web_window_runs_git_sessions_on_its_daemon() {
-	use rove_git::{GitConfig, worker::Event};
 	use rove::daemon::git::{GitReply, GitRequest};
+	use rove_git::{GitConfig, worker::Event};
 
 	let repo = tempfile::tempdir().expect("a directory");
 	let made = Command::new("git")
@@ -696,8 +696,8 @@ fn a_web_window_runs_git_sessions_on_its_daemon() {
 
 #[test]
 fn a_notebook_session_over_the_websocket_runs_a_cell() {
-	use rove_notebook::kernel::{Event, Execute, FigureFormat, Request as KernelRequest};
 	use rove::daemon::notebook::{NotebookReply, NotebookRequest};
+	use rove_notebook::kernel::{Event, Execute, FigureFormat, Request as KernelRequest};
 
 	let has_python = Command::new("python3")
 		.args(["-c", "pass"])
@@ -756,12 +756,12 @@ fn a_notebook_session_over_the_websocket_runs_a_cell() {
 
 #[test]
 fn a_web_window_runs_sqlite_sessions_on_its_daemon() {
+	use rove::daemon::sqlite::{REMOTE_CELL_BYTES, REMOTE_PAGE_BYTES, SqliteReply, SqliteRequest};
 	use rove_db::sqlite::{
 		conn::{OpenOptions, Target},
 		ident::Quotes,
 		ops::{Event, Op, PageCaps, Reply as OpReply},
 	};
-	use rove::daemon::sqlite::{REMOTE_CELL_BYTES, REMOTE_PAGE_BYTES, SqliteReply, SqliteRequest};
 
 	let d = daemon("sqlite");
 	let _window = connect(&d.socket);

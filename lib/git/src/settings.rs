@@ -7,8 +7,8 @@
 //! Refs sections). Rove persists them inside its own settings file (under
 //! `git`); every field defaults when absent.
 
-use serde::{Deserialize, Serialize};
 use rove_settings::settings;
+use serde::{Deserialize, Serialize};
 
 use crate::{
 	Encoding, GitConfig, Identity, Ssh,

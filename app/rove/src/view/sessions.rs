@@ -7,8 +7,8 @@
 
 use std::convert::Infallible;
 
-use rove_ui::{Document, NodeId, RetainedComponent, Sheet, sheet, ui};
 use rove_app_icons::Icon;
+use rove_ui::{Document, NodeId, RetainedComponent, Sheet, sheet, ui};
 
 use super::{Rove, commands::Command, palette, panedrag, tabbar};
 

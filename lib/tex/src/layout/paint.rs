@@ -5,8 +5,8 @@
 
 use std::fmt::Write;
 
-use skrifa::outline::pen::PathElement;
 use rove_color::Rgba8;
+use skrifa::outline::pen::PathElement;
 
 use super::boxes::{Item, MathBox, Rect};
 use crate::{Math, Paint, Shape, font::font};

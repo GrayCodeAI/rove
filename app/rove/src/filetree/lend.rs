@@ -9,12 +9,11 @@
 //!
 //! - While a git view on screen shows the repository holding the Files pane's
 //!   root (on this machine, the pane showing, the repository read once), the
-//!   engine lends its runs there
-//!   ([`rove_files::worker::Worker::lend_status`]): a run falling due asks
-//!   that repository to refresh instead, and each status read the repository
-//!   applies goes back to the engine
-//!   ([`rove_git::repo::RepoSession::worktree_status`]), which sends the
-//!   tree its delta as from its own run. The engine's watcher is then the
+//!   engine lends its runs there ([`rove_files::worker::Worker::lend_status`]):
+//!   a run falling due asks that repository to refresh instead, and each status
+//!   read the repository applies goes back to the engine
+//!   ([`rove_git::repo::RepoSession::worktree_status`]), which sends the tree
+//!   its delta as from its own run. The engine's watcher is then the
 //!   repository's clock: the git view's periodic poll sits out ([`lent_to`],
 //!   `crate::view::git`), and a finished command or window focus asks the
 //!   engine, not the repository.

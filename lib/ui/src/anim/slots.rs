@@ -12,9 +12,9 @@
 //! nothing dirty; the paint stage pushes the values to the renderer.
 use std::rc::Rc;
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
 use rove_math::Vec2;
+use smallvec::SmallVec;
 
 use super::{Refresh, effect::Kind};
 use crate::{

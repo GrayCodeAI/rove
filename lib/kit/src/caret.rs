@@ -56,8 +56,6 @@
 
 use std::{borrow::Cow, cell::RefCell, f32::consts::TAU, rc::Rc, sync::Arc};
 
-#[cfg(feature = "serde")]
-use serde::{Deserialize, Serialize};
 use rove_math::{Vec2, Vec4};
 use rove_ui::{
 	PaintCx, Painted,
@@ -65,6 +63,8 @@ use rove_ui::{
 	css::Property as P,
 	gfx::{self, Rect},
 };
+#[cfg(feature = "serde")]
+use serde::{Deserialize, Serialize};
 
 /// A caret's shape.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

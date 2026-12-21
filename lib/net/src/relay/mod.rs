@@ -39,8 +39,8 @@ use http::HeaderValue;
 pub(crate) use link::Relayed;
 pub use link::{IncomingSignal, Reaching, RelayLink, SignalReject, SignalRejectKind, Stages};
 pub use proto::ProtoError;
-use rustls::pki_types::CertificateDer;
 use rove_i18n::tr;
+use rustls::pki_types::CertificateDer;
 use url::Url;
 
 use crate::{

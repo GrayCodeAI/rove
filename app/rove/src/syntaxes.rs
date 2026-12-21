@@ -29,8 +29,8 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use rove_thread::Wake;
 use rove_plugins::manifest::{Installed, Switches};
+use rove_thread::Wake;
 
 use crate::{settings::Settings, view::Rove};
 

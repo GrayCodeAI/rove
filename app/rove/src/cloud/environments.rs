@@ -8,8 +8,8 @@ use std::{
 	time::Duration,
 };
 
-use serde::Deserialize;
 use rove_e2b::TokenSource;
+use serde::Deserialize;
 
 use super::{
 	build,
@@ -121,8 +121,7 @@ impl Environments {
 					.strip_suffix("/api/e2b")
 					.ok_or_else(|| {
 						EnvError::Http(
-							rove_i18n::tr!("daemon.cloud_environments.invalid_rove_origin",)
-								.into_owned(),
+							rove_i18n::tr!("daemon.cloud_environments.invalid_rove_origin",).into_owned(),
 						)
 					})?
 					.into(),
@@ -727,9 +726,8 @@ mod tests {
 			(200, response(Some("ready"), true).to_string()),
 			(200, format!("{}end", "x".repeat(70 * 1024))),
 		]);
-		let environments = Environments {
-			backend: Backend::Rove(Cloud::new(fixture.url.clone(), Arc::new(Token))),
-		};
+		let environments =
+			Environments { backend: Backend::Rove(Cloud::new(fixture.url.clone(), Arc::new(Token))) };
 		let project = ProjectKey("github.com/GrayCodeAI/pi".into());
 		environments.rebuild(&project, Path::new("unused")).unwrap();
 		let log = environments.log(&project).unwrap().unwrap();

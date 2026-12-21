@@ -7,10 +7,10 @@
 
 use std::borrow::Cow;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{MenuChild, MenuItem};
 use rove_ui::{Document, Event as UiEvent, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{Rove, parts};
 use crate::{

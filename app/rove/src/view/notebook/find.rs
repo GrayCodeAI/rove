@@ -26,6 +26,7 @@
 
 use std::ops::Range;
 
+use rove_app_icons::Icon;
 use rove_code::find::{
 	FindAction, FindBar, FindDirection, FindOption, FindSkin, ReplaceScope, thousands,
 };
@@ -37,7 +38,6 @@ use rove_textbuf::{
 	search::{Matcher, Query},
 };
 use rove_ui::{Document, NodeId, ScrollBehavior, ScrollBlock, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Caret, Focus, NotebookView, contents,

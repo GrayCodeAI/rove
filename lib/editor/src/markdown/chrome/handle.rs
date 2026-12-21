@@ -1119,18 +1119,12 @@ fn open_menu(ed: &mut MarkdownEditor, ui: &mut UiDoc, unit: (usize, usize)) {
 		.filter(|n| n.kind() == NodeType::Heading)
 	{
 		let slug = heading_slug(&node);
-		items.push(
-			MenuItem::new(rove_i18n::tr!("markdown_handle.copy_link_to_heading")).on_click(
-				move |ui| {
-					ui.copy(format!("#{slug}"));
-					rove_kit::toast(
-						ui,
-						&rove_i18n::tr!("markdown_handle.copied_link_to_heading"),
-						"",
-					);
-				},
-			),
-		);
+		items.push(MenuItem::new(rove_i18n::tr!("markdown_handle.copy_link_to_heading")).on_click(
+			move |ui| {
+				ui.copy(format!("#{slug}"));
+				rove_kit::toast(ui, &rove_i18n::tr!("markdown_handle.copied_link_to_heading"), "");
+			},
+		));
 	}
 	items.push(MenuItem::separator());
 	items.push(op(rove_i18n::tr!("markdown_handle.delete"), "⌫", Op::Delete).danger());

@@ -3,9 +3,9 @@
 use harfrust::{
 	Direction, Feature, ShapeOptions, ShaperData, ShaperInstance, Tag, UnicodeBuffer, Variation,
 };
-use skrifa::{MetadataProvider, raw::TableProvider};
 use rove_css::{Property, parse_value, values::Ligatures};
 use rove_text::{Family, FontSystem, InlineItem, ParagraphStyle, TextStyle, layout};
+use skrifa::{MetadataProvider, raw::TableProvider};
 
 const BYTES: &[u8] = include_bytes!("fixtures/GeistVariable.ttf");
 const FAMILY: &str = "Geist Attacker fixture";

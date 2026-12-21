@@ -42,16 +42,16 @@ use merman::{
 use parking_lot::Mutex;
 // Listed only for its features ("One build" in the workspace manifest).
 use phf_shared_0_13 as _;
-use skrifa::{
-	FontRef, MetadataProvider,
-	instance::{LocationRef, Size as FontSize},
-};
 use rove_color::{Rgb8, Rgba8};
 use rove_hash::HashMap;
 use rove_math::{DRect, DVec2, Rect, Size};
 use rove_media::{Error as SvgError, Options, Svg, SvgFonts, WriteOptions};
 use rove_text::{Family, FontRegistrations, FontSystem, TextStyle};
 use rove_xml::{self as xml, Node};
+use skrifa::{
+	FontRef, MetadataProvider,
+	instance::{LocationRef, Size as FontSize},
+};
 
 /// SVG id merman scopes the diagram's stylesheet under.
 const DIAGRAM_ID: &str = "mmd";

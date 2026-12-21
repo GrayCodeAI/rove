@@ -44,10 +44,10 @@
 //! then div.sf-block-body (the shown child) and div.sf-block-foot >
 //! [span.sf-badge + span.sf-block-took]`.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Document, Kind, Node, surface::Derived};
 use rove_ui::{Document as UiDocument, EventKind, NodeId, Tag};
-use rove_app_icons::Icon;
 
 use crate::{
 	clock::{self, Format},

@@ -15,13 +15,13 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_color::Rgba;
 use rove_disasm::{DisasmLine, LinearRowKind, TokenKind};
 use rove_kit::{MenuItem, ToastLevel};
 use rove_ui::{
 	Document, EventKind, Key, NodeId, PointerButton, RetainedComponent, Tag, css::Transform, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{ActiveModal, DisasmView, LINEAR_PAGE_ROWS, LinearState};
 use crate::{

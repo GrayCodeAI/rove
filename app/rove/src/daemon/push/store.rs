@@ -19,8 +19,8 @@ use std::{
 	path::PathBuf,
 };
 
-use serde::{Deserialize, Serialize};
 use rove_encoding::base64::{Engine as _, URL_SAFE_NO_PAD};
+use serde::{Deserialize, Serialize};
 
 use super::{Kind, policy::Push};
 use crate::daemon::{
@@ -163,8 +163,8 @@ impl Grant {
 
 /// A grant's key in the file: base64url.
 mod key {
-	use serde::{Deserialize as _, Deserializer, Serializer, de::Error as _};
 	use rove_encoding::base64::{Engine as _, URL_SAFE_NO_PAD};
+	use serde::{Deserialize as _, Deserializer, Serializer, de::Error as _};
 
 	/// Writes `key`.
 	pub(super) fn serialize<S: Serializer>(key: &[u8; 32], to: S) -> Result<S::Ok, S::Error> {
@@ -494,7 +494,10 @@ mod tests {
 	#[test]
 	fn only_https_gateways_and_plain_http_to_this_machine_pass() {
 		let passes = |url: &str| gateway(url).is_some();
-		assert_eq!(gateway("https://push.graycodeai.com/").as_deref(), Some("https://push.graycodeai.com"));
+		assert_eq!(
+			gateway("https://push.graycodeai.com/").as_deref(),
+			Some("https://push.graycodeai.com")
+		);
 		assert_eq!(gateway("https://h.example/push/").as_deref(), Some("https://h.example/push"));
 		for local in ["http://127.0.0.1:8080", "http://localhost:8080", "http://[::1]:8080"] {
 			assert_eq!(gateway(local).as_deref(), Some(local));
@@ -553,7 +556,12 @@ mod tests {
 		assert_eq!(store.revoke(&id(1), &keyed), Err(GrantError::Owner));
 		let kept = store.get(&id(1)).expect("kept");
 		assert_eq!(kept.key, [1; 32]);
-		assert!(kept.notify_url().starts_with("https://push.graycodeai.com/"), "{kept:?}");
+		assert!(
+			kept
+				.notify_url()
+				.starts_with("https://push.graycodeai.com/"),
+			"{kept:?}"
+		);
 
 		// Given again as it was, what waits to be posted still holds; under
 		// a new key it does not.

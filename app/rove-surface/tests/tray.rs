@@ -2,10 +2,10 @@
 //! the program (`tray.peek`, `tray.open`), which card is selected when, and
 //! when the cards show.
 
-use serde_json::{Value, json};
 use rove_math::Vec2;
-use rove_ui::{InputEvent, Key, Modifiers, NodeId};
 use rove_surface::{Chat, Output, tray, view::MenuItem};
+use rove_ui::{InputEvent, Key, Modifiers, NodeId};
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 
@@ -1559,11 +1559,9 @@ fn shifted(p: &mut Pane, key: Key) -> Vec<Value> {
 		repeat: false,
 		physical: rove_ui::Physical::default(),
 	});
-	p.app.ui.handle_input(InputEvent::KeyUp {
-		key,
-		mods,
-		physical: rove_ui::Physical::default(),
-	});
+	p.app
+		.ui
+		.handle_input(InputEvent::KeyUp { key, mods, physical: rove_ui::Physical::default() });
 	p.sync();
 	events(p)
 }

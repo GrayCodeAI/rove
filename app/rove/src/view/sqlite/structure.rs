@@ -38,6 +38,7 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	conn::ObjectKind,
 	ident::{self, ObjectId},
@@ -61,7 +62,6 @@ use rove_window::{
 	grammar::Grammar,
 	system::{MessageBox, MessageKind},
 };
-use rove_app_icons::Icon;
 
 use super::{Inbox, Reload, SqliteView, browse, dialogs, execute, tools};
 use crate::{
@@ -2460,10 +2460,7 @@ fn menu_items(app: &Rove, id: u64, sheet: bool) -> Vec<MenuItem> {
 				let label = if own {
 					tr!("sqlite.phone_db.browse").into_owned()
 				} else {
-					tr!(
-						"sqlite.structure.browse_value",
-						value = rove_i18n::Arg::display(&(kind.code()))
-					)
+					tr!("sqlite.structure.browse_value", value = rove_i18n::Arg::display(&(kind.code())))
 				};
 				acts.push(item(label, Some(Icon::Grid), Some(Chord::Browse)).on_click(
 					move |doc: &mut Document| {
@@ -2972,11 +2969,8 @@ mod tests {
 	fn row_counts_union_every_table_and_view_of_main() {
 		assert_eq!(row_counts_sql(&Schema::new()), None);
 		let mut c = rove_db::sqlite::conn::Conn::new();
-		c.open(
-			rove_db::sqlite::conn::Target::Memory,
-			&rove_db::sqlite::conn::OpenOptions::default(),
-		)
-		.unwrap();
+		c.open(rove_db::sqlite::conn::Target::Memory, &rove_db::sqlite::conn::OpenOptions::default())
+			.unwrap();
 		c.execute(
 			"CREATE TABLE b(x); CREATE TABLE \"it's\"(y); CREATE VIEW v AS SELECT 1;",
 			rove_db::sqlite::conn::Source::User,

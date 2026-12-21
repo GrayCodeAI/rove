@@ -200,15 +200,11 @@ pub(super) fn apply(doc: &mut Document, root: NodeId, op: &Op, select: Option<us
 				Op::Remove(rule) => {
 					rove_data::rules::edit(&rules, &text, &RuleOp::Remove { rule: *rule })
 				},
-				Op::Move { rule, index } => rove_data::rules::edit(&rules, &text, &RuleOp::Move {
-					rule:  *rule,
-					index: *index,
-				}),
+				Op::Move { rule, index } => {
+					rove_data::rules::edit(&rules, &text, &RuleOp::Move { rule: *rule, index: *index })
+				},
 				Op::SetPattern { rule, pattern } => {
-					rove_data::rules::edit(&rules, &text, &RuleOp::SetPattern {
-						rule: *rule,
-						pattern,
-					})
+					rove_data::rules::edit(&rules, &text, &RuleOp::SetPattern { rule: *rule, pattern })
 				},
 				Op::SetAttr { rule, name, state } => {
 					rove_data::rules::edit(&rules, &text, &RuleOp::SetAttr {

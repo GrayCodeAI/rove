@@ -42,6 +42,7 @@ use std::{
 	str::FromStr,
 };
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	Class, ObjectId, Value,
 	conn::EditColumn,
@@ -67,7 +68,6 @@ use rove_ui::{
 	css::Length, ui,
 };
 use rove_window::grammar::{Arg, Grammar};
-use rove_app_icons::Icon;
 
 use self::model::{Display, QueryModel, RowCount, Source};
 use super::{
@@ -233,11 +233,8 @@ impl TableSource for BrowseSource<'_> {
 				.collect();
 			let mut clip =
 				clipboard::copy(&picked, &source, clipboard::Copy::Headers, Some(&tab.table));
-			clip.text = rove_kit::grid::table::delimited(
-				Some(&headers),
-				fields.iter().map(Vec::as_slice),
-				',',
-			);
+			clip.text =
+				rove_kit::grid::table::delimited(Some(&headers), fields.iter().map(Vec::as_slice), ',');
 			return Some(clip);
 		}
 		let mode = match mode {
@@ -2863,11 +2860,7 @@ pub fn find(app: &mut Rove, id: u64) -> bool {
 
 /// The area's `state`: tabs, the current table, the row count's state,
 /// the selection, the current cell, editing, find and the column tools.
-pub fn state(
-	ui: &rove_ui::Document,
-	view: &SqliteView,
-	block: &SqliteBlock,
-) -> serde_json::Value {
+pub fn state(ui: &rove_ui::Document, view: &SqliteView, block: &SqliteBlock) -> serde_json::Value {
 	let browse = &view.browse;
 	let tabs: Vec<serde_json::Value> = browse
 		.tabs

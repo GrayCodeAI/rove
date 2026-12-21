@@ -17,6 +17,7 @@
 //! written until Save, which for an existing table first shows the rebuild
 //! ("Rebuilds albums: 25 rows copied").
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	ops::{Op, Reply},
 	schema::{Conflict, Constraint},
@@ -28,7 +29,6 @@ use rove_ui::{
 	css::{Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{EditTable, Flag, Model, Move, Tab, Text};
 use crate::view::{

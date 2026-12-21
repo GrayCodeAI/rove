@@ -1,11 +1,11 @@
 use std::{path::Path, sync::Arc};
 
-use serde_json::json;
 use rove_color::Rgba8;
 use rove_math::DVec2;
 use rove_media::Svg;
 use rove_path::PathBuilder;
 use rove_text::FontSystem;
+use serde_json::json;
 
 use super::*;
 #[cfg(target_os = "macos")]
@@ -431,9 +431,7 @@ fn text_exports_as_glyph_outlines_any_viewer_draws() {
 #[test]
 fn exported_canvas_text_keeps_emoji_palette_layers() {
 	let mut fonts = FontSystem::new();
-	rove_theme_geist::GEIST
-		.register_fonts(&mut fonts)
-		.unwrap();
+	rove_theme_geist::GEIST.register_fonts(&mut fonts).unwrap();
 	let mut b = Builder::new();
 	b.add(0.0, 0.0, text_box("A😀B", 200.0));
 	let options = Options { background: false, ..Options::default() };

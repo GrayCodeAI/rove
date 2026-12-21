@@ -48,7 +48,7 @@
 //! sends `action` with `act: "more"`. A surface closed or opened with
 //! `listen: false` draws but sends nothing and does not page.
 
-use serde_json::json;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	PageAction, Pager as KitPager, PagerFace, PagerMore, PagerSkin, PagerSlot, PagerStep,
@@ -56,7 +56,7 @@ use rove_kit::{
 };
 use rove_term::Node;
 use rove_ui::{Document, EventKind, NodeId, PointerButton};
-use rove_app_icons::Icon;
+use serde_json::json;
 
 use crate::{
 	props::Props,

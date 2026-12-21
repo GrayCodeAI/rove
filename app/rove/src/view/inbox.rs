@@ -81,6 +81,8 @@
 
 use std::time::Duration;
 
+use rove_app_icons::Icon;
+use rove_carly::schedule::TaskId;
 use rove_effects::glyph::DocumentGlyphEffects as _;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
@@ -98,8 +100,6 @@ use rove_ui::{
 	sheet, ui,
 };
 use rove_window::grammar::Grammar;
-use rove_carly::schedule::TaskId;
-use rove_app_icons::Icon;
 
 use super::{
 	Rove, banners,
@@ -227,10 +227,7 @@ impl Row {
 				rove_time::ago(
 					i64::try_from(at.elapsed().as_secs()).unwrap_or(i64::MAX),
 					0,
-					rove_time::Format {
-						max: rove_time::Unit::Day,
-						..rove_time::Format::COMPACT
-					},
+					rove_time::Format { max: rove_time::Unit::Day, ..rove_time::Format::COMPACT },
 				)
 			}),
 		})

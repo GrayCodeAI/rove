@@ -11,10 +11,10 @@
 //! Back ([`crumbs`]) names where it came from: the process's page, or
 //! Processes.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{MenuItem, ToastLevel};
 use rove_ui::{Document, NodeId};
-use rove_app_icons::Icon;
 
 use super::{ProfilerView, Show, input};
 use crate::{

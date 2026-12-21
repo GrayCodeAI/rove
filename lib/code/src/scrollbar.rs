@@ -59,8 +59,7 @@ impl CodeView {
 		if self.rail.change_labels.len() != n {
 			self.rail.change_labels.clear();
 			self.rail.change_labels.extend(
-				(1..=n)
-					.map(|k| Rc::from(rove_i18n::tr!("changes.position", current = k, total = n))),
+				(1..=n).map(|k| Rc::from(rove_i18n::tr!("changes.position", current = k, total = n))),
 			);
 		}
 		self.rail.jumps.clear();

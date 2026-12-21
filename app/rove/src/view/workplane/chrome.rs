@@ -19,6 +19,7 @@
 
 use std::time::Duration;
 
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_term::{
@@ -30,9 +31,8 @@ use rove_termview::GridMenu;
 use rove_ui::{
 	Document as UiDoc, Event, EventKind, NodeId, PointerButton, RetainedComponent, TimerId, ui,
 };
-use rove_app_icons::Icon;
 
-use super::{Stage, Rove, WorkplaneView, ring, xp};
+use super::{Rove, Stage, WorkplaneView, ring, xp};
 use crate::{
 	layout::Sheet,
 	plugins::ops::agents,
@@ -592,8 +592,8 @@ fn text(doc: &Document, node: &Node) -> String {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::{Value, json};
 	use rove_term::{Config, Screen};
+	use serde_json::{Value, json};
 
 	use super::*;
 

@@ -28,8 +28,8 @@ use std::{
 
 use mlua::{Lua, Table, Value};
 use parking_lot::{Condvar, Mutex};
-use serde_json::{Map, Value as Json};
 use rove_hash::HashMap;
+use serde_json::{Map, Value as Json};
 
 use super::json::{from_json, to_json};
 use crate::vm::{Context, State};

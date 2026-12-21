@@ -62,8 +62,8 @@
 //!   from mobile's code on the computer, scanned with the Camera — and a way to
 //!   add a host by address, in place of a terminal that can't start.
 //! - **Settings** cover the window as a stack
-//!   ([`rove_kit::prefs::set_stacked`]): the pages as a list, each one
-//!   pushed with a back arrow.
+//!   ([`rove_kit::prefs::set_stacked`]): the pages as a list, each one pushed
+//!   with a back arrow.
 //!
 //! The bell and the settings sheet move into place when the shell comes and
 //! back when it goes ([`apply`]), so each keeps its one set of handlers.
@@ -76,7 +76,7 @@
 //! computer draws them. The keyboard still waits to be raised and the key row
 //! still rides it.
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 #[cfg(native)]
 use rove_harness::{CommandError, Settle};
 use rove_i18n::tr;
@@ -96,7 +96,7 @@ use rove_ui::{
 	ui,
 };
 use rove_window::grammar::{Grammar, OnOff};
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{
 	Rove, account,

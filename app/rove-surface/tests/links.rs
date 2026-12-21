@@ -1,9 +1,9 @@
 //! An `md` node's claimed links (`links`): kept as links, theirs to act
 //! on, and never opened or offered by the host.
 
-use serde_json::{Value, json};
-use rove_ui::{Modifiers, NodeId};
 use rove_surface::Output;
+use rove_ui::{Modifiers, NodeId};
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

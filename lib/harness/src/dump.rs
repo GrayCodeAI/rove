@@ -9,8 +9,6 @@
 
 use std::fmt::Write as _;
 
-use serde::Serialize;
-use serde_json::{Value as Json, json};
 use rove_math::{DRect, Vec2};
 #[cfg(native)]
 use rove_ui::a11y::{self, accesskit};
@@ -19,6 +17,8 @@ use rove_ui::{
 	color::{Rgba, Rgba8},
 	css::{self, FontFamily, GenericFamily, Keyword, Property, Value},
 };
+use serde::Serialize;
+use serde_json::{Value as Json, json};
 
 /// Most elements a `tree` returns.
 const TREE_LIMIT: usize = 4000;
@@ -418,9 +418,8 @@ pub fn layout_json(header: &Header<'_>, elements: &[Element]) -> String {
 /// The selector does not parse (the message quotes it).
 pub fn query(doc: &mut Document, selector: &str) -> Result<Vec<NodeId>, String> {
 	doc.render_components();
-	doc.query_all(selector).map_err(|e| {
-		rove_i18n::tr!("control.bad_selector", selector = selector, error = e.message,)
-	})
+	doc.query_all(selector)
+		.map_err(|e| rove_i18n::tr!("control.bad_selector", selector = selector, error = e.message,))
 }
 
 /// Whether `node`'s border box has area.

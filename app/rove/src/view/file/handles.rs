@@ -228,9 +228,7 @@ pub(super) fn flush_handles(app: &mut Rove) -> bool {
 		let refused = match &doc.load {
 			Load::Opening | Load::Loading { .. } => continue,
 			Load::Failed(_) => Some(doc.error.as_ref().map_or_else(
-				|| {
-					rove_i18n::tr!("files_carly.file_handles.the_file_could_not_be_read").into_owned()
-				},
+				|| rove_i18n::tr!("files_carly.file_handles.the_file_could_not_be_read").into_owned(),
 				ToString::to_string,
 			)),
 			Load::Ready if doc.text.is_none() => {

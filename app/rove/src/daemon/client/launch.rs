@@ -185,11 +185,12 @@ pub(in crate::daemon) fn spawn_daemon(exe: &Path, socket: &Path) -> io::Result<(
 	tracing::debug!(program = "rove", pid, "daemon process spawned");
 	// Waited for, so one that exits (refusing to start, or later) leaves
 	// no zombie behind under a long-lived parent (`rove remote serve`).
-	let reaper = rove_thread::Builder::new("rove-daemon-reap", rove_thread::Qos::Background)
-		.spawn(move || match child.wait() {
+	let reaper = rove_thread::Builder::new("rove-daemon-reap", rove_thread::Qos::Background).spawn(
+		move || match child.wait() {
 			Ok(status) => tracing::debug!(program = "rove", pid, status = %status, "daemon exited"),
 			Err(error) => tracing::warn!(pid, error = %error, "cannot wait for the daemon"),
-		});
+		},
+	);
 	if let Err(error) = reaper {
 		tracing::warn!(pid, error = %error, "cannot start the daemon's reaper");
 	}

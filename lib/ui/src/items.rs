@@ -82,8 +82,8 @@ use std::{
 	sync::atomic::{AtomicU64, Ordering},
 };
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use crate::{
 	Document, ElementState, Extents, NodeId, ScrollBehavior, ScrollBlock,

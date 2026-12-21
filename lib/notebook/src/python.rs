@@ -21,9 +21,9 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde::{Deserialize, Serialize};
 #[cfg(desktop)]
 use rove_thread::{Builder, Qos};
+use serde::{Deserialize, Serialize};
 
 #[cfg(desktop)]
 use crate::kernel::Error;
@@ -218,11 +218,7 @@ fn folder_envs(dir: &Path) -> Vec<(PathBuf, String)> {
 				let label = if depth == 0 {
 					(*name).to_owned()
 				} else {
-					rove_i18n::tr!(
-						"interpreter.venv_parent",
-						name = *name,
-						parent = "../".repeat(depth)
-					)
+					rove_i18n::tr!("interpreter.venv_parent", name = *name, parent = "../".repeat(depth))
 				};
 				found.push((python, label));
 			}
@@ -700,10 +696,7 @@ pub fn probe(path: &Path, env: Option<&[(String, String)]>) -> Result<Probe, Err
 		(Err(error), _) | (_, Err(error)) => {
 			let _ = child.kill();
 			let _ = child.wait();
-			return Err(failed(rove_i18n::tr!(
-				"interpreter.unreadable",
-				error = error.to_string()
-			)));
+			return Err(failed(rove_i18n::tr!("interpreter.unreadable", error = error.to_string())));
 		},
 	};
 	let deadline = Instant::now() + PROBE_TIMEOUT;

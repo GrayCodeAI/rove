@@ -18,8 +18,8 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use rove_icons::AnyIcon;
 use rove_app_icons::Icon;
+use rove_icons::AnyIcon;
 
 /// The prefix of a package icon's name ([`package_key`]).
 const PACKAGE: &str = "package:";

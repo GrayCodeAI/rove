@@ -723,8 +723,7 @@ fn spawn(
 				if let Some(input) = input {
 					// Until `close_stdin` or the VM's end, or a write fails.
 					let _ =
-						rove_os::process::write_queued(input, queue, |data| Some(data.as_slice()))
-							.await;
+						rove_os::process::write_queued(input, queue, |data| Some(data.as_slice())).await;
 				}
 			};
 			let wait = async {

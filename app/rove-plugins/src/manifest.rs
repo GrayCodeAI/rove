@@ -8,8 +8,8 @@ use std::{
 	path::{Component, Path, PathBuf},
 };
 
-use serde::Deserialize;
 use rove_i18n::{Locale, tr};
+use serde::Deserialize;
 
 use crate::{
 	catalog::{

@@ -4,9 +4,9 @@
 //! has the daemon that owns the view's data run a private VM of the same
 //! source, matched by hash, over that host's connection alone. Either way
 //! the view's provider hears the script's publications and events on its sink.
-use serde_json::Value as Json;
-use rove_ui::{Document, NodeId};
 use rove_plugins::replica::{self, ServiceSink};
+use rove_ui::{Document, NodeId};
+use serde_json::Value as Json;
 
 use crate::session::{Session, hosts::HostId};
 
@@ -166,12 +166,12 @@ mod remote {
 		rc::{Rc, Weak},
 	};
 
-	use serde_json::Value as Json;
-	use rove_ui::{Document, NodeId};
 	use rove_plugins::{
 		catalog::UiBundle,
 		replica::{self, ServiceSink, UiEvent, ViewFrame, ViewOp},
 	};
+	use rove_ui::{Document, NodeId};
+	use serde_json::Value as Json;
 
 	use super::Bundle;
 	use crate::{

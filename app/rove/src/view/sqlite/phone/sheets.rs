@@ -10,6 +10,7 @@
 //! - **Columns**: a switch per column, and the pinned column's.
 //! - **Go to row**: a row number (the index chip's tap).
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	Class, Value,
 	ops::{Op, Reply},
@@ -17,7 +18,6 @@ use rove_db::sqlite::{
 use rove_i18n::tr;
 use rove_kit::{Segmented, SegmentedAction};
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::super::{
 	browse::{self, columns, condformats, filters},

@@ -21,12 +21,12 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use serde_json::Value;
 use rove_os::{
 	io,
 	process::{read_lines, reap, write_queued},
 };
 use rove_thread::{Qos, Wake};
+use serde_json::Value;
 use tokio::process::Child;
 
 /// Builds the omp command: the program and its environment (Carly adds the

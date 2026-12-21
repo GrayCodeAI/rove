@@ -6,10 +6,10 @@
 use std::path::Path;
 
 use mlua::{FromLuaMulti, Lua, MaybeSend, Table, Value};
-use serde_json::{Map, Value as Json};
 use rove_lens::build::{
 	self, Align, Cell, Col, Diag, Item, Node, NodeExt, Row, Severity, Span, Stat, TreeNode, Truncate,
 };
+use serde_json::{Map, Value as Json};
 
 use crate::api::json::{from_json, to_json};
 
@@ -318,12 +318,7 @@ fn err(f: &str, msg: impl std::fmt::Display) -> mlua::Error {
 fn bad(f: &str, arg: &str, want: &str, v: &Value) -> mlua::Error {
 	err(
 		f,
-		rove_i18n::tr!(
-			"ui.expected",
-			arg = arg,
-			want = rove_i18n::tr!(want),
-			kind = v.type_name()
-		),
+		rove_i18n::tr!("ui.expected", arg = arg, want = rove_i18n::tr!(want), kind = v.type_name()),
 	)
 }
 
@@ -548,12 +543,7 @@ fn one_of(f: &str, arg: &str, v: &Value, names: &[&str]) -> mlua::Result<Option<
 	} else {
 		Err(err(
 			f,
-			rove_i18n::tr!(
-				"ui.one_of",
-				arg = arg,
-				names = names.join(", "),
-				value = format!("{s:?}")
-			),
+			rove_i18n::tr!("ui.one_of", arg = arg, names = names.join(", "), value = format!("{s:?}")),
 		))
 	}
 }
@@ -824,10 +814,10 @@ mod tests {
 	use std::path::Path;
 
 	use mlua::{Lua, Value};
-	use serde_json::{Value as Json, json};
 	use rove_lens::build::{
 		self, Align, Cell, Col, Diag, Item, NodeExt, Row, Severity, TreeNode, Truncate, link, span,
 	};
+	use serde_json::{Value as Json, json};
 
 	use super::install;
 	use crate::api::json::{from_json, to_json};

@@ -24,8 +24,8 @@
 
 use std::path::Path;
 
-use rove_i18n::tr;
 use rove_app_icons::Icon;
+use rove_i18n::tr;
 
 use super::{Cx, Face, StyleDef};
 use crate::{

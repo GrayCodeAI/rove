@@ -47,6 +47,7 @@ use std::time::Duration;
 
 #[cfg(native)]
 use flume::{Receiver, Sender};
+use rove_app_icons::Icon;
 #[cfg(native)]
 use rove_harness::{CommandError, Settle};
 use rove_i18n::tr;
@@ -65,7 +66,6 @@ use rove_ui::{
 };
 use rove_webview::{WebDocument as _, WebEvent, WebInspector, WebNav, WebProfile, WebProxy};
 use rove_window::grammar::Grammar;
-use rove_app_icons::Icon;
 
 #[cfg(native)]
 use super::services::Capability;

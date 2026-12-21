@@ -8,8 +8,8 @@
 
 use std::{ops::Range, path::PathBuf};
 
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use rove_encoding::base64::{Engine as _, STANDARD};
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::sqlite::{
 	ObjectId, Value,

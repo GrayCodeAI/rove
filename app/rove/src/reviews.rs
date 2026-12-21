@@ -24,11 +24,11 @@
 
 use std::{collections::HashMap, path::PathBuf};
 
-use serde::{Deserialize, Serialize};
 use rove_git::{
 	model::{Oid, ReviewSource, Scope},
 	repos::Place,
 };
+use serde::{Deserialize, Serialize};
 
 /// The file format's version.
 const VERSION: u32 = 1;
@@ -470,8 +470,8 @@ fn save(path: PathBuf, text: Option<Vec<u8>>) {
 	let mut writer = WRITER.lock();
 	if writer.is_none() {
 		let (tx, rx) = flume::unbounded::<Write>();
-		let started = rove_thread::Builder::new("review-save", rove_thread::Qos::Background)
-			.spawn(move || {
+		let started =
+			rove_thread::Builder::new("review-save", rove_thread::Qos::Background).spawn(move || {
 				while let Ok(mut write) = rx.recv() {
 					while let Ok(next) = rx.try_recv() {
 						if next.path != write.path {

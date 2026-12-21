@@ -334,8 +334,7 @@ pub(super) fn page_room(app: &Rove, bx: gfx::Rect, mode: Mode) -> Size {
 /// card's room ([`page_vars`]). `None` while it is no expanded browser `PiP`;
 /// automation's `state` reports it as the page's size.
 pub(in crate::view) fn expanded_page(app: &Rove, pane: u64) -> Option<Size> {
-	app.stage
-		.registered::<rove_kit::browser::Browser>(pane)?;
+	app.stage.registered::<rove_kit::browser::Browser>(pane)?;
 	let p = app
 		.pip
 		.laid

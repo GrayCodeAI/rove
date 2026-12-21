@@ -1,10 +1,10 @@
 //! The keyboard and the notebook's own keys both take room from the page.
 //! A cell can be taller than what's left: check the caret, not the cell.
 
+use rove::view::Rove;
 use rove_code::CodeHandle;
 use rove_harness::{Session, Viewport};
 use rove_ui::{NodeId, gfx};
-use rove::view::Rove;
 
 fn run(session: &mut Session<Rove>, line: &str) {
 	let (result, _) = session.control(line);

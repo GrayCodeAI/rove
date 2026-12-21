@@ -15,9 +15,9 @@ use std::sync::{
 	atomic::{AtomicU64, Ordering},
 };
 
-use smallvec::SmallVec;
 use rove_hash::{HashMap, HashSet};
 use rove_math::{DAffine2, DSize, DVec2};
+use smallvec::SmallVec;
 
 pub use self::history::{Entry, History, Write};
 use self::spatial::Grid;

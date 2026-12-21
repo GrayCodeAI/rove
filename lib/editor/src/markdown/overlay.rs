@@ -283,10 +283,7 @@ pub fn update(ed: &mut MarkdownEditor, ui: &mut Document) {
 /// Reports the same viewport caret to the IME and the overlay painter.
 fn set_caret(ed: &mut MarkdownEditor, ui: &mut Document, col: gfx::Rect, caret: Option<gfx::Rect>) {
 	if let Some(c) = caret {
-		ui.set_edit_caret(
-			ed.editor.root(),
-			gfx::Rect::new(c.x, c.y, rove_code::cursor::THIN, c.h),
-		);
+		ui.set_edit_caret(ed.editor.root(), gfx::Rect::new(c.x, c.y, rove_code::cursor::THIN, c.h));
 	}
 	let shape = ed.cursor.shape;
 	let caret = caret.filter(|_| ed.editor.editable()).map(|c| {

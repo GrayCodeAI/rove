@@ -1204,10 +1204,7 @@ fn pane_zone(
 		};
 		return (
 			Place::Edge(dir),
-			rove_i18n::tr!(
-				"files_carly.files_drag.open_side",
-				side = rove_i18n::Arg::display(&side)
-			),
+			rove_i18n::tr!("files_carly.files_drag.open_side", side = rove_i18n::Arg::display(&side)),
 		);
 	}
 	if app

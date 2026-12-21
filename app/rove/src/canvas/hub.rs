@@ -312,8 +312,8 @@ impl Hub {
 		let worker = Worker::start()?;
 		let back = tx.clone();
 		let root = Root::new(journals.as_deref());
-		let thread = rove_thread::Builder::new("rove-canvas-hub", rove_thread::Qos::User)
-			.spawn(move || {
+		let thread =
+			rove_thread::Builder::new("rove-canvas-hub", rove_thread::Qos::User).spawn(move || {
 				tracing::info!(path = %root.dir.display(), "canvas hub started");
 				let mut state = State {
 					tx: back,
@@ -427,12 +427,13 @@ impl Worker {
 	/// Starts the thread.
 	fn start() -> io::Result<Self> {
 		let (tx, rx) = flume::unbounded::<Job>();
-		let thread = rove_thread::Builder::new("rove-canvas-disk", rove_thread::Qos::User)
-			.spawn(move || {
+		let thread = rove_thread::Builder::new("rove-canvas-disk", rove_thread::Qos::User).spawn(
+			move || {
 				while let Ok(job) = rx.recv() {
 					job();
 				}
-			})?;
+			},
+		)?;
 		Ok(Self { tx: Some(tx), thread: Some(thread) })
 	}
 

@@ -67,12 +67,12 @@ pub mod worker;
 
 use std::path::PathBuf;
 
+use rove_i18n::tr;
 #[cfg(desktop)]
 pub use run::{base_command, discover, run};
 #[cfg(desktop)]
 pub(crate) use run::{log_exit, redact};
 use serde::{Deserialize, Serialize};
-use rove_i18n::tr;
 
 /// Whether this build runs git in process.
 ///

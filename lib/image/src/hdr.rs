@@ -70,9 +70,7 @@ impl Header {
 					b"32-bit_rle_rgbe" => xyz = false,
 					b"32-bit_rle_xyze" => xyz = true,
 					_ => {
-						return Err(malformed(rove_i18n::tr!(
-							"error.unsupported_radiance_pixel_format"
-						)));
+						return Err(malformed(rove_i18n::tr!("error.unsupported_radiance_pixel_format")));
 					},
 				}
 			}
@@ -229,8 +227,7 @@ fn read_scanline<'a>(data: &'a [u8], out: &mut [[u8; 4]]) -> Result<&'a [u8], Er
 				.checked_shl(shift)
 				.ok_or_else(|| malformed(rove_i18n::tr!("error.radiance_repeat_too_long")))?;
 			let end = x.checked_add(count).filter(|&end| end <= length);
-			let end =
-				end.ok_or_else(|| malformed(rove_i18n::tr!("error.radiance_run_overflows")))?;
+			let end = end.ok_or_else(|| malformed(rove_i18n::tr!("error.radiance_run_overflows")))?;
 			out[x..end].fill(previous);
 			x = end;
 			shift += 8;

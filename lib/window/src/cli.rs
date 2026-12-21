@@ -255,10 +255,7 @@ pub fn window<A: App>(args: Vec<String>, mut launcher: impl Launcher) -> Result<
 	let gpu = match boot::open_gpu(A::DISPLAY_NAME, A::gpu_options) {
 		Ok(gpu) => gpu,
 		Err(err) => {
-			return Ok(fail_window::<A>(rove_i18n::tr!(
-				"gpu.unavailable",
-				error = err.to_string(),
-			)));
+			return Ok(fail_window::<A>(rove_i18n::tr!("gpu.unavailable", error = err.to_string(),)));
 		},
 	};
 	let booting = tracing::debug_span!("app_boot").entered();
@@ -405,10 +402,9 @@ pub fn bundle<A: App>(args: Vec<String>) -> Result<ExitCode, Usage> {
 			"--helper" => helper = Some(PathBuf::from(value("--helper")?)),
 			"--icns" => icns = Some(PathBuf::from(value("--icns")?)),
 			other => {
-				return Err(Usage(rove_i18n::tr!(
-					"cli.bundle_argument",
-					other = format!("{other:?}"),
-				)));
+				return Err(Usage(
+					rove_i18n::tr!("cli.bundle_argument", other = format!("{other:?}"),),
+				));
 			},
 		}
 	}
@@ -417,10 +413,9 @@ pub fn bundle<A: App>(args: Vec<String>) -> Result<ExitCode, Usage> {
 		None if cfg!(target_os = "macos") => match std::env::current_exe() {
 			Ok(exe) => exe,
 			Err(err) => {
-				return Ok(fail::<A>(rove_i18n::tr!(
-					"cli.bundle_executable",
-					error = err.to_string(),
-				)));
+				return Ok(fail::<A>(
+					rove_i18n::tr!("cli.bundle_executable", error = err.to_string(),),
+				));
 			},
 		},
 		None => {
@@ -493,10 +488,7 @@ fn help<A: App>(args: &[String]) -> Result<ExitCode, Usage> {
 /// where help is (``see `<NAME> <topic>` ``), exit code 2.
 pub fn finish<A: App>(result: Result<ExitCode, Usage>, topic: &str) -> ExitCode {
 	result.unwrap_or_else(|Usage(msg)| {
-		errln!(
-			"{}",
-			rove_i18n::tr!("cli.usage_failure", name = A::NAME, msg = msg, topic = topic),
-		);
+		errln!("{}", rove_i18n::tr!("cli.usage_failure", name = A::NAME, msg = msg, topic = topic),);
 		ExitCode::from(2)
 	})
 }

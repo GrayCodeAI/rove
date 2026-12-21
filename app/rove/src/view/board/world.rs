@@ -12,12 +12,12 @@
 
 use std::{fmt, path::PathBuf, str::FromStr};
 
-use serde_json::json;
 use rove_board::CardId;
 use rove_harness::{CommandError, Settle};
 use rove_i18n::tr;
 use rove_ui::{InputEvent, Modifiers, NodeId, Pointer, PointerButton, PointerType};
 use rove_window::grammar::{Arg, Grammar, OnOff};
+use serde_json::json;
 
 use super::{BoardView, model::Phase, view};
 use crate::{

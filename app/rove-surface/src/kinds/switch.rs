@@ -23,10 +23,10 @@
 //! stays the owner. Disabled switches and surfaces that do not listen take
 //! clicks without flipping (the kit's optimistic flip is redrawn away).
 
-use serde_json::json;
 use rove_i18n::tr;
 use rove_kit::{Switch, SwitchAction, SwitchLayout, SwitchSkin};
 use rove_term::Node;
+use serde_json::json;
 
 use crate::{
 	kinds::button::disabled,

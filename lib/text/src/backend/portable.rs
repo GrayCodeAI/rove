@@ -15,11 +15,11 @@ mod system;
 
 use std::sync::LazyLock;
 
+use rove_color::Rgb8;
 use skrifa::{
 	MetadataProvider,
 	outline::{DrawError, Engine, HintingInstance},
 };
-use rove_color::Rgb8;
 
 pub use self::system::{
 	Installed, fallback, installed_families, installed_generation, latin, register_font_folder,

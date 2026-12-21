@@ -25,6 +25,15 @@ pub use keybinds::{Binding, DEFAULT_PREFIX, KeymapPreset, OptionKey, QuickStyle}
 pub use layout::{
 	Gaps, Layout, PaneHeaders, ProgramSettings, TabOrientation, WelcomeIntro, random_intro,
 };
+use rove_i18n::LanguagePref;
+use rove_kit::cell::CellAdjust;
+use rove_math::Size;
+use rove_os::user::Env;
+use rove_settings::settings;
+use rove_surface::{Chat, ChatWidth, view::TAB_WIDTH};
+use rove_term::{PromptStyle, prompt_bar::design::Parts};
+use rove_termview::{FONT_RANGE, Keyboard};
+use rove_window::{RenderOptions, grammar::Grammar};
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Map, Value};
 pub use shell::{
@@ -33,15 +42,6 @@ pub use shell::{
 	SplitDir, TabDir, acp_var, localized_prompt_style_label, pane_vars, prompt_segment_names,
 	prompt_style_label, start_folder_in,
 };
-use rove_i18n::LanguagePref;
-use rove_kit::cell::CellAdjust;
-use rove_math::Size;
-use rove_os::user::Env;
-use rove_settings::settings;
-use rove_term::{PromptStyle, prompt_bar::design::Parts};
-use rove_termview::{FONT_RANGE, Keyboard};
-use rove_window::{RenderOptions, grammar::Grammar};
-use rove_surface::{Chat, ChatWidth, view::TAB_WIDTH};
 pub(crate) use theme::Adjustment;
 pub use theme::{
 	ColorAdjustments, ComposerText, CursorSettings, Density, DiffLayout, Headings, MarkdownColors,
@@ -143,8 +143,8 @@ fn prompt_parts_lenient<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Parts,
 /// [`Settings::prompt_style`] stored by [`PromptStyle::name`]; an unknown
 /// name loads the default.
 mod prompt_style_serde {
-	use serde::{Deserialize, Deserializer, Serializer};
 	use rove_term::PromptStyle;
+	use serde::{Deserialize, Deserializer, Serializer};
 
 	#[allow(clippy::trivially_copy_pass_by_ref, reason = "serde's `with` passes a reference")]
 	pub fn serialize<S: Serializer>(style: &PromptStyle, s: S) -> Result<S::Ok, S::Error> {

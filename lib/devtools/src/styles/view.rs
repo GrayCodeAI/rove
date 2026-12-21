@@ -680,13 +680,7 @@ fn build_entry(ui: &mut Document, host: NodeId, entry: Entry) -> Shown {
 		ui.set_attr(host, "role", "listitem");
 		let head = el_head(ui, host);
 		text_el(ui, head, Tag::Span, "dt-st-live", "");
-		text_el(
-			ui,
-			head,
-			Tag::Span,
-			"dt-st-sel anim",
-			&rove_i18n::tr!("inspect.styles.animating"),
-		);
+		text_el(ui, head, Tag::Span, "dt-st-sel anim", &rove_i18n::tr!("inspect.styles.animating"));
 		text_el(ui, head, Tag::Span, "dt-st-brace", " {");
 		let decls = el(ui, host, Tag::Div, "dt-st-decls");
 		for v in values {
@@ -738,8 +732,7 @@ fn build_entry(ui: &mut Document, host: NodeId, entry: Entry) -> Shown {
 			});
 		},
 		Header::Pseudo(pseudo) => {
-			let label =
-				rove_i18n::tr!("inspect.styles.pseudo_element", pseudo = pseudo.to_string(),);
+			let label = rove_i18n::tr!("inspect.styles.pseudo_element", pseudo = pseudo.to_string(),);
 			text_el(ui, host, Tag::Div, "dt-st-inhead", &label);
 		},
 	}
@@ -965,11 +958,7 @@ fn build_row(
 	text_el(ui, wrap, Tag::Span, "dt-st-p", ";");
 	if d.status == Status::Invalid {
 		let warn = el(ui, row, Tag::Span, "dt-st-warn");
-		ui.set_attr(
-			warn,
-			"aria-label",
-			rove_i18n::tr!("inspect.styles.invalid_property_or_value"),
-		);
+		ui.set_attr(warn, "aria-label", rove_i18n::tr!("inspect.styles.invalid_property_or_value"));
 		decorative_icon(ui, Icon::Warn, warn);
 	}
 	if block.is_some() {

@@ -12,8 +12,8 @@ use std::{
 };
 
 use mlua::{AnyUserData, Lua, Table, UserData, UserDataMethods};
-use serde_json::{Value, json};
 use rove_textbuf::{ChangeSet, Rope};
+use serde_json::{Value, json};
 
 use super::{Caller, Shared, borrow, lua_id};
 use crate::view::{
@@ -93,8 +93,7 @@ impl UserData for DocsCx<'_> {
 			let id =
 				file::seeded_note(&mut app, format!("# {title}\n\n{markdown}")).map_err(|_| {
 					mlua::Error::runtime(
-						rove_i18n::tr!("cli.plugins_cx_docs.current_host_is_not_attached")
-							.into_owned(),
+						rove_i18n::tr!("cli.plugins_cx_docs.current_host_is_not_attached").into_owned(),
 					)
 				})?;
 			Ok(lua_id(id))
@@ -410,9 +409,7 @@ fn edits(text: &Rope, edit: &Edit) -> Result<ChangeSet, String> {
 			let source = text.text(0..len);
 			let mut matches = source.match_indices(find).peekable();
 			if matches.peek().is_none() {
-				return Err(
-					rove_i18n::tr!("cli.plugins_cx_docs.find_text_was_not_found").into_owned(),
-				);
+				return Err(rove_i18n::tr!("cli.plugins_cx_docs.find_text_was_not_found").into_owned());
 			}
 			let replacement: Arc<str> = Arc::from(replace.as_str());
 			let mut builder = ChangeSet::builder(len);
@@ -487,9 +484,7 @@ fn on_disk(path: &Path, op: &Operation) -> Result<Prepared, String> {
 	};
 	let bytes = original.as_deref().unwrap_or_default();
 	if rove_filetype::sniff_binary(bytes) {
-		return Err(
-			rove_i18n::tr!("cli.plugins_cx_docs.document_is_binary_not_text").into_owned(),
-		);
+		return Err(rove_i18n::tr!("cli.plugins_cx_docs.document_is_binary_not_text").into_owned());
 	}
 	let decoded = rove_textbuf::encoding::decode(bytes);
 	let mut prepared = prepare(&decoded.rope, op)?;

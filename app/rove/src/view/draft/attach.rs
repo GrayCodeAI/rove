@@ -43,6 +43,7 @@ use rove_filetype::clipboard::sniff_picture;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_kit::ToastLevel;
+use rove_surface::{Attachment, AttachmentKind, Wave};
 use rove_textbuf::{ChangeSet, EditKind, Selection, Selections, Transaction};
 use rove_ui::{
 	Document, Event, EventKind, ImageKey, NodeId, PaintCx, Painted, RetainedComponent, Tag, TimerId,
@@ -50,7 +51,6 @@ use rove_ui::{
 	top_layer::{InputTrap, LayerTier},
 	ui,
 };
-use rove_surface::{Attachment, AttachmentKind, Wave};
 
 use super::super::{Rove, services::Capability};
 
@@ -64,8 +64,7 @@ const THUMB_SIDE: u32 = 512;
 /// The largest box a peek's picture fills (px).
 const PEEK_BOX: (f32, f32) = (280.0, 200.0);
 /// The pictures a peek or card decodes at most.
-const LIMITS: rove_image::Limits =
-	rove_image::Limits { side: 16_384, pixels: 64 * 1024 * 1024 };
+const LIMITS: rove_image::Limits = rove_image::Limits { side: 16_384, pixels: 64 * 1024 * 1024 };
 
 /// The open editor's attachments.
 pub(super) struct Attach {
@@ -647,12 +646,7 @@ fn pick(app: &mut Rove, label: &str) {
 }
 
 /// Selects `sel` in the open editor, scrolled to, the keys its.
-fn select(
-	ui: &mut rove_ui::Document,
-	view: FileHandle,
-	doc: &rove_code::Document,
-	sel: Selection,
-) {
+fn select(ui: &mut rove_ui::Document, view: FileHandle, doc: &rove_code::Document, sel: Selection) {
 	view.with_view(ui, |ui, v| {
 		if matches!(v.mode(), Mode::Source | Mode::Text)
 			&& let Some(code) = v.code()

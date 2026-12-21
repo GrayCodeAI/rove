@@ -642,11 +642,11 @@ fn canvas_drag_actions_tell_the_owner_which_child_moved() {
 /// `canvas_resized` handler of its owner hears of it with them.
 #[test]
 fn a_canvas_split_let_go_of_keeps_its_shares_and_tells_its_owner() {
-	use serde_json::json;
 	use rove_plugins::{
 		block::canvas::{self, Change},
 		catalog::CANVAS,
 	};
+	use serde_json::json;
 
 	let dir = tempfile::tempdir().expect("tmp");
 	let entry = r#"

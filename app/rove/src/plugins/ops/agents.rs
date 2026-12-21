@@ -7,8 +7,8 @@
 
 use std::path::PathBuf;
 
-use serde_json::{Value as Json, json};
 use rove_term::surface::{Document, Kind, Node, Surface, part};
+use serde_json::{Value as Json, json};
 
 use crate::{
 	session::{Pane, Session, hosts},
@@ -106,9 +106,9 @@ pub fn placement(how: &str) -> Result<AgentPlacement, String> {
 		"split" | "beside" => Ok(AgentPlacement::Split),
 		"tab" | "new_tab" => Ok(AgentPlacement::NewTab),
 		"replace_if_alone" => Ok(AgentPlacement::ReplaceIfAlone),
-		_ => Err(
-			rove_i18n::tr!("cli.plugins_ops_agents.how_must_be_split_tab_or_replace").into_owned(),
-		),
+		_ => {
+			Err(rove_i18n::tr!("cli.plugins_ops_agents.how_must_be_split_tab_or_replace").into_owned())
+		},
 	}
 }
 
@@ -335,8 +335,7 @@ pub fn submit(app: &mut Rove, id: u64, prompt: &str) -> Result<(), String> {
 	}
 	if pane.agent.prompt.is_some() || pane.agent.pending {
 		return Err(
-			rove_i18n::tr!("cli.plugins_ops_agents.agent_already_has_a_pending_prompt")
-				.into_owned(),
+			rove_i18n::tr!("cli.plugins_ops_agents.agent_already_has_a_pending_prompt").into_owned(),
 		);
 	}
 	if let Some(delivery) = ready(pane, prompt)? {

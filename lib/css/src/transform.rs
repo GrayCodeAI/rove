@@ -3,9 +3,9 @@
 
 use std::{borrow::Cow, iter};
 
+use rove_math::{Mat4, Vec2, Vec3};
 use servo_arc::ThinArc;
 use smallvec::SmallVec;
-use rove_math::{Mat4, Vec2, Vec3};
 
 use crate::{Length, Unit};
 

@@ -181,9 +181,7 @@ impl When {
 		if let Some(rest) = text.strip_prefix("every ") {
 			let every = duration(rest)?;
 			if every < SignedDuration::from_mins(1) {
-				return Err(invalid(rove_i18n::tr!(
-					"schedule_error.interval_must_be_at_least_minute"
-				)));
+				return Err(invalid(rove_i18n::tr!("schedule_error.interval_must_be_at_least_minute")));
 			}
 			return Ok(Self::Every { every, from: after(now.timestamp(), every)? });
 		}
@@ -247,9 +245,7 @@ impl When {
 					let day = WEEK
 						.iter()
 						.position(|day| name.eq_ignore_ascii_case(day))
-						.ok_or_else(|| {
-							invalid(rove_i18n::tr!("schedule_error.invalid_weekday_list"))
-						})?;
+						.ok_or_else(|| invalid(rove_i18n::tr!("schedule_error.invalid_weekday_list")))?;
 					bits |= 1 << day;
 				}
 				Days(bits)
@@ -266,10 +262,7 @@ impl When {
 		match self {
 			Self::Once(at) => rove_i18n::tr!(
 				"schedule.once",
-				time = at
-					.to_zoned(rove_time::clock::zone())
-					.datetime()
-					.to_string()
+				time = at.to_zoned(rove_time::clock::zone()).datetime().to_string()
 			),
 			Self::Every { every, .. } => {
 				rove_i18n::tr!("schedule.every", duration = format!("{every:#}"))
@@ -377,9 +370,7 @@ impl Task {
 				return Err(invalid(rove_i18n::tr!("schedule_error.unknown_window_event")));
 			}
 			if self.check.is_none() && self.pane.is_none() {
-				return Err(invalid(rove_i18n::tr!(
-					"schedule_error.event_tasks_need_a_check_or_pane"
-				)));
+				return Err(invalid(rove_i18n::tr!("schedule_error.event_tasks_need_a_check_or_pane")));
 			}
 		}
 		if matches!(self.when, When::Heartbeat) && self.id != TaskId(0) {
@@ -936,8 +927,7 @@ impl Schedule {
 			return Err(invalid(rove_i18n::tr!("schedule_error.heartbeat_is_built_in")));
 		}
 		if let When::On { expires, .. } = task.when
-			&& expires.duration_since(rove_time::clock::now())
-				> SignedDuration::from_secs(7 * 86400)
+			&& expires.duration_since(rove_time::clock::now()) > SignedDuration::from_secs(7 * 86400)
 		{
 			return Err(invalid(rove_i18n::tr!("schedule_error.must_be_at_most_days")));
 		}

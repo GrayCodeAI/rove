@@ -45,10 +45,7 @@ pub fn open(app: &mut Rove, target: &str, how: Option<&str>) -> Result<(), Strin
 	let focus = app.session.focus_id();
 	if let Some(name) = how {
 		let how = crate::plugins::how(name, focus).ok_or_else(|| {
-			rove_i18n::tr!(
-				"cli.plugins_ops_layout.unknown_how",
-				name = rove_i18n::Arg::display(&name),
-			)
+			rove_i18n::tr!("cli.plugins_ops_layout.unknown_how", name = rove_i18n::Arg::display(&name),)
 		})?;
 		let host = focus.map_or(hosts::LOCAL, hosts::host_of);
 		let dir = focus.map_or_else(|| Path::new(""), |id| crate::view::file::pane_dir(app, id));

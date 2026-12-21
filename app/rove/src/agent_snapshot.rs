@@ -6,7 +6,6 @@
 //! (`view/push/live.rs`, `view/clawdi/watch.rs`) call this module so they
 //! read one truth from the same terminal screen and TSP chat surface.
 
-use serde_json::Value;
 use rove_hash::HashSet;
 use rove_term::{
 	Screen,
@@ -16,6 +15,7 @@ use rove_term::{
 		part::{self, Chat},
 	},
 };
+use serde_json::Value;
 
 /// Finished-turn receipt metrics aggregated from an agent's last turn.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -1094,8 +1094,8 @@ fn parse_usage_cents(text: &str) -> Option<u32> {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::json;
 	use rove_term::Config;
+	use serde_json::json;
 
 	use super::*;
 

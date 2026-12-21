@@ -141,12 +141,7 @@ pub(crate) fn label(implementation: &str, version: &str, env_name: Option<&str>)
 		implementation
 	};
 	if let Some(env) = env_name {
-		rove_i18n::tr!(
-			"kernel.name_version_environment",
-			name = name,
-			version = version,
-			env = env
-		)
+		rove_i18n::tr!("kernel.name_version_environment", name = name, version = version, env = env)
 	} else {
 		rove_i18n::tr!("kernel.name_version", name = name, version = version)
 	}

@@ -30,13 +30,13 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{CheckAction, Checkbox, Dialog, DialogHandle, Side};
 use rove_term::ClipboardTarget;
 use rove_ui::{Document, NodeId, ui};
 use rove_webview::{WebDocument as _, WebProfile};
 use rove_window::system::{DialogResult, MessageBox, MessageKind};
-use rove_app_icons::Icon;
 
 use super::{
 	Rove, guard,
@@ -758,10 +758,10 @@ pub fn pair(app: &mut Rove, link: crate::daemon::remote::pair::Link) {
 		vec![tr!("stage.ask.address", link_spec = rove_i18n::Arg::display(&(link.spec())),)];
 	if !link.addrs.is_empty() {
 		let addrs: Vec<String> = link.addrs.iter().map(ToString::to_string).collect();
-		facts.push(tr!(
-			"stage.ask.network",
-			addrs_join = rove_i18n::Arg::display(&(addrs.join(", "))),
-		));
+		facts
+			.push(
+				tr!("stage.ask.network", addrs_join = rove_i18n::Arg::display(&(addrs.join(", "))),),
+			);
 	}
 	facts.push(tr!(
 		"stage.ask.host_key",
@@ -1058,12 +1058,8 @@ mod tests {
 		};
 		let press = |app: &mut Rove, key, primary| {
 			let mods = rove_ui::Modifiers { primary, ..Default::default() };
-			let event = rove_ui::InputEvent::KeyDown {
-				key,
-				mods,
-				repeat: false,
-				physical: Default::default(),
-			};
+			let event =
+				rove_ui::InputEvent::KeyDown { key, mods, repeat: false, physical: Default::default() };
 			app.ui.handle_input(event);
 			app.drain_deferred();
 		};

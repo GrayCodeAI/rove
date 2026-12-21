@@ -43,8 +43,8 @@
 #[allow(clippy::literal_string_with_formatting_args, reason = "test CSS contains braces")]
 mod tests;
 
-use smallvec::SmallVec;
 use rove_math::Vec2;
+use smallvec::SmallVec;
 
 use crate::{
 	Document, NodeId, ScrollBlock,

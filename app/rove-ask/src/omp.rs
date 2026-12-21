@@ -11,8 +11,8 @@ use std::{
 	process::{Child, ChildStdin, Command, Stdio},
 };
 
-use serde_json::Value;
 use rove_thread::{Builder, Qos};
+use serde_json::Value;
 
 /// The stderr lines kept to say why omp ended.
 const STDERR_LINES: usize = 20;

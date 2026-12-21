@@ -8,10 +8,10 @@ use std::{
 
 use js_sys::{Function, Object, Reflect, Uint8Array};
 use parking_lot::Mutex;
+use rove_surface::{Chat, ChatWidth};
 use rove_term::{Config, Inbox, Link, RelayedBlob, Screen, TermProgram};
 use rove_thread::Wake;
 use rove_window::web::Mounted;
-use rove_surface::{Chat, ChatWidth};
 use wasm_bindgen::prelude::*;
 use web_sys::HtmlCanvasElement;
 

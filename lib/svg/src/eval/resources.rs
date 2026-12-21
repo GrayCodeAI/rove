@@ -3,10 +3,10 @@
 
 use std::{array, cell::OnceCell};
 
-use smallvec::SmallVec;
 use rove_css::{FontLengthMetrics, Property as P, Value};
 use rove_math::{Affine2, Rect, Size};
 use rove_path::Path;
+use smallvec::SmallVec;
 
 use super::{
 	self as eval, Attr, ClipStep, Draw, Element, Evaluator, GradientStep, GradientStop, GroupKind,

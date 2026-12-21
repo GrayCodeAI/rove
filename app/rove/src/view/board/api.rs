@@ -5,9 +5,9 @@
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use serde_json::{Map, Value, json};
 use rove_board::{Board, Card, CardId, Date, Meta, Span};
 use rove_i18n::tr;
+use serde_json::{Map, Value, json};
 
 #[cfg(desktop)]
 use super::io;
@@ -677,9 +677,7 @@ fn apply_core(
 			}
 			Ok(json!(true))
 		},
-		_ => {
-			Err(tr!("blocks.board.unknown_board_operation_op", op = rove_i18n::Arg::display(&op)))
-		},
+		_ => Err(tr!("blocks.board.unknown_board_operation_op", op = rove_i18n::Arg::display(&op))),
 	}
 }
 
@@ -842,11 +840,9 @@ mod tests {
 
 	#[test]
 	fn board_api_closed_identity_atomic_write_and_reload() {
-		let path = std::env::temp_dir().join(format!(
-			"rove-board-api-{}-{}.md",
-			std::process::id(),
-			epoch(),
-		));
+		let path =
+			std::env::temp_dir()
+				.join(format!("rove-board-api-{}-{}.md", std::process::id(), epoch(),));
 		let original = "\u{feff}# Keep\r\n\r\n## Todo\r\n- [ ] A\r\n\r\n## Done\r\n";
 		std::fs::write(&path, original).unwrap();
 		let mut files = std::collections::HashMap::new();

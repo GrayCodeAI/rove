@@ -2,9 +2,9 @@
 //! (`activate`) at once, without selecting it, and a double tap opens it
 //! once; the mouse, and lists outside a block, keep select and activate.
 
-use serde_json::{Value, json};
-use rove_ui::{InputEvent, Modifiers, NodeId, Pointer, PointerButton, PointerType};
 use rove_surface::Output;
+use rove_ui::{InputEvent, Modifiers, NodeId, Pointer, PointerButton, PointerType};
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

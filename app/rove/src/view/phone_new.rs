@@ -11,9 +11,9 @@
 
 use std::{fmt::Write as _, path::PathBuf};
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

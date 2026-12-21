@@ -11,10 +11,10 @@
 
 use std::{cell::RefCell, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_code::Mode;
 use rove_kit::motion::{Keyframe, OUT, timing};
 use rove_ui::{Document, NodeId, RetainedComponent, Tag, anim::Fill, css::Property as P, ui};
-use rove_app_icons::Icon;
 
 use crate::{
 	session::Pane,

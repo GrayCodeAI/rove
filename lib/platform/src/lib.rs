@@ -57,8 +57,8 @@
 //!   are action sheets, dialogs alerts and document pickers; the pasteboard,
 //!   share sheet, notifications, Keychain and web views are `UIKit`'s. Images
 //!   other apps share through the app's share extension arrive as `Received`
-//!   from the inbox in its app group (`RoveAppGroup` in `Info.plist`). There
-//!   is no accessibility adapter, Dock, tray, cursor or global shortcut.
+//!   from the inbox in its app group (`RoveAppGroup` in `Info.plist`). There is
+//!   no accessibility adapter, Dock, tray, cursor or global shortcut.
 //! - Windows: [`run`] owns the Win32 message loop and opens
 //!   per-monitor-DPI-aware windows with the native title bar (and the app's
 //!   native menu bar, context menus and notification-area icon): the first, and
@@ -459,10 +459,6 @@ pub use menu::{Action, Check, Menu, MenuItem, Role, RoleItem, Submenu, SubmenuKi
 pub use permission::{Permission, permission, request_permission};
 pub use plist::{PlistValue, agent_plist, daemon_plist, helper_bundle, helper_plist};
 pub use power::saving_power;
-#[cfg(feature = "share")]
-pub use share::{ShareData, ShareMenu};
-#[cfg(feature = "sound")]
-pub use sound::Sound;
 pub use rove_input::{
 	Blob, Clipboard, ClipboardData, Code, Cursor, CursorId, CursorImage, DragData, DragKinds,
 	DragOps, DropOp, EditCommand, Image, Key, Keymap, Modifiers, PencilAction, PencilGesture,
@@ -472,6 +468,10 @@ pub use rove_input::{
 pub(crate) use rove_math::DRect;
 pub(crate) use rove_math::{DSize, DVec2};
 pub use rove_math::{Rect, Size, Vec2};
+#[cfg(feature = "share")]
+pub use share::{ShareData, ShareMenu};
+#[cfg(feature = "sound")]
+pub use sound::Sound;
 #[cfg(any(target_os = "macos", windows))]
 pub use system::OpenTarget;
 pub use system::{

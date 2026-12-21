@@ -270,8 +270,8 @@ impl Pump {
 		let queue = Arc::new(Queue::default());
 		let drained = Arc::clone(&queue);
 		tracing::debug!(latency = ?latency, "watch delivery thread starting");
-		let thread = Builder::new("rove-watch", Qos::User)
-			.spawn(move || deliver(&drained, latency, sink))?;
+		let thread =
+			Builder::new("rove-watch", Qos::User).spawn(move || deliver(&drained, latency, sink))?;
 		let feed = Feed(Arc::clone(&queue));
 		Ok((Self { queue, thread: Some(thread) }, feed))
 	}

@@ -1732,8 +1732,8 @@ mod tests {
 			assert_eq!(s.cursor(), Some((0, 2)));
 		}
 
-		let input = "ab\u{306}\x1b[31m red\x1b[m\x1b]8;;https://graycodeai.com\x1b\\ link\x1b]8;;\x1b\\ \
-		             ニ\rxy\x1b[2;1H\x1b]66;s=2;Z\x1b\\\x1b[4;1Htail";
+		let input = "ab\u{306}\x1b[31m red\x1b[m\x1b]8;;https://graycodeai.com\x1b\\ \
+		             link\x1b]8;;\x1b\\ ニ\rxy\x1b[2;1H\x1b]66;s=2;Z\x1b\\\x1b[4;1Htail";
 		let mut batched = screen(20, 6);
 		batched.feed(input.as_bytes());
 		let mut scalar = screen(20, 6);

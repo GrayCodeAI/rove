@@ -1254,8 +1254,7 @@ impl GpuPolicy for PatternEditor {
 }
 
 impl Doc for PatternEditor {
-	const SERVICES: &'static [rove_window::Service] =
-		&[rove_window::system::service::<Self>()];
+	const SERVICES: &'static [rove_window::Service] = &[rove_window::system::service::<Self>()];
 
 	fn ui(&mut self) -> &mut Document {
 		&mut self.ui

@@ -15,9 +15,7 @@
 use std::sync::Arc;
 
 use rove_color::Rgba8;
-use rove_platform::{
-	Action, App, Event, FrameTime, Host, Image, Menu, Size, Tray, WindowOptions,
-};
+use rove_platform::{Action, App, Event, FrameTime, Host, Image, Menu, Size, Tray, WindowOptions};
 
 /// The tray's state.
 struct Accessory {

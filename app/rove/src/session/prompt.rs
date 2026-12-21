@@ -25,8 +25,8 @@ use std::{
 	},
 };
 
-use rove_term::{PromptConfig, ShellState, Values};
 use rove_prompt::Engine;
+use rove_term::{PromptConfig, ShellState, Values};
 
 use super::Session;
 
@@ -139,9 +139,7 @@ impl Prompts {
 				made.insert(std::env::temp_dir().join(name)).clone()
 			},
 		};
-		rove_os::fs::private_dirs()
-			.recursive(true)
-			.create(&dir)?;
+		rove_os::fs::private_dirs().recursive(true).create(&dir)?;
 		Ok(match &self.dir {
 			#[cfg(native)]
 			Dir::Kept(dir) => dir,
@@ -193,13 +191,7 @@ impl Prompts {
 	/// has values. Opening a tracked pane again (its program restarted)
 	/// starts it afresh.
 	#[cfg(native)]
-	pub fn open(
-		&mut self,
-		wake: rove_thread::Wake,
-		pane: u64,
-		config: &PromptConfig,
-		cwd: &Path,
-	) {
+	pub fn open(&mut self, wake: rove_thread::Wake, pane: u64, config: &PromptConfig, cwd: &Path) {
 		if let Err(error) = self.write(pane, config) {
 			tracing::warn!(id = pane, error = %error, "cannot write the pane's prompt control file");
 		}

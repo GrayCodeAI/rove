@@ -26,8 +26,8 @@
 //! - `paint`: 200 custom-painted rows (rects and a glyph run each) in a scroll
 //!   container; a frame toggles a class on the container that changes only the
 //!   rows' background color, then builds the scene, so every row restyles and
-//!   those in view paint again (rows are [`rove_ui::Painted`] content,
-//!   culled outside the scroller).
+//!   those in view paint again (rows are [`rove_ui::Painted`] content, culled
+//!   outside the scroller).
 //! - `scene`: the `paint` document; a frame marks every row for repaint
 //!   ([`Document::mark_paint`]) and builds the scene (painters run, no
 //!   restyle).

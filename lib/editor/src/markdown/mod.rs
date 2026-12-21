@@ -332,13 +332,11 @@ fn hooks(ui: &rove_ui::Document, root: NodeId) -> Hooks {
 				ui.emit(root, EditorAction::ViewDiagram(source.to_owned()));
 			}) as rove_markdown_view::OnOpen
 		}),
-		on_details: Some(Rc::new(
-			move |ui: &mut rove_ui::Document, details: NodeId, open: bool| {
-				let _ = MarkdownHandle::from_root(root).with_view(ui, |ui, ed| {
-					ed.details_toggled(ui, details, open);
-				});
-			},
-		)),
+		on_details: Some(Rc::new(move |ui: &mut rove_ui::Document, details: NodeId, open: bool| {
+			let _ = MarkdownHandle::from_root(root).with_view(ui, |ui, ed| {
+				ed.details_toggled(ui, details, open);
+			});
+		})),
 		..Hooks::default()
 	}
 }
@@ -784,12 +782,7 @@ impl MarkdownEditor {
 	/// Scrolls to the heading link fragment `slug` names (a `#slug` link,
 	/// as GitHub anchors headings: [`anchor`]) and puts the caret there;
 	/// false when the document has none.
-	pub fn goto_anchor(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &Document,
-		slug: &str,
-	) -> bool {
+	pub fn goto_anchor(&mut self, ui: &mut rove_ui::Document, doc: &Document, slug: &str) -> bool {
 		self.show(ui, doc);
 		let want = anchor::fragment(slug);
 		let mut slugs = Slugger::default();
@@ -1084,12 +1077,7 @@ impl MarkdownEditor {
 
 	/// Moves the caret to the next git change's first line (`back`: the
 	/// previous one's), wrapping; false without changes.
-	pub fn step_change(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &Document,
-		back: bool,
-	) -> bool {
+	pub fn step_change(&mut self, ui: &mut rove_ui::Document, doc: &Document, back: bool) -> bool {
 		let head = self.editor.selection_offsets().1.min(doc.text.len());
 		let line = doc.text.byte_to_line(head);
 		let Some(target) =
@@ -1207,8 +1195,7 @@ impl MarkdownEditor {
 			overlay::update_marks(self, ui, &doc.text);
 		}
 		// A glance hides the overlay: nothing to glide.
-		if !rove_code::within(ui, self.root, "pip-glance") && overlay::step_caret(self, ui, ui.now)
-		{
+		if !rove_code::within(ui, self.root, "pip-glance") && overlay::step_caret(self, ui, ui.now) {
 			let now = ui.now;
 			ui.wake_at(now);
 		}

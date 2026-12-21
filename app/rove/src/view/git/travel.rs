@@ -11,13 +11,13 @@
 //! new state arrive from the other side; `Canceled` springs back. Three
 //! fingers (and discrete swipes) cycle tabs instead (`view::tabswipe`).
 
+use rove_app_icons::Icon;
 use rove_git::repo::{Selection, Travel};
 use rove_ui::{
 	Document, Event, EventKind, NodeId, ScrollPhase, SwipeDirection, SwipeKind,
 	css::{Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{dialog, view, view_mut};
 use crate::view::{Rove, palette};

@@ -12,10 +12,10 @@
 //! `div.sf-avatars.s-<size>(role=group) > [div.av-stack > span.av*,
 //! span.av.more(title), span.av-label]`, each `span.av` built like an avatar.
 
-use serde_json::{Map, Value};
+use rove_app_icons::Icon;
 use rove_term::{Kind, Node};
 use rove_ui::{Document, NodeId, Tag};
-use rove_app_icons::Icon;
+use serde_json::{Map, Value};
 
 use crate::{
 	icons,

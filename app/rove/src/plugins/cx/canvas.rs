@@ -3,7 +3,6 @@
 use std::rc::Rc;
 
 use mlua::{Lua, LuaSerdeExt, Table, UserData, UserDataMethods};
-use serde_json::{Value, json};
 use rove_plugins::{
 	block::{
 		canvas::{self, Canvas, Change},
@@ -11,6 +10,7 @@ use rove_plugins::{
 	},
 	catalog::CANVAS,
 };
+use serde_json::{Value, json};
 
 use super::{Caller, SessionCx, Shared, app_id, borrow, lua_id};
 use crate::session::Session;
@@ -189,8 +189,7 @@ fn reveal_target(target: &Table) -> mlua::Result<String> {
 		(Some(heading), None) => Ok(rove_markdown::anchor::slug(heading.trim())),
 		(None, Some(anchor)) if !anchor.trim_start_matches('#').is_empty() => Ok(anchor),
 		_ => Err(mlua::Error::runtime(
-			rove_i18n::tr!("cli.plugins_cx_canvas.canvas_reveal_takes_a_heading_or_an")
-				.into_owned(),
+			rove_i18n::tr!("cli.plugins_cx_canvas.canvas_reveal_takes_a_heading_or_an").into_owned(),
 		)),
 	}
 }

@@ -19,12 +19,12 @@
 
 use std::{borrow::Cow, path::Path};
 
+use rove_app_icons::Icon;
 use rove_code::{CodeHandle, Layout, WrapMode};
 use rove_i18n::tr;
 use rove_markdown_view::{MarkdownHandle, MarkdownView};
 use rove_notebook::CellKind;
 use rove_ui::{Document, Key, NodeId, PointerButton, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	NotebookId, NotebookView, drag, kernel,

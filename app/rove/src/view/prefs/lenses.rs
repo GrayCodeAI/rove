@@ -4,8 +4,8 @@
 //! ([`Settings::lenses_disabled`](crate::settings::Settings::lenses_disabled)).
 
 use rove_kit::prefs::{self as kit, row, section};
-use rove_ui::Document;
 use rove_lens::FAMILIES;
+use rove_ui::Document;
 
 use super::RovePrefsModel;
 

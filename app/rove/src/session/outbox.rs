@@ -21,8 +21,7 @@ pub struct Outbox {
 	/// Toasts to show, oldest first ([`Self::take_toasts`]).
 	pub(super) toasts:         Vec<Toast>,
 	/// Commit metadata keyed by the toast's position in `toasts`.
-	pub(super) commit_toasts:
-		Vec<(usize, rove_git::repos::Place, rove_git::ops::CommitOutcome)>,
+	pub(super) commit_toasts:  Vec<(usize, rove_git::repos::Place, rove_git::ops::CommitOutcome)>,
 	/// What a program (or a view, [`Self::copy`]) copied for the view to put
 	/// on the clipboard ([`Self::take_clipboard`]).
 	pub(super) clipboard:      Option<Clip>,

@@ -3,8 +3,8 @@
 //! click would; a drag short of it, or toward a side without one, springs
 //! it home and sends nothing; a click inside the node stays a click.
 
-use serde_json::{Value, json};
 use rove_math::Vec2;
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

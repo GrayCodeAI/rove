@@ -3,9 +3,9 @@
 //! the field's menu; dragged on, it moves the caret and asks for nothing.
 //! Held on the composer around the field, it asks for that menu too.
 
-use serde_json::json;
 use rove_math::Vec2;
 use rove_surface::Output;
+use serde_json::json;
 
 use crate::support::Pane;
 

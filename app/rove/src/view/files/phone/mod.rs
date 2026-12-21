@@ -40,6 +40,7 @@ use std::{
 	path::{Path, PathBuf},
 };
 
+use rove_app_icons::Icon;
 use rove_files::{
 	model::{Load, NodeIx},
 	proto::{Prio, rel_of},
@@ -48,7 +49,6 @@ use rove_git::repos::{Opening, Place};
 use rove_hash::HashMap;
 use rove_kit::{Segmented, SegmentedAction};
 use rove_ui::{Document, EventKind, Key, NodeId, PointerButton, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 type SegmentedBar = Segmented<()>;
 
@@ -238,8 +238,7 @@ impl RetainedComponent for PhonePage {
 	type Props<'a> = PhoneProps;
 	type State = PhonePageState;
 
-	const SHEET: Option<(&'static str, &'static rove_ui::Sheet)> =
-		Some(("tn-files", &super::FILES));
+	const SHEET: Option<(&'static str, &'static rove_ui::Sheet)> = Some(("tn-files", &super::FILES));
 
 	fn mount(doc: &mut Document, parent: NodeId, props: PhoneProps) -> (NodeId, PhonePageState) {
 		let root = doc.create(Tag::Section);
@@ -639,21 +638,9 @@ fn select_acts() -> [(Cow<'static, str>, Icon, acts::PickAct); 5] {
 			Icon::Copy,
 			acts::PickAct::CopyPaths,
 		),
-		(
-			rove_i18n::tr!("files_carly.files_phone_acts.share_2"),
-			Icon::Share,
-			acts::PickAct::Share,
-		),
-		(
-			rove_i18n::tr!("files_carly.files_phone_acts.move_2"),
-			Icon::FolderGo,
-			acts::PickAct::Move,
-		),
-		(
-			rove_i18n::tr!("files_carly.files_phone_acts.delete"),
-			Icon::Trash,
-			acts::PickAct::Delete,
-		),
+		(rove_i18n::tr!("files_carly.files_phone_acts.share_2"), Icon::Share, acts::PickAct::Share),
+		(rove_i18n::tr!("files_carly.files_phone_acts.move_2"), Icon::FolderGo, acts::PickAct::Move),
+		(rove_i18n::tr!("files_carly.files_phone_acts.delete"), Icon::Trash, acts::PickAct::Delete),
 	]
 }
 
@@ -1033,9 +1020,7 @@ fn title(app: &Rove) -> String {
 		};
 	}
 	match &p.over {
-		Over::Branches(None) => {
-			rove_i18n::tr!("files_carly.files_phone_mod.branches").into_owned()
-		},
+		Over::Branches(None) => rove_i18n::tr!("files_carly.files_phone_mod.branches").into_owned(),
 		Over::Branches(Some(remote)) => remote.clone(),
 		Over::Folder => leaf(app, &p.dir),
 	}

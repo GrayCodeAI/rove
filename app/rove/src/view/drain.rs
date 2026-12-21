@@ -13,12 +13,12 @@
 
 use std::sync::{LazyLock, Once};
 
-use smallvec::smallvec;
 use rove_ui::{
 	ComputedStyle, FilterCx, Plugin,
 	css::{PResult, Parser, Property, Value, grammar, invalid},
 	gfx,
 };
+use smallvec::smallvec;
 
 /// How strongly the reveal's ring wears the text color.
 const RING: f32 = 0.35;

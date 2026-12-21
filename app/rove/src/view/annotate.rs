@@ -81,7 +81,7 @@
 //!
 //! [`Batch::repaint`]: rove_canvas::editor::Batch::repaint
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_canvas::{
 	camera::{Camera, Frame},
 	doc::Doc,
@@ -107,7 +107,7 @@ use rove_ui::{
 	picture::{Picture, PremulBitmap},
 	ui,
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::Rove;
 
@@ -1757,9 +1757,8 @@ mod tests {
 			.decode(value["data"].as_str().expect("base64 data"))
 			.expect("base64");
 		assert_eq!(value["mime"], "image/png");
-		let back =
-			rove_image::decode(rove_image::Format::Png, &bytes, rove_image::Limits::NONE)
-				.expect("a PNG");
+		let back = rove_image::decode(rove_image::Format::Png, &bytes, rove_image::Limits::NONE)
+			.expect("a PNG");
 		assert_eq!(
 			(value["w"].as_u64(), value["h"].as_u64()),
 			(Some(u64::from(back.width)), Some(u64::from(back.height)))

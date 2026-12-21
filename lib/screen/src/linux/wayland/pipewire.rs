@@ -365,10 +365,7 @@ impl Capture {
 		unsafe {
 			capture.thread_loop = (lib.thread_loop_new)(c"rove-screen".as_ptr(), ptr::null());
 			if capture.thread_loop.is_null() {
-				return Err(Failure::new(
-					FailureKind::Other,
-					rove_i18n::tr!("pipewire.thread_loop"),
-				));
+				return Err(Failure::new(FailureKind::Other, rove_i18n::tr!("pipewire.thread_loop")));
 			}
 			let main_loop = (lib.thread_loop_get_loop)(capture.thread_loop);
 			capture.context = (lib.context_new)(main_loop, ptr::null_mut(), 0);
@@ -399,10 +396,8 @@ impl Capture {
 		status: Arc<Status>,
 	) -> Result<(), Failure> {
 		let lib = self.lib;
-		let name =
-			CString::new(rove_i18n::tr!("pipewire.stream_name").as_bytes()).map_err(|_| {
-				Failure::new(FailureKind::Other, rove_i18n::tr!("pipewire.create_stream"))
-			})?;
+		let name = CString::new(rove_i18n::tr!("pipewire.stream_name").as_bytes())
+			.map_err(|_| Failure::new(FailureKind::Other, rove_i18n::tr!("pipewire.create_stream")))?;
 		// SAFETY: the caller holds the loop's lock; every handle passed is
 		// one this capture made and checked, and the listener's state stays
 		// at its address until `Drop` frees it after destroying the stream.
@@ -417,10 +412,7 @@ impl Capture {
 			);
 			self.stream = (lib.stream_new)(self.core, name.as_ptr(), properties);
 			if self.stream.is_null() {
-				return Err(Failure::new(
-					FailureKind::Other,
-					rove_i18n::tr!("pipewire.create_stream"),
-				));
+				return Err(Failure::new(FailureKind::Other, rove_i18n::tr!("pipewire.create_stream")));
 			}
 			self.state = Box::into_raw(Box::new(State::new(lib, self.stream, status)));
 			(lib.stream_add_listener)(
@@ -453,10 +445,7 @@ impl Capture {
 				let error = std::io::Error::from_raw_os_error(-result);
 				return Err(Failure::new(
 					FailureKind::Other,
-					rove_i18n::tr!(
-						"pipewire.connect_stream",
-						error = rove_i18n::Arg::display(&error)
-					),
+					rove_i18n::tr!("pipewire.connect_stream", error = rove_i18n::Arg::display(&error)),
 				));
 			}
 		}

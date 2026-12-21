@@ -25,9 +25,9 @@ use std::{
 };
 
 use flume::Receiver;
-use sha2::{Digest as _, Sha256};
 use rove_git::{GitConfig, Repo};
 use rove_thread::Wake;
+use sha2::{Digest as _, Sha256};
 
 use super::{
 	build,
@@ -335,32 +335,30 @@ impl Poller {
 		let stop = Arc::new(AtomicBool::new(false));
 		let (tx, reads) = flume::unbounded();
 		let flag = Arc::clone(&stop);
-		rove_thread::Builder::new("rove-cloud-draft", rove_thread::Qos::User).spawn(
-			move || {
-				// The SHA-256 of the last read reported (`None` inside: no file).
-				let mut last: Option<Option<[u8; 32]>> = None;
-				while !flag.load(Ordering::Relaxed) {
-					match client.read_file(&envd, DRAFT_FILE) {
-						Ok(read) => {
-							let seen = read.as_deref().map(digest);
-							if last != Some(seen) {
-								last = Some(seen);
-								if tx.send(read).is_err() {
-									return;
-								}
-								wake.wake();
+		rove_thread::Builder::new("rove-cloud-draft", rove_thread::Qos::User).spawn(move || {
+			// The SHA-256 of the last read reported (`None` inside: no file).
+			let mut last: Option<Option<[u8; 32]>> = None;
+			while !flag.load(Ordering::Relaxed) {
+				match client.read_file(&envd, DRAFT_FILE) {
+					Ok(read) => {
+						let seen = read.as_deref().map(digest);
+						if last != Some(seen) {
+							last = Some(seen);
+							if tx.send(read).is_err() {
+								return;
 							}
-						},
-						// A paused or busy machine answers again later.
-						Err(error) => tracing::debug!(%error, "cannot read the environment draft"),
-					}
-					let until = Instant::now() + POLL;
-					while !flag.load(Ordering::Relaxed) && Instant::now() < until {
-						thread::sleep(TICK);
-					}
+							wake.wake();
+						}
+					},
+					// A paused or busy machine answers again later.
+					Err(error) => tracing::debug!(%error, "cannot read the environment draft"),
 				}
-			},
-		)?;
+				let until = Instant::now() + POLL;
+				while !flag.load(Ordering::Relaxed) && Instant::now() < until {
+					thread::sleep(TICK);
+				}
+			}
+		})?;
 		Ok(Self { stop, reads })
 	}
 

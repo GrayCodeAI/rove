@@ -17,7 +17,7 @@ pub const FORMAT: u64 = 3;
 /// A format 3 file, as written.
 #[derive(Serialize)]
 struct Out<'a> {
-	rove:  u64,
+	rove:     u64,
 	snapshot: &'a Snapshot,
 }
 
@@ -32,9 +32,9 @@ struct In {
 #[derive(Deserialize)]
 struct Probe {
 	#[serde(default)]
-	rove: Option<Value>,
+	rove:   Option<Value>,
 	#[serde(default)]
-	format:  Option<Value>,
+	format: Option<Value>,
 }
 
 /// The whole document as a portable `.stx` file:

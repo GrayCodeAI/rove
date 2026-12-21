@@ -18,11 +18,11 @@ use std::{
 	io::{Seek as _, SeekFrom},
 };
 
-use serde::{Deserialize, Serialize};
 use rove_term::{
 	Config, DEFAULT_BLOCKS_PER_CHUNK, DecodedChunk, FrozenSurfaceArchive, FrozenSurfaceHeader,
 	Screen, SurfaceState,
 };
+use serde::{Deserialize, Serialize};
 
 use super::{persist::Launch, *};
 use crate::{

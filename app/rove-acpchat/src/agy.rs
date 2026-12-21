@@ -9,10 +9,10 @@ use std::{
 };
 
 use flume::{Receiver, Sender};
-use rusqlite::{Connection, OpenFlags};
-use serde::Deserialize;
 use rove_hash::HashMap;
 use rove_thread::{Builder, Qos, Wake};
+use rusqlite::{Connection, OpenFlags};
+use serde::Deserialize;
 
 use crate::model::ToolStatus;
 

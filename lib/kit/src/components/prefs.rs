@@ -4926,11 +4926,7 @@ pub fn keys<M: PrefsModel, K: Clone + 'static>(
 		}
 		let x_btn = doc.create(Tag::Button);
 		doc.add_class(x_btn, "pf-chord-x");
-		doc.set_attr(
-			x_btn,
-			"title",
-			rove_i18n::tr!("prefs.remove_shortcut", name = name.as_str()),
-		);
+		doc.set_attr(x_btn, "title", rove_i18n::tr!("prefs.remove_shortcut", name = name.as_str()));
 		doc.set_attr(
 			x_btn,
 			"aria-label",

@@ -114,9 +114,7 @@ pub(super) fn parse(args: Vec<String>) -> Result<Invocation, String> {
 /// Sets `chat`'s start, unless an earlier flag set one.
 fn set_start(chat: &mut Chat, start: Start) -> Result<(), String> {
 	if chat.start != Start::New {
-		return Err(
-			rove_i18n::tr!("cli.acp_args.only_one_of_resume_fork_continue_and").into_owned(),
-		);
+		return Err(rove_i18n::tr!("cli.acp_args.only_one_of_resume_fork_continue_and").into_owned());
 	}
 	chat.start = start;
 	Ok(())

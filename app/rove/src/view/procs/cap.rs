@@ -17,10 +17,10 @@ use std::{
 	sync::Arc,
 };
 
-use serde_json::{Map, Value as Json, json};
 use rove_i18n::tr;
-use rove_procs::{Proc, Snapshot, State};
 use rove_plugins::replica::cap::{Access, Capability, Reply, Signal, View as Rows};
+use rove_procs::{Proc, Snapshot, State};
+use serde_json::{Map, Value as Json, json};
 
 use super::{HISTORY, INTERVALS, table};
 use crate::{
@@ -843,9 +843,9 @@ impl Hosted {
 mod tests {
 	use std::{cell::RefCell, rc::Rc, sync::Arc, time::Duration};
 
-	use serde_json::json;
-	use rove_procs::{Proc, Snapshot, State, Totals};
 	use rove_plugins::replica::cap::{Access, Capability, Signal};
+	use rove_procs::{Proc, Snapshot, State, Totals};
+	use serde_json::json;
 
 	use super::{ProcsCap, Settings, Shared};
 	use crate::session::procs::{Column, ProcsBlock};

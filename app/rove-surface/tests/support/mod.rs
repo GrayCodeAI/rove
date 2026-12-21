@@ -4,19 +4,19 @@
 
 use std::{cell::Cell, rc::Rc};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_math::{Size, Vec2};
+use rove_surface::{
+	Chat, ChatWidth, Checkout, Env, Hosts, Intro, Output, Place, Pull, Tags, View,
+	view::{DESIGN_FONT, TAB_WIDTH},
+};
 use rove_term::{Config, Screen};
 use rove_ui::{
 	Document, Event, EventKind, InputEvent, Key, Modifiers, NodeId, Physical, Pointer,
 	PointerButton, PointerType, ScrollBehavior, Tag,
 	css::{Keyword, Property},
 };
-use rove_app_icons::Icon;
-use rove_surface::{
-	Chat, ChatWidth, Checkout, Env, Hosts, Intro, Output, Place, Pull, Tags, View,
-	view::{DESIGN_FONT, TAB_WIDTH},
-};
+use serde_json::{Value, json};
 
 /// Regions for a view: three hosts appended to the body.
 fn body_hosts(ui: &mut Document) -> Hosts {

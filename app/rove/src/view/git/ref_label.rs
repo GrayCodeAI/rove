@@ -1,7 +1,7 @@
 //! Shared presentation of git ref labels.
 
-use rove_git::model::{RefKind, RefLabel};
 use rove_app_icons::Icon;
+use rove_git::model::{RefKind, RefLabel};
 
 /// Ref identity needed to choose an icon.
 pub(super) struct Identity {

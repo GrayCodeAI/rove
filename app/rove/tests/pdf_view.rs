@@ -4,10 +4,10 @@
 
 use std::fmt::Write as _;
 
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_image::{Format, Limits, decode};
 use rove_window::Json;
-use rove::view::Rove;
 
 /// Runs control line `line`; panics on an error.
 fn run(session: &mut Session<Rove>, line: &str) -> Option<Json> {

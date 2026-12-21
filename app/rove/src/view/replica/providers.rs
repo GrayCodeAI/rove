@@ -3,15 +3,15 @@
 //! picker.
 use std::{collections::HashMap, rc::Rc};
 
-use serde::Deserialize;
-use serde_json::Value;
 use rove_kit::MenuItem;
 use rove_markdown_view::{Builder, Hooks};
 use rove_math::Size;
+use rove_plugins::{catalog::NativeResources, replica::NativeLeases};
 use rove_termview::mini::Mini;
 use rove_ui::{Document, NodeId, Tag, ui};
 use rove_webview::{WebDocument, WebProfile};
-use rove_plugins::{catalog::NativeResources, replica::NativeLeases};
+use serde::Deserialize;
+use serde_json::Value;
 
 use super::{Instance, View};
 use crate::{
@@ -411,13 +411,7 @@ fn slot(
 	body
 }
 
-fn mirror(
-	doc: &mut Document,
-	mini: &mut Mini,
-	screen: &rove_term::Screen,
-	font: u16,
-	cell: Size,
-) {
+fn mirror(doc: &mut Document, mini: &mut Mini, screen: &rove_term::Screen, font: u16, cell: Size) {
 	doc.memo::<Mini, _>(
 		mini.root(),
 		(screen.shown().version(), screen.display_offset(), font, cell),
@@ -660,8 +654,8 @@ fn attach(
 
 #[cfg(test)]
 mod tests {
-	use serde_json::json;
 	use rove_plugins::replica::Tree;
+	use serde_json::json;
 
 	use super::*;
 

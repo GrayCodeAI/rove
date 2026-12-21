@@ -42,12 +42,12 @@
 
 use std::sync::atomic::{AtomicU64, Ordering};
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_markdown_view::Fence;
 use rove_math::Size;
 use rove_term::{Document as TermDoc, Node};
 use rove_ui::{Document, EventKind, NodeId, Tag};
-use rove_app_icons::Icon;
 
 use crate::{
 	clock::{self, Format, Timer},

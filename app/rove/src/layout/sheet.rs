@@ -18,8 +18,8 @@
 //! assert!(!Sheet::new(2, at, 2).frame().intersects(&first.frame()));
 //! ```
 
-use serde::{Deserialize, Serialize};
 use rove_math::{Rect, Size, Vec2};
+use serde::{Deserialize, Serialize};
 
 use super::{Corner, Pip, pip};
 

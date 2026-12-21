@@ -4,9 +4,9 @@
 mod inspector;
 mod patch;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, Event, EventKind, Key, NodeId, Tag};
-use rove_app_icons::Icon;
 
 use self::{inspector::Inspector, patch::PatchPane};
 use crate::{

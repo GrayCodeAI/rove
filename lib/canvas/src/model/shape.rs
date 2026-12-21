@@ -2,14 +2,14 @@
 
 use std::sync::Arc;
 
-use serde::{
-	Deserialize, Deserializer, Serialize, Serializer, de::Error as _, ser::SerializeSeq as _,
-};
 use rove_encoding::{
 	base64::{Engine as _, STANDARD},
 	data_url::DataUrl,
 };
 use rove_math::DVec2;
+use serde::{
+	Deserialize, Deserializer, Serialize, Serializer, de::Error as _, ser::SerializeSeq as _,
+};
 
 use super::{
 	AssetId, Id, ZIndex,

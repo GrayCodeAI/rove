@@ -1,8 +1,8 @@
 //! Containers, Kubernetes, Helm, Terraform and cloud CLIs: status tables, build
 //! steps, logs, `describe` sections, plan cards and JSON output.
 
-use serde_json::{Value, json};
 use rove_term::{Lens, OutputLine};
+use serde_json::{Value, json};
 
 use crate::{
 	Builtin, Ctx, Family, Incremental,
@@ -2252,8 +2252,8 @@ fn cloud_json(lines: &[OutputLine], _status: Option<i32>, _ctx: &Ctx) -> Option<
 mod tests {
 	use std::path::Path;
 
-	use serde_json::Value;
 	use rove_term::Invocation;
+	use serde_json::Value;
 
 	use super::*;
 	use crate::testing::{find, recognize, view};

@@ -5,11 +5,11 @@
 
 use std::collections::{HashMap, HashSet};
 
-use serde_json::{Value, json};
 use rove_encoding::base64::{Engine as _, STANDARD};
 use rove_notebook::{Cell as NbCell, CellKind, MimeBundle, Output};
 use rove_ui::ScrollBehavior;
 use rove_window::grammar::Grammar;
+use serde_json::{Value, json};
 
 use super::{
 	Caret, Focus, NotebookView, code_id, drag, kernel,

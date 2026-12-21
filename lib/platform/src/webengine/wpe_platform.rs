@@ -515,12 +515,8 @@ fn screen(lib: Library, glib: &Glib, new: ObjectNew, clock: Clock) -> Result<Scr
 	// SAFETY: type getters.
 	let (screen_parent, sync_parent) =
 		unsafe { ((screens.wpe_screen_get_type)(), (screens.wpe_screen_sync_observer_get_type)()) };
-	let sync_type = glib.register(
-		sync_parent,
-		c"RoveWPEScreenSync",
-		size_of::<SyncClass>(),
-		sync_class_init,
-	)?;
+	let sync_type =
+		glib.register(sync_parent, c"RoveWPEScreenSync", size_of::<SyncClass>(), sync_class_init)?;
 	let screen_type = glib.register(
 		screen_parent,
 		c"RoveWPEScreen",

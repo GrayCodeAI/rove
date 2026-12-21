@@ -12,8 +12,8 @@ use std::{
 
 use ash::{ext, khr, vk};
 use parking_lot::Mutex;
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use super::{
 	Vulkan,
@@ -1131,9 +1131,7 @@ impl Uploads {
 		let offset = chunk.cursor.next_multiple_of(16);
 		chunk.cursor = offset + len;
 		let Some(mapped) = chunk.allocation.mapped else {
-			return Err(Error::Gpu(
-				rove_i18n::tr!("error.staging_memory_is_not_mapped").into_owned(),
-			));
+			return Err(Error::Gpu(rove_i18n::tr!("error.staging_memory_is_not_mapped").into_owned()));
 		};
 		// SAFETY: `offset + len` lies inside the chunk, which is mapped whole
 		// and whose bytes from `offset` no submitted copy reads yet.

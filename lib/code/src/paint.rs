@@ -28,7 +28,6 @@
 
 use std::{cell::RefCell, rc::Rc};
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
 use rove_highlight::Token;
 use rove_kit::caret::{self, CaretShape};
@@ -43,6 +42,7 @@ use rove_ui::{
 		TextSnap, TextStyle, WhiteSpace,
 	},
 };
+use smallvec::SmallVec;
 
 use super::{
 	LineNumberMode, WhitespaceMode,
@@ -2163,9 +2163,7 @@ mod tests {
 	#[test]
 	fn inlay_gaps_interrupt_ligatures_and_shift_later_operator_runs() {
 		let mut fonts = text::FontSystem::new();
-		rove_theme_geist::GEIST
-			.register_fonts(&mut fonts)
-			.unwrap();
+		rove_theme_geist::GEIST.register_fonts(&mut fonts).unwrap();
 		let style = TextStyle {
 			families: vec![text::Family::from_name("Ioskeley Mono Term")],
 			size: 16.0,

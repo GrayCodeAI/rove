@@ -18,11 +18,11 @@
 //! Only macOS and Linux keep pages in stores of their choosing
 //! ([`STORES`]); elsewhere the chip stays hidden.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_ui::NodeId;
 use rove_webview::{WebDocument as _, WebProfile};
-use rove_app_icons::Icon;
 
 use super::{Rove, ask, menus};
 use crate::{

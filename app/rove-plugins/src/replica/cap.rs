@@ -17,8 +17,8 @@ use std::{
 	rc::{Rc, Weak},
 };
 
-use serde_json::Value as Json;
 use rove_ui::Document;
+use serde_json::Value as Json;
 
 /// A host-owned, revisioned projection of a dataset in its display order.
 pub trait View {

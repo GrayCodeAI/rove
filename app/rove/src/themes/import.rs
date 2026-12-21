@@ -12,10 +12,10 @@
 
 use std::{path::PathBuf, process::ExitCode, sync::LazyLock, time::Duration};
 
-use serde_json::{Map, Value, json};
 use rove_color::{Rgb8, Rgba8};
 use rove_i18n::{Arg, tr};
 use rove_surface::tokens::{OMP_TOKENS, is_fill};
+use serde_json::{Map, Value, json};
 
 /// How long a fetch may take, headers and body.
 const FETCH_TIMEOUT: Duration = Duration::from_secs(20);
@@ -486,10 +486,7 @@ pub fn main() -> ExitCode {
 		match arg.as_str() {
 			"--help" | "-h" => {
 				let usage = tr!("cli.themes_import.usage");
-				rove_trace::outln!(
-					"{}",
-					tr!("cli.themes_import.help", usage = Arg::display(&usage))
-				);
+				rove_trace::outln!("{}", tr!("cli.themes_import.help", usage = Arg::display(&usage)));
 				return ExitCode::SUCCESS;
 			},
 			"--name" => match args.next() {

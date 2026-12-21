@@ -13,10 +13,10 @@
 //! - A clean tree shows its one next step: Push when the branch is ahead, else
 //!   Fetch, with a quiet Back to the history.
 
+use rove_app_icons::Icon;
 use rove_git::{ops::Op, repo::PendingKind};
 use rove_i18n::tr;
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::files::{self, Sheet};
 use crate::view::{

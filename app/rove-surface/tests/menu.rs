@@ -1,12 +1,12 @@
 //! `menu`: opening, picking, check and radio rows, disabled and submenu rows,
 //! program precedence, inert surfaces, and right-click menus with rich entries.
 
-use serde_json::{Value, json};
-use rove_ui::{InputEvent, Modifiers, NodeId, Pointer, PointerButton};
 use rove_surface::{
 	Output,
 	view::{MenuItem, MenuRow},
 };
+use rove_ui::{InputEvent, Modifiers, NodeId, Pointer, PointerButton};
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

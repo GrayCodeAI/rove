@@ -18,10 +18,10 @@
 
 use std::sync::{Arc, LazyLock};
 
-use serde_json::{Map, Value};
 use rove_color::Rgba8;
 use rove_hash::{HashMap, HashSet};
 use rove_math::DVec2;
+use serde_json::{Map, Value};
 
 use super::{
 	Align, Arrow, Asset, AssetId, Bind, Color, Crop, Curve, Dash, Easing, FORMAT, FillStyle, Form,
@@ -945,8 +945,8 @@ fn scene_swatch(token: &str) -> Option<Color> {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::json;
 	use rove_encoding::base64::{Engine as _, STANDARD};
+	use serde_json::json;
 
 	use super::*;
 
@@ -1276,8 +1276,7 @@ mod tests {
 			"rotation": 0.0, "opacity": 1.0, "locked": false, "type": "image",
 			"props": {"w": 30.0, "h": 20.0, "src": png_data_url(4, 2),
 				"crop": {"topLeft": {"x": 0.5, "y": 0.0}, "bottomRight": {"x": 1.0, "y": 0.5}}}});
-		let file =
-			json!({"rove": 2, "snapshot": {"version": 1, "shapes": [image], "bindings": []}});
+		let file = json!({"rove": 2, "snapshot": {"version": 1, "shapes": [image], "bindings": []}});
 		let snapshot = import_json(&file);
 		let Kind::Image(image) = &snapshot.shapes[0].kind else {
 			panic!("{:?}", snapshot.shapes)

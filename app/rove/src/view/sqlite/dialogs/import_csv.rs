@@ -29,6 +29,7 @@ use std::{
 	sync::Arc,
 };
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	import::{
 		self, Answer, Decision, ImportOptions, ImportOutcome, Imported, NumberLocale, OnConflict,
@@ -50,7 +51,6 @@ use rove_window::{
 	grammar::Grammar,
 	system::{DialogResult, FileFilter, OpenDialog, Pick},
 };
-use rove_app_icons::Icon;
 
 use super::ImportFile;
 #[cfg(native)]
@@ -1780,10 +1780,8 @@ fn start(app: &mut Rove, id: u64, i: usize, table: String) {
 	else {
 		return;
 	};
-	let title = tr!(
-		"sqlite.dialogs_import_csv.importing_label",
-		label = rove_i18n::Arg::display(&(label))
-	);
+	let title =
+		tr!("sqlite.dialogs_import_csv.importing_label", label = rove_i18n::Arg::display(&(label)));
 	let op = Op::CsvImport { source, table, opts };
 	let started = super::job(app, id, &title, op, move |app, id, reply| {
 		let result = match reply {

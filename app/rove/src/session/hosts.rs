@@ -35,15 +35,15 @@ use std::{sync::Arc, time::Duration};
 
 #[cfg(native)]
 use flume::{Receiver, Sender};
-use rove_term::{Config, Theme};
-#[cfg(desktop)]
-use rove_thread::Wake;
 use rove_lens::Registry;
 use rove_plugins::{
 	catalog::Catalog,
 	lens::{Lenses, Rules},
 	widget::HostWidget,
 };
+use rove_term::{Config, Theme};
+#[cfg(desktop)]
+use rove_thread::Wake;
 use web_time::Instant;
 
 #[cfg(native)]
@@ -1689,8 +1689,7 @@ impl Session {
 			tracing::warn!(host = id, error = %error, "cannot save remote host name");
 			self.out.toasts.push(Toast {
 				level: rove_kit::ToastLevel::Error,
-				text:  rove_i18n::tr!("cli.session_hosts.could_not_save_the_host_s_name")
-					.into_owned(),
+				text:  rove_i18n::tr!("cli.session_hosts.could_not_save_the_host_s_name").into_owned(),
 				sub:   error.to_string(),
 				pane:  None,
 			});
@@ -2262,57 +2261,56 @@ impl Session {
 	/// sessions keep running there, as after a quit.
 	#[cfg(native)]
 	pub(super) fn close_remote(spec: HostSpec, key: String, client: Option<Client>) {
-		let spawned = rove_thread::Builder::new(
-			"rove-close-window",
-			rove_thread::Qos::Background,
-		)
-		.spawn(move || {
-			let _span = tracing::debug_span!("remote_close_window", host = %spec.name()).entered();
-			let mut link = client;
-			let mut wait = Duration::from_secs(1);
-			loop {
-				let client = if let Some(client) = link.take() {
-					client
-				} else {
-					let options = remote::Options { window: key.clone(), ..Default::default() };
-					match remote::connect_with(&spec, &options) {
-						// The host keeps nothing under this window's key and
-						// handed the link sessions kept for another: there is
-						// nothing to close, and those must not end.
-						Ok((client, welcome)) if welcome.window.as_ref().is_some_and(|w| *w != key) => {
-							tracing::info!("window kept nothing on its host");
-							client.detach();
-							return;
-						},
-						Ok((client, _)) => client,
-						Err(error) if error.fatal() => {
-							tracing::warn!(error = %error, "cannot close a window on its host");
-							return;
-						},
-						Err(error) => {
-							tracing::debug!(error = %error, "window close waits for its host");
-							std::thread::sleep(wait);
-							wait = (wait * 2).min(CLOSE_RETRY_MOST);
-							continue;
-						},
+		let spawned = rove_thread::Builder::new("rove-close-window", rove_thread::Qos::Background)
+			.spawn(move || {
+				let _span = tracing::debug_span!("remote_close_window", host = %spec.name()).entered();
+				let mut link = client;
+				let mut wait = Duration::from_secs(1);
+				loop {
+					let client = if let Some(client) = link.take() {
+						client
+					} else {
+						let options = remote::Options { window: key.clone(), ..Default::default() };
+						match remote::connect_with(&spec, &options) {
+							// The host keeps nothing under this window's key and
+							// handed the link sessions kept for another: there is
+							// nothing to close, and those must not end.
+							Ok((client, welcome))
+								if welcome.window.as_ref().is_some_and(|w| *w != key) =>
+							{
+								tracing::info!("window kept nothing on its host");
+								client.detach();
+								return;
+							},
+							Ok((client, _)) => client,
+							Err(error) if error.fatal() => {
+								tracing::warn!(error = %error, "cannot close a window on its host");
+								return;
+							},
+							Err(error) => {
+								tracing::debug!(error = %error, "window close waits for its host");
+								std::thread::sleep(wait);
+								wait = (wait * 2).min(CLOSE_RETRY_MOST);
+								continue;
+							},
+						}
+					};
+					client.close_window();
+					if client.inspect().is_ok() {
+						tracing::info!("window closed on its host");
+						client.detach();
+						return;
 					}
-				};
-				client.close_window();
-				if client.inspect().is_ok() {
-					tracing::info!("window closed on its host");
-					client.detach();
-					return;
+					// A link the host refused for good is dialled afresh;
+					// another waits out its outage.
+					let lost = client.updates().iter().any(|u| matches!(u, Update::Lost));
+					if !lost {
+						link = Some(client);
+					}
+					std::thread::sleep(wait);
+					wait = (wait * 2).min(CLOSE_RETRY_MOST);
 				}
-				// A link the host refused for good is dialled afresh;
-				// another waits out its outage.
-				let lost = client.updates().iter().any(|u| matches!(u, Update::Lost));
-				if !lost {
-					link = Some(client);
-				}
-				std::thread::sleep(wait);
-				wait = (wait * 2).min(CLOSE_RETRY_MOST);
-			}
-		});
+			});
 		if let Err(error) = spawned {
 			tracing::error!(error = %error, "cannot start closing a window on its host");
 		}
@@ -2542,9 +2540,8 @@ impl Session {
 						reason = %denial.reason,
 						"pairing refused: no key taken for the code"
 					);
-					let why =
-						rove_i18n::tr!("cli.session_hosts.the_computer_refused_the_pairing_code")
-							.into_owned();
+					let why = rove_i18n::tr!("cli.session_hosts.the_computer_refused_the_pairing_code")
+						.into_owned();
 					if let Some(h) = self.host_mut(host) {
 						h.link.state = HostState::Failed(why);
 					}
@@ -2672,8 +2669,7 @@ fn cloud_recovery(
 	};
 	if !matches {
 		return Err(
-			rove_i18n::tr!("cli.session_hosts.this_machine_s_cloud_provider_no_longer")
-				.into_owned(),
+			rove_i18n::tr!("cli.session_hosts.this_machine_s_cloud_provider_no_longer").into_owned(),
 		);
 	}
 	let worker =
@@ -2682,8 +2678,7 @@ fn cloud_recovery(
 		Provider::new(&settings, Some(worker.access())).map_err(|error| error.to_string())?;
 	if provider.id != machine.provider {
 		return Err(
-			rove_i18n::tr!("cli.session_hosts.this_machine_s_cloud_provider_no_longer")
-				.into_owned(),
+			rove_i18n::tr!("cli.session_hosts.this_machine_s_cloud_provider_no_longer").into_owned(),
 		);
 	}
 	let sandbox = machine.sandbox.clone();

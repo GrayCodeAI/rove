@@ -4,9 +4,9 @@
 //! a device-code sign-in). Rove opens or copies the link itself; Continue
 //! accepts and the sheet waits for `elicitation/complete`.
 
-use serde_json::Value;
 use rove_acp::acp;
 use rove_sdk::{Key, Node, ui};
+use serde_json::Value;
 
 use crate::{
 	msg::Msg,

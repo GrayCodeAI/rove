@@ -379,9 +379,7 @@ fn render_pane(ui: &mut Document, pane: NodeId, detail: Option<&Detail>) {
 			[(pane, 0u8, ())],
 			|doc, parent, _, _| {
 				Empty::default()
-					.body(rove_i18n::tr!(
-						"inspect.a11y.select_an_element_to_see_its_accessibility_node"
-					))
+					.body(rove_i18n::tr!("inspect.a11y.select_an_element_to_see_its_accessibility_node"))
 					.skin(rove_kit::EmptySkin { root: "dt-empty", ..Default::default() })
 					.mount(doc, parent)
 					.root

@@ -27,11 +27,11 @@
 //! anywhere else opens `href`/`path` like other openable nodes (the `open`
 //! action). Inert surfaces draw but send nothing.
 
-use serde_json::Value;
 use rove_filetype::{Class, FileType, mime};
 use rove_i18n::tr;
 use rove_term::Node;
 use rove_ui::{Document, EventKind, InlineStyle, NodeId, PointerButton, Tag};
+use serde_json::Value;
 
 use crate::{
 	icons,

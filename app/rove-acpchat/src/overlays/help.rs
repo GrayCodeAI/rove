@@ -2,8 +2,8 @@
 //! command, local and the agent's, in omp's hotkeys sheet
 //! (`omp.overlay.hotkeys`).
 
-use serde_json::json;
 use rove_sdk::{Key, Node, ui};
+use serde_json::json;
 
 use crate::{
 	msg::Msg,

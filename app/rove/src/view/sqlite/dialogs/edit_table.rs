@@ -22,6 +22,7 @@ mod phone;
 #[cfg(native)]
 use std::{convert::Infallible, fmt, num::NonZero, str::FromStr};
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	alter::{Altered, Track},
 	conn::generate_savepoint_name,
@@ -44,7 +45,6 @@ use rove_window::{
 	grammar::Grammar,
 	system::{DialogResult, MessageBox, MessageKind},
 };
-use rove_app_icons::Icon;
 
 #[cfg(native)]
 use super::Words;

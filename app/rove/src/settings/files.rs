@@ -3,9 +3,9 @@
 
 use std::path::Path;
 
-use serde::{Deserialize, Serialize};
 use rove_code::{LineNumberMode, WhitespaceMode};
 use rove_textbuf::encoding::Indent;
+use serde::{Deserialize, Serialize};
 
 use super::FileSettings;
 

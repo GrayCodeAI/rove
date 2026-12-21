@@ -144,9 +144,9 @@ use std::rc::Rc;
 
 pub use accesskit;
 use accesskit::{ActionRequest, TextSelection, TreeUpdate};
+use rove_hash::HashMap;
 use slotmap::{Key, KeyData};
 use smallvec::SmallVec;
-use rove_hash::HashMap;
 
 use self::build::Trim;
 use crate::{

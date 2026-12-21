@@ -131,8 +131,7 @@ const TAB: u32 = 4;
 /// ([`rove_code::wrap::rows`]), so both views of a line break alike.
 pub fn wrap_rows(text: &str, cols: usize) -> usize {
 	let cols = u32::try_from(cols.max(8)).unwrap_or(u32::MAX);
-	rove_code::wrap::rows(text, cols, TAB, false, rove_code::WrapMode::Whitespace, |_| {})
-		as usize
+	rove_code::wrap::rows(text, cols, TAB, false, rove_code::WrapMode::Whitespace, |_| {}) as usize
 }
 
 /// The byte range of `text` its wrapped row `seg` shows at `cols` cells

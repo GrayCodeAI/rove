@@ -37,6 +37,7 @@ mod sheets;
 mod swipe;
 pub(super) mod wip;
 
+use rove_app_icons::Icon;
 use rove_git::{
 	ops::Op,
 	repo::Selection,
@@ -45,7 +46,6 @@ use rove_git::{
 use rove_i18n::tr;
 use rove_kit::Empty;
 use rove_ui::{NodeId, Tag, ui};
-use rove_app_icons::Icon;
 
 use self::files::Sheet;
 pub(super) use self::sheets::sync_peek;
@@ -286,12 +286,7 @@ fn card(app: &mut Rove, sheet: Sheet, title: &str, sub: &str) {
 	let props = Empty::default()
 		.title(title)
 		.body(sub)
-		.skin(rove_kit::EmptySkin {
-			root: "ki-empty",
-			title: "t",
-			body: "s",
-			..Default::default()
-		});
+		.skin(rove_kit::EmptySkin { root: "ki-empty", title: "t", body: "s", ..Default::default() });
 	ui!(patch &mut app.ui, slots[0] =>
 		<div><Empty props={props}/></div>
 	);

@@ -12,9 +12,9 @@
 
 use std::path::Path;
 
-use serde_json::Value;
 use rove_acp::acp;
 use rove_sdk::ui::{self, BadgeSpec, Node, Span};
+use serde_json::Value;
 
 use super::{
 	Card, Clamp, Cx, absolute, content_body, display_path, error_message, error_text, input,
@@ -235,8 +235,7 @@ pub(super) fn proc(tool: &Tool, cx: &Cx<'_>) -> Card {
 /// Codex `write_stdin`: input to a running unified-exec process (its stdin
 /// echoes into the output).
 fn stdin(tool: &Tool, cx: &Cx<'_>) -> Card {
-	let mut card =
-		Card::new(rove_i18n::tr!("view_tools_shell.proc_stdin").into_owned(), "command");
+	let mut card = Card::new(rove_i18n::tr!("view_tools_shell.proc_stdin").into_owned(), "command");
 	card.target = Some(command_line(tool, cx));
 	card.lang = Some("bash");
 	let run = run(tool, cx);

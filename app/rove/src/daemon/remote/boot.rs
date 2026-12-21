@@ -1,8 +1,8 @@
 //! Cloud machine provisioning from the boot protocol.
 use std::{collections::BTreeMap, path::PathBuf};
 
-use serde::{Deserialize, Serialize};
 use rove_encoding::hex;
+use serde::{Deserialize, Serialize};
 
 use crate::cloud::environment::Definition;
 
@@ -21,10 +21,11 @@ pub(crate) fn launch_start(
 ) -> std::io::Result<()> {
 	launch_start_with(dir, script, env, log, |command| {
 		let mut child = command.spawn()?;
-		rove_thread::Builder::new("rove-remote-boot-reap", rove_thread::Qos::Background)
-			.spawn(move || {
+		rove_thread::Builder::new("rove-remote-boot-reap", rove_thread::Qos::Background).spawn(
+			move || {
 				let _ = child.wait();
-			})?;
+			},
+		)?;
 		Ok(())
 	})
 }
@@ -188,10 +189,10 @@ mod runtime {
 		time::{Duration, Instant},
 	};
 
-	use serde::Serialize;
-	use sha2::{Digest, Sha256};
 	use rove_encoding::hex;
 	use rove_net::NodeKey;
+	use serde::Serialize;
+	use sha2::{Digest, Sha256};
 
 	use super::{super::serve, Boot, BuildJob, Keepalive, Mode, Seed, Source};
 	use crate::{
@@ -466,8 +467,7 @@ mod runtime {
 				}
 				if setup_started.elapsed() >= Duration::from_secs(u64::from(job.timeout_s)) {
 					// The child leads its own newly created process group.
-					let _ =
-						rove_os::process::signal_group(child.id(), rove_os::process::Signal::Kill);
+					let _ = rove_os::process::signal_group(child.id(), rove_os::process::Signal::Kill);
 					let status = child.wait()?;
 					setup_ms = setup_started.elapsed().as_millis();
 					exit_code = status.code();
@@ -556,10 +556,7 @@ mod runtime {
 			Err(error) => {
 				rove_trace::errln!(
 					"{}",
-					rove_i18n::tr!(
-						"daemon.remote_boot.boot",
-						error = rove_i18n::Arg::display(&error),
-					)
+					rove_i18n::tr!("daemon.remote_boot.boot", error = rove_i18n::Arg::display(&error),)
 				);
 				ExitCode::FAILURE
 			},

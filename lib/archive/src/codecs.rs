@@ -93,10 +93,7 @@ pub fn decompress_zlib(bytes: &[u8], limits: Limits) -> Result<Vec<u8>, Error> {
 			if cap >= size_cap {
 				Err(Error::TooLarge(rove_i18n::tr!("error.it_exceeds_the_size_limit").into_owned()))
 			} else {
-				Err(Error::TooLarge(rove_i18n::tr!(
-					"error.entry_exceeds_ratio_limit",
-					name = "zlib"
-				)))
+				Err(Error::TooLarge(rove_i18n::tr!("error.entry_exceeds_ratio_limit", name = "zlib")))
 			}
 		},
 		Err(err) => Err(Error::Malformed(format!("zlib: {err:?}"))),

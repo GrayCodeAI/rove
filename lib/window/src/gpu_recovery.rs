@@ -226,9 +226,7 @@ pub fn prepare(app: &str, mut options: GpuOptions) -> GpuOptions {
 		});
 		match rove_platform::gpu_display() {
 			Ok(rove_platform::GpuDisplay::Wayland(_)) => probe.unwrap_or_else(wayland),
-			Ok(rove_platform::GpuDisplay::Xcb { .. }) => {
-				Recovery::open(&dir.join("gpu-x11"), build)
-			},
+			Ok(rove_platform::GpuDisplay::Xcb { .. }) => Recovery::open(&dir.join("gpu-x11"), build),
 			Err(error) => Err(io::Error::other(error.to_string())),
 		}
 	};

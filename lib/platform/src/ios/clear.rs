@@ -21,8 +21,8 @@ use aes_gcm::{
 	Aes256Gcm, KeyInit,
 	aead::{AeadInOut, inout::InOutBuf},
 };
-use serde::Deserialize;
 use rove_encoding::base64::{Engine as _, URL_SAFE_NO_PAD};
+use serde::Deserialize;
 
 /// AES-GCM nonce length.
 const NONCE_LEN: usize = 12;

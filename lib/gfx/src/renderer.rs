@@ -749,11 +749,7 @@ fn copy_pipeline(
 	samples: u32,
 ) -> gpu::Pipeline {
 	let spec = Spec {
-		label: if over {
-			"rove blit over"
-		} else {
-			"rove blit"
-		},
+		label: if over { "rove blit over" } else { "rove blit" },
 		layout,
 		module,
 		vs: "vs_full",
@@ -1764,11 +1760,7 @@ impl Pipelines {
 		for over in [false, true] {
 			if copy_missing(over) {
 				specs.push(Spec {
-					label:    if over {
-						"rove blit over"
-					} else {
-						"rove blit"
-					},
+					label:    if over { "rove blit over" } else { "rove blit" },
 					layout:   &self.filter_layout,
 					module:   &self.filter_module,
 					vs:       "vs_full",

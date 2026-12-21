@@ -46,11 +46,7 @@ pub fn rows(subject: &Subject<'_>, bytes: u64) -> Vec<(Cow<'static, str>, String
 					points_h = pt(info.height)
 				)
 			} else {
-				rove_i18n::tr!(
-					"media_image.pixel_dimensions",
-					width = info.width,
-					height = info.height
-				)
+				rove_i18n::tr!("media_image.pixel_dimensions", width = info.width, height = info.height)
 			};
 			rows.push((rove_i18n::tr!("media_image.dimensions_label"), dims));
 			rows.push((rove_i18n::tr!("media_common.format"), info.format.label().to_owned()));

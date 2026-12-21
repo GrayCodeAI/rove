@@ -18,14 +18,12 @@
 
 use std::borrow::Cow;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	Popover, PopoverDismiss, PopoverFocus, PopoverHandle, Slider, SliderAction, SliderHandle,
 };
-use rove_ui::{
-	Document, Event, EventKind, Key, NodeId, PointerButton, RetainedComponent, Tag, ui,
-};
-use rove_app_icons::Icon;
+use rove_ui::{Document, Event, EventKind, Key, NodeId, PointerButton, RetainedComponent, Tag, ui};
 
 use super::{Rove, palette, picker, shell, stage};
 use crate::settings::{

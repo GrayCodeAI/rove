@@ -24,8 +24,8 @@ mod i18n;
 
 use std::{sync::Arc, time::Duration};
 
-use serde::de::DeserializeOwned;
 use rove_i18n::{Arg, tr};
+use serde::de::DeserializeOwned;
 use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
 
 pub use crate::{

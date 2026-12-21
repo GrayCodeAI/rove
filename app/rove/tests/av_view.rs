@@ -3,10 +3,10 @@
 //! `Mode::Video` without touching a platform webview (`.ed-ext-page`), renders
 //! them cleanly, and switches to hex and back.
 
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_image::{Format, Limits, decode};
 use rove_window::Json;
-use rove::view::Rove;
 
 /// Runs control line `line`; panics on an error.
 fn run(session: &mut Session<Rove>, line: &str) -> Option<Json> {

@@ -926,12 +926,7 @@ pub(crate) fn el(ui: &mut rove_ui::Document, parent: NodeId, tag: Tag, class: &s
 }
 
 /// A `span.class` holding `text`, appended to `parent`.
-pub(crate) fn text(
-	ui: &mut rove_ui::Document,
-	parent: NodeId,
-	class: &str,
-	text: &str,
-) -> NodeId {
+pub(crate) fn text(ui: &mut rove_ui::Document, parent: NodeId, class: &str, text: &str) -> NodeId {
 	let node = el(ui, parent, Tag::Span, class);
 	ui.append_text(node, text);
 	node

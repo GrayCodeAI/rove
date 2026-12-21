@@ -26,10 +26,10 @@
 //! with the sync's context). The fit places the underline (`--ink-x`,
 //! `--ink-w` on the bar) and the open panel (`--pop-x`) from the drawn items.
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_term::Node;
 use rove_ui::{Document, Event, EventKind, NodeId, Tag, css::Length};
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	icons,

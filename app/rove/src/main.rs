@@ -131,10 +131,7 @@ fn main() -> ExitCode {
 	// An extension owns this process and its inherited pipes. Never detach
 	// it, hand its arguments to another Rove, or start a daemon or pane.
 	#[cfg(desktop)]
-	if command
-		.as_deref()
-		.is_some_and(rove_window::cli::child_flag)
-	{
+	if command.as_deref().is_some_and(rove_window::cli::child_flag) {
 		return rove::view::app::main();
 	}
 	// The launch timing starts here, not in the runtime's `main`: the

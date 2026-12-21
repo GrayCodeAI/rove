@@ -34,6 +34,7 @@
 //! [`Session::set_prompt_style`]: crate::session::Session::set_prompt_style
 //! [`Session::preview_prompt`]: crate::session::Session::preview_prompt
 
+use rove_app_icons::Icon;
 use rove_kit::{
 	focus,
 	prefs::{self as kit, row, stack, switch},
@@ -47,7 +48,6 @@ use rove_term::{
 };
 use rove_termview::PromptSample;
 use rove_ui::{Document, Event, Key, NodeId, Signal, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{Rove, RovePrefsModel};
 use crate::{

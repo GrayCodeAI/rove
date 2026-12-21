@@ -26,9 +26,9 @@ use miniz_oxide::{
 	inflate::stream::{InflateState, inflate},
 };
 use prost::Message as _;
-use sha2::{Digest as _, Sha256};
 use rove_encoding::hex;
 use rove_textbuf::{Builder, Rope};
+use sha2::{Digest as _, Sha256};
 
 use super::wire::Meta;
 use crate::{

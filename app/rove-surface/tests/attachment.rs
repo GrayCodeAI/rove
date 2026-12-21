@@ -1,9 +1,9 @@
 //! `attachment`: action buttons send `action {act}`, a click elsewhere
 //! opens `href`/`path`, inert surfaces send nothing.
 
-use serde_json::{Value, json};
-use rove_ui::{Modifiers, NodeId};
 use rove_surface::Output;
+use rove_ui::{Modifiers, NodeId};
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

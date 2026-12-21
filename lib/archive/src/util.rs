@@ -53,9 +53,7 @@ pub fn check_entry_count(count: usize, limits: Limits) -> Result<(), Error> {
 /// Returns [`Error::TooLarge`] if `total` exceeds `limits.max_total_size`.
 pub fn check_total_size(total: u64, limits: Limits) -> Result<(), Error> {
 	if total > limits.max_total_size {
-		return Err(Error::TooLarge(
-			rove_i18n::tr!("error.total_size_exceeds_limit").into_owned(),
-		));
+		return Err(Error::TooLarge(rove_i18n::tr!("error.total_size_exceeds_limit").into_owned()));
 	}
 	Ok(())
 }

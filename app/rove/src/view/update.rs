@@ -33,7 +33,7 @@
 
 use std::{convert::Infallible, fmt, str::FromStr};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_harness::{CommandError, Settle};
 use rove_kit::{
 	Meter, ToastLevel,
@@ -41,7 +41,7 @@ use rove_kit::{
 };
 use rove_ui::{Document, NodeId, RetainedComponent, Sheet, Tag, TimerId, sheet, ui};
 use rove_window::grammar::{Arg, Grammar};
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{
 	Rove, inbox,
@@ -138,9 +138,7 @@ pub(super) fn snapshot(app: &Rove) -> UpdateState {
 			Some(Status::Preparing { .. }) => {
 				(true, rove_i18n::tr!("core.update_view.preparing").into_owned())
 			},
-			Some(Status::Checking) => {
-				(true, rove_i18n::tr!("core.update_view.checking").into_owned())
-			},
+			Some(Status::Checking) => (true, rove_i18n::tr!("core.update_view.checking").into_owned()),
 			_ => (false, rove_i18n::tr!("core.update_view.check_for_updates").into_owned()),
 		}
 	};
@@ -326,11 +324,9 @@ fn answer(app: &mut Rove) {
 			rove_i18n::tr!("core.update_view.an_update_is_on_its_way"),
 			rove_i18n::tr!("core.update_view.rove_downloads_it_in_a_few_minutes").into_owned(),
 		),
-		Some(Status::Failed(message)) => (
-			ToastLevel::Error,
-			rove_i18n::tr!("core.update_view.couldn_t_check_for_updates"),
-			message,
-		),
+		Some(Status::Failed(message)) => {
+			(ToastLevel::Error, rove_i18n::tr!("core.update_view.couldn_t_check_for_updates"), message)
+		},
 		Some(Status::Unsupported(message)) => {
 			(ToastLevel::Info, rove_i18n::tr!("core.update_view.updates_aren_t_available"), message)
 		},
@@ -385,8 +381,8 @@ pub fn restart(app: &mut Rove) {
 	}
 	let (done, outcome) = flume::bounded(1);
 	let wake = app.service_wake(Capability::Update);
-	let spawned = rove_thread::Builder::new("rove-update-install", rove_thread::Qos::User)
-		.spawn(move || {
+	let spawned =
+		rove_thread::Builder::new("rove-update-install", rove_thread::Qos::User).spawn(move || {
 			if done.send(update::install()).is_ok() {
 				wake.wake();
 			}
@@ -749,8 +745,7 @@ pub fn describe(app: &Rove) -> (&'static str, Icon, String) {
 		Some(Status::Waiting) => (
 			"",
 			Icon::Clock,
-			rove_i18n::tr!("core.update_view.an_update_is_on_its_way_downloading_in_a")
-				.into_owned(),
+			rove_i18n::tr!("core.update_view.an_update_is_on_its_way_downloading_in_a").into_owned(),
 		),
 		Some(Status::Downloading { release, received, total }) => {
 			let words = if let Some(percent) = received.saturating_mul(100).checked_div(*total) {

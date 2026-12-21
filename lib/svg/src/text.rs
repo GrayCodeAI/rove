@@ -5,12 +5,12 @@ use std::{borrow::Cow, iter, mem, ops::Range, ptr, sync::Arc};
 use kurbo::{
 	CubicBez, Line, ParamCurve, ParamCurveArclen, ParamCurveDeriv, Point, QuadBez, common::solve_itp,
 };
-use smallvec::SmallVec;
 use rove_math::{Affine2, Rect, Vec2};
 use rove_path::{
 	DecorationGeometry, DecorationLine, DecorationStyle, LineCap, LineJoin, Path, PathBuilder,
 	PathSink, Seg,
 };
+use smallvec::SmallVec;
 use unicode_vo::{Orientation, char_orientation};
 
 use crate::{

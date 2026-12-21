@@ -16,13 +16,13 @@
 
 use std::sync::Arc;
 
-use serde::{Deserialize, Serialize};
 use rove_color::Rgba8;
 use rove_encoding::base64::{Engine as _, STANDARD};
 use rove_hash::{HashMap, HashSet};
 use rove_image::{Bitmap, Format, Limits, PremulBitmap};
 use rove_math::DVec2;
 use rove_media::{Svg, SvgFonts};
+use serde::{Deserialize, Serialize};
 
 use super::{Clip, Core, Import, Measure, Paste};
 use crate::{
@@ -994,9 +994,8 @@ pub(super) mod tests {
 		let gpu = test_gpu::device().expect("GPU");
 		let mut renderer = rove_ui::gfx::Renderer::new(&gpu);
 		let request = rove_ui::picture::Picture::new(svg.svg, svg.pixels);
-		let pixels =
-			rove_ui::picture::render(&gpu, &mut renderer, &mut FontSystem::new(), &request)
-				.expect("drawn");
+		let pixels = rove_ui::picture::render(&gpu, &mut renderer, &mut FontSystem::new(), &request)
+			.expect("drawn");
 		let picture = Picture::drawn(pixels, svg.size).expect("a picture");
 		assert_eq!((picture.width, picture.height, picture.size), (60, 20, DVec2::new(30.0, 10.0)));
 		let format = Format::sniff(&picture.bytes).expect("an image");

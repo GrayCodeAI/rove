@@ -20,7 +20,6 @@ use std::{
 };
 
 use jiff::Timestamp;
-use serde_json::Value as Json;
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_term::{
@@ -31,6 +30,7 @@ use rove_term::{
 		part::{self, Chat as Part},
 	},
 };
+use serde_json::Value as Json;
 
 use crate::{
 	plugins::ops::agents::{chat, content, find, role},

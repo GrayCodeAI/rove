@@ -79,10 +79,7 @@ pub(super) fn record(job: &Job) -> Result<(), Error> {
 		.and_then(|p| p.rsplit(['\\', '/']).next())
 		.map_or_else(
 			|| {
-				rove_i18n::tr!(
-					"cli.profiling_win.process",
-					value_1 = rove_i18n::Arg::display(&job.pid),
-				)
+				rove_i18n::tr!("cli.profiling_win.process", value_1 = rove_i18n::Arg::display(&job.pid),)
 			},
 			str::to_owned,
 		);

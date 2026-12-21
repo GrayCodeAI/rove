@@ -1232,7 +1232,8 @@ pub fn filter_item(id: u64, p: Pos) -> MenuItem {
 			})
 		})
 		.collect();
-	MenuItem::submenu(tr!("sqlite.menus.filter_by_value"), filters).lead(rove_app_icons::Icon::Funnel)
+	MenuItem::submenu(tr!("sqlite.menus.filter_by_value"), filters)
+		.lead(rove_app_icons::Icon::Funnel)
 }
 
 /// Sets cell `p`'s column filter from its value through `f`.

@@ -5,9 +5,9 @@
 use std::sync::LazyLock;
 
 use parking_lot::Mutex;
-use serde::{Deserialize, Serialize};
-use rove_window::grammar::Grammar;
 use rove_surface::Intro;
+use rove_window::grammar::Grammar;
+use serde::{Deserialize, Serialize};
 
 /// The pane cards' spacing, px at the interface's zoom
 /// ([`super::Settings::gaps`]; `styles/layouts.css` scales it by the zoom).

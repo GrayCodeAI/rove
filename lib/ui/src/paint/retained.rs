@@ -5,8 +5,8 @@
 
 use std::sync::Arc;
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use crate::{NodeId, gfx};
 

@@ -27,8 +27,8 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use serde::{Deserialize, Serialize};
 use rove_acpchat::ForkRequest;
+use serde::{Deserialize, Serialize};
 
 use crate::daemon::handoff_token;
 
@@ -348,18 +348,12 @@ mod unix {
 		let _span = tracing::debug_span!("acp_fork", block).entered();
 		let deadline = Instant::now() + CONNECT_TIMEOUT;
 		let mut stream = UnixStream::connect(socket).map_err(|error| {
-			rove_i18n::tr!(
-				"cli.acp_fork.can_t_reach_rove",
-				error = rove_i18n::Arg::display(&error),
-			)
+			rove_i18n::tr!("cli.acp_fork.can_t_reach_rove", error = rove_i18n::Arg::display(&error),)
 		})?;
 		stream
 			.set_write_timeout(Some(CONNECT_TIMEOUT))
 			.map_err(|error| {
-				rove_i18n::tr!(
-					"cli.acp_fork.can_t_reach_rove",
-					error = rove_i18n::Arg::display(&error),
-				)
+				rove_i18n::tr!("cli.acp_fork.can_t_reach_rove", error = rove_i18n::Arg::display(&error),)
 			})?;
 		send(&mut stream, &json!({ "hello": {} })).map_err(|error| {
 			rove_i18n::tr!(

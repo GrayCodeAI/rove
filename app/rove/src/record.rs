@@ -20,12 +20,12 @@
 //!   daemon.
 //! - `start/panes.json`, `start/<pane>.screen`, `start/<pane>.history`: each
 //!   pane as recording started ([`rove_term::Screen::save`],
-//!   [`rove_term::Screen::save_history`]), its whole scrollback as its
-//!   daemon keeps it (`saved: "daemon"`,
-//!   [`crate::daemon::wire::Request::PaneSave`]), else, from a daemon too old
-//!   to say, what the window held (`"window"`: scrollback it had not paged in
-//!   arrives in `frames.bin` if at all). Ids are strings: a remote host's slot
-//!   is their top byte, past what JavaScript numbers hold exactly.
+//!   [`rove_term::Screen::save_history`]), its whole scrollback as its daemon
+//!   keeps it (`saved: "daemon"`, [`crate::daemon::wire::Request::PaneSave`]),
+//!   else, from a daemon too old to say, what the window held (`"window"`:
+//!   scrollback it had not paged in arrives in `frames.bin` if at all). Ids are
+//!   strings: a remote host's slot is their top byte, past what JavaScript
+//!   numbers hold exactly.
 //! - `frames.bin`: every daemon message, from every host, in order: the magic
 //!   `TRF1`, then per message its time (µs since the start, `u64`), its client
 //!   number (`u64`), its direction (`u8`: 0 from the daemon, 1 to it) and its
@@ -55,10 +55,10 @@ use std::{
 };
 
 use parking_lot::RwLock;
-use serde::Serialize;
-use serde_json::{Value, json};
 use rove_platform::Event;
 use rove_window::tap::{self, Tap, Tapped};
+use serde::Serialize;
+use serde_json::{Value, json};
 use web_time::Instant;
 
 use crate::{

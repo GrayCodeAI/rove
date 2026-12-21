@@ -47,13 +47,13 @@
 //! [`Settings::quick_hotkey`]: crate::settings::Settings::quick_hotkey
 //! [`Settings::quick_autohide`]: crate::settings::Settings::quick_autohide
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::Kbd;
 use rove_platform::{Chrome, Display, Host, Level, Material, Rect, Size, Vec2, WindowOptions};
 use rove_term::Prompt;
 use rove_termview::{ContentFit, Grid};
 use rove_ui::ui;
-use rove_app_icons::Icon;
 
 use super::{Rove, commands::Command, keymap};
 use crate::{layout::Node, settings::QuickStyle};

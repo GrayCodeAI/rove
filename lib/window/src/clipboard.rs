@@ -21,13 +21,12 @@ type Job = Box<dyn FnOnce() + Send>;
 #[cfg(native)]
 static READER: LazyLock<Option<flume::Sender<Job>>> = LazyLock::new(|| {
 	let (tx, rx) = flume::unbounded::<Job>();
-	let spawned = rove_thread::Builder::new("clipboard-reader", rove_thread::Qos::User).spawn(
-		move || {
+	let spawned =
+		rove_thread::Builder::new("clipboard-reader", rove_thread::Qos::User).spawn(move || {
 			for job in &rx {
 				job();
 			}
-		},
-	);
+		});
 	match spawned {
 		Ok(_) => Some(tx),
 		Err(error) => {

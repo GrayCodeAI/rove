@@ -15,8 +15,8 @@
 
 use std::{net::IpAddr, path::Path};
 
-use serde::Deserialize;
 use rove_net::policy::Policy;
+use serde::Deserialize;
 
 /// Whether logins need a PAM session (system mode).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]

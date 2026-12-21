@@ -191,9 +191,7 @@ pub(in crate::view) fn save(app: &mut Rove, id: u64, req: SaveRequest) {
 	{
 		if crate::session::hosts::on_this_machine(block.file.host) {
 			let dialog = SaveDialog {
-				title:       Some(
-					rove_i18n::tr!("files_carly.file_editor_host.save_as").into_owned(),
-				),
+				title:       Some(rove_i18n::tr!("files_carly.file_editor_host.save_as").into_owned()),
 				message:     None,
 				button:      Some(rove_i18n::tr!("files_carly.file_editor_host.save").into_owned()),
 				directory:   Some(if block.is_note() {

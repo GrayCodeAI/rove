@@ -10,11 +10,11 @@ use std::{
 };
 
 use parking_lot::{Condvar, Mutex};
-use serde_json::Value;
-use sha2::{Digest, Sha256};
 use rove_color::PremulRgba8;
 use rove_encoding::hex;
 use rove_thread::{Builder, Qos, Wake};
+use serde_json::Value;
+use sha2::{Digest, Sha256};
 use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
 
 use super::{Avatar, SIZE, decode, noreply_urls};

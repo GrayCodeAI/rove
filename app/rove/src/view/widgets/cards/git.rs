@@ -30,9 +30,9 @@
 use std::{fmt::Write as _, path::PathBuf};
 
 use jiff::Timestamp;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, NodeId, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{Card, Cx};
 use crate::{gitinfo::Summary, view::commands::Command};

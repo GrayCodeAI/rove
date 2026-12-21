@@ -59,14 +59,15 @@ impl Session {
 		};
 		let (reply, answer) = flume::bounded::<String>(1);
 		let answering = client.clone();
-		let spawned = rove_thread::Builder::new("rove-control-answer", rove_thread::Qos::User)
-			.spawn(move || {
+		let spawned = rove_thread::Builder::new("rove-control-answer", rove_thread::Qos::User).spawn(
+			move || {
 				if let Ok(reply) = answer.recv()
 					&& answering.conn_id() == conn
 				{
 					answering.answer_control(call, reply);
 				}
-			});
+			},
+		);
 		if let Err(error) = spawned {
 			tracing::warn!(%error, call, "could not start a control answer thread");
 			let why = rove_i18n::tr!(

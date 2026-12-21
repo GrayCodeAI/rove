@@ -49,13 +49,13 @@
 //! `styles/extrakeys.css`). A press on it keeps typing engaged and the
 //! pane's input focused, so the keyboard stays up (`softkeys::types`).
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_platform::Key;
 use rove_ui::{
 	Document, Event, EventKind, InputEvent, Modifiers, NodeId, Physical, Shortcut, Tag, TimerId, ui,
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{
 	Rove, keymap, phone,

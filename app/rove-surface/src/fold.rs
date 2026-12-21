@@ -146,6 +146,7 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_kit::motion::{Keyframe, OUT, inset, timing};
@@ -161,7 +162,6 @@ use rove_ui::{
 	anim::Fill,
 	css::{Keyword, Length, Property, Transform, Value},
 };
-use rove_app_icons::Icon;
 
 use crate::{
 	clock::{self, Format},

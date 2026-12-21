@@ -23,7 +23,6 @@
 
 use std::ops::Range;
 
-use smallvec::SmallVec;
 use rove_icons::{Icon, IconHandle};
 use rove_textbuf::{ChangeSet, EditKind, Selection, Selections, Transaction};
 use rove_ui::{
@@ -31,6 +30,7 @@ use rove_ui::{
 	css::{Length, Property as P},
 	ui,
 };
+use smallvec::SmallVec;
 
 use crate::{CodeAction, CodeView, Document, Layout, eol_str, git, host};
 
@@ -819,12 +819,7 @@ impl CodeView {
 	}
 
 	/// Appends a streamed response chunk and updates inline diff hunks live.
-	pub fn push_inline_ai_chunk(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &Document,
-		chunk: &str,
-	) {
+	pub fn push_inline_ai_chunk(&mut self, ui: &mut rove_ui::Document, doc: &Document, chunk: &str) {
 		let Some(session) = self.inline_ai.as_mut() else {
 			return;
 		};

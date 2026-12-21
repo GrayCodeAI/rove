@@ -91,10 +91,7 @@ fn parse_size(spec: &str) -> Result<SizeOverride, Usage> {
 		None
 	} else {
 		let (w, h) = size.split_once('x').ok_or_else(bad)?;
-		Some(rove_platform::Size::new(
-			w.parse().map_err(|_| bad())?,
-			h.parse().map_err(|_| bad())?,
-		))
+		Some(rove_platform::Size::new(w.parse().map_err(|_| bad())?, h.parse().map_err(|_| bad())?))
 	};
 	Ok(SizeOverride { size, scale })
 }
@@ -133,10 +130,7 @@ fn parse<A: Harness>(args: Vec<String>, ours: &[&str]) -> Result<Opts, Usage> {
 						"dark" => vec![true],
 						"both" => vec![false, true],
 						other => {
-							return Err(Usage(rove_i18n::tr!(
-								"cli.theme",
-								other = format!("{other:?}"),
-							)));
+							return Err(Usage(rove_i18n::tr!("cli.theme", other = format!("{other:?}"),)));
 						},
 					};
 				},
@@ -150,10 +144,11 @@ fn parse<A: Harness>(args: Vec<String>, ours: &[&str]) -> Result<Opts, Usage> {
 				},
 				"--jobs" => {
 					let v = value()?;
-					let n =
-						v.parse().ok().filter(|&n: &usize| n > 0).ok_or_else(|| {
-							Usage(rove_i18n::tr!("cli.jobs", jobs = format!("{v:?}")))
-						})?;
+					let n = v
+						.parse()
+						.ok()
+						.filter(|&n: &usize| n > 0)
+						.ok_or_else(|| Usage(rove_i18n::tr!("cli.jobs", jobs = format!("{v:?}"))))?;
 					opts.jobs = Some(n);
 				},
 				_ => unreachable!("flag lists match"),
@@ -182,19 +177,15 @@ fn scenario_files<A: Harness>(arg: &str) -> Result<Vec<PathBuf>, Usage> {
 			.map_err(|e| Usage(e.to_string()))?
 			.map(|dir| dir.join(format!("{arg}.txt")))
 			.filter(|p| p.exists())
-			.ok_or_else(|| {
-				Usage(rove_i18n::tr!("cli.scenario_not_found", arg = format!("{arg:?}")))
-			})?
+			.ok_or_else(|| Usage(rove_i18n::tr!("cli.scenario_not_found", arg = format!("{arg:?}"))))?
 	};
 	if !path.is_dir() {
 		return Ok(vec![path]);
 	}
 	let entries = std::fs::read_dir(&path).map_err(|e| {
-		Usage(rove_i18n::tr!(
-			"cli.list_failed",
-			path = path.to_string_lossy(),
-			error = e.to_string(),
-		))
+		Usage(
+			rove_i18n::tr!("cli.list_failed", path = path.to_string_lossy(), error = e.to_string(),),
+		)
 	})?;
 	let mut files: Vec<PathBuf> = entries
 		.filter_map(Result::ok)
@@ -426,17 +417,14 @@ fn audit<A: Harness + 'static>(args: Vec<String>) -> Result<ExitCode, Usage> {
 			}
 			Ok::<(), String>(())
 		};
-		let spawned = rove_thread::Builder::new(format!("audit-{i}"), rove_thread::Qos::User)
-			.spawn(move || {
+		let spawned =
+			rove_thread::Builder::new(format!("audit-{i}"), rove_thread::Qos::User).spawn(move || {
 				if let Err(err) = worker() {
 					errln!("{}", rove_i18n::tr!("cli.audit_session", index = i, error = err));
 				}
 			});
 		if let Err(err) = spawned {
-			return Ok(fail::<A>(rove_i18n::tr!(
-				"cli.start_audit_session",
-				error = err.to_string(),
-			)));
+			return Ok(fail::<A>(rove_i18n::tr!("cli.start_audit_session", error = err.to_string(),)));
 		}
 	}
 	drop(report);
@@ -470,10 +458,7 @@ fn audit<A: Harness + 'static>(args: Vec<String>) -> Result<ExitCode, Usage> {
 		);
 		return Ok(ExitCode::FAILURE);
 	}
-	outln!(
-		"{}",
-		rove_i18n::tr!("cli.report_path", path = out.join("touch.json").to_string_lossy()),
-	);
+	outln!("{}", rove_i18n::tr!("cli.report_path", path = out.join("touch.json").to_string_lossy()),);
 	Ok(ExitCode::SUCCESS)
 }
 

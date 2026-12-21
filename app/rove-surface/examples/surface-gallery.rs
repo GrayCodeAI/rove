@@ -8,19 +8,19 @@
 
 use std::{fmt::Write as _, path::Path};
 
-use serde_json::{Value, json};
-use sha2::Digest as _;
 use rove_encoding::{
 	base64::{Engine as _, STANDARD},
 	hex,
 };
 use rove_kit::Theme;
 use rove_math::Size;
-use rove_term::{Config, Screen};
-use rove_ui::{Document, InputEvent, Modifiers, NodeId, Pointer, Tag, color::Rgba8, gfx};
 use rove_surface::{
 	Chat, ChatWidth, Env, Hosts, Intro, Output, Place, Tags, View, view::TAB_WIDTH,
 };
+use rove_term::{Config, Screen};
+use rove_ui::{Document, InputEvent, Modifiers, NodeId, Pointer, Tag, color::Rgba8, gfx};
+use serde_json::{Value, json};
+use sha2::Digest as _;
 
 /// Page width in CSS px.
 const WIDTH: u32 = 980;

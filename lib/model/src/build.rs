@@ -117,8 +117,7 @@ impl Texture {
 					.and_then(rove_image::Format::from_file_type)
 			})
 			.ok_or_else(|| rove_i18n::tr!("texture.unrecognized_image").into_owned())?;
-		let bitmap =
-			rove_image::decode(format, bytes, DECODE_LIMITS).map_err(|e| e.to_string())?;
+		let bitmap = rove_image::decode(format, bytes, DECODE_LIMITS).map_err(|e| e.to_string())?;
 		let mut bitmap = bitmap.premultiply();
 		while bitmap.width.max(bitmap.height) > max_px.max(1) {
 			bitmap = rove_image::halve(&bitmap);

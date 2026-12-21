@@ -11,10 +11,7 @@ pub fn tick(app: &mut Rove, visible: &[u64], window: bool) -> bool {
 	let mut frames = false;
 	for &id in visible {
 		if app.files.block(id).is_some()
-			&& let Some(handle) = app
-				.stage
-				.registered::<rove_editor::FileHandle>(id)
-				.copied()
+			&& let Some(handle) = app.stage.registered::<rove_editor::FileHandle>(id).copied()
 		{
 			frames |= handle.tick(&mut app.ui, now, window);
 		}
@@ -43,9 +40,7 @@ pub(super) fn file_handle(app: &Rove, id: u64) -> Option<rove_editor::FileHandle
 	if id == crate::view::quicklook::BLOCK {
 		return crate::view::quicklook::editor(app);
 	}
-	app.stage
-		.registered::<rove_editor::FileHandle>(id)
-		.copied()
+	app.stage.registered::<rove_editor::FileHandle>(id).copied()
 }
 
 /// Returns the mounted [`rove_code::CodeHandle`] inside file block `id`, if

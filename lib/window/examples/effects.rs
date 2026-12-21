@@ -13,7 +13,6 @@ use std::{
 	rc::Rc,
 };
 
-use serde_json::{Value, json};
 use rove_effects::{
 	follow::DocumentFollow,
 	glyph::DocumentGlyphEffects,
@@ -34,6 +33,7 @@ use rove_window::{
 	Doc, Mode,
 	grammar::{Arg, Grammar},
 };
+use serde_json::{Value, json};
 
 const SAMPLE: &str = "Resolve cafe\u{301} · 👩🏽‍💻 · שלום";
 const MORPHED: &str = "Resolved cafe\u{301} · 👩🏽‍💻 · مرحبا";

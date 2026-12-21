@@ -32,8 +32,8 @@ use objc2_metal::{
 	MTLVertexStepFunction,
 };
 use parking_lot::{Condvar, Mutex};
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use super::{
 	Metal,

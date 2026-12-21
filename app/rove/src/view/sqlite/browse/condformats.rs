@@ -8,6 +8,7 @@
 //! the grid's look and the next serial background, Reset (after a
 //! confirmation) empties the list. Nothing changes until Save.
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::format::{self, Align, CondFormat};
 use rove_i18n::tr;
 use rove_kit::{
@@ -20,7 +21,6 @@ use rove_ui::{
 	css::{FontFamily, Keyword as K, Property as P, Value},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::formats::{self as fmt, Defaults};
 use crate::view::Rove;

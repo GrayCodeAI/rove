@@ -5,10 +5,10 @@
 //! ([`WindowDriver`]), the extension sitting out of the window's other calls
 //! meanwhile.
 
-use serde_json::Value as Json;
 use rove_platform::{Event, Host, Size};
 use rove_thread::Wake;
 use rove_ui::{Document, EventKind, InputEvent, NodeId};
+use serde_json::Value as Json;
 
 use crate::{
 	Doc, DocWindow, Driver, Emulation, Extension, FrameTiming, GpuMemory, Lent, Opening, Synced,

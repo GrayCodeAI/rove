@@ -22,8 +22,8 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde::Deserialize;
 use rove_thread::{Builder, Qos};
+use serde::Deserialize;
 
 use super::{
 	Grant,

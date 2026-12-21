@@ -43,6 +43,7 @@ use std::{
 	path::{Component, Path, PathBuf},
 };
 
+use rove_app_icons::Icon;
 use rove_editor::Crumb;
 use rove_i18n::tr;
 use rove_icons::Entry as IconEntry;
@@ -53,7 +54,6 @@ use rove_kit::{
 use rove_ui::{
 	Document, Event, EventKind, InlineStyle, Key, NodeId, ScrollBlock, Tag, css::Property as P, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,
@@ -1088,9 +1088,7 @@ fn nav_step(app: &mut Rove, key: Key) {
 		.sel
 		.cursor()
 		.and_then(|n| keys.iter().position(|key| key == n));
-	let action = o
-		.nav
-		.key(key, &rows, cursor, rove_kit::LISTBOX_PAGE, 0.0);
+	let action = o.nav.key(key, &rows, cursor, rove_kit::LISTBOX_PAGE, 0.0);
 	match action {
 		TreeNavAction::Move(at) => select(app, at, true),
 		TreeNavAction::Fold(open) => {

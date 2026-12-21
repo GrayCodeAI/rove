@@ -33,10 +33,10 @@ use std::{collections::VecDeque, path::PathBuf};
 
 #[cfg(desktop)]
 use parking_lot::Mutex;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_math::{DSize, DVec2};
 use rove_ui::{Document, Event, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{Card, Cx};
 use crate::view::procs::units;

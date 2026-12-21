@@ -12,9 +12,9 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use serde_json::Value;
 use rove_acp::{acp, ext::ApiKeyPrompt, launch::Spec};
 use rove_sdk::{Key, Node, ui};
+use serde_json::Value;
 
 use crate::{
 	composer::{Composer, KeyResult},
@@ -664,8 +664,8 @@ impl Overlay for SignOut {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::json;
 	use rove_acp::ext;
+	use serde_json::json;
 
 	use super::*;
 

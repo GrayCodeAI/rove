@@ -238,10 +238,7 @@ pub(super) fn attach_main(args: &[String]) -> ExitCode {
 	match attach(host, asked) {
 		Ok(()) => ExitCode::SUCCESS,
 		Err(error) => {
-			rove_trace::errln!(
-				"{}",
-				tr!("daemon.remote_attach.attach", error = Arg::display(&error))
-			);
+			rove_trace::errln!("{}", tr!("daemon.remote_attach.attach", error = Arg::display(&error)));
 			ExitCode::FAILURE
 		},
 	}

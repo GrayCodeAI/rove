@@ -27,13 +27,11 @@
 //! local position. `loop` wraps past either end; without it the ends stop
 //! (their buttons disabled). Inert surfaces draw but never move.
 
-use serde_json::json;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Kind, Node, surface::Derived};
-use rove_ui::{
-	Document, Event, EventKind, NodeId, ScrollPhase, SwipeDirection, Tag, css::Length,
-};
-use rove_app_icons::Icon;
+use rove_ui::{Document, Event, EventKind, NodeId, ScrollPhase, SwipeDirection, Tag, css::Length};
+use serde_json::json;
 
 use crate::{
 	kinds::{chips, media},

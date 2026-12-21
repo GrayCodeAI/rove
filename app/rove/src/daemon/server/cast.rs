@@ -27,10 +27,10 @@ use std::{
 use bytes::Bytes;
 use flate2::{Compression, write::GzEncoder};
 use flume::{Receiver, Sender};
-use serde::Serialize;
 use rove_encoding::base64::{Engine as _, STANDARD};
 use rove_hash::HashMap;
 use rove_term::{RelayedBlob, Screen, prompt_bar::EnvFilter};
+use serde::Serialize;
 
 use super::{Client, Daemon, KeyState, Note, Notes, Outbox, Pane, Reply, queue};
 use crate::daemon::wire::{self, RecordAction, RecordPhase, RecordState};
@@ -851,8 +851,8 @@ impl Daemon {
 mod tests {
 	use std::io::Read as _;
 
-	use serde_json::{Value, json};
 	use rove_term::{Config, SurfaceEnv};
+	use serde_json::{Value, json};
 
 	use super::*;
 

@@ -9,9 +9,9 @@ use std::{
 use harfrust::{
 	Direction, Feature, ShapeOptions, ShapePlan, Tag, UnicodeBuffer, font::FontFuncs, script,
 };
-use smallvec::SmallVec;
 use rove_css::values::Ligatures;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 use unicode_bidi::{BidiClass, BidiInfo, Level, bidi_class};
 use unicode_vo::{Orientation, char_orientation};
 

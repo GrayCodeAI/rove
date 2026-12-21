@@ -39,8 +39,8 @@ use std::{
 };
 
 use harness::{Case, Frame, Runner};
-use serde_json::json;
 use rove_gfx::Gpu;
+use serde_json::json;
 
 /// One edited shader file: `from` (compiled in) is replaced by `to`.
 struct Swap {
@@ -133,8 +133,7 @@ fn run(args: &[String]) -> ExitCode {
 			"--frames" => frames = value.parse().expect("--frames N"),
 			"--dump" => dump = Some(value.to_owned()),
 			other => {
-				let _ =
-					writeln!(io::stderr(), "{}", rove_i18n::tr!("cli.unknown_flag", flag = other));
+				let _ = writeln!(io::stderr(), "{}", rove_i18n::tr!("cli.unknown_flag", flag = other));
 				return ExitCode::FAILURE;
 			},
 		}

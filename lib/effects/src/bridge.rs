@@ -21,7 +21,6 @@ use std::{
 	sync::LazyLock,
 };
 
-use smallvec::SmallVec;
 use rove_hash::{HashMap, HashSet};
 use rove_math::{Mat4, Vec2, Vec4};
 use rove_ui::{
@@ -34,6 +33,7 @@ use rove_ui::{
 	gfx::{self, BoxBridge, BridgeAxis, Radii, Rect},
 	paint, register_extension,
 };
+use smallvec::SmallVec;
 
 use crate::{grammar, island};
 

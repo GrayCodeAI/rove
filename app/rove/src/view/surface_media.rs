@@ -26,8 +26,8 @@
 //!   ([`rove_editor::sniff`]);
 //! - with `rev`, the repository holding the file's directory reads git object
 //!   `<rev>:<path in the repository>` where it runs
-//!   ([`RepoSession::read_blob`](rove_git::repo::RepoSession::read_blob),
-//!   LFS objects resolved from that machine's store); a PDF, video or audio
+//!   ([`RepoSession::read_blob`](rove_git::repo::RepoSession::read_blob), LFS
+//!   objects resolved from that machine's store); a PDF, video or audio
 //!   revision is written to a [`LocalCopy`].
 //!
 //! What cannot show is a card: "Not found" (naming the path, or the
@@ -65,7 +65,7 @@ use std::{
 	sync::Arc,
 };
 
-use smallvec::SmallVec;
+use rove_app_icons::Icon;
 use rove_code::{Kind, limits::FULL};
 use rove_editor::{
 	EditorAction, EditorPolicy, MediaHandle, MediaView, SNIFF_LEN, VideoFocus, VideoView,
@@ -83,7 +83,7 @@ use rove_kit::MenuItem;
 use rove_term::{NamedMedia, SurfaceId, SurfaceMode};
 use rove_ui::{Document, NodeId, ui};
 use rove_window::grammar::Grammar;
-use rove_app_icons::Icon;
+use smallvec::SmallVec;
 
 use super::{
 	Rove,

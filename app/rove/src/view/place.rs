@@ -15,6 +15,7 @@
 
 use std::fmt::Write as _;
 
+use rove_app_icons::Icon;
 use rove_effects::glyph::DocumentGlyphEffects as _;
 use rove_i18n::tr;
 use rove_ui::{
@@ -22,7 +23,6 @@ use rove_ui::{
 	css::{Keyword as K, Property as P},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use crate::gitinfo::Summary;
 

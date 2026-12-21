@@ -20,11 +20,11 @@ use rove_ui::{
 use rove_window::{Doc, Extension, Lent, Synced};
 #[cfg(native)]
 use {
-	serde_json::{Map, Value as Json},
 	rove_window::{
 		Driver,
 		grammar::{CommandSet, Token},
 	},
+	serde_json::{Map, Value as Json},
 };
 
 #[cfg(any(target_os = "linux", target_os = "macos", windows))]

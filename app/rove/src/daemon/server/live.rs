@@ -22,8 +22,8 @@
 
 use std::collections::HashMap;
 
-use serde_json::{Value, json};
 use rove_term::LiveQuery;
+use serde_json::{Value, json};
 
 use super::*;
 use crate::daemon::wire::{LiveAsk, LiveEvent, LiveOp};

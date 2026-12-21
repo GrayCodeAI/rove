@@ -38,7 +38,7 @@ use std::{
 	sync::Arc,
 };
 
-use serde_json::{Map, Value};
+use rove_app_icons::Icon;
 use rove_encoding::base64::decode_forgiving;
 use rove_filetype::FileType;
 use rove_i18n::tr;
@@ -55,7 +55,7 @@ use rove_ui::{
 	Tag, gfx, ui,
 };
 use rove_window::system::{DialogResult, FileFilter, SaveDialog};
-use rove_app_icons::Icon;
+use serde_json::{Map, Value};
 
 pub use self::images::Images;
 use self::{
@@ -1116,10 +1116,7 @@ fn saved(app: &mut Rove, noun: &str, result: &DialogResult) {
 			rove_kit::toast_level(
 				&mut app.ui,
 				ToastLevel::Error,
-				&tr!(
-					"blocks.notebook.couldn_t_save_the_noun",
-					noun = rove_i18n::Arg::display(&noun)
-				),
+				&tr!("blocks.notebook.couldn_t_save_the_noun", noun = rove_i18n::Arg::display(&noun)),
 				e,
 			);
 		},

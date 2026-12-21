@@ -71,8 +71,7 @@ thread_local! {
 
 /// Runs the UIKit application with `app` in its window; never returns.
 pub fn run(options: WindowOptions, app: Box<dyn App>) -> ! {
-	let _ =
-		MainThreadMarker::new().expect("rove_platform::run must be called on the main thread");
+	let _ = MainThreadMarker::new().expect("rove_platform::run must be called on the main thread");
 	tracing::info!("app launched");
 	PENDING.with_borrow_mut(|pending| *pending = Some((options, app)));
 	instance::set_waker(|| DispatchQueue::main().exec_async(forward_launches));
@@ -396,7 +395,7 @@ fn attach(controller: Retained<RoveViewController>, app: Box<dyn App>) {
 /// Instance variables of [`RoveViewController`].
 pub struct ControllerIvars {
 	/// The app's view.
-	rove:    Retained<RoveView>,
+	rove:       Retained<RoveView>,
 	/// How far the software keyboard reaches up into the root view, by the
 	/// frame UIKit last announced for it (0 while the app's view withholds
 	/// it, [`RoveView::withholds_keyboard`]).

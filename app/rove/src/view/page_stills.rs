@@ -45,8 +45,7 @@ const MAX_AGE: Duration = Duration::from_hours(14 * 24);
 /// The JPEG quality stills are written at.
 const QUALITY: u8 = 82;
 /// The largest still read back from disk.
-const READ_LIMITS: rove_image::Limits =
-	rove_image::Limits { side: 4096, pixels: 4096 * 4096 };
+const READ_LIMITS: rove_image::Limits = rove_image::Limits { side: 4096, pixels: 4096 * 4096 };
 
 /// Has the browser views of `ui`'s document keep and draw stills of their
 /// pages in the shared store, opened now the first time.
@@ -144,9 +143,7 @@ fn store() -> Option<&'static Store> {
 
 /// Opens the store in Rove's cache directory and starts its worker.
 fn open() -> Option<Store> {
-	let dir = rove_os::user::Env::current()
-		.cache_dir("Rove")?
-		.join(DIR);
+	let dir = rove_os::user::Env::current().cache_dir("Rove")?.join(DIR);
 	let memory = Arc::new(Mutex::new(Memory::new(MEMORY_BYTES)));
 	let (jobs, rx) = flume::unbounded::<Job>();
 	let (kept, at) = (Arc::clone(&memory), dir.clone());

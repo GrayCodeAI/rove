@@ -554,9 +554,8 @@ fn quiet(doc: &Map<String, Value>, id: &str, accounts: &[Account]) -> Vec<Quiet>
 	}
 	for e in entries("disabledCredentials") {
 		let who = text(e, "email");
-		let why = text(e, "cause").unwrap_or_else(|| {
-			rove_i18n::tr!("cli.usage.omp_disabled_its_credentials").into_owned()
-		});
+		let why = text(e, "cause")
+			.unwrap_or_else(|| rove_i18n::tr!("cli.usage.omp_disabled_its_credentials").into_owned());
 		if let Some(known) = out.iter_mut().find(|q| q.who.is_some() && q.who == who) {
 			known.disabled = Some(why);
 		} else {
@@ -1016,10 +1015,7 @@ mod fetcher {
 			if error.kind() == ErrorKind::NotFound {
 				String::from(NOT_INSTALLED)
 			} else {
-				rove_i18n::tr!(
-					"cli.usage.can_t_run_omp_2",
-					error = rove_i18n::Arg::display(&error),
-				)
+				rove_i18n::tr!("cli.usage.can_t_run_omp_2", error = rove_i18n::Arg::display(&error),)
 			}
 		})?;
 		// Read while it runs: a report outgrows the pipe's buffer.

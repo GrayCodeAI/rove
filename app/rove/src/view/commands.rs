@@ -11,11 +11,11 @@
 
 use std::borrow::Cow;
 
+use rove_app_icons::Icon;
 use rove_i18n::Locale;
 use rove_macros::keymap;
-use rove_ui::Shortcut;
-use rove_app_icons::Icon;
 use rove_surface::Chat;
+use rove_ui::Shortcut;
 
 use super::{Rove, find, hosts, keymap, menus, palette, picker, prefs, theme_picker, vtabs};
 use crate::{
@@ -2572,8 +2572,7 @@ impl Command {
 						"core.command_feedback.was_before_rename_to_undo",
 						before = &before,
 					);
-					let title =
-						rove_i18n::tr!("core.command_feedback.tab_is_now_name", name = &name,);
+					let title = rove_i18n::tr!("core.command_feedback.tab_is_now_name", name = &name,);
 					rove_kit::toast(&mut app.ui, &title, &sub);
 				}
 			},

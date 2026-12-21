@@ -91,11 +91,7 @@ pub fn is_showing(view: &RoveView, id: DialogId) -> bool {
 }
 
 /// Ends the requested sheet through AppKit's normal completion handler.
-pub fn answer(
-	view: &RoveView,
-	id: DialogId,
-	answer: DialogResponse<'_>,
-) -> Result<(), HostError> {
+pub fn answer(view: &RoveView, id: DialogId, answer: DialogResponse<'_>) -> Result<(), HostError> {
 	if !is_showing(view, id) {
 		return Err(HostError::Failed(rove_i18n::tr!("dialog_error.none_showing").into_owned()));
 	}
@@ -112,9 +108,8 @@ pub fn answer(
 			})
 			.map(|entry| entry.sheet.clone())
 	});
-	let sheet = sheet.ok_or_else(|| {
-		HostError::Failed(rove_i18n::tr!("dialog_error.none_showing").into_owned())
-	})?;
+	let sheet = sheet
+		.ok_or_else(|| HostError::Failed(rove_i18n::tr!("dialog_error.none_showing").into_owned()))?;
 	let (window, response) = match (&sheet, answer) {
 		(Sheet::Open(panel, forced), DialogResponse::Open(paths)) => {
 			if paths.len() > 1 && !panel.allowsMultipleSelection() {
@@ -168,9 +163,7 @@ pub fn answer(
 				)));
 			}
 			if checked.is_some() && !alert.showsSuppressionButton() {
-				return Err(HostError::Failed(
-					rove_i18n::tr!("dialog_error.no_checkbox").into_owned(),
-				));
+				return Err(HostError::Failed(rove_i18n::tr!("dialog_error.no_checkbox").into_owned()));
 			}
 			let window = alert.window().sheetParent();
 			if window.is_none() {
@@ -197,21 +190,16 @@ pub fn answer(
 		},
 		(Sheet::Message(alert, _, cancel), DialogResponse::Cancel) => {
 			if cancel.is_none() {
-				return Err(HostError::Failed(
-					rove_i18n::tr!("dialog_error.no_cancel").into_owned(),
-				));
+				return Err(HostError::Failed(rove_i18n::tr!("dialog_error.no_cancel").into_owned()));
 			}
 			(alert.window().sheetParent(), NSModalResponseCancel)
 		},
 		_ => {
-			return Err(HostError::Failed(
-				rove_i18n::tr!("dialog_error.wrong_answer").into_owned(),
-			));
+			return Err(HostError::Failed(rove_i18n::tr!("dialog_error.wrong_answer").into_owned()));
 		},
 	};
-	let window = window.ok_or_else(|| {
-		HostError::Failed(rove_i18n::tr!("dialog_error.none_showing").into_owned())
-	})?;
+	let window = window
+		.ok_or_else(|| HostError::Failed(rove_i18n::tr!("dialog_error.none_showing").into_owned()))?;
 	match sheet {
 		Sheet::Open(panel, _) => {
 			window.endSheet_returnCode(&panel, response);

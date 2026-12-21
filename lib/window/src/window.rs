@@ -925,10 +925,7 @@ impl<D: Doc> DocWindow<D> {
 		tracing::info!(gpu = %gpu.info, "rendering");
 		let perf = perf::Perf::from_env();
 		if perf.printing() {
-			rove_trace::errln!(
-				"{}",
-				rove_i18n::tr!("gpu.rendering_on", gpu = gpu.info.to_string()),
-			);
+			rove_trace::errln!("{}", rove_i18n::tr!("gpu.rendering_on", gpu = gpu.info.to_string()),);
 			if !renderer.set_gpu_timing(&gpu, true) {
 				rove_trace::errln!("{}", rove_i18n::tr!("gpu.timestamps_unavailable"));
 			}

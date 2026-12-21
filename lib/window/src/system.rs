@@ -74,8 +74,6 @@ use std::{collections::VecDeque, fs, sync::Arc};
 
 #[cfg(native)]
 use parking_lot::Mutex;
-#[cfg(native)]
-use serde_json::{Value, json};
 use rove_platform::{
 	self as platform, Accelerator, ClipboardData, Event, Host, HostError, Rect, ShareData,
 };
@@ -87,6 +85,8 @@ pub use rove_platform::{
 };
 #[cfg(native)]
 use rove_thread::{Builder, Qos};
+#[cfg(native)]
+use serde_json::{Value, json};
 
 #[cfg(native)]
 use self::commands::DialogAnswer;
@@ -1679,11 +1679,9 @@ impl System {
 		if let Some(action) = action
 			&& !posted.actions.iter().any(|a| a.id == action)
 		{
-			return Err(rove_i18n::tr!(
-				"error.notification_action_missing",
-				id = id,
-				action = action,
-			));
+			return Err(
+				rove_i18n::tr!("error.notification_action_missing", id = id, action = action,),
+			);
 		}
 		Ok(SystemEvent::NotificationClicked {
 			id:     id.to_owned(),

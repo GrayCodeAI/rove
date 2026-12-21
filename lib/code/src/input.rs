@@ -12,7 +12,6 @@
 //! its document through [`crate::CodeData`], returning the borrow before
 //! emitting [`CodeAction`] or invoking [`crate::CodePolicy`] hooks.
 
-use smallvec::SmallVec;
 use rove_kit::{
 	rail::{self, Hit},
 	scroll::{self, AUTO_MS, Pan, Pull, SETTLE_MS},
@@ -26,6 +25,7 @@ use rove_ui::{
 	css::{Property as P, Transform},
 	gfx,
 };
+use smallvec::SmallVec;
 
 use super::{
 	CodeView, Drag, DragMode, Exit, Layout, NOTCH_PX, NOTCH_ROWS, atom,
@@ -37,13 +37,7 @@ use crate::{
 };
 
 /// Attaches the view's handlers.
-pub fn wire(
-	doc: &mut rove_ui::Document,
-	root: NodeId,
-	text: NodeId,
-	bar: NodeId,
-	minimap: NodeId,
-) {
+pub fn wire(doc: &mut rove_ui::Document, root: NodeId, text: NodeId, bar: NodeId, minimap: NodeId) {
 	doc.on_event(root, EventKind::BeforeInput, move |ui, ev| before_input(ui, root, ev));
 	doc.on_event(root, EventKind::KeyDown, move |ui, ev| keydown(ui, root, ev));
 	doc.on_event(root, EventKind::Blur, move |ui, _| {
@@ -248,13 +242,7 @@ impl CodeView {
 	/// ⇞/⇟ (`down`): moves the carets a viewport of rows less one of overlap
 	/// and scrolls a block view by the rows the primary caret moved, so it
 	/// keeps its screen row.
-	fn page(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &crate::Document,
-		down: bool,
-		extend: bool,
-	) {
+	fn page(&mut self, ui: &mut rove_ui::Document, doc: &crate::Document, down: bool, extend: bool) {
 		let h = self.row_h();
 		let rows = ((f64::from(self.text.size[1]) / h).floor() as i64 - 1).max(1);
 		let motion = Motion::Page(if down { rows } else { -rows });
@@ -536,12 +524,7 @@ impl CodeView {
 	}
 
 	/// Scrolls to the document's start or `end`.
-	pub fn scroll_to_edge(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &crate::Document,
-		end: bool,
-	) {
+	pub fn scroll_to_edge(&mut self, ui: &mut rove_ui::Document, doc: &crate::Document, end: bool) {
 		self.clear_wheel();
 		let to = if end { self.max_offset() } else { 0.0 };
 		let dy = to - self.offset();
@@ -2773,7 +2756,8 @@ mod tests {
 
 	#[test]
 	fn links_and_paths_under_the_pointer() {
-		let text = rope("see https://graycodeai.com/docs, or src/lib.rs:12:4 and (x.py)\nplain words\n");
+		let text =
+			rope("see https://graycodeai.com/docs, or src/lib.rs:12:4 and (x.py)\nplain words\n");
 		// The range is the target's own text (a peek anchors on it): the
 		// comma and the brackets around it stay out.
 		assert_eq!(

@@ -26,11 +26,11 @@
 use std::{borrow::Cow, fmt::Write as _};
 
 use jiff::Timestamp;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::Kbds;
 use rove_term::status::Blocker;
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{Card, Cx, Rove};
 use crate::{

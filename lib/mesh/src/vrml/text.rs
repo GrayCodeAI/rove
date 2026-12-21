@@ -27,6 +27,8 @@
 //! after justification, one unit is `size`, s to the right and t up. Text is
 //! two-sided (`solid` FALSE); it never collides, which the caller enforces.
 
+use rove_hash::HashMap;
+use rove_math::{DVec2, Vec2, Vec3};
 use skrifa::{
 	FontRef, GlyphId, MetadataProvider, OutlineGlyphCollection, Tag,
 	charmap::Charmap,
@@ -35,8 +37,6 @@ use skrifa::{
 	outline::{DrawSettings, OutlinePen},
 	raw::{TableProvider, tables::vmtx::Vmtx},
 };
-use rove_hash::HashMap;
-use rove_math::{DVec2, Vec2, Vec3};
 
 use super::{
 	geometry::{Built, Geometry, Polys},

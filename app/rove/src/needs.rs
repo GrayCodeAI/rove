@@ -340,11 +340,7 @@ struct Asked {
 
 /// [`attention::prompt_all`] of `screen`, pane `pane`'s, reusing what
 /// `asked` read of the same surface at the same document revision.
-fn asked(
-	asked: &mut rove_hash::HashMap<u64, Asked>,
-	pane: u64,
-	screen: &Screen,
-) -> Option<Prompt> {
+fn asked(asked: &mut rove_hash::HashMap<u64, Asked>, pane: u64, screen: &Screen) -> Option<Prompt> {
 	let Some(surface) = screen.surfaces().live() else {
 		asked.remove(&pane);
 		return None;

@@ -707,10 +707,7 @@ impl<'a> LzhArchive<'a> {
 		}
 		check_ratio_and_size(rec.packed_size as u64, rec.size, limits, &rec.path)?;
 		let out_size = usize::try_from(rec.size).map_err(|_| {
-			Error::TooLarge(rove_i18n::tr!(
-				"error.entry_exceeds_size_limit",
-				name = rec.path.as_str()
-			))
+			Error::TooLarge(rove_i18n::tr!("error.entry_exceeds_size_limit", name = rec.path.as_str()))
 		})?;
 		let packed = self
 			.bytes

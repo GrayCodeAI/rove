@@ -13,10 +13,10 @@
 
 use std::{collections::BTreeMap, fmt::Write as _};
 
-use serde_json::{Map, Value};
 use rove_encoding::base64::{Engine as _, STANDARD, decode_lenient};
 use rove_filetype::FileType;
 use rove_markdown::{Block, Options};
+use serde_json::{Map, Value};
 
 use crate::{
 	Cell, CellKind, MimeBundle, Notebook, Output, Stream,

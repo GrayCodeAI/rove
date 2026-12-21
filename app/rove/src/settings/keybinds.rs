@@ -2,9 +2,9 @@
 //! Option key and what [`Settings::keybinds`](super::Settings::keybinds)
 //! entries bind.
 
-use serde::{Deserialize, Serialize};
 use rove_termview::OptionAsAlt;
 use rove_window::grammar::Grammar;
+use serde::{Deserialize, Serialize};
 
 /// Another terminal's default shortcuts, laid over Rove's (`view::keymap`).
 ///

@@ -2,12 +2,12 @@
 //! its status and a switch), Reload, the plugins folder, Install… and the
 //! remote hosts' plugins, read-only.
 
+use rove_app_icons::Icon;
 use rove_kit::prefs::{actions, row, section, switch};
+use rove_plugins::catalog::{Entry, Status};
 #[cfg(desktop)]
 use rove_ui::Event;
 use rove_ui::{Document, NodeId, Tag, ui};
-use rove_app_icons::Icon;
-use rove_plugins::catalog::{Entry, Status};
 
 use super::{RovePrefsModel, kit};
 #[cfg(native)]
@@ -298,8 +298,8 @@ fn install(app: &mut Rove) {
 	}
 	let (tx, rx) = flume::bounded(1);
 	let wake = app.service_wake(crate::view::services::Capability::Prefs);
-	let spawned = rove_thread::Builder::new("rove-plugin-install", rove_thread::Qos::User)
-		.spawn(move || {
+	let spawned =
+		rove_thread::Builder::new("rove-plugin-install", rove_thread::Qos::User).spawn(move || {
 			let result = crate::plugins::cli::install(&source, false).map_err(|e| e.to_string());
 			let _ = tx.send(result);
 			wake.wake();
@@ -342,12 +342,7 @@ pub fn poll(app: &mut Rove) {
 			);
 			match &added.warning {
 				Some(warning) => {
-					rove_kit::toast_level(
-						&mut app.ui,
-						rove_kit::ToastLevel::Info,
-						&title,
-						warning,
-					);
+					rove_kit::toast_level(&mut app.ui, rove_kit::ToastLevel::Info, &title, warning);
 				},
 				None => rove_kit::toast(&mut app.ui, &title, &added.dir.display().to_string()),
 			}

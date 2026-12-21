@@ -68,9 +68,7 @@ impl<'a> Parser<'a> {
 			return Err(self.error(rove_i18n::tr!("json.nesting_too_deep")));
 		}
 		match self.bytes.get(self.pos) {
-			None => {
-				Err(self.error(rove_i18n::tr!("json.unexpected_end_of_input_expected_a_value")))
-			},
+			None => Err(self.error(rove_i18n::tr!("json.unexpected_end_of_input_expected_a_value"))),
 			Some(b'{') => self.object(depth),
 			Some(b'[') => self.array(depth),
 			Some(b'"') => {
@@ -127,10 +125,10 @@ impl<'a> Parser<'a> {
 					return Ok(Node::Object(members));
 				},
 				_ => {
-					return Err(self.error(rove_i18n::tr!(
-						"json.expected_or_after_an_object_member",
-						brace = "}"
-					)));
+					return Err(
+						self
+							.error(rove_i18n::tr!("json.expected_or_after_an_object_member", brace = "}")),
+					);
 				},
 			}
 		}
@@ -155,9 +153,7 @@ impl<'a> Parser<'a> {
 					return Ok(Node::Array(items));
 				},
 				_ => {
-					return Err(
-						self.error(rove_i18n::tr!("json.expected_or_after_an_array_element")),
-					);
+					return Err(self.error(rove_i18n::tr!("json.expected_or_after_an_array_element")));
 				},
 			}
 		}
@@ -234,8 +230,7 @@ impl<'a> Parser<'a> {
 			return char::from_u32(code)
 				.ok_or_else(|| self.error(rove_i18n::tr!("json.invalid_unicode_escape")));
 		}
-		char::from_u32(high)
-			.ok_or_else(|| self.error(rove_i18n::tr!("json.unpaired_low_surrogate")))
+		char::from_u32(high).ok_or_else(|| self.error(rove_i18n::tr!("json.unpaired_low_surrogate")))
 	}
 
 	fn hex4(&mut self) -> Result<u32, Invalid> {
@@ -271,9 +266,7 @@ impl<'a> Parser<'a> {
 		if self.bytes.get(self.pos) == Some(&b'.') {
 			self.pos += 1;
 			if !digits(self) {
-				return Err(
-					self.error(rove_i18n::tr!("json.invalid_number_expected_a_digit_after")),
-				);
+				return Err(self.error(rove_i18n::tr!("json.invalid_number_expected_a_digit_after")));
 			}
 		}
 		if matches!(self.bytes.get(self.pos), Some(b'e' | b'E')) {
@@ -283,8 +276,7 @@ impl<'a> Parser<'a> {
 			}
 			if !digits(self) {
 				return Err(
-					self
-						.error(rove_i18n::tr!("json.invalid_number_expected_a_digit_in_the_exponent")),
+					self.error(rove_i18n::tr!("json.invalid_number_expected_a_digit_in_the_exponent")),
 				);
 			}
 		}

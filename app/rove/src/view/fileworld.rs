@@ -13,7 +13,6 @@ use std::{
 	time::Duration,
 };
 
-use serde_json::{Value, json};
 use rove_code::{CodeHandle, InlineAiStatus, MenuContext, Mode};
 use rove_editor::{FileHandle, FileView, HexHandle, ImageHandle, Load, Zoom};
 use rove_harness::{Awaiting, CommandError, Settle};
@@ -21,6 +20,7 @@ use rove_i18n::tr;
 use rove_math::Vec2;
 use rove_textbuf::{Selection, Selections};
 use rove_window::grammar::{Arg, Grammar};
+use serde_json::{Value, json};
 
 use super::{
 	Rove,
@@ -1215,8 +1215,7 @@ fn copy_dated(from: &Path, to: &Path) -> std::io::Result<()> {
 
 /// Generates `fixture`; returns the file to open.
 fn generate(fixture: Generated) -> std::io::Result<PathBuf> {
-	let sample =
-		|| rove_harness::fixture_root!().map(|root| root.join(FIXTURES).join("sample.rs"));
+	let sample = || rove_harness::fixture_root!().map(|root| root.join(FIXTURES).join("sample.rs"));
 	match fixture {
 		Generated::Large => cached("large.rs", large),
 		Generated::LongLine => cached("longline.min.js", longline),

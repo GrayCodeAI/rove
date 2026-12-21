@@ -6,9 +6,9 @@
 
 use std::sync::Arc;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{GitHubView, Rove, compose, more, parts, rail, timeline};
 use crate::github::{

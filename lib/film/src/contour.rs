@@ -5,9 +5,9 @@
 
 use std::sync::LazyLock;
 
-use smallvec::smallvec;
 use rove_color::Rgba8;
 use rove_gfx as gfx;
+use smallvec::smallvec;
 
 use crate::model::{Channel, Ease, Morph};
 

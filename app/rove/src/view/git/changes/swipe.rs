@@ -14,11 +14,11 @@
 //! (or back toward rest from an open side); anything else pans the list and
 //! the row sees a cancel.
 
+use rove_app_icons::Icon;
 use rove_git::ops::Op;
 use rove_i18n::tr;
 use rove_math::Vec2;
 use rove_ui::{Document, EventKind, NodeId, Tag, TimerId, css::Property as P, ui};
-use rove_app_icons::Icon;
 
 use super::files::{ListKind, Sheet};
 use crate::view::{

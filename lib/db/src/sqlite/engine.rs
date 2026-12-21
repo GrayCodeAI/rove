@@ -891,9 +891,7 @@ fn replace_all(
 		}
 	}
 	if writes.is_empty() {
-		return Err(crate::sqlite::Error::Message(
-			rove_i18n::tr!("database.no_match").into_owned(),
-		));
+		return Err(crate::sqlite::Error::Message(rove_i18n::tr!("database.no_match").into_owned()));
 	}
 	for (rowid, column, value) in &writes {
 		c.update_record(table, column, rowid, value, pseudo, encoding)?;
@@ -1470,8 +1468,7 @@ mod tests {
 		let (tx, woken) = flume::bounded(1);
 		let mut s = Session::new(Arc::new(Mutex::new(Default::default())), PageCaps::default());
 		s.conn_mut().head_bytes = 4 << 10;
-		s.conn_mut()
-			.set_load_wake(rove_thread::Wake::Channel(tx));
+		s.conn_mut().set_load_wake(rove_thread::Wake::Channel(tx));
 		let target = Target::File { path, read_only: true };
 		let open = Op::Open {
 			target,

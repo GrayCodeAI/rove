@@ -3030,11 +3030,11 @@ fn values_of(replies: &[Reply], pane: u64) -> Vec<Arc<rove_term::Values>> {
 #[cfg(unix)]
 #[test]
 fn windows_get_the_images_they_take_apart_and_older_ones_the_raw_output() {
-	use sha2::{Digest as _, Sha256};
 	use rove_encoding::{
 		base64::{Engine as _, STANDARD},
 		hex,
 	};
+	use sha2::{Digest as _, Sha256};
 
 	let run = tempfile::tempdir().expect("run dir");
 	let (wakeup, notes) = channel().expect("channel");
@@ -3238,8 +3238,8 @@ fn a_password_prompt_at_the_end_of_a_long_burst_reaches_the_windows() {
 #[cfg(unix)]
 #[test]
 fn a_window_attaching_gets_a_quiet_programs_timers_as_they_are_now() {
-	use serde_json::Value;
 	use rove_term::{Config, Screen};
+	use serde_json::Value;
 
 	let run = tempfile::tempdir().expect("run dir");
 	let (wakeup, notes) = channel().expect("channel");
@@ -4418,8 +4418,7 @@ fn a_pulling_window_hears_a_pane_once_synced_and_every_output_counted() {
 	else {
 		panic!("the screen, then in sync after output 1: {replies:?}");
 	};
-	let screen =
-		rove_term::Screen::restore(screen, rove_term::Config::default()).expect("restores");
+	let screen = rove_term::Screen::restore(screen, rove_term::Config::default()).expect("restores");
 	assert!(screen.scrollback_text().starts_with("one\n"), "{:?}", screen.scrollback_text());
 	// An output still inside an APC string tees no bytes yet: a window
 	// that pulls hears its count all the same, an older one nothing.
@@ -4814,8 +4813,7 @@ fn a_structure_naming_another_keys_pane_takes_it_with_its_screen() {
 	else {
 		panic!("the pane's screen, in sync after output 1: {replies:?}");
 	};
-	let screen =
-		rove_term::Screen::restore(screen, rove_term::Config::default()).expect("restores");
+	let screen = rove_term::Screen::restore(screen, rove_term::Config::default()).expect("restores");
 	assert!(screen.scrollback_text().starts_with("kept\n"), "{:?}", screen.scrollback_text());
 	assert_eq!(synced(&mut daemon, &giver, 1, 7, epoch, Some(1)), [Reply::Synced {
 		pane:       7,
@@ -5702,12 +5700,13 @@ fn a_sleeping_pane_answers_asleep_and_wakes_with_what_was_typed() {
 	daemon
 		.note(Note::Request(1, Request::Input { pane: 7, bytes: Bytes::from_static(b"hello\r") }));
 	assert!(daemon.panes[&7].is_waking());
-	let text = |daemon: &Daemon| {
-		daemon.panes[&7].term.screen().capture(
-			rove_term::CaptureFormat::Text,
-			rove_term::Capture { scrollback: true, surfaces: false },
-		)
-	};
+	let text =
+		|daemon: &Daemon| {
+			daemon.panes[&7].term.screen().capture(
+				rove_term::CaptureFormat::Text,
+				rove_term::Capture { scrollback: true, surfaces: false },
+			)
+		};
 	let deadline = Instant::now() + Duration::from_secs(20);
 	while !(daemon.panes[&7].sleep.is_awake() && text(&daemon).contains("got hello")) {
 		assert!(Instant::now() < deadline, "not awake: {:?}", text(&daemon));

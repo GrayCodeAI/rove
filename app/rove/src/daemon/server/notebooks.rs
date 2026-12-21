@@ -498,20 +498,18 @@ impl Daemon {
 		let thread_slot = Arc::clone(&slot);
 		let thread_starts = Arc::clone(&starts);
 		tracing::info!(client = from, id, kernel, python = ?python, dir = %dir.display(), "notebook kernel starting");
-		let spawned =
-			rove_thread::Builder::new("rove-daemon-kernel-start", rove_thread::Qos::User).spawn(
-				move || {
-					let woken = Arc::clone(&notes);
-					let wake = rove_thread::Wake::new(move || {
-						woken.send(Note::Notebook { kernel });
-					});
-					let started = host::start(python, &dir, figure, wake);
-					*thread_slot.lock() = Some(started);
-					drop(thread_slot);
-					thread_starts.fetch_sub(1, Ordering::AcqRel);
-					notes.send(Note::Notebook { kernel });
-				},
-			);
+		let spawned = rove_thread::Builder::new("rove-daemon-kernel-start", rove_thread::Qos::User)
+			.spawn(move || {
+				let woken = Arc::clone(&notes);
+				let wake = rove_thread::Wake::new(move || {
+					woken.send(Note::Notebook { kernel });
+				});
+				let started = host::start(python, &dir, figure, wake);
+				*thread_slot.lock() = Some(started);
+				drop(thread_slot);
+				thread_starts.fetch_sub(1, Ordering::AcqRel);
+				notes.send(Note::Notebook { kernel });
+			});
 		if let Err(error) = spawned {
 			starts.fetch_sub(1, Ordering::AcqRel);
 			refuse(&format!("Cannot start the kernel: {error}"));
@@ -641,14 +639,12 @@ impl Daemon {
 		}
 		let tx = client.conn.tx.clone();
 		let thread_jobs = Arc::clone(&jobs);
-		let spawned =
-			rove_thread::Builder::new("rove-daemon-notebook-job", rove_thread::Qos::User).spawn(
-				move || {
-					let reply = job();
-					thread_jobs.fetch_sub(1, Ordering::AcqRel);
-					send_notebook(&tx, id, &reply);
-				},
-			);
+		let spawned = rove_thread::Builder::new("rove-daemon-notebook-job", rove_thread::Qos::User)
+			.spawn(move || {
+				let reply = job();
+				thread_jobs.fetch_sub(1, Ordering::AcqRel);
+				send_notebook(&tx, id, &reply);
+			});
 		if let Err(error) = spawned {
 			jobs.fetch_sub(1, Ordering::AcqRel);
 			send_notebook(&client.conn.tx, id, &refused(error.to_string()));

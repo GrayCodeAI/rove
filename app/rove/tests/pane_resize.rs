@@ -2,9 +2,9 @@
 //! At the live end, the transcript stays pinned to the dock even in the
 //! frame that rewraps it and while another pane has the keys.
 
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_window::Json;
-use rove::view::Rove;
 
 /// Runs control line `line`; panics on an error.
 fn run(session: &mut Session<Rove>, line: &str) -> Option<Json> {

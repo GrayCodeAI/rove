@@ -37,12 +37,12 @@
 //! decided in [`fit`]. A collapsible tool is a disclosure for the previews
 //! inside it ([`Cx::opened`]): whenever its open state flips they refit.
 
-use serde_json::Value;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{Kbd, keycap};
 use rove_term::{Kind, Node, surface::Derived};
 use rove_ui::{Document, EventKind, Key, NodeId, Tag, css::Length};
-use rove_app_icons::Icon;
+use serde_json::Value;
 
 use crate::{
 	clock::{Format, Timer},

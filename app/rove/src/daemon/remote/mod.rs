@@ -59,8 +59,8 @@
 //! multiplexes every pane. It reaches the host one of two ways, behind one
 //! connection type ([`rove_net::Conn`]):
 //! - **Directly**: `host[:port]` ([`HostSpec`]) over UDP — the LAN, a public
-//!   address, a private network ([`rove_net::Network`]: a tailnet,
-//!   Cloudflare Mesh).
+//!   address, a private network ([`rove_net::Network`]: a tailnet, Cloudflare
+//!   Mesh).
 //! - **Through the relay**: `<endpoint id>` — the host key's public half — from
 //!   anywhere, without Tailscale. The service keeps a link to Rove's relay (`https://my.omp.sh`,
 //!   a WebSocket over TLS on TCP 443) and proves its key there; a client asks
@@ -173,17 +173,17 @@
 //!   key some pinned id names is trusted and pinned under its name too. The key
 //!   is a hybrid (Ed448 + ML-DSA-44) one; a host from before those keeps its
 //!   legacy Ed25519 key beside it, which vouches for the new one until
-//!   [`rove_net::LEGACY_UNTIL`]: a client that pinned the old key logs in
-//!   and moves the host to the new one in every store ([`rekey`]). Past that, a
+//!   [`rove_net::LEGACY_UNTIL`]: a client that pinned the old key logs in and
+//!   moves the host to the new one in every store ([`rekey`]). Past that, a
 //!   legacy pin is [`ConnectError::LegacyHost`].
 //! - **The client** proves who it is one of two ways
 //!   ([`proof::ssh`](rove_net::proof::ssh)):
 //!   - an SSH key, from `ssh-agent` or a key file (honoring the host's
 //!     `IdentityAgent` and `IdentityFile` in `~/.ssh/config`,
-//!     [`ssh_config`](rove_net::proof::ssh_config)), signing a challenge
-//!     that includes the TLS exporter of this very connection (SSHSIG,
-//!     namespace `rove-auth@graycodeai.com`); the key must be listed in the target
-//!     user's `authorized_keys`;
+//!     [`ssh_config`](rove_net::proof::ssh_config)), signing a challenge that
+//!     includes the TLS exporter of this very connection (SSHSIG, namespace
+//!     `rove-auth@graycodeai.com`); the key must be listed in the target user's
+//!     `authorized_keys`;
 //!   - Tailscale, when the policy turns it on (`tailscale = true`): a peer
 //!     whose connection arrived directly on this host's Tailscale interface
 //!     ([`rove_net::Interfaces`]) is identified by Tailscale's `LocalAPI`
@@ -214,14 +214,13 @@
 //!   any of them (withholding flow-control credit, say) loses its slot.
 //!   Tailscale lookups are few at once and each killed after 3 s. Failed
 //!   attempts are rate-limited per IPv4 address and per IPv6 `/64` (through the
-//!   relay per client), and in total ([`limit`](rove_net::limit)), and
-//!   answered after a delay with one undifferentiated "permission denied" (the
-//!   client can tell only what the protocol shows it: whether a key was
-//!   challenged). Which check failed — every offered key's fingerprint, whether
-//!   the user's `authorized_keys` lists it, whether an `[[allow]]` rule of
-//!   which policy file lets it act as the user, or the proof — goes to the
-//!   service's log alone. Relayed connections share the same handshake slots
-//!   and deadline.
+//!   relay per client), and in total ([`limit`](rove_net::limit)), and answered
+//!   after a delay with one undifferentiated "permission denied" (the client
+//!   can tell only what the protocol shows it: whether a key was challenged).
+//!   Which check failed — every offered key's fingerprint, whether the user's
+//!   `authorized_keys` lists it, whether an `[[allow]]` rule of which policy
+//!   file lets it act as the user, or the proof — goes to the service's log
+//!   alone. Relayed connections share the same handshake slots and deadline.
 //! - **The relay**: it forwards QUIC packets it cannot read (TLS 1.3 end to
 //!   end, the host's key checked by the client) and learns only which endpoint
 //!   ids talk, when and how much; a host proves its key to the relay, so the
@@ -598,12 +597,8 @@ pub(super) fn tailnet_identity(
 	let account =
 		rove_os::user::Account::current().ok_or("this user has no password database entry")?;
 	let privilege = rove_net::policy::Privilege::of(account.uid);
-	if !policy.allows(
-		rove_net::policy::Method::Tailscale,
-		&who.principal,
-		&account.name,
-		privilege,
-	) {
+	if !policy.allows(rove_net::policy::Method::Tailscale, &who.principal, &account.name, privilege)
+	{
 		return Err(rove_i18n::tr!(
 			"daemon.remote.tailscale_identity_may_act",
 			principal = rove_i18n::Arg::display(&who.principal),
@@ -659,10 +654,7 @@ fn forget_main(args: &[String]) -> ExitCode {
 #[cfg(native)]
 fn trust_main(args: &[String]) -> ExitCode {
 	let [host, fingerprint] = args else {
-		rove_trace::errln!(
-			"{}",
-			rove_i18n::tr!("daemon.remote.usage_trust_host_port_sha256_run",)
-		);
+		rove_trace::errln!("{}", rove_i18n::tr!("daemon.remote.usage_trust_host_port_sha256_run",));
 		return ExitCode::from(2);
 	};
 	let spec = match host.parse::<HostSpec>() {

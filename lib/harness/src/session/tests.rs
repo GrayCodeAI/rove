@@ -630,10 +630,12 @@ impl Doc for Panel {
 }
 
 /// The `probe` words.
-const PROBE: rove_window::grammar::CommandSet = rove_window::grammar::CommandSet::new(
-	"probe",
-	&[Form::text("probe", "open|close|grab|served", "a test extension")],
-);
+const PROBE: rove_window::grammar::CommandSet =
+	rove_window::grammar::CommandSet::new("probe", &[Form::text(
+		"probe",
+		"open|close|grab|served",
+		"a test extension",
+	)]);
 
 /// A test extension: `probe open` and `probe close` open and close the
 /// companion `probe`, `probe grab` takes the next press from the

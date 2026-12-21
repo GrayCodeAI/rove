@@ -831,8 +831,8 @@ pub(super) fn bind(lua: &Lua, api: &Table, views: &Rc<Views>, push: Push) -> mlu
 mod tests {
 	use std::cell::Cell;
 
-	use serde_json::json;
 	use rove_ui::{Document, InputEvent, Modifiers, NodeId, Pointer, PointerButton};
+	use serde_json::json;
 
 	use super::{
 		super::{Instance, Script},

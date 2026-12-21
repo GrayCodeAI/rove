@@ -126,9 +126,8 @@ fn recycle(owner: Option<HWND>, paths: &[PathBuf]) -> Vec<io::Result<Trashed>> {
 	results
 		.into_iter()
 		.map(|result| {
-			result.unwrap_or_else(|| {
-				Err(io::Error::other(rove_i18n::tr!("trash.not_run").into_owned()))
-			})
+			result
+				.unwrap_or_else(|| Err(io::Error::other(rove_i18n::tr!("trash.not_run").into_owned())))
 		})
 		.collect()
 }

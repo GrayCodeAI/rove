@@ -14,9 +14,9 @@
 //!   applied on the UI thread through the driver's wake (dropped when the
 //!   field's text changed meanwhile). A document turns it off from
 //!   `Doc::attached` with
-//!   [`set_spell_checker(None)`](rove_ui::Document::set_spell_checker). The
-//!   web has no spelling service a canvas can reach, so web windows check
-//!   nothing unless the app installs a checker.
+//!   [`set_spell_checker(None)`](rove_ui::Document::set_spell_checker). The web
+//!   has no spelling service a canvas can reach, so web windows check nothing
+//!   unless the app installs a checker.
 //! - A headless session checks synchronously after every update against a
 //!   deterministic dictionary that scenarios set, so shots are stable: every
 //!   word is spelled right until `spelling WORD…` marks `WORD`s as misspelled

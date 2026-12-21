@@ -12,7 +12,7 @@ use rove_window::grammar::{Grammar, OnOff};
 
 use super::Sort;
 #[cfg(native)]
-use super::{Show, Rove, input};
+use super::{Rove, Show, input};
 #[cfg(native)]
 use crate::session::file::FileRef;
 use crate::view::fixture::Fixture;

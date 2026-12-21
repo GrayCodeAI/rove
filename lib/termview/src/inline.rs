@@ -5,11 +5,11 @@
 //!
 //! - A failed shell command's prompt row carries a quiet pill on its right, `✕
 //!   101 · 1.4s · ⋯` (`.tv-chip.fail`): the exit status its prompt's bar kept
-//!   (`OSC 133;D`, [`rove_term::prompt_bar::RowBar::status`]) and the
-//!   duration the next prompt's shell state reported, when it did (the prompt
-//!   bar's `s` message, [`rove_term::prompt_bar::PromptBar::shell_state`]).
-//!   Tapping it opens the grid's menu there ([`crate::TermAction::Menu`]). A
-//!   command whose output a lens block shows has its own (the block's header).
+//!   (`OSC 133;D`, [`rove_term::prompt_bar::RowBar::status`]) and the duration
+//!   the next prompt's shell state reported, when it did (the prompt bar's `s`
+//!   message, [`rove_term::prompt_bar::PromptBar::shell_state`]). Tapping it
+//!   opens the grid's menu there ([`crate::TermAction::Menu`]). A command whose
+//!   output a lens block shows has its own (the block's header).
 //! - A fold of long output carries a pill over its marker row
 //!   (`.tv-chip.fold`): `248 lines folded · Unfold`, or `248 lines · Fold` once
 //!   open. Tapping it unfolds or folds the output, as a click on the marker

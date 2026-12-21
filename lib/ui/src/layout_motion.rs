@@ -20,8 +20,8 @@
 //!   fade or the stylesheet's own exit (a class's transitions and animations)
 //!   ends, is canceled, or reduced motion skips it.
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use crate::{
 	Document, NodeId,

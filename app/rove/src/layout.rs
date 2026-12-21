@@ -14,9 +14,9 @@ pub use pip::{
 	Corner, FOCUS_GROWTH, Home, MIN_SIZE, Pip, Removed, Side, dock, on_leaf_removed, owned, rebind,
 	stack,
 };
-pub use sheet::{Sheet, Tile};
 use rove_math::Size;
 use rove_window::grammar::Grammar;
+pub use sheet::{Sheet, Tile};
 
 /// Most splits from a tab's root down to a pane. A deeper tree, which only
 /// a run of splits each inside the last makes (a script or plugin opening

@@ -48,11 +48,13 @@ use std::{
 	time::Duration,
 };
 
-use serde::{Deserialize, Serialize};
 use rove_kit::{
 	ToastLevel,
 	browser::{Page, Tabs},
 };
+#[cfg(desktop)]
+use rove_plugins::clock::Clock;
+use rove_surface::Chat;
 use rove_term::{
 	ClipboardTarget, Event, PermissionAnswer, ProgressState, PromptBar, PromptStyle, Sight,
 	SurfaceClock, Terminal,
@@ -61,9 +63,7 @@ use rove_term::{
 #[cfg(native)]
 use rove_term::{ShellIntegration, SpawnOptions};
 use rove_thread::Wake;
-#[cfg(desktop)]
-use rove_plugins::clock::Clock;
-use rove_surface::Chat;
+use serde::{Deserialize, Serialize};
 use web_time::{Instant, SystemTime, UNIX_EPOCH};
 
 use crate::{
@@ -481,9 +481,7 @@ impl LocalDaemon {
 	/// the lines arrive on the receiver returned. `None` when they flow
 	/// already.
 	#[cfg(desktop)]
-	fn enable_control_routes(
-		&mut self,
-	) -> Option<flume::Receiver<rove_harness::control::Request>> {
+	fn enable_control_routes(&mut self) -> Option<flume::Receiver<rove_harness::control::Request>> {
 		if self.control_calls.is_some() {
 			return None;
 		}
@@ -3522,14 +3520,11 @@ impl Session {
 		let name = self.host(host).map_or_default(|h| h.name.clone());
 		match self.host(host).and_then(|h| h.link.client()) {
 			Some(client) if client.runs_limits() => client.room().ok_or_else(|| {
-				rove_i18n::tr!(
-					"cli.session.runs_no_programs",
-					name = rove_i18n::Arg::display(&name),
-				)
+				rove_i18n::tr!("cli.session.runs_no_programs", name = rove_i18n::Arg::display(&name),)
 			}),
-			Some(_) if hosts::on_this_machine(host) => Err(
-				rove_i18n::tr!("cli.session.needs_a_newer_session_daemon_run_restart").into_owned(),
-			),
+			Some(_) if hosts::on_this_machine(host) => {
+				Err(rove_i18n::tr!("cli.session.needs_a_newer_session_daemon_run_restart").into_owned())
+			},
 			Some(_) => {
 				let old = crate::view::hosts::too_old(&name, "limit its tabs");
 				Err(format!("{}. {}", old.title, old.detail))
@@ -3537,9 +3532,8 @@ impl Session {
 			// Headless sessions offer every machine the same, so their output
 			// does not depend on this one.
 			None if hosts::on_this_machine(host) && self.ephemeral => Ok(HEADLESS_ROOM),
-			None if hosts::on_this_machine(host) => crate::limits::this_room().ok_or_else(|| {
-				rove_i18n::tr!("cli.session.rove_runs_no_programs_here").into_owned()
-			}),
+			None if hosts::on_this_machine(host) => crate::limits::this_room()
+				.ok_or_else(|| rove_i18n::tr!("cli.session.rove_runs_no_programs_here").into_owned()),
 			None => Err(rove_i18n::tr!(
 				"cli.session.not_connected_to",
 				name = rove_i18n::Arg::display(&name),

@@ -10,10 +10,10 @@
 
 use std::{fmt::Write as _, process::ExitCode, time::SystemTime};
 
-use rusqlite::{Connection, params};
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::{Arg, tr};
 use rove_trace::summary::{SAMPLE_INTERVAL, waits};
+use rusqlite::{Connection, params};
 
 use super::store::{self, DAY_MS};
 
@@ -135,9 +135,7 @@ fn count(value: i64) -> u64 {
 /// Whether `function` belongs to Rove's own crates.
 fn own(function: &str) -> bool {
 	let function = function.strip_prefix('<').unwrap_or(function);
-	function.starts_with("rove::")
-		|| function.starts_with("rove_")
-		|| function.starts_with("rove_")
+	function.starts_with("rove::") || function.starts_with("rove_") || function.starts_with("rove_")
 }
 
 /// A main-thread function's times, in samples.

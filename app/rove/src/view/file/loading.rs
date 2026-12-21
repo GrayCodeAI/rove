@@ -10,10 +10,8 @@ use super::*;
 pub(super) fn browser_player_failure() -> Failure {
 	Failure {
 		kind:   FailureKind::Unsupported,
-		detail: rove_i18n::tr!(
-			"files_carly.file_bind.files_on_the_host_don_t_open_in_the_browser"
-		)
-		.into_owned(),
+		detail: rove_i18n::tr!("files_carly.file_bind.files_on_the_host_don_t_open_in_the_browser")
+			.into_owned(),
 	}
 }
 

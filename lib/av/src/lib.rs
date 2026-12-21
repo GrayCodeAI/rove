@@ -3,8 +3,8 @@
 //! - **Audio** ([`AudioPlayer`], [`probe_audio`], [`extract_waveform`]):
 //!   pure-Rust decoding via Symphonia (MP3, FLAC, WAV, Ogg/Vorbis, AAC, ALAC,
 //!   AIFF, CAF, PCM, and Opus via `symphonia-opus`) with streaming OS audio
-//!   sinks from [`rove_platform::audio`], including silent pacing in
-//!   headless mode.
+//!   sinks from [`rove_platform::audio`], including silent pacing in headless
+//!   mode.
 //! - **Video** ([`VideoPlayer`], [`VideoFrame`], [`VideoInfo`],
 //!   [`VideoState`]): hardware-accelerated OS playback where available
 //!   (`AVFoundation` with zero-copy `IOSurface` frames on macOS and `CoreVideo`

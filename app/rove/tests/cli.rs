@@ -17,8 +17,6 @@ use std::{
 };
 
 use flume::Receiver;
-use serde_json::{Value, json};
-use rove_term::Config;
 use rove::{
 	daemon::{
 		client::{Client, Update, Welcome},
@@ -29,6 +27,8 @@ use rove::{
 	session::{Session, Tab},
 	settings::Settings,
 };
+use rove_term::Config;
+use serde_json::{Value, json};
 
 #[cfg(target_os = "macos")]
 use crate::daemon::descriptors_above_stdio;

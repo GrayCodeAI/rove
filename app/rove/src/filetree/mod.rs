@@ -24,7 +24,6 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use serde::{Deserialize, Serialize};
 use rove_files::{
 	listing::{Flags, Kind, Listing},
 	model::{Flat, Load, NodeIx, Row, Splice, Tree, View},
@@ -33,6 +32,7 @@ use rove_files::{
 	status::StatusMap,
 };
 use rove_kit::Selection;
+use serde::{Deserialize, Serialize};
 use web_time::Instant;
 
 use crate::session::{

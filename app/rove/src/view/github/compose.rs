@@ -5,11 +5,11 @@
 //! and clears only once the comment landed and the timeline came back with
 //! it; a failed send keeps it.
 
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_kit::{MenuItem, SubmitPolicy, TextArea, TextAreaAction};
 use rove_ui::{Document, Event as UiEvent, EventKind, Key, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{GitHubView, Rove, parts};
 use crate::github::{

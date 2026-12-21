@@ -699,10 +699,7 @@ pub fn code(dir: &Path, now: i64) -> Result<(Link, Offer), String> {
 		rove_i18n::tr!("files_carly.pair_sheet.the_host_key_e", e = rove_i18n::Arg::display(&e))
 	})?;
 	let offer = mint(dir, now).map_err(|e| {
-		rove_i18n::tr!(
-			"files_carly.pair_sheet.the_pairing_code_e",
-			e = rove_i18n::Arg::display(&e)
-		)
+		rove_i18n::tr!("files_carly.pair_sheet.the_pairing_code_e", e = rove_i18n::Arg::display(&e))
 	})?;
 	let unknown = if cfg!(windows) {
 		rove_i18n::tr!("files_carly.pair_sheet.this_user_s_name_is_unknown_username_is_not_set")
@@ -984,9 +981,7 @@ mod tests {
 		let text = std::fs::read_to_string(&path).expect("read");
 		assert_eq!(text.lines().count(), 1);
 		assert!(text.ends_with(" rove-paired 2026-10-12\n"), "{text}");
-		assert!(
-			rove_sshkey::authorized_keys(&text).any(|e| e.key.blob() == phone.public().blob())
-		);
+		assert!(rove_sshkey::authorized_keys(&text).any(|e| e.key.blob() == phone.public().blob()));
 		// A file without a final newline keeps its last line whole.
 		let laptop = rove_sshkey::PrivateKey::ed25519("me@laptop").expect("key");
 		std::fs::write(&path, laptop.public().to_openssh()).expect("write");

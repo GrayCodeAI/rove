@@ -46,10 +46,10 @@ use std::{
 	sync::atomic::{AtomicU64, Ordering},
 };
 
-use slotmap::{Key as _, SecondaryMap};
-use smallvec::SmallVec;
 use rove_hash::HashSet;
 use rove_math::{Mat4, Vec2};
+use slotmap::{Key as _, SecondaryMap};
+use smallvec::SmallVec;
 
 use super::{
 	geometry,

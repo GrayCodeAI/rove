@@ -15,7 +15,6 @@
 use std::path::Path;
 use std::path::PathBuf;
 
-use serde::{Deserialize, Serialize};
 use rove_git::{
 	model::ReviewSource,
 	notes::Level,
@@ -23,6 +22,7 @@ use rove_git::{
 	settings::GitSettings,
 };
 use rove_thread::Later;
+use serde::{Deserialize, Serialize};
 
 use super::{Body, Pane};
 

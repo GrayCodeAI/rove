@@ -29,9 +29,9 @@ use std::{
 #[cfg(unix)]
 use std::{os::unix::net::UnixStream, path::Path};
 
-use serde_json::Value;
 use rove_i18n::tr;
 use rove_os::bounded::{self, Bounded};
+use serde_json::Value;
 
 /// Where tailscaled's `LocalAPI` listens (Linux packages, then the
 /// open-source daemon on macOS).

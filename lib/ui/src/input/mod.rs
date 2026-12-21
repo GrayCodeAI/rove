@@ -133,6 +133,12 @@ pub use field::{FieldBehavior, FieldHighlight, FieldIdentity, FieldMetrics, Fiel
 pub(crate) use handles::paint as paint_handles;
 pub use host_text::{FieldLine, FieldLinesKey, HostText};
 pub use pointer::PressFocus;
+use rove_hash::{HashMap, HashSet};
+pub use rove_input::{
+	Blob, Code, Cursor, DragData, DragKinds, DragOps, DropOp, EditCommand, EventKind, Held, Key,
+	Keymap, Modifiers, PencilAction, PencilGesture, Pointer, PointerButton, PointerType,
+	ScrollPhase, SwipeDirection,
+};
 pub use scroll::{ScrollBehavior, ScrollBlock};
 pub(crate) use scroll::{align_axis, programmatic_scroller};
 pub(crate) use select::Bounds;
@@ -140,12 +146,6 @@ pub(crate) use select::Bounds;
 pub(crate) use select::set_selection;
 pub use shortcut::{KeyPress, Shortcut, ShortcutError};
 use smallvec::SmallVec;
-use rove_hash::{HashMap, HashSet};
-pub use rove_input::{
-	Blob, Code, Cursor, DragData, DragKinds, DragOps, DropOp, EditCommand, EventKind, Held, Key,
-	Keymap, Modifiers, PencilAction, PencilGesture, Pointer, PointerButton, PointerType,
-	ScrollPhase, SwipeDirection,
-};
 pub use tooltip::{HoverTiming, HoverWatch, Tooltip};
 
 use crate::{Document, ElementState, HostRequest, NodeId, gfx, paint::Hits};

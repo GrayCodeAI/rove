@@ -44,10 +44,10 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde_json::{Map, Value, json};
 use rove_thread::{Builder, Qos, Wake};
 use rove_trace::profile::{self, Recorded, Stopping};
 use rove_ui::a11y::accesskit::{Action, Affine, AriaCurrent, Live, Node, NodeId, Role, Toggled};
+use serde_json::{Map, Value, json};
 
 pub use crate::live::{REMOTE_OUT, RemoteTarget, install_remote_source, remote_target};
 use crate::scenario;
@@ -169,10 +169,9 @@ pub enum BindError {
 impl fmt::Display for BindError {
 	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
-			Self::Occupied(path) => f.write_str(&rove_i18n::tr!(
-				"control.socket_occupied",
-				path = path.to_string_lossy(),
-			)),
+			Self::Occupied(path) => {
+				f.write_str(&rove_i18n::tr!("control.socket_occupied", path = path.to_string_lossy(),))
+			},
 			Self::Io { endpoint, source } => f.write_str(&rove_i18n::tr!(
 				"cli.endpoint_failed",
 				endpoint = endpoint.to_string(),
@@ -224,18 +223,11 @@ impl Listener {
 	pub fn announce(&self, name: &str) {
 		match &self.endpoint {
 			Endpoint::Tcp(port) => {
-				rove_trace::outln!(
-					"{}",
-					json!({ "control": { "host": "127.0.0.1", "port": port } })
-				);
+				rove_trace::outln!("{}", json!({ "control": { "host": "127.0.0.1", "port": port } }));
 			},
 			Endpoint::Unix(path) => rove_trace::errln!(
 				"{}",
-				rove_i18n::tr!(
-					"control.socket_listening",
-					name = name,
-					path = path.to_string_lossy(),
-				),
+				rove_i18n::tr!("control.socket_listening", name = name, path = path.to_string_lossy(),),
 			),
 		}
 	}
@@ -1021,19 +1013,14 @@ pub fn drag_json(doc: &rove_ui::Document) -> Value {
 /// Each compiled sheet's file (relative to the workspace) is looked up from
 /// `from` and its parents. Serves `css reload` on a control endpoint and `<app>
 /// shot --css`. Returns the sheets that changed or could not be read.
-pub fn reload_sheets(
-	doc: &mut rove_ui::Document,
-	from: &Path,
-) -> Vec<rove_ui::Reload<String>> {
+pub fn reload_sheets(doc: &mut rove_ui::Document, from: &Path) -> Vec<rove_ui::Reload<String>> {
 	let from = from.to_owned();
 	doc.use_sheet_reader(move |file| {
 		let found = from
 			.ancestors()
 			.map(|dir| dir.join(file))
 			.find(|path| path.is_file())
-			.ok_or_else(|| {
-				rove_i18n::tr!("control.css_not_found", path = from.to_string_lossy())
-			})?;
+			.ok_or_else(|| rove_i18n::tr!("control.css_not_found", path = from.to_string_lossy()))?;
 		fs::read_to_string(&found).map_err(|e| {
 			rove_i18n::tr!("cli.path_error", path = found.to_string_lossy(), error = e.to_string(),)
 		})

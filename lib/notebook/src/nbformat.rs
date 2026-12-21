@@ -13,9 +13,9 @@ use std::{
 	sync::atomic::{AtomicU64, Ordering},
 };
 
+use rove_filetype::mime;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Number, Value};
-use rove_filetype::mime;
 use web_time::{SystemTime, UNIX_EPOCH};
 
 use crate::media;
@@ -398,9 +398,7 @@ fn object(value: Option<Value>, what: &str) -> Result<Map<String, Value>, Error>
 	match value {
 		None | Some(Value::Null) => Ok(Map::new()),
 		Some(Value::Object(map)) => Ok(map),
-		Some(_) => {
-			Err(format(rove_i18n::tr!("format.expected_object", what = rove_i18n::tr!(what))))
-		},
+		Some(_) => Err(format(rove_i18n::tr!("format.expected_object", what = rove_i18n::tr!(what)))),
 	}
 }
 
@@ -417,9 +415,7 @@ fn joined(value: Option<Value>, what: &str) -> Result<String, Error> {
 			.ok_or_else(|| {
 				format(rove_i18n::tr!("format.expected_string_line", what = rove_i18n::tr!(what)))
 			}),
-		Some(_) => {
-			Err(format(rove_i18n::tr!("format.expected_text", what = rove_i18n::tr!(what))))
-		},
+		Some(_) => Err(format(rove_i18n::tr!("format.expected_text", what = rove_i18n::tr!(what)))),
 	}
 }
 
@@ -557,10 +553,9 @@ fn attachments(value: Option<Value>) -> Result<Option<BTreeMap<String, MimeBundl
 			.into_iter()
 			.map(|(name, data)| match data {
 				Value::Object(data) => Ok((name, bundle(data))),
-				_ => Err(format(rove_i18n::tr!(
-					"format.invalid_attachment",
-					name = format!("{name:?}")
-				))),
+				_ => {
+					Err(format(rove_i18n::tr!("format.invalid_attachment", name = format!("{name:?}"))))
+				},
 			})
 			.collect::<Result<BTreeMap<_, _>, _>>()
 			.map(Some),

@@ -15,13 +15,13 @@
 //!   the left edge drags the page off to the right 1:1; past halfway (a light
 //!   impact) or flung it goes back, short of it it springs home.
 
+use rove_app_icons::Icon;
 use rove_kit::prefs::{self as kit, Feel};
 use rove_ui::{
 	Document, Event, EventKind, NodeId, Tag,
 	css::{Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{Page, RovePrefsModel};
 use crate::{

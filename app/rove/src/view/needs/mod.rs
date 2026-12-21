@@ -54,6 +54,7 @@
 mod card;
 mod motion;
 
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_kit::{
@@ -67,7 +68,6 @@ use rove_ui::{
 	sheet, ui,
 };
 use rove_window::grammar::Grammar;
-use rove_app_icons::Icon;
 
 pub use self::card::{Act, Choice};
 use self::card::{CardNodes, Face, Primary};
@@ -1096,8 +1096,7 @@ pub fn leave(app: &mut Rove, shelf: Shelf) {
 fn reveal(app: &mut Rove, shelf: Shelf) {
 	let sf = surface(app, shelf);
 	if let Some(root) = sf.sel.and_then(|k| sf.cards.get(&k)).map(|c| c.root) {
-		app.ui
-			.scroll_into_view(root, rove_ui::ScrollBlock::Nearest);
+		app.ui.scroll_into_view(root, rove_ui::ScrollBlock::Nearest);
 	}
 }
 

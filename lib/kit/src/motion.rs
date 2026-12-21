@@ -45,10 +45,10 @@ pub use follow::{Follow, FollowParams, FollowSample, SquashStretch};
 pub use glide::{Glide, Presented, clip_frame, clip_glide, glide, presented};
 pub use leave::leave;
 pub use replace::replace;
+pub use rove_ui::anim::Keyframe;
 pub use run::{SpringAnimation, SpringCallbacks, SpringRun};
 pub use shake::shake;
 pub use shape::{FlipGeometry, FlipRect, flip_morph_spring};
-pub use rove_ui::anim::Keyframe;
 
 /// Timing for a single iteration of `duration` ms with `easing` and `fill`.
 pub fn timing(duration: f64, easing: TimingFunction, fill: Fill) -> Timing {

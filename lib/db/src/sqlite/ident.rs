@@ -6,8 +6,8 @@
 
 use std::{cell::Cell, fmt};
 
-use serde::{Deserialize, Serialize};
 use rove_encoding::hex;
+use serde::{Deserialize, Serialize};
 
 /// How generated SQL quotes identifiers.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

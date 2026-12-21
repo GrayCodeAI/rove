@@ -16,8 +16,8 @@
 //! the pane it lands on. Closing a parked
 //! pane, or its session, ends it like any other.
 
-use serde::{Deserialize, Serialize};
 use rove_hash::{FixedState, HashMap, HashSet};
+use serde::{Deserialize, Serialize};
 
 use super::{Alert, Session, Tab, TabColor, hosts, pip};
 use crate::layout::{self, Dir, Node, Place};

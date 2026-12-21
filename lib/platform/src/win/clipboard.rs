@@ -648,10 +648,9 @@ fn parse_html(bytes: &[u8]) -> Option<String> {
 
 /// A PNG's size and straight-alpha pixels.
 fn decode_png(bytes: &[u8]) -> Option<(u32, u32, Vec<Rgba8>)> {
-	let image =
-		rove_image::decode(rove_image::Format::Png, bytes, rove_image::Limits::NONE)
-			.inspect_err(|e| tracing::warn!(error = %e, "cannot decode the clipboard PNG"))
-			.ok()?;
+	let image = rove_image::decode(rove_image::Format::Png, bytes, rove_image::Limits::NONE)
+		.inspect_err(|e| tracing::warn!(error = %e, "cannot decode the clipboard PNG"))
+		.ok()?;
 	Some((image.width, image.height, image.pixels))
 }
 

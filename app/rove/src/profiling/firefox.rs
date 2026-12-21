@@ -4,8 +4,8 @@
 //! `resourceTable`, and `stringArray`/`stringTable` (per-thread or shared)
 //! into [`Profile`] call stacks.
 
-use serde::Deserialize;
 use rove_hash::HashMap;
+use serde::Deserialize;
 
 use super::{Builder, Error, Meta, Profile, demangle};
 

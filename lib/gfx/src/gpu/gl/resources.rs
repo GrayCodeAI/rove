@@ -11,8 +11,8 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use super::{
 	conv::Kind,

@@ -2,13 +2,13 @@
 
 use std::{f32::consts::SQRT_2, slice, sync::Arc};
 
-use smallvec::SmallVec;
 use rove_color::Rgba;
 use rove_css::{
 	FilterFn, FilterFnId, FontFamily as CssFamily, FontLengthMetrics, GenericFamily, Image,
 	Keyword as K, Length, LengthContext, PaintFallback, Property as P, Value, transform_matrix,
 };
 use rove_math::{Affine2, Mat4, Rect, Size, Vec2};
+use smallvec::SmallVec;
 
 use crate::{
 	FillRule, LineCap, LineJoin, StrokeStyle,

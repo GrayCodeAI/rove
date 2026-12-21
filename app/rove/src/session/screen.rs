@@ -13,8 +13,8 @@
 
 use std::num::NonZeroU32;
 
-use serde::{Deserialize, Serialize};
 use rove_screen::proto::{Codec, Quality};
+use serde::{Deserialize, Serialize};
 
 use super::{Body, Pane, Session};
 

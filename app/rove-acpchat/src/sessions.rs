@@ -10,8 +10,8 @@ use std::{
 };
 
 use jiff::Timestamp;
-use serde::{Deserialize, Serialize};
 use rove_acp::acp;
+use serde::{Deserialize, Serialize};
 
 /// The most sessions an index keeps (the newest).
 pub const CAP: usize = 500;

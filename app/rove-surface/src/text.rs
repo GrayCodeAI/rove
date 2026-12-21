@@ -33,13 +33,13 @@
 
 use std::fmt::Write as _;
 
-use serde_json::Value;
 use rove_i18n::tr;
 use rove_textbuf::segment;
 use rove_ui::{
 	Document, Keymap, NodeId, Tag,
 	css::{Property as P, Value as CssValue},
 };
+use serde_json::Value;
 
 use crate::tokens;
 

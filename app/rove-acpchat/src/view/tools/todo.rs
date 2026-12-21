@@ -4,9 +4,9 @@
 //! · `done/total`, an open `full` checklist, no preview. A plan the agent
 //! keeps by id (`plan_update`) is a [`plan_doc`] card.
 
-use serde_json::Value;
 use rove_acp::{acp, ext};
 use rove_sdk::ui::{self, ChecklistItem, ItemStatus, Node, Phase, Span};
+use serde_json::Value;
 
 use super::{Action, Card, Clamp, Cx, input, input_value, note_text, output_text, tool_response};
 use crate::{
@@ -359,11 +359,7 @@ pub(super) fn plan_checklist(input: &Value) -> Option<Node<Msg>> {
 		&& let Some(first) = phases.first_mut()
 		&& first.title.is_none()
 	{
-		first.title = Some(
-			rove_i18n::tr!("view_tools_todo.to_do")
-				.into_owned()
-				.into(),
-		);
+		first.title = Some(rove_i18n::tr!("view_tools_todo.to_do").into_owned().into());
 	}
 	(!phases.is_empty()).then(|| {
 		ui::checklist()
@@ -404,8 +400,8 @@ const fn plan_status(status: &acp::PlanEntryStatus) -> ItemStatus {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::{Value, json};
 	use rove_sdk::ui::Node;
+	use serde_json::{Value, json};
 
 	use super::super::testkit::{all, apply, end, live, render, tool};
 	use crate::msg::Msg;

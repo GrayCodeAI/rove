@@ -16,8 +16,8 @@
 //! [`View::file_stat`]: rove_surface::View::file_stat
 
 use rove_i18n::tr;
-use rove_term::SurfaceId;
 use rove_surface::{FileKind, ReadId};
+use rove_term::SurfaceId;
 
 use super::{Rove, file, surface_media};
 use crate::{files::wire::EntryKind, session::file::FileRef};

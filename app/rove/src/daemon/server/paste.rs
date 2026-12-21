@@ -86,9 +86,7 @@ fn save(png: &[u8]) -> io::Result<PathBuf> {
 			)
 		})?
 		.join("pastes");
-	rove_os::fs::private_dirs()
-		.recursive(true)
-		.create(&dir)?;
+	rove_os::fs::private_dirs().recursive(true).create(&dir)?;
 	prune(&dir);
 	let path = dir.join(format!("{:016x}.png", stable_hash(png)));
 	if !path.exists() {

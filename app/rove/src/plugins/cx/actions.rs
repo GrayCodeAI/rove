@@ -1,8 +1,8 @@
 //! Palette discovery and ordinary action dispatch shared with Carly.
 
 use mlua::{UserData, UserDataMethods};
-use serde_json::{Value, json};
 use rove_plugins::api::json::from_json;
+use serde_json::{Value, json};
 
 use super::{Shared, borrow};
 use crate::{

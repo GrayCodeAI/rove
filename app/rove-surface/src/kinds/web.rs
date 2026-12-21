@@ -58,7 +58,7 @@
 
 use std::{cell::RefCell, rc::Rc};
 
-use serde_json::Value;
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_kit::browser::Page;
@@ -70,7 +70,7 @@ use rove_ui::{
 	Tag, TimerId, css::Property as P, gfx,
 };
 use rove_webview::{WebAddresses, WebDocument as _, WebEvent, WebProfile};
-use rove_app_icons::Icon;
+use serde_json::Value;
 
 use crate::{
 	Output,

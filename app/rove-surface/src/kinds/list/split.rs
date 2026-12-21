@@ -7,14 +7,14 @@
 //! (`span.sf-menu-note`). Picking a variant activates it, as a double click on
 //! its row would; the keyboard's selection on a variant lights the chevron.
 
-use serde_json::json;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Document, Node};
 use rove_ui::{
 	Document as UiDoc, Event, EventKind, NodeId, PointerButton, Tag,
 	top_layer::{InputTrap, LayerTier},
 };
-use rove_app_icons::Icon;
+use serde_json::json;
 
 use crate::{
 	kinds::{chips, menu},

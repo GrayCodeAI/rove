@@ -7,9 +7,7 @@
 //! gesture, pinches and rotations one `pinch` / `rotate`, and pauses
 //! between them `wait N`.
 
-use rove_ui::{
-	InputEvent, Key, Modifiers, PointerButton, ScrollPhase, SwipeDirection, gfx::Vec2,
-};
+use rove_ui::{InputEvent, Key, Modifiers, PointerButton, ScrollPhase, SwipeDirection, gfx::Vec2};
 
 /// A pause shorter than this (ms) between two steps is no `wait`.
 pub const MIN_WAIT: f64 = 300.0;

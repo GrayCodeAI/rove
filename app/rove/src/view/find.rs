@@ -46,9 +46,11 @@ use std::sync::{
 	atomic::{AtomicBool, Ordering},
 };
 
+use rove_app_icons::Icon;
 use rove_code::find::{FindAction, FindBar, FindDirection, FindSkin};
 use rove_i18n::tr;
 use rove_math::Vec2;
+use rove_surface::find::{self as surface_find, Query};
 use rove_term::{Marker, Screen, SurfaceId};
 use rove_termview::{Align, Target};
 use rove_ui::{
@@ -57,8 +59,6 @@ use rove_ui::{
 	gfx, ui,
 };
 use rove_webview::call::{WebAnswer, WebCall, WebReport};
-use rove_app_icons::Icon;
-use rove_surface::find::{self as surface_find, Query};
 
 #[cfg(native)]
 use super::services::Capability;
@@ -262,8 +262,7 @@ impl Find {
 }
 
 const TERM_FIND: rove_ui::Sheet = rove_ui::sheet!("../../styles/term-find.css");
-const OVERLAY_LAYOUT: rove_ui::Sheet =
-	rove_ui::sheet!("../../styles/term-overlay-layout.css");
+const OVERLAY_LAYOUT: rove_ui::Sheet = rove_ui::sheet!("../../styles/term-overlay-layout.css");
 
 impl Reaction for Find {
 	type Props = ();

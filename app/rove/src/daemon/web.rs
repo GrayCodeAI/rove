@@ -8,10 +8,10 @@
 //!   service: on the first request it fetches the release's signed manifest
 //!   (`{build_url}/web/rove/{version}/rove-build-manifest.txt`, verified as the
 //!   updater verifies it, [`crate::signed`]), downloads the JS glue
-//!   (`rove_rove_web.js`) checked against the manifest's size and SHA-256,
-//!   and pins the page's wasm (`rove_rove_web_bg.wasm`, loaded from the
-//!   build service) to the manifest's SHA-256 as its Subresource Integrity, so
-//!   a tampered download does not run with the page's token. The verified shell
+//!   (`rove_rove_web.js`) checked against the manifest's size and SHA-256, and
+//!   pins the page's wasm (`rove_rove_web_bg.wasm`, loaded from the build
+//!   service) to the manifest's SHA-256 as its Subresource Integrity, so a
+//!   tampered download does not run with the page's token. The verified shell
 //!   is kept for the process; when getting it fails, requests for the client
 //!   answer why (and the operator's log says so) and one at least
 //!   [`SHELL_RETRY`] after the last attempt tries again. A development build

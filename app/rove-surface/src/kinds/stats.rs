@@ -13,9 +13,9 @@
 //! change keeps its element untouched, one that did is patched in place, and
 //! only the tiles past a shorter list go.
 
-use serde_json::{Map, Value};
 use rove_term::Node;
 use rove_ui::Tag;
+use serde_json::{Map, Value};
 
 use crate::{
 	props::Props,

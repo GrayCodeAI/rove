@@ -78,6 +78,7 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_highlight::Token;
 use rove_kit::{
 	Empty, Kbd, Kbds, PaletteAfter, PaletteHandle, PaletteRow, PaletteSource, TabsHandle,
@@ -85,7 +86,6 @@ use rove_kit::{
 };
 use rove_textbuf::fuzzy::{fuzzy, long_match};
 use rove_ui::{Document, Event, Key, NodeId, Shortcut, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,
@@ -518,13 +518,7 @@ struct Search {
 impl Search {
 	/// Takes a streamed batch: the project's folder `root`, more files, and
 	/// whether it ended (`capped`: at a bound).
-	fn take(
-		&mut self,
-		root: &str,
-		files: Vec<rove_files::search::File>,
-		done: bool,
-		capped: bool,
-	) {
+	fn take(&mut self, root: &str, files: Vec<rove_files::search::File>, done: bool, capped: bool) {
 		if self.root.is_none() {
 			self.root = Some(root.to_owned());
 		}
@@ -2421,9 +2415,7 @@ fn group_heading(
 	let extra = groups
 		.iter()
 		.find(|(name, ..)| name == group)
-		.map(|(_, count, scope)| {
-			(rove_i18n::tr!("core.palette.count_more", count = *count), *scope)
-		});
+		.map(|(_, count, scope)| (rove_i18n::tr!("core.palette.count_more", count = *count), *scope));
 	let label = doc.children(head)[0];
 	ui!(patch doc, head =>
 		<div class="ck-group" class:tn-pl-head={extra.is_some()}>
@@ -2601,17 +2593,9 @@ fn space_marks(app: &Rove, id: u64) -> [usize; 3] {
 fn space_state(doc: &mut Document, label: NodeId, counts: [usize; 3]) {
 	use super::deck::Mark;
 	let chips = [
-		(
-			Mark::Waiting,
-			counts[0],
-			rove_i18n::tr!("core.palette.state_waiting", count = counts[0]),
-		),
+		(Mark::Waiting, counts[0], rove_i18n::tr!("core.palette.state_waiting", count = counts[0])),
 		(Mark::Failed, counts[1], rove_i18n::tr!("core.palette.state_failed", count = counts[1])),
-		(
-			Mark::Working,
-			counts[2],
-			rove_i18n::tr!("core.palette.state_working", count = counts[2]),
-		),
+		(Mark::Working, counts[2], rove_i18n::tr!("core.palette.state_working", count = counts[2])),
 	];
 	for (mark, n, words) in chips {
 		if n > 0 {
@@ -3028,10 +3012,7 @@ fn path_items(app: &Rove, query: &str) -> Vec<Item> {
 	let at = line.map_or_default(|l| format!(":{l}"));
 	set_targets(app, vec![(file, line, col)]);
 	[
-		(
-			false,
-			rove_i18n::tr!("core.palette.open_name_at", name = name.as_str(), at = at.as_str()),
-		),
+		(false, rove_i18n::tr!("core.palette.open_name_at", name = name.as_str(), at = at.as_str())),
 		(
 			true,
 			rove_i18n::tr!(
@@ -3572,7 +3553,7 @@ fn palette_key(doc: &mut Document, ev: &mut Event, handle: PaletteHandle) -> boo
 
 #[cfg(test)]
 mod tests {
-	use super::{Action, Command, Scope, Rove};
+	use super::{Action, Command, Rove, Scope};
 	use crate::{session::Session, settings::Settings};
 
 	#[cfg(desktop)]

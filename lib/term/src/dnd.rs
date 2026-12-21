@@ -1685,11 +1685,12 @@ fn image_data(slot: &ImageSlot, raw: Vec<u8>) -> Result<DragImage, Errno> {
 		},
 		100 => {
 			let rove_image::Bitmap { width, height, pixels } =
-				rove_image::decode(rove_image::Format::Png, &raw, rove_image::Limits::NONE)
-					.map_err(|e| match e {
+				rove_image::decode(rove_image::Format::Png, &raw, rove_image::Limits::NONE).map_err(
+					|e| match e {
 						rove_image::Error::TooLarge => Errno::Enomem,
 						rove_image::Error::Malformed(_) => Errno::Einval,
-					})?;
+					},
+				)?;
 			Ok(DragImage::Rgb { width, height, pixels })
 		},
 		_ => Err(Errno::Einval),

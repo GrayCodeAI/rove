@@ -6,11 +6,11 @@
 
 use std::{fmt::Write as _, fs, path::PathBuf};
 
-use serde_json::Value;
 use rove_markdown::{
 	Align, Block, CalloutKind, Cell, Document, Inline, ListItem, Options, location, mermaid_kind,
 	parse,
 };
+use serde_json::Value;
 
 /// The prototype's `IC.info` icon body.
 const ICON_INFO: &str = r#"<circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v3.75M8 4.9v.1"/>"#;

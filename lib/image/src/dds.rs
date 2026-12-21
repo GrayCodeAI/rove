@@ -417,9 +417,7 @@ fn masks(bytes: &[u8], flags: u32) -> Result<Layout, Error> {
 	};
 	if flags & PAL8 != 0 {
 		if size != 1 {
-			return Err(malformed(rove_i18n::tr!(
-				"error.dds_palette_images_must_have_8_bit_indices"
-			)));
+			return Err(malformed(rove_i18n::tr!("error.dds_palette_images_must_have_8_bit_indices")));
 		}
 		let alpha = flags & ALPHAPIXELS != 0;
 		return Ok(Layout::new(Kind::Palette { alpha }, 8, ColorType::Indexed));
@@ -453,9 +451,7 @@ fn masks(bytes: &[u8], flags: u32) -> Result<Layout, Error> {
 			_ => alpha,
 		};
 		if r | g | b == 0 {
-			return Err(malformed(rove_i18n::tr!(
-				"error.the_dds_pixel_format_has_no_channel_masks"
-			)));
+			return Err(malformed(rove_i18n::tr!("error.the_dds_pixel_format_has_no_channel_masks")));
 		}
 		let color = if alpha == 0 {
 			ColorType::Rgb

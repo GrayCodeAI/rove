@@ -101,11 +101,11 @@ use std::{
 use parking_lot::Mutex;
 #[cfg(native)]
 use parking_lot::{Condvar, MutexGuard};
-use smallvec::SmallVec;
 use rove_color::Rgba;
 use rove_hash::{HashMap, HashSet};
 #[cfg(native)]
 use rove_thread::Qos;
+use smallvec::SmallVec;
 use web_time::Instant;
 
 use crate::{

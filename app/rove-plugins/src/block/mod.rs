@@ -19,8 +19,8 @@
 pub mod canvas;
 pub mod input;
 
-use serde_json::json;
 use rove_encoding::base64::{Engine as _, STANDARD};
+use serde_json::json;
 
 /// The block's surface id.
 pub(crate) const SURFACE: &str = "p";

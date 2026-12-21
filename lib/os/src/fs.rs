@@ -256,10 +256,7 @@ pub fn junction(target: &Path, link: &Path) -> io::Result<()> {
 		.chain(print.iter().copied())
 		.collect();
 	let too_long = || {
-		io::Error::new(
-			io::ErrorKind::InvalidInput,
-			rove_i18n::tr!("fs.junction_long").into_owned(),
-		)
+		io::Error::new(io::ErrorKind::InvalidInput, rove_i18n::tr!("fs.junction_long").into_owned())
 	};
 	let substitute_len = u16::try_from(substitute.len() * 2).map_err(|_| too_long())?;
 	let print_len = u16::try_from(print.len() * 2).map_err(|_| too_long())?;

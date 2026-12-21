@@ -69,7 +69,7 @@ use rove_ui::{
 };
 
 use super::{
-	PARK, Suit, Rove,
+	PARK, Rove, Suit,
 	face::{self, Face, stale, want},
 	slot,
 	turn::{self, Turn},

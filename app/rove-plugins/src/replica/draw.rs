@@ -7,7 +7,6 @@
 
 use std::{cell::RefCell, rc::Rc};
 
-use serde::{Deserialize, Serialize};
 use rove_math::{Affine2, Mat4, Vec4};
 use rove_path::Polylines;
 use rove_ui::{
@@ -18,6 +17,7 @@ use rove_ui::{
 	style::{font_smoothing, text_snap, text_style},
 	text::{self, GlyphMask, InlineItem, Paragraph, ParagraphStyle, WhiteSpace},
 };
+use serde::{Deserialize, Serialize};
 
 use super::leases::ImageGrants;
 

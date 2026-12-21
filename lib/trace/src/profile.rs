@@ -111,10 +111,7 @@ pub fn start(directives: Option<&str>) -> Result<PathBuf, String> {
 		.map_err(|e| format!("{directives:?}: {e}"))?;
 	let mut open = OPEN.lock();
 	if let Some(Open::Trace { path, .. }) = open.as_ref() {
-		return Err(rove_i18n::tr!(
-			"profile.already_recording",
-			path = path.display().to_string()
-		));
+		return Err(rove_i18n::tr!("profile.already_recording", path = path.display().to_string()));
 	}
 	if let Some(Open::Summary { generation, writer }) = open.take() {
 		take_over(generation, writer);

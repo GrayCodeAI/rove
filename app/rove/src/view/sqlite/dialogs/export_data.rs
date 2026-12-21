@@ -22,6 +22,7 @@ use std::{
 	sync::Arc,
 };
 
+use rove_app_icons::Icon;
 use rove_db::{
 	csv::CsvOptions,
 	sqlite::{
@@ -48,7 +49,6 @@ use rove_window::{
 	grammar::Grammar,
 	system::{DialogResult, FileFilter, OpenDialog, Pick, SaveDialog},
 };
-use rove_app_icons::Icon;
 
 #[cfg(native)]
 use super::Words;
@@ -1331,10 +1331,8 @@ fn start(app: &mut Rove, id: u64, path: PathBuf) {
 		let file = path
 			.file_name()
 			.map_or_default(|n| n.to_string_lossy().into_owned());
-		let title = tr!(
-			"sqlite.dialogs_export_data.exporting_file",
-			file = rove_i18n::Arg::display(&(file))
-		);
+		let title =
+			tr!("sqlite.dialogs_export_data.exporting_file", file = rove_i18n::Arg::display(&(file)));
 		let given = match given {
 			Given::Sql(sql) => ops::Given::Sql(sql),
 			Given::Rows(held) => {

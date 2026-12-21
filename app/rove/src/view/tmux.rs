@@ -28,6 +28,7 @@
 
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_math::{Rect, Size, Vec2};
 use rove_termview::{Grid, GridHandle, Options, TermSource};
@@ -36,7 +37,6 @@ use rove_ui::{
 	css::{Length, Property},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

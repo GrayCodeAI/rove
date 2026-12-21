@@ -39,6 +39,7 @@
 //! span.sf-seg-k (children: a context `meter`), span.sf-seg-t (spans)]`;
 //! `div.sf-toast` (empty) plus kit's `div.toast` under `<body>`.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{StatusSegment, ToastLevel, ToastSpec};
 use rove_term::{Document, Kind, Node, surface::Derived};
@@ -46,7 +47,6 @@ use rove_ui::{
 	Document as UiDocument, Modifiers, NodeId, Tag,
 	css::{Length, Property},
 };
-use rove_app_icons::Icon;
 
 use crate::{
 	Haptic, icons,

@@ -10,9 +10,9 @@
 
 use std::path::{Path, PathBuf};
 
-use serde::{Deserialize, Serialize};
 use rove_db::sqlite::project::Project;
 use rove_window::grammar::Grammar;
+use serde::{Deserialize, Serialize};
 
 use super::{Body, Pane, Session, file::Where, hosts};
 

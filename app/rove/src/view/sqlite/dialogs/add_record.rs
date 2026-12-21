@@ -22,6 +22,7 @@
 #[cfg(native)]
 use std::num::NonZero;
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	ident::{self, ObjectId},
 	ops::{Op, Reply},
@@ -33,7 +34,6 @@ use rove_ui::{Document, Event, EventKind, NodeId, PointerButton, Tag, ui};
 #[cfg(native)]
 use rove_window::grammar::Grammar;
 use rove_window::system::{DialogResult, MessageBox, MessageKind};
-use rove_app_icons::Icon;
 
 #[cfg(native)]
 use super::Words;

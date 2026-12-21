@@ -26,7 +26,7 @@ use std::{
 	rc::Rc,
 };
 
-use smallvec::SmallVec;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	Kbds, ToastLevel,
@@ -34,7 +34,7 @@ use rove_kit::{
 	toast_action,
 };
 use rove_ui::{Document, Key, KeyPress, Modifiers, Shortcut, Tag, ui};
-use rove_app_icons::Icon;
+use smallvec::SmallVec;
 
 use super::{At, RovePrefsModel};
 use crate::{
@@ -1441,13 +1441,7 @@ mod tests {
 			physical: Physical { code: rove_ui::Code::Digit1, unshifted: Some('&') },
 		};
 		let keys = digit_row(&azerty).expect("a digit key");
-		assert_eq!(
-			keys[0],
-			"digit_1"
-				.parse::<rove_ui::Shortcut>()
-				.expect("parses")
-				.key
-		);
+		assert_eq!(keys[0], "digit_1".parse::<rove_ui::Shortcut>().expect("parses").key);
 		let typed = digit_row(&KeyPress::new(Key::Char('4'), cmd)).expect("a digit");
 		assert_eq!(typed[8], Key::Char('9'));
 		assert!(digit_row(&KeyPress::new(Key::Char('a'), cmd)).is_none());

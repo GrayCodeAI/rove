@@ -158,11 +158,7 @@ fn present(
 }
 
 /// Shows a picker for `dialog`.
-pub fn open(
-	view: &RoveView,
-	controller: &RoveViewController,
-	dialog: &OpenDialog,
-) -> DialogId {
+pub fn open(view: &RoveView, controller: &RoveViewController, dialog: &OpenDialog) -> DialogId {
 	match dialog.source {
 		PickSource::Files => {},
 		PickSource::Photos => return super::photos::open(view, controller, dialog),
@@ -252,11 +248,7 @@ pub fn save_file(
 }
 
 /// Shows `message` as an alert.
-pub fn message(
-	view: &RoveView,
-	controller: &RoveViewController,
-	message: &MessageBox,
-) -> DialogId {
+pub fn message(view: &RoveView, controller: &RoveViewController, message: &MessageBox) -> DialogId {
 	let id = DialogId::next();
 	let buttons = if message.buttons.is_empty() {
 		vec![rove_i18n::tr!("dialog.ok").into_owned()]

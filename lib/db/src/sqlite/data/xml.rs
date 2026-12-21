@@ -194,11 +194,7 @@ fn parse(text: &str) -> Result<Vec<Node>, Invalid> {
 			Event::Comment(c) => Node::Comment(utf8(&c)),
 			Event::Decl(d) => {
 				if !is_first {
-					return Err(Invalid::at(
-						text,
-						at,
-						rove_i18n::tr!("xml.declaration_not_at_start"),
-					));
+					return Err(Invalid::at(text, at, rove_i18n::tr!("xml.declaration_not_at_start")));
 				}
 				Node::Pi(utf8(&d))
 			},

@@ -30,6 +30,7 @@ mod run;
 mod script;
 mod tabs;
 
+use rove_app_icons::Icon;
 use rove_code::{MenuContext, keys::Chord as CodeChord};
 use rove_db::sqlite::run::Scope;
 use rove_i18n::tr;
@@ -38,7 +39,6 @@ use rove_ui::{
 	Document, Event, EventKind, Key, NodeId, RetainedComponent, Tag, VarValue, css::Length, ui,
 };
 use rove_window::system::DialogResult;
-use rove_app_icons::Icon;
 
 pub use self::{
 	close::{guard_close, project_saved, project_unsaved},
@@ -241,12 +241,7 @@ impl ExecuteView {
 }
 
 /// Mounts block `id`'s Execute SQL area into `parent`.
-pub fn mount(
-	ui: &mut Document,
-	parent: NodeId,
-	id: u64,
-	waker: rove_thread::Wake,
-) -> ExecuteView {
+pub fn mount(ui: &mut Document, parent: NodeId, id: u64, waker: rove_thread::Wake) -> ExecuteView {
 	let root = ui.mount_component::<ExecutePane>(parent, ExecuteProps::default());
 	let parts = ui
 		.component_state::<ExecutePane>(root)

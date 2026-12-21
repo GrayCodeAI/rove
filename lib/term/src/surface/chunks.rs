@@ -772,8 +772,8 @@ fn take_text<'a>(bytes: &mut &'a [u8]) -> Option<&'a str> {
 
 /// Bytes as a base64 string in the header's JSON.
 mod base64_bytes {
-	use serde::{Deserialize as _, Deserializer, Serializer, de::Error as _};
 	use rove_encoding::base64::{Engine as _, STANDARD};
+	use serde::{Deserialize as _, Deserializer, Serializer, de::Error as _};
 
 	/// Writes `bytes` as base64.
 	pub(super) fn serialize<S: Serializer>(bytes: &[u8], s: S) -> Result<S::Ok, S::Error> {

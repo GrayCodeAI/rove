@@ -557,13 +557,7 @@ pub fn run_action(st: &mut State, ui: &mut rove_ui::Document, id: &str, act: &st
 /// [`run_action`] for a gesture whose event is gone by the time its action
 /// runs (a thrown node's, once it flew off: [`crate::swipe`]), `mods` held
 /// when it ended.
-pub fn run_act(
-	st: &mut State,
-	ui: &mut rove_ui::Document,
-	id: &str,
-	act: &str,
-	mods: Modifiers,
-) {
+pub fn run_act(st: &mut State, ui: &mut rove_ui::Document, id: &str, act: &str, mods: Modifiers) {
 	if act == "toggle" && st.toggle(ui, id) {
 		return;
 	}

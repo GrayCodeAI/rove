@@ -13,8 +13,8 @@
 use std::{fmt::Write as _, path::PathBuf, process::ExitCode};
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use serde_json::{Value, json};
 use rove_term::{Config, Screen};
+use serde_json::{Value, json};
 
 /// The recording's grid.
 const COLS: u16 = 100;
@@ -135,9 +135,9 @@ fn main() -> ExitCode {
 	);
 	clip.out(at + 100, "Build finished. Report:\r\n");
 	clip.out(at + 200, &tsp("o", &json!({"id": "s1", "mode": "flow"})));
-	let table = "| crate | time | status |\n|---|---:|---|\n| rove-term | 4.2 s | ok |\n| \
-	             rove-ui | 6.8 s | ok |\n| rove-termview | 2.1 s | ok |\n| rove-surface | \
-	             5.4 s | 1 warning |";
+	let table = "| crate | time | status |\n|---|---:|---|\n| rove-term | 4.2 s | ok |\n| rove-ui \
+	             | 6.8 s | ok |\n| rove-termview | 2.1 s | ok |\n| rove-surface | 5.4 s | 1 \
+	             warning |";
 	clip.out(
 		at + 300,
 		&tsp(

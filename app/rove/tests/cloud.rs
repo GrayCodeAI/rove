@@ -23,13 +23,13 @@ use std::{
 };
 
 use parking_lot::{Mutex, MutexGuard};
-use sha2::{Digest as _, Sha256};
-use rove_git::GitConfig;
 use rove::cloud::{
 	BUNDLE, JOB_DIR, MANIFEST, NEEDS_HISTORY, REF, SENT, SIGN_INS, archive_name, bundle_name,
 	capture::Capture,
 	manifest::{Checkout as Sent, Conversation, Landed, Manifest, Pane},
 };
+use rove_git::GitConfig;
+use sha2::{Digest as _, Sha256};
 
 use crate::checkout;
 

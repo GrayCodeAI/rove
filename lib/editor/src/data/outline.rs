@@ -23,7 +23,6 @@ pub mod schema;
 
 use std::{borrow::Cow, rc::Rc, sync::Arc};
 
-use serde_json::Value as Json;
 use rove_data::{Format, NodeId, Seg, Tree, Value, schema::Type};
 use rove_i18n::tr;
 use rove_icons::{Icon, IconHandle};
@@ -35,6 +34,7 @@ use rove_thread::Wake;
 use rove_ui::{
 	Document, EditContext, Items, NodeId as El, ScrollBlock, Tag, css::Property as P, ui,
 };
+use serde_json::Value as Json;
 
 pub use self::handlers::save_value;
 use self::{

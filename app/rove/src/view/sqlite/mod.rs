@@ -74,6 +74,7 @@ use std::{
 	sync::Arc,
 };
 
+use rove_app_icons::Icon;
 #[cfg(native)]
 use rove_db::sqlite::Db;
 use rove_db::sqlite::{
@@ -85,15 +86,12 @@ use rove_db::sqlite::{
 	schema::Schema,
 };
 use rove_i18n::tr;
-use rove_kit::{
-	Chip, Kbds, MenuChild, MenuItem, Segmented, SegmentedAction, ToastLevel, Toolbar,
-};
+use rove_kit::{Chip, Kbds, MenuChild, MenuItem, Segmented, SegmentedAction, ToastLevel, Toolbar};
 use rove_math::Vec2;
 use rove_ui::{Document, Key, NodeId, PointerButton, RetainedComponent, Tag, css::Length, ui};
 use rove_window::system::{
 	Contents, DialogResult, FileFilter, MessageBox, MessageKind, OpenDialog, SaveDialog,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove, guard,
@@ -1090,11 +1088,7 @@ fn handle_action(app: &mut Rove, id: u64, act: &SqliteAct) {
 		SqliteAct::OpenDialog => open_dialog(app, false),
 		SqliteAct::Reopen => reopen(app, id),
 		SqliteAct::Pressed { x, y } => {
-			menus::pane_menu(app, id, rove_termview::GridMenu {
-				x: *x,
-				y: *y,
-				..Default::default()
-			});
+			menus::pane_menu(app, id, rove_termview::GridMenu { x: *x, y: *y, ..Default::default() });
 		},
 		SqliteAct::PanelKey { log } => {
 			if *log {
@@ -1829,10 +1823,7 @@ fn poll_startup(app: &mut Rove, id: u64) -> bool {
 				rove_kit::toast_level(
 					&mut app.ui,
 					ToastLevel::Error,
-					&tr!(
-						"sqlite.database.couldn_t_read_name",
-						name = rove_i18n::Arg::display(&(name))
-					),
+					&tr!("sqlite.database.couldn_t_read_name", name = rove_i18n::Arg::display(&(name))),
 					&e,
 				);
 			},
@@ -2040,10 +2031,9 @@ fn poll_open(app: &mut Rove, id: u64) -> bool {
 			if let Some(first) = warnings.first() {
 				let more = match warnings.len() {
 					1 => String::new(),
-					n => tr!(
-						"sqlite.database.and_value_more",
-						value = rove_i18n::Arg::display(&(n - 1))
-					),
+					n => {
+						tr!("sqlite.database.and_value_more", value = rove_i18n::Arg::display(&(n - 1)))
+					},
 				};
 				rove_kit::toast_level(
 					&mut app.ui,
@@ -2355,10 +2345,7 @@ fn sync_chrome(ui: &mut Document, view: &SqliteView, block: &SqliteBlock) {
 		dir,
 		name: name.clone(),
 		loc_title,
-		root_aria: tr!(
-			"sqlite.database.sqlite_database_name",
-			name = rove_i18n::Arg::display(&name)
-		),
+		root_aria: tr!("sqlite.database.sqlite_database_name", name = rove_i18n::Arg::display(&name)),
 		dirty_dot_on: open && status.dirty,
 		ro_on: open && status.read_only,
 		mem_on: matches!(block.target, Target::Memory),
@@ -4546,10 +4533,7 @@ mod host_tests {
 		let Phase::Unhosted(title, detail) = &view.phase else {
 			panic!("no too-old card");
 		};
-		assert_eq!(
-			title,
-			&rove_i18n::tr!("sqlite.database.name_runs_an_older_rove", name = &name),
-		);
+		assert_eq!(title, &rove_i18n::tr!("sqlite.database.name_runs_an_older_rove", name = &name),);
 		assert!(detail.ends_with("to open databases there."), "{detail}");
 	}
 }

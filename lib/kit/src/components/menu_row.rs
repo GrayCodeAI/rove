@@ -1,8 +1,6 @@
 //! A host-skinned menu row renderer for controlled menus.
 
-use rove_ui::{
-	Document, InlineStyle, NodeId, RetainedComponent, Sheet, Tag, css::Property, sheet,
-};
+use rove_ui::{Document, InlineStyle, NodeId, RetainedComponent, Sheet, Tag, css::Property, sheet};
 
 use super::{MenuData, MenuTextClasses, menu_row_text};
 

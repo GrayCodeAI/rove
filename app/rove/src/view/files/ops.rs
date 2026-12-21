@@ -277,10 +277,7 @@ fn rename_row(app: &mut Rove, i: usize) {
 		i,
 		depth,
 		&name,
-		&rove_i18n::tr!(
-			"files_carly.files_ops.rename_name",
-			name = rove_i18n::Arg::display(&name)
-		),
+		&rove_i18n::tr!("files_carly.files_ops.rename_name", name = rove_i18n::Arg::display(&name)),
 		dir,
 		Edit::Rename { from: path },
 	);
@@ -729,8 +726,7 @@ pub fn paste_clipboard(app: &mut Rove, data: ClipboardData) {
 			app.system.beep();
 			return;
 		}
-		let label =
-			rove_i18n::tr!("files_carly.files_ops.moved_items", items = count_label(&items));
+		let label = rove_i18n::tr!("files_carly.files_ops.moved_items", items = count_label(&items));
 		filetree::run_op(&mut app.session, Op::Move { items, into }, label, false, false);
 		super::sync(app);
 		return;
@@ -829,10 +825,7 @@ pub fn copy_paths(app: &mut Rove, relative: bool) {
 			what = rove_i18n::Arg::display(&what)
 		)
 	} else {
-		rove_i18n::tr!(
-			"files_carly.files_ops.copied_what",
-			what = rove_i18n::Arg::display(&what)
-		)
+		rove_i18n::tr!("files_carly.files_ops.copied_what", what = rove_i18n::Arg::display(&what))
 	};
 	rove_kit::toast(&mut app.ui, &text, &paths[0].to_string_lossy());
 }

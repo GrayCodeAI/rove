@@ -9,8 +9,8 @@
 //! subset construction. Every state of every expression lives in the
 //! schema's one table, addressed by [`ContentMatch`].
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use super::{
 	fragment::Fragment,

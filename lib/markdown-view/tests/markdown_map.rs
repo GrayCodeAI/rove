@@ -12,7 +12,6 @@ use std::{
 	rc::Rc,
 };
 
-use serde_json::Value;
 use rove_markdown::{Definitions, Options, RunKind, parse_mapped};
 use rove_markdown_view::{Answer, Builder, Hold, Hooks, Images, MarkdownView, Picture, Sink};
 use rove_math::Size;
@@ -21,6 +20,7 @@ use rove_ui::{
 	Document, ImageKey, InputEvent, Key, Modifiers, NodeId, Tag,
 	gfx::{self, ImageData, ImageFormat},
 };
+use serde_json::Value;
 
 /// Sets up `doc` with the kit installed and returns a `div.md` to build into.
 fn setup(doc: &mut Document) -> NodeId {

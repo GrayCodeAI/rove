@@ -546,8 +546,8 @@ pub(super) fn git_create(
 		Create::Clone { url, dest } => Create::Clone { url, dest: home(&dest) },
 	};
 	let tx = client.conn.tx.clone();
-	let made = rove_thread::Builder::new("rove-daemon-git-create", rove_thread::Qos::User)
-		.spawn(move || {
+	let made = rove_thread::Builder::new("rove-daemon-git-create", rove_thread::Qos::User).spawn(
+		move || {
 			let created = rove_git::repos::Create::from(how)
 				.run(&config)
 				.map(|root| path_string(&root));
@@ -555,7 +555,8 @@ pub(super) fn git_create(
 			if running.end() {
 				send_git(&tx, id, &GitReply::Created(created));
 			}
-		});
+		},
+	);
 	// A thread that never started dropped its errand.
 	if let Err(error) = made {
 		send_git(&client.conn.tx, id, &GitReply::Created(Err(error.to_string())));
@@ -867,9 +868,8 @@ impl Daemon {
 		let stop = client.sessions.listing(id);
 		let tx = client.conn.tx.clone();
 		let root = expand_home(path);
-		if let Err(error) =
-			rove_thread::Builder::new("rove-daemon-list", rove_thread::Qos::User)
-				.spawn(move || list(id, &root, depth, dirs_only, &stop, &tx))
+		if let Err(error) = rove_thread::Builder::new("rove-daemon-list", rove_thread::Qos::User)
+			.spawn(move || list(id, &root, depth, dirs_only, &stop, &tx))
 		{
 			tracing::error!(id, error = %error, "cannot start daemon directory listing");
 		}
@@ -945,17 +945,15 @@ impl Daemon {
 					return;
 				};
 				let tx = client.conn.tx.clone();
-				let found =
-					rove_thread::Builder::new("rove-daemon-git-find", rove_thread::Qos::User)
-						.spawn(move || {
-							let dir = crate::pathlink::host_path(Path::new(&dir))
-								.unwrap_or_else(|| PathBuf::from(dir));
-							let found =
-								rove_git::discover(&dir, &config).map(|root| path_string(&root));
-							if running.end() {
-								send_git(&tx, id, &GitReply::Found(found));
-							}
-						});
+				let found = rove_thread::Builder::new("rove-daemon-git-find", rove_thread::Qos::User)
+					.spawn(move || {
+						let dir = crate::pathlink::host_path(Path::new(&dir))
+							.unwrap_or_else(|| PathBuf::from(dir));
+						let found = rove_git::discover(&dir, &config).map(|root| path_string(&root));
+						if running.end() {
+							send_git(&tx, id, &GitReply::Found(found));
+						}
+					});
 				// A thread that never started dropped its errand.
 				if let Err(error) = found {
 					let reply = GitReply::Found(Err(error.to_string()));
@@ -1131,10 +1129,8 @@ impl Daemon {
 					.into_iter()
 					.enumerate()
 					.map(|(i, (pid, name))| {
-						let who = rove_procs::Identity {
-							pid,
-							born: born.get(i).copied().unwrap_or_default(),
-						};
+						let who =
+							rove_procs::Identity { pid, born: born.get(i).copied().unwrap_or_default() };
 						let refusal = rove_procs::signal_exact(who, signal)
 							.err()
 							.map(|error| Refusal::from(&error));
@@ -1237,17 +1233,16 @@ impl Daemon {
 				posts.tickets.lock().insert(ticket, false);
 				let tx = client.conn.tx.clone();
 				let thread_posts = Arc::clone(&posts);
-				let posted =
-					rove_thread::Builder::new("rove-daemon-omp-post", rove_thread::Qos::User)
-						.spawn(move || {
-							let result = omp
-								.post(&path, &body, Duration::from_millis(timeout_ms))
-								.map_err(OmpFailure::from);
-							let connected = running.end();
-							if thread_posts.answers(ticket) && connected {
-								send_omp(&tx, id, &OmpReply::Posted { ticket, result });
-							}
-						});
+				let posted = rove_thread::Builder::new("rove-daemon-omp-post", rove_thread::Qos::User)
+					.spawn(move || {
+						let result = omp
+							.post(&path, &body, Duration::from_millis(timeout_ms))
+							.map_err(OmpFailure::from);
+						let connected = running.end();
+						if thread_posts.answers(ticket) && connected {
+							send_omp(&tx, id, &OmpReply::Posted { ticket, result });
+						}
+					});
 				// A thread that never started dropped its errand.
 				if let Err(error) = posted {
 					posts.tickets.lock().remove(&ticket);

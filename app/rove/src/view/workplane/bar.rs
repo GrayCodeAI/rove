@@ -7,6 +7,7 @@
 //! or input outside it closes it. Its material and arrival are CSS
 //! (`.tn-wp-bar`, workplane.css).
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	Composer, ComposerAction, ToastLevel,
@@ -20,7 +21,6 @@ use rove_ui::{
 	top_layer::{InputTrap, LayerTier},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::Rove;
 use crate::session::Toast;

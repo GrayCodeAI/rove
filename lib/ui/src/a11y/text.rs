@@ -6,9 +6,9 @@
 //! boxes from the app, run ids offset by the window's first buffer line.
 
 use accesskit::{Node, NodeId as AkId, Role, TextPosition, TextSelection};
-use slotmap::Key;
 use rove_math::Mat4;
 use rove_textbuf::segment;
+use slotmap::Key;
 
 use super::build::ak_rect;
 use crate::{

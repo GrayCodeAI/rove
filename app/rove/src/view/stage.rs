@@ -71,6 +71,7 @@
 //! output moved their window off everything it held while out of sight
 //! ([`rove_surface::View::returned`]).
 
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_kit::{
@@ -80,6 +81,7 @@ use rove_kit::{
 	motion::{Glide, Keyframe, Pin, SAMPLE_HZ, fling::SpringParams, glide, presented, timing},
 };
 use rove_math::{Size, Vec2};
+use rove_plugins::replica::slots::{Slot, register, resolve};
 use rove_term::{ProgressState, Terminal};
 use rove_termview::{Cell, Grid, GridHandle, GridMenu, Options};
 use rove_ui::{
@@ -91,8 +93,6 @@ use rove_ui::{
 	ui,
 };
 use rove_webview::WebEvent;
-use rove_app_icons::Icon;
-use rove_plugins::replica::slots::{Slot, register, resolve};
 
 use super::{
 	Rove,
@@ -1288,8 +1288,7 @@ fn publish_edge_bars(app: &mut Rove) {
 /// edge and the window's. Decided during the press, so the bar claims it
 /// before the pane under it sees it.
 fn edge_bar(doc: &mut Document, ev: &mut Event) {
-	if ev.button != rove_ui::PointerButton::Primary
-		|| ev.pointer.kind != rove_ui::PointerType::Mouse
+	if ev.button != rove_ui::PointerButton::Primary || ev.pointer.kind != rove_ui::PointerType::Mouse
 	{
 		return;
 	}
