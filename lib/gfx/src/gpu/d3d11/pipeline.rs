@@ -488,21 +488,21 @@ fn states(
 		StencilFunc:        D3D11_COMPARISON_ALWAYS,
 	};
 	let depth_desc = D3D11_DEPTH_STENCIL_DESC {
-		DepthEnable:    desc.depth.is_some().into(),
-		DepthWriteMask: if desc.depth.is_some_and(|depth| depth.write) {
+		DepthEnable:      desc.depth.is_some().into(),
+		DepthWriteMask:   if desc.depth.is_some_and(|depth| depth.write) {
 			D3D11_DEPTH_WRITE_MASK_ALL
 		} else {
 			D3D11_DEPTH_WRITE_MASK_ZERO
 		},
-		DepthFunc:      match desc.depth {
+		DepthFunc:        match desc.depth {
 			Some(depth) if depth.compare == Compare::Less => D3D11_COMPARISON_LESS,
 			_ => D3D11_COMPARISON_ALWAYS,
 		},
-		RoveEnable:     false.into(),
-		RoveReadMask:   0xff,
-		RoveWriteMask:  0xff,
-		FrontFace:      keep,
-		BackFace:       keep,
+		StencilEnable:    false.into(),
+		StencilReadMask:  0xff,
+		StencilWriteMask: 0xff,
+		FrontFace:        keep,
+		BackFace:         keep,
 	};
 	let blend_desc = blend_desc(desc.blend, desc.alpha_to_coverage);
 	let (mut rasterizer, mut blend, mut depth) = (None, None, None);
