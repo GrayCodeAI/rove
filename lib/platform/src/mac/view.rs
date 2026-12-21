@@ -2316,8 +2316,7 @@ impl RoveView {
 		let clock = if self.respondsToSelector(sel!(displayLinkWithTarget:selector:)) {
 			// SAFETY: the target implements `roveDisplayTick:` taking the
 			// CADisplayLink.
-			let link =
-				unsafe { self.displayLinkWithTarget_selector(target, sel!(roveDisplayTick:)) };
+			let link = unsafe { self.displayLinkWithTarget_selector(target, sel!(roveDisplayTick:)) };
 			link.setPaused(true);
 			// No preferred range at first: the link runs at the display's own
 			// rate until the app caps it ([`Clock::set_rate`]). A fixed 120 Hz

@@ -14,9 +14,7 @@ use std::{
 };
 
 use rove_i18n::tr;
-use rove_ui::{
-	Document, EventKind, InlineStyle, NodeId, PointerButton, Tag, css::Property as P,
-};
+use rove_ui::{Document, EventKind, InlineStyle, NodeId, PointerButton, Tag, css::Property as P};
 use rove_webview::{WebDocument as _, WebEvent};
 
 /// The view's height until resized, in CSS px.

@@ -900,9 +900,6 @@ mod tests {
 			serde_json::json!({"runs-on": "ubuntu-latest", "steps": [{"uses": "actions/checkout@v4"}]})
 		);
 		let s = add_trigger(&tree, text, "workflow_dispatch").unwrap();
-		assert_eq!(
-			rove_data::apply(text, &s).lines().next(),
-			Some("on: [push, workflow_dispatch]")
-		);
+		assert_eq!(rove_data::apply(text, &s).lines().next(), Some("on: [push, workflow_dispatch]"));
 	}
 }

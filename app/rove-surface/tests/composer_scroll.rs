@@ -3,8 +3,8 @@
 //! pane's height changes under it (the keyboard's height, a banner), until
 //! the caret moves; left at the caret it keeps the caret in view.
 
-use serde_json::json;
 use rove_ui::{NodeId, ScrollBehavior};
+use serde_json::json;
 
 use crate::support::Pane;
 

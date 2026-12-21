@@ -1,10 +1,10 @@
 //! Media kinds (`docs/src/elements/text.md`, `data.md`): `math` and
 //! `image`.
 //!
-//! - `math`: TeX in `text`, typeset by kit's markdown path (`rove-tex` SVG
-//!   in `currentColor`): `display:true` as a centered display block, else
-//!   inline. A formula that does not typeset shows its source, titled with the
-//!   error. DOM: `div.sf-math[.display] > div.md > …`.
+//! - `math`: TeX in `text`, typeset by kit's markdown path (`rove-tex` SVG in
+//!   `currentColor`): `display:true` as a centered display block, else inline.
+//!   A formula that does not typeset shows its source, titled with the error.
+//!   DOM: `div.sf-math[.display] > div.md > …`.
 //! - `image`: the blob `blob` (the sha256 of a `b` verb's bytes) decoded
 //!   natively (PNG, JPEG, GIF, WebP; at most [`MAX_SIDE`] px a side), uploaded
 //!   premultiplied and painted into a frame with the image's aspect ratio:
@@ -45,6 +45,7 @@ use std::{
 	},
 };
 
+use rove_app_icons::Icon;
 use rove_cache::Lru;
 use rove_diagram_view::figure::{self, Palette, PaletteVars};
 use rove_filetype::FileType;
@@ -63,7 +64,6 @@ use rove_ui::{
 	svg_mount,
 };
 use rove_xml as xml;
-use rove_app_icons::Icon;
 
 use crate::{
 	kinds::{chips, md},

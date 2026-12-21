@@ -29,11 +29,11 @@ mod lz;
 
 use std::f64::consts::{FRAC_PI_2, TAU};
 
-use serde::Deserialize;
-use serde_json::{Map, Value};
 use rove_encoding::base64::{Engine as _, STANDARD};
 use rove_hash::{HashMap, HashSet};
 use rove_math::DVec2;
+use serde::Deserialize;
+use serde_json::{Map, Value};
 
 use crate::{
 	editor::Import,
@@ -1054,8 +1054,8 @@ fn inline(node: &Value, line: &mut String) {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::json;
 	use rove_color::Rgba8;
+	use serde_json::json;
 
 	use super::*;
 

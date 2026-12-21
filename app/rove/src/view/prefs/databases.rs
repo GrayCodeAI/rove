@@ -11,6 +11,7 @@
 
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::ident::Quotes;
 use rove_kit::{
 	FontKind, FontPicker, MenuItem, SubmitPolicy, TextArea, TextAreaAction,
@@ -20,7 +21,6 @@ use rove_kit::{
 };
 use rove_ui::{Document, Event, EventKind, InlineStyle, NodeId, Tag, css::Property as P, ui};
 use rove_window::system::{DialogResult, FileFilter, OpenDialog, Pick};
-use rove_app_icons::Icon;
 
 use super::{At, RovePrefsModel};
 use crate::{

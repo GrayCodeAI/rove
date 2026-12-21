@@ -62,8 +62,8 @@ use std::{
 	rc::{Rc, Weak},
 };
 
-use serde_json::{Value, json};
 use rove_encoding::base64::{Engine as _, STANDARD};
+use serde_json::{Value, json};
 use webview2_com::{
 	AddScriptToExecuteOnDocumentCreatedCompletedHandler, BasicAuthenticationRequestedEventHandler,
 	CallDevToolsProtocolMethodCompletedHandler, ClearServerCertificateErrorActionsCompletedHandler,

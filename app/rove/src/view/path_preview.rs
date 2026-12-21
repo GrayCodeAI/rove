@@ -27,6 +27,7 @@
 
 use std::path::Path;
 
+use rove_app_icons::Icon;
 use rove_highlight::Grammar;
 use rove_i18n::tr;
 use rove_kit::{
@@ -37,7 +38,6 @@ use rove_ui::{
 	Document, Event, InlineStyle, Modifiers, NodeId, Sheet, Tag, anim::Fill, css::Property as P,
 	gfx::Rect, sheet, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove, ask, browser,

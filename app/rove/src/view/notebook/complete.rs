@@ -14,6 +14,7 @@
 //! after an identifier character or a `.` is typed. Replies to requests a
 //! newer one replaced are dropped.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{Completion as CompletionList, ListboxAction, ListboxReveal, ListboxRow};
 use rove_notebook::{
@@ -22,7 +23,6 @@ use rove_notebook::{
 };
 use rove_textbuf::{ChangeSet, EditKind, Selections, Transaction};
 use rove_ui::{Document, Key, KeyPress, NodeId};
-use rove_app_icons::Icon;
 
 use super::{Phase, code_id, kernel};
 use crate::view::Rove;
@@ -383,10 +383,7 @@ fn icon(kind: &str, text: &str) -> Icon {
 
 /// Takes block `id`'s list's pointer picks and highlight changes.
 fn hear(doc: &mut Document, id: u64, root: NodeId) {
-	doc.attach_component_sheets(root, rove_kit::COMPLETION_HOST, &[
-		super::NOTEBOOK,
-		super::PHONE,
-	]);
+	doc.attach_component_sheets(root, rove_kit::COMPLETION_HOST, &[super::NOTEBOOK, super::PHONE]);
 	doc.on_action(root, move |doc, action: &ListboxAction| {
 		let action = *action;
 		crate::view::defer(doc, move |app| match action {

@@ -9,11 +9,11 @@ use std::{
 use mlua::{
 	AnyUserData, Function, Lua, MultiValue, Table, UserData, UserDataFields, UserDataMethods, Value,
 };
-use serde_json::Value as Json;
 use rove_plugins::{
 	api::json::{from_json, to_json_at},
 	vm::{Awaitable, Vm},
 };
+use serde_json::Value as Json;
 
 use super::{CALL, FORMATTER, Handlers, Window, cx, toast, with};
 use crate::{plugins::ops, view::Rove};
@@ -145,10 +145,7 @@ fn cut(mut text: String) -> String {
 		}
 	}
 	let marker = |cut: usize| {
-		rove_i18n::tr!(
-			"cli.plugins_window_carly.bytes_cut",
-			cut = rove_i18n::Arg::display(&cut),
-		)
+		rove_i18n::tr!("cli.plugins_window_carly.bytes_cut", cut = rove_i18n::Arg::display(&cut),)
 	};
 	// The quotes, and the longest marker this text can need.
 	let room = MAX_RESULT - 2 - marker(text.len()).chars().map(escaped).sum::<usize>();
@@ -382,10 +379,8 @@ pub fn call(
 						}
 						reply.result = Some(if values.is_empty() {
 							Err(
-								rove_i18n::tr!(
-									"cli.plugins_window_carly.plugin_export_returned_no_answer"
-								)
-								.into_owned(),
+								rove_i18n::tr!("cli.plugins_window_carly.plugin_export_returned_no_answer")
+									.into_owned(),
 							)
 						} else if values.len() == 1 {
 							answer(values.front().expect("one value"), "result")

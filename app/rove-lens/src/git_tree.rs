@@ -1578,10 +1578,7 @@ fn files(lines: &[OutputLine], _status: Option<i32>, ctx: &Ctx) -> Option<Node> 
 	let open_all = paths.len() <= 200;
 	let cwd = ctx.cwd.as_deref();
 	let mut c = vec![
-		build::text(vec![build::span(
-			rove_i18n::tr!("counts.files", count = paths.len()),
-			"muted",
-		)]),
+		build::text(vec![build::span(rove_i18n::tr!("counts.files", count = paths.len()), "muted")]),
 		build::tree(
 			roots
 				.into_iter()
@@ -1597,8 +1594,8 @@ fn files(lines: &[OutputLine], _status: Option<i32>, ctx: &Ctx) -> Option<Node> 
 
 #[cfg(test)]
 mod tests {
-	use serde_json::Value;
 	use rove_term::Invocation;
+	use serde_json::Value;
 
 	use super::*;
 	use crate::testing::{find, recognize, view};

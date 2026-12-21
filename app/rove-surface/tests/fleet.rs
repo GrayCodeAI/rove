@@ -2,9 +2,9 @@
 //! item's thread, and an unfolded agent's thread (its reveal, Escape to fold
 //! and the guarded Kill).
 
-use serde_json::{Value, json};
-use rove_ui::{Key, NodeId};
 use rove_surface::Output;
+use rove_ui::{Key, NodeId};
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

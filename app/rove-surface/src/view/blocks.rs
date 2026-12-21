@@ -438,10 +438,7 @@ impl View {
 	/// joining it none. Blocks never laid out are left out, for a frozen
 	/// archive to estimate. Empty while `main`'s items are not in step with
 	/// this view.
-	pub fn block_heights(
-		&self,
-		ui: &rove_ui::Document,
-	) -> std::collections::HashMap<String, f32> {
+	pub fn block_heights(&self, ui: &rove_ui::Document) -> std::collections::HashMap<String, f32> {
 		let st = self.st.borrow();
 		let main = st.regions[0];
 		let b = &st.transcript.blocks;

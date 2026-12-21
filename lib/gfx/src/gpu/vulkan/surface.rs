@@ -619,9 +619,7 @@ impl backend::Surface<Vulkan> for Surface {
 			return Err(Core::gone("configure"));
 		}
 		let (Some(surfaces), Some(swapchains)) = (&core.instance.surface, &core.swapchain) else {
-			return Err(Error::Gpu(
-				rove_i18n::tr!("error.the_device_does_not_present").into_owned(),
-			));
+			return Err(Error::Gpu(rove_i18n::tr!("error.the_device_does_not_present").into_owned()));
 		};
 		// SAFETY: the surface and physical device are live.
 		let capabilities = unsafe {

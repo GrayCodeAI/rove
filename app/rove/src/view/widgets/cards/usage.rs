@@ -23,9 +23,9 @@
 use std::fmt::Write as _;
 
 use jiff::Timestamp;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{super::draw::FittedIcon, Card, Cx};
 use crate::usage::{Account, Amount, Cell, Provider, Quiet, Window, left};
@@ -624,14 +624,12 @@ fn ago(at: Timestamp, now: Timestamp) -> String {
 		60..3_600 => {
 			tr!("widgets.cards_usage.updated_m_ago", value = rove_i18n::Arg::display(&(secs / 60)),)
 		},
-		3_600..86_400 => tr!(
-			"widgets.cards_usage.updated_h_ago",
-			value = rove_i18n::Arg::display(&(secs / 3_600)),
-		),
-		_ => tr!(
-			"widgets.cards_usage.updated_d_ago",
-			value = rove_i18n::Arg::display(&(secs / 86_400)),
-		),
+		3_600..86_400 => {
+			tr!("widgets.cards_usage.updated_h_ago", value = rove_i18n::Arg::display(&(secs / 3_600)),)
+		},
+		_ => {
+			tr!("widgets.cards_usage.updated_d_ago", value = rove_i18n::Arg::display(&(secs / 86_400)),)
+		},
 	}
 }
 

@@ -4,9 +4,9 @@
 use std::{collections::HashSet, time::Duration};
 
 use mlua::{Lua, Table, UserData, UserDataMethods};
-use serde_json::{Value, json};
-use rove_procs::Proc;
 use rove_plugins::api::json as lua_json;
+use rove_procs::Proc;
+use serde_json::{Value, json};
 use web_time::Instant;
 
 use super::{Shared, borrow, lua_id};
@@ -43,10 +43,8 @@ impl Query {
 		if let Some(options) = options {
 			if options.contains_key("port")? {
 				return Err(mlua::Error::runtime(
-					rove_i18n::tr!(
-						"cli.plugins_cx_procs.port_filtering_is_unavailable_the_sampler_has"
-					)
-					.into_owned(),
+					rove_i18n::tr!("cli.plugins_cx_procs.port_filtering_is_unavailable_the_sampler_has")
+						.into_owned(),
 				));
 			}
 			if let Some(sort) = options.get::<Option<String>>("sort")? {
@@ -191,8 +189,7 @@ fn pid(value: i64) -> mlua::Result<u32> {
 		.filter(|pid| *pid > 0)
 		.ok_or_else(|| {
 			mlua::Error::runtime(
-				rove_i18n::tr!("cli.plugins_cx_procs.requires_a_positive_u32_process_id")
-					.into_owned(),
+				rove_i18n::tr!("cli.plugins_cx_procs.requires_a_positive_u32_process_id").into_owned(),
 			)
 		})
 }
@@ -288,8 +285,7 @@ impl UserData for ProcsCx<'_> {
 					},
 					Some("failed") => Some(Err(value["error"].to_string())),
 					Some("interrupted") => Some(Err(
-						rove_i18n::tr!("cli.plugins_cx_procs.profile_recording_interrupted")
-							.into_owned(),
+						rove_i18n::tr!("cli.plugins_cx_procs.profile_recording_interrupted").into_owned(),
 					)),
 					_ => None,
 				}

@@ -29,11 +29,11 @@
 //!
 //! Its look is `styles/term-run.css`.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_icons::IconHandle;
 use rove_kit::ToastLevel;
 use rove_ui::{Document, Key, NodeId, PointerButton, Tag, TimerId, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,
@@ -444,8 +444,7 @@ fn shell_name(pane: &Pane) -> String {
 }
 
 /// The phone's term-run stylesheet (its own file, `term-run.css`).
-pub(in crate::view) const TERM_RUN: rove_ui::Sheet =
-	rove_ui::sheet!("../../styles/term-run.css");
+pub(in crate::view) const TERM_RUN: rove_ui::Sheet = rove_ui::sheet!("../../styles/term-run.css");
 
 /// The installer the shell calls once, after the mounts and before the
 /// first frame: the phone's running, exited and crashed parts.

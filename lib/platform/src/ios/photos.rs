@@ -82,11 +82,7 @@ define_class!(
 
 /// Shows the Photos picker for `dialog` (one picture, or several when it
 /// allows); the answer arrives once every chosen picture loaded.
-pub fn open(
-	view: &RoveView,
-	controller: &RoveViewController,
-	dialog: &OpenDialog,
-) -> DialogId {
+pub fn open(view: &RoveView, controller: &RoveViewController, dialog: &OpenDialog) -> DialogId {
 	let id = DialogId::next();
 	let mtm = view.mtm();
 	let (Some(config_class), Some(filter_class), Some(picker_class)) = (

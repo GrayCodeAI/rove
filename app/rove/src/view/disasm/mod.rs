@@ -33,6 +33,7 @@ use std::{
 	sync::Arc,
 };
 
+use rove_app_icons::Icon;
 use rove_disasm::{
 	BackendId, DecompileOptions, DisasmOp, DisasmReply, ExportKind, FindNextKind, InvalidationScope,
 	LayoutMetrics, ListSort, OperandRepr, PagedList, SearchKind, analyze_static, layout_cfg,
@@ -46,7 +47,6 @@ use rove_ui::{
 	css::{Length, Property, Value},
 	ui,
 };
-use rove_app_icons::Icon;
 
 pub use self::state::{
 	ActiveModal, BackendPhase, DisasmManager, DisasmView, DrawerState, GraphState, HexState,
@@ -214,8 +214,7 @@ struct DisasmPaneProps {
 	dragging:       Option<ResizeTarget>,
 }
 
-pub(in crate::view) const DISASM: rove_ui::Sheet =
-	rove_ui::sheet!("../../../styles/disasm.css");
+pub(in crate::view) const DISASM: rove_ui::Sheet = rove_ui::sheet!("../../../styles/disasm.css");
 
 struct DisasmPane;
 
@@ -1651,12 +1650,7 @@ fn apply_reply(app: &mut Rove, id: u64, kind: PendingKind, reply: DisasmReply) {
 			}
 			if patch {
 				if ok {
-					rove_kit::toast_level(
-						&mut app.ui,
-						ToastLevel::Success,
-						"Assembled & patched",
-						&hex,
-					);
+					rove_kit::toast_level(&mut app.ui, ToastLevel::Success, "Assembled & patched", &hex);
 					invalidate_scopes(app, id, &[
 						InvalidationScope::Disasm,
 						InvalidationScope::Cfg,
@@ -2969,12 +2963,7 @@ pub fn toggle_bookmark(app: &mut Rove, id: u64, ea: u64) {
 			);
 		} else {
 			b.bookmarks.push(Bookmark { ea, note: label });
-			rove_kit::toast_level(
-				&mut app.ui,
-				ToastLevel::Info,
-				&format!("Bookmarked 0x{ea:x}"),
-				"",
-			);
+			rove_kit::toast_level(&mut app.ui, ToastLevel::Info, &format!("Bookmarked 0x{ea:x}"), "");
 		}
 	}
 	if let Some(view) = app

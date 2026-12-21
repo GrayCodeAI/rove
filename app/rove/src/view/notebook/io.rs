@@ -555,14 +555,12 @@ fn moved(app: &mut Rove, id: u64, to: PathBuf, rename: Option<FileRef>) {
 fn remove(app: &mut Rove, old: FileRef) {
 	#[cfg(desktop)]
 	if kernel::runs_here(old.host) {
-		let spawned =
-			rove_thread::Builder::new("notebook-remove", rove_thread::Qos::Background).spawn(
-				move || {
-					if let Err(e) = host::remove(&old.path) {
-						tracing::warn!(path = %old.path.display(), error = %e, "renamed notebook not removed");
-					}
-				},
-			);
+		let spawned = rove_thread::Builder::new("notebook-remove", rove_thread::Qos::Background)
+			.spawn(move || {
+				if let Err(e) = host::remove(&old.path) {
+					tracing::warn!(path = %old.path.display(), error = %e, "renamed notebook not removed");
+				}
+			});
 		if let Err(e) = spawned {
 			tracing::warn!(error = %e, "renamed notebook not removed");
 		}

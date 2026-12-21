@@ -15,8 +15,8 @@
 //! isolated, in between. Scrolling and virtual items' independent mount and
 //! update cadence do not count toward this load.
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use super::{WalkStamp, convert, emit, look::Look};
 use crate::{Document, NodeId, css::Property, layout, retention::Recording, visibility};

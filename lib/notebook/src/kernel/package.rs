@@ -8,8 +8,8 @@ use std::{
 	time::{SystemTime, UNIX_EPOCH},
 };
 
-use sha2::{Digest, Sha256};
 use rove_encoding::hex;
+use sha2::{Digest, Sha256};
 
 /// Package name (`python -m rove_kernel`).
 pub const PACKAGE: &str = "rove_kernel";

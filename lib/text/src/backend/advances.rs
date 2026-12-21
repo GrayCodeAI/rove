@@ -3,12 +3,12 @@
 //! DirectWrite's natural measuring mode.
 
 use harfrust::font::{BuiltinFontFuncs, FontFuncs};
+use rove_hash::HashMap;
 use skrifa::{
 	GlyphId, MetadataProvider,
 	instance::{LocationRef, Size},
 	metrics::GlyphMetrics,
 };
-use rove_hash::HashMap;
 
 use crate::fonts::{Face, FontInstance};
 

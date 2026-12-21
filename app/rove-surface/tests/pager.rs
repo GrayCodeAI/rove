@@ -1,9 +1,9 @@
 //! The `pager` kind: local paging, its `change` and `action` events,
 //! clamping and inert surfaces.
 
-use serde_json::{Value, json};
-use rove_ui::NodeId;
 use rove_surface::Output;
+use rove_ui::NodeId;
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

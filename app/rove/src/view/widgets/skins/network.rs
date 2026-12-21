@@ -19,11 +19,11 @@
 
 use std::fmt::Write as _;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_math::{DSize, DVec2};
 use rove_procs::Vitals;
 use rove_ui::{SvgElement, Tag};
-use rove_app_icons::Icon;
 
 use super::{
 	super::{

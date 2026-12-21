@@ -27,13 +27,13 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use serde_json::{Value, json};
 use rove_i18n::tr;
 use rove_os::{
 	io,
 	process::{read_lines, write_queued},
 };
 use rove_thread::{Qos, Wake};
+use serde_json::{Value, json};
 
 use crate::ai::Gateway;
 

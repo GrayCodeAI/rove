@@ -11,7 +11,7 @@ use rove_i18n::tr;
 use rove_screen::{Buttons, Mods, keys::Code, proto::Request};
 use rove_window::grammar::{Arg, Grammar, OnOff};
 
-use super::{Phase, ScreenView, Rove, focused, input::send, open, paint::Zoom};
+use super::{Phase, Rove, ScreenView, focused, input::send, open, paint::Zoom};
 use crate::session::{ScreenCodec, ScreenKeys, ScreenQuality};
 
 /// Settle after a command (ms of app time).

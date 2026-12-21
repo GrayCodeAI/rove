@@ -1557,8 +1557,7 @@ fn remove_selected(doc: &mut Document, root: NodeId) -> bool {
 	let Some(node) = with(doc, root, |_, v| v.selected()).flatten() else {
 		return false;
 	};
-	let removed =
-		commit(doc, root, |tree, text| rove_data::edit(tree, text, &Op::Remove { node }));
+	let removed = commit(doc, root, |tree, text| rove_data::edit(tree, text, &Op::Remove { node }));
 	if removed {
 		with(doc, root, |_, v| v.step = None);
 	}

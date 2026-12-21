@@ -14,8 +14,8 @@
 
 use std::{borrow::Cow, ops::Range};
 
-use smallvec::SmallVec;
 use rove_math::{Rect, Vec2};
+use smallvec::SmallVec;
 use unicode_bidi::{BidiInfo, Level};
 
 use crate::{

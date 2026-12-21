@@ -2,12 +2,12 @@
 //! what plugins' `cx.settings` and Carly describe, and the sections
 //! [`Settings::changes`] keeps only the changed fields of.
 
+use rove_term::prompt_bar::design::Parts;
 use serde::{
 	Deserialize,
 	de::{self, DeserializeSeed, MapAccess, Visitor},
 };
 use serde_json::{Value, json};
-use rove_term::prompt_bar::design::Parts;
 
 use super::Settings;
 

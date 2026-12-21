@@ -12,6 +12,7 @@
 #[cfg(desktop)]
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 #[cfg(desktop)]
 use rove_git::notes::Level;
 use rove_git::{
@@ -30,7 +31,6 @@ use rove_kit::{
 	prefs::{self as kit, Steps, actions, save_with, section, segmented, stepper, switch, text},
 };
 use rove_ui::{Document, Event, EventKind, Key as KeyName, NodeId, Tag, css::Property as P, ui};
-use rove_app_icons::Icon;
 
 use super::{At, Rove, RovePrefsModel};
 use crate::{
@@ -534,13 +534,8 @@ fn profiles(doc: &mut Document, prefs: kit::Prefs, model: &RovePrefsModel) {
 		});
 		save_with::<RovePrefsModel>(doc, prefs, At::Client);
 	};
-	let button = kit::EditableList::add(
-		doc,
-		foot,
-		Icon::Plus,
-		&rove_i18n::tr!("prefs.git.add_profile"),
-		add,
-	);
+	let button =
+		kit::EditableList::add(doc, foot, Icon::Plus, &rove_i18n::tr!("prefs.git.add_profile"), add);
 	doc.add_class(button, "accent");
 	for input in [name, author, email] {
 		doc.on_event(input, EventKind::KeyDown, move |doc, ev| {

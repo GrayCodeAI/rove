@@ -780,6 +780,8 @@ use std::path::PathBuf;
 #[cfg(native)]
 use std::process::ExitCode;
 
+use rove_os::user::Env;
+use rove_platform::Agent;
 #[cfg(all(test, unix, hosts))]
 pub(crate) use server::carly_for_tests;
 /// Runs a session daemon on `socket` in this process until it idles out
@@ -793,8 +795,6 @@ pub use state::omp_note;
 pub use state::{handoff_token, own_acp, read_state, state_dir, window_journals};
 #[cfg(native)]
 use state::{held_marker, is_held};
-use rove_os::user::Env;
-use rove_platform::Agent;
 #[cfg(native)]
 pub use whoami::main as whoami;
 

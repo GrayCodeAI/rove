@@ -1,8 +1,8 @@
 //! Capped pane, surface and native UI reads on a window context.
 
 use mlua::{Lua, Table, UserDataMethods, Value};
-use serde_json::Value as Json;
 use rove_plugins::{api::json, catalog::CANVAS};
+use serde_json::Value as Json;
 
 use super::{SessionCx, app_id, borrow, lua_id, resolve_spec};
 use crate::view::{

@@ -2,11 +2,11 @@
 
 use std::fmt::Write;
 
-use serde_json::{Value, json};
 use rove_term::{
 	Capture, CaptureFormat,
 	surface::{Document, Node, SurfaceMode},
 };
+use serde_json::{Value, json};
 
 use super::Rove;
 use crate::session::{Body, Pane};
@@ -854,8 +854,8 @@ mod tests {
 	/// offsets and which text they count, the message and whose it is.
 	#[test]
 	fn selection_source_ranges_cross_as_plugins_read_them() {
-		use rove_term::surface::part::Chat;
 		use rove_surface::notes::{Of, Selected, TextRange};
+		use rove_term::surface::part::Chat;
 		let part = |text: &str, message: Option<&str>, part: Option<Chat>, thought: bool| Selected {
 			range: TextRange { node: "m2".into(), from: 6, to: 6 + text.len(), of: Of::Source },
 			kind: "md",

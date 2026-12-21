@@ -19,11 +19,11 @@ use std::{
 	time::{SystemTime, UNIX_EPOCH},
 };
 
-use serde::{Deserialize, Serialize};
 use rove_plugins::{
 	catalog::{Catalog, Entry, Status},
 	manifest::{self, Manifest},
 };
+use serde::{Deserialize, Serialize};
 
 use crate::{daemon::script::Script, settings::Settings};
 
@@ -335,10 +335,7 @@ pub fn remove(id: &str) -> io::Result<PathBuf> {
 	let linked = || {
 		io::Error::new(
 			io::ErrorKind::InvalidInput,
-			rove_i18n::tr!(
-				"cli.plugins_cli.is_linked_use_unlink",
-				id = rove_i18n::Arg::display(&id),
-			),
+			rove_i18n::tr!("cli.plugins_cli.is_linked_use_unlink", id = rove_i18n::Arg::display(&id),),
 		)
 	};
 	if plugins.join(format!("{id}.path")).is_file() {

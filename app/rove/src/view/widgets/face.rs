@@ -7,10 +7,10 @@
 use std::fmt::Write as _;
 
 use jiff::Timestamp;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_procs::Vitals;
 use rove_term::status::State;
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,
@@ -391,8 +391,7 @@ pub(super) fn version(app: &Rove, build: bool) -> Meter {
 /// (`cards::usage`) tells each account's and refreshes.
 pub(super) fn usage(cx: &Cx<'_>, id: &str, style: Style) -> Face {
 	let feeds = &cx.app.widgets.feeds;
-	let icon =
-		Some(Glyph::Named(tr!("widgets.face.provider", id = rove_i18n::Arg::display(&id))));
+	let icon = Some(Glyph::Named(tr!("widgets.face.provider", id = rove_i18n::Arg::display(&id))));
 	let Some(report) = &feeds.usage else {
 		let (text, title) = match &feeds.failed {
 			Some(why) => (String::from("—"), why.clone()),

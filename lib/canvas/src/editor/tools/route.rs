@@ -10,9 +10,9 @@
 //! rejected touches wider than 25 px; the platform does not report contact
 //! sizes, so that blob test is not done here.
 
-use smallvec::SmallVec;
 use rove_math::DVec2;
 use rove_ui::PointerType;
+use smallvec::SmallVec;
 
 use crate::editor::{Button, Pointer};
 

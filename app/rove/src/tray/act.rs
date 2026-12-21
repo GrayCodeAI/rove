@@ -388,10 +388,7 @@ fn restart_daemon(
 /// Rove could not start; the message to log.
 pub fn launch() -> Result<(), String> {
 	let exe = std::env::current_exe().map_err(|e| {
-		rove_i18n::tr!(
-			"core.tray_act.rove_can_t_find_itself_e",
-			e = rove_i18n::Arg::display(&e)
-		)
+		rove_i18n::tr!("core.tray_act.rove_can_t_find_itself_e", e = rove_i18n::Arg::display(&e))
 	})?;
 	let rove = <crate::view::Rove as rove_window::App>::identity();
 	let exe = rove_platform::app_program(&rove, &exe);

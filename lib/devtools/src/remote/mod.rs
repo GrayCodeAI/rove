@@ -19,9 +19,9 @@ use std::{
 
 use flume::{Receiver, Sender};
 use parking_lot::Mutex;
-use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use rove_harness::control;
 use rove_thread::{Builder, Later, Qos, Wake, blocking};
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
 use self::snapshot::{Snapshot, Versions};
 use crate::{Front, Link, Model, NAME, Request, View};

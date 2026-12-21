@@ -28,8 +28,8 @@ mod testing;
 pub use cx::Cx;
 pub use engine::Engine;
 pub use host::Host;
-pub use segment::{CoreFact, Family, Out, Segment, Watch};
 pub use rove_term::{ShellState, Values};
+pub use segment::{CoreFact, Family, Out, Segment, Watch};
 
 /// Values for previews: every segment of `elements` (unknown names skipped)
 /// at its [`Segment::sample`], computed for directory `cwd`.

@@ -898,12 +898,7 @@ impl<'a> Args<'a> {
 		if self.args.len() == n {
 			Ok(())
 		} else {
-			Err(rove_i18n::tr!(
-				"grammar.arity",
-				command = self.head,
-				n = n,
-				count = self.args.len(),
-			))
+			Err(rove_i18n::tr!("grammar.arity", command = self.head, n = n, count = self.args.len(),))
 		}
 	}
 

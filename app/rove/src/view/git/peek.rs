@@ -8,9 +8,9 @@
 //! On the phone a long press on a row lifts the peek over the commit's
 //! grouped actions instead ([`open_phone`]); tapping it opens the commit.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, EventKind, NodeId, Tag, css::Property as P, top_layer::LayerTier, ui};
-use rove_app_icons::Icon;
 
 use super::{avatar::AuthorAvatar, fmt, ref_label};
 use crate::view::Rove;

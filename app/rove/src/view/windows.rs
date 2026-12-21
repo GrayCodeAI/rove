@@ -1377,8 +1377,7 @@ fn show(
 	match action {
 		Open::Quick => {
 			super::quick::mount(&mut app);
-			let _ =
-				rove_window::open_app(host, app, &super::quick::options(), super::quick::TARGET);
+			let _ = rove_window::open_app(host, app, &super::quick::options(), super::quick::TARGET);
 			return;
 		},
 		Open::New { carried, .. } if !carried.is_empty() => {

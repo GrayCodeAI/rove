@@ -16,9 +16,7 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use rove_av::{
-	AudioPlayer, MediaSource, VideoFrame, VideoPlayer, extract_waveform, probe_audio,
-};
+use rove_av::{AudioPlayer, MediaSource, VideoFrame, VideoPlayer, extract_waveform, probe_audio};
 use rove_thread::Wake;
 
 /// RAII temporary directory removed automatically on drop.

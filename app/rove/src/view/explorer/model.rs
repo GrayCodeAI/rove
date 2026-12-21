@@ -8,6 +8,7 @@ use std::{
 };
 
 use jiff::{Timestamp, tz::TimeZone};
+use rove_app_icons::Icon;
 use rove_files::{
 	listing::{Flags, Kind as EntryKind},
 	model::{NodeIx, Tree},
@@ -16,7 +17,6 @@ use rove_files::{
 };
 use rove_filetype::{Class, FileType};
 use rove_icons::Entry as IconEntry;
-use rove_app_icons::Icon;
 
 use crate::session::{
 	explorer::{GroupBy, SortKey},

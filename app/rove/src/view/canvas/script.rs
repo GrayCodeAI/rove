@@ -12,8 +12,6 @@
 //! Not `cx.canvas`: that is a panel of UI nodes (`rove.canvas` blocks), and
 //! [`block`] says so when one is named.
 
-use serde::{Serialize, de::DeserializeOwned};
-use serde_json::{Map, Value, json};
 use rove_canvas::{
 	doc::Doc,
 	editor::{Batch, Command, Editor, End, Inspect, Make, Style, StyleEdit},
@@ -24,6 +22,8 @@ use rove_hash::HashSet;
 use rove_i18n::tr;
 use rove_math::DVec2;
 use rove_plugins::catalog::CANVAS;
+use serde::{Serialize, de::DeserializeOwned};
+use serde_json::{Map, Value, json};
 
 use super::Phase;
 #[cfg(native)]
@@ -267,10 +267,7 @@ pub fn read(app: &mut Rove, id: u64, query: &Map<String, Value>) -> Result<Value
 		Some(ids) => {
 			let roots = shape_ids(ids, &[])?;
 			if let Some(&gone) = roots.iter().find(|&&id| doc.shape(id).is_none()) {
-				return Err(tr!(
-					"blocks.canvas.no_shape_gone",
-					gone = rove_i18n::Arg::display(&gone)
-				));
+				return Err(tr!("blocks.canvas.no_shape_gone", gone = rove_i18n::Arg::display(&gone)));
 			}
 			tree(doc, &roots)
 		},
@@ -1273,9 +1270,7 @@ fn number(edit: &Map<String, Value>, key: &str) -> Result<Option<f64>, String> {
 			.as_f64()
 			.filter(|n| n.is_finite())
 			.map(Some)
-			.ok_or_else(|| {
-				tr!("blocks.canvas.key_is_a_number", key = rove_i18n::Arg::display(&key))
-			}),
+			.ok_or_else(|| tr!("blocks.canvas.key_is_a_number", key = rove_i18n::Arg::display(&key))),
 	}
 }
 

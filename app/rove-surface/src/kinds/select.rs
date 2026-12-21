@@ -2,14 +2,14 @@
 
 use std::{cell::RefCell, rc::Rc};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_kit::{
 	ControlledSelect, ControlledSelectIntent, ControlledSelectOption, ControlledSelectState,
 	SelectViewIcon,
 };
 use rove_term::Node;
 use rove_ui::{Document, NodeId};
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	icons,

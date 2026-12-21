@@ -4,9 +4,9 @@
 //! as `step` and the step a press, drag or key ended on as `change`, both
 //! with the 0-based step as their value. Steps may carry the numbers they
 //! stand for, which the track then reports as its `aria-value*` range.
-use serde::{Deserialize, Serialize};
 use rove_kit::{Slider, SliderAction, SliderHandle};
 use rove_ui::{Document, NodeId};
+use serde::{Deserialize, Serialize};
 
 use super::{Events, Listener, UiEvent, emit};
 

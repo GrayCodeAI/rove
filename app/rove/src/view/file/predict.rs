@@ -473,8 +473,8 @@ impl PredictEngine {
 		let caret_byte = req.caret_byte;
 		#[cfg(native)]
 		{
-			let spawned = rove_thread::Builder::new("rove-predict", rove_thread::Qos::User)
-				.spawn(move || {
+			let spawned =
+				rove_thread::Builder::new("rove-predict", rove_thread::Qos::User).spawn(move || {
 					let result = run_provider(&*provider, &req, &cancel);
 					let _ =
 						tx.send(PredictOutcome { block_id, generation, version, caret_byte, result });

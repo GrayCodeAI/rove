@@ -172,8 +172,8 @@ fn app_job(agent: &Agent) -> Option<String> {
 /// launchd lost, or whose record was replaced already, fails that spawn at
 /// once and needs only the registration.
 fn renew(agent: Agent) {
-	let renewal = rove_thread::Builder::new("launch-agent-renew", rove_thread::Qos::Utility)
-		.spawn(move || {
+	let renewal =
+		rove_thread::Builder::new("launch-agent-renew", rove_thread::Qos::Utility).spawn(move || {
 			let Ok((label, _)) = service(&agent) else {
 				return;
 			};

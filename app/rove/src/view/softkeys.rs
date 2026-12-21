@@ -30,9 +30,9 @@
 //! A mouse or trackpad pointer (an iPad's) and every desktop keep the
 //! desktop's rules: a press focuses what it lands on, panes take focus back.
 
-use serde_json::{Value, json};
 use rove_math::Vec2;
 use rove_ui::{Document, Event, EventKind, NodeId, PointerButton, PointerType, PressFocus};
+use serde_json::{Value, json};
 
 use super::{
 	Rove,

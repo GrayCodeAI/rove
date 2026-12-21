@@ -7,8 +7,8 @@
 use std::{path::PathBuf, sync::LazyLock};
 
 use parking_lot::{Condvar, Mutex, MutexGuard};
-use serde_json::Value;
 use rove_thread::Wake;
+use serde_json::Value;
 
 /// One save: the changed settings for `dir`, and the window to wake should
 /// it fail.

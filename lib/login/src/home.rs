@@ -113,9 +113,7 @@ impl Home {
 		for (relative, text) in FILES {
 			let path = home.dir.join(relative);
 			if let Some(parent) = path.parent() {
-				rove_os::fs::private_dirs()
-					.recursive(true)
-					.create(parent)?;
+				rove_os::fs::private_dirs().recursive(true).create(parent)?;
 			}
 			std::fs::write(&path, text)?;
 		}

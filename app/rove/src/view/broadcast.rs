@@ -196,8 +196,7 @@ mod tests {
 		/// Gives pane `id` a program showing `screen`.
 		fn run(&mut self, id: u64, screen: rove_term::Screen) {
 			let (tx, rx) = flume::unbounded();
-			let mut term =
-				rove_term::Terminal::remote(screen, Input(tx), &rove_term::Inbox::new());
+			let mut term = rove_term::Terminal::remote(screen, Input(tx), &rove_term::Inbox::new());
 			term.respond(|_| {});
 			rx.drain().for_each(drop);
 			self.app.session.pane_mut(id).expect("the pane").term = Some(term);

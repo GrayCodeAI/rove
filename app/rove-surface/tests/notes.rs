@@ -2,14 +2,14 @@
 //! selection lies, by node and source bytes, and notes drawn over ranges
 //! that follow the text and hand clicks and hovers back.
 
-use serde_json::json;
 use rove_math::Vec2;
-use rove_term::surface::part::Chat;
-use rove_ui::{NodeId, NodeKind};
 use rove_surface::{
 	Output,
 	notes::{Look, Note, NoteAct, Of, Selected, TextRange},
 };
+use rove_term::surface::part::Chat;
+use rove_ui::{NodeId, NodeKind};
+use serde_json::json;
 
 use crate::support::Pane;
 

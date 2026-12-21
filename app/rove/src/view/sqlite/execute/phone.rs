@@ -23,11 +23,11 @@
 //! the editor. Haptics: light as a run starts, the error notification when
 //! it fails, light at each detent the sheet reaches.
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::run::Scope;
 use rove_i18n::tr;
 use rove_kit::motion::fling::{VelocityTracker, project};
 use rove_ui::{Document, Event, NodeId, PointerButton, css::Length, ui};
-use rove_app_icons::Icon;
 
 use super::{complete, results::Results, run, tabs};
 use crate::view::{

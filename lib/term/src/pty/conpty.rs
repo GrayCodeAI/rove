@@ -637,8 +637,7 @@ mod tests {
 		fn new(label: &str) -> Self {
 			static NEXT: AtomicU64 = AtomicU64::new(0);
 			let id = NEXT.fetch_add(1, Ordering::Relaxed);
-			let dir =
-				std::env::temp_dir().join(format!("rove-{label}-{}-{id}", std::process::id()));
+			let dir = std::env::temp_dir().join(format!("rove-{label}-{}-{id}", std::process::id()));
 			let _ = std::fs::remove_dir_all(&dir);
 			std::fs::create_dir_all(&dir).unwrap();
 			Self(dir)

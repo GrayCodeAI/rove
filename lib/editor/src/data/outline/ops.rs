@@ -6,8 +6,8 @@
 
 use std::ops::Range;
 
-use serde_json::Value as Json;
 use rove_data::{EditError, New, Op, Seg, Splice, Tree};
+use serde_json::Value as Json;
 
 use super::model::Typed;
 
@@ -120,9 +120,7 @@ fn one_step(tree: &Tree, text: &str, step: &Step) -> Result<Vec<Splice>, EditErr
 		Step::Set { at, value } => {
 			rove_data::edit(tree, text, &Op::Set { node: find(at)?, value: value.as_new() })
 		},
-		Step::Rename { at, key } => {
-			rove_data::edit(tree, text, &Op::Rename { node: find(at)?, key })
-		},
+		Step::Rename { at, key } => rove_data::edit(tree, text, &Op::Rename { node: find(at)?, key }),
 		Step::Insert { parent, index, key, value } => rove_data::edit(tree, text, &Op::Insert {
 			parent: find(parent)?,
 			index:  *index,

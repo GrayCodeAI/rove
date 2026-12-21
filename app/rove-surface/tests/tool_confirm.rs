@@ -1,9 +1,9 @@
 //! A tool waiting for approval (`status:"ask"`): its buttons send `action`
 //! events, the scope picked rides along, and a closed surface sends nothing.
 
-use serde_json::{Value, json};
-use rove_ui::NodeId;
 use rove_surface::Output;
+use rove_ui::NodeId;
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

@@ -6,9 +6,9 @@ use std::{
 	ops::Range,
 };
 
-use serde_json::Value;
 use rove_diff::patch::parse_patch;
 use rove_term::{Document, Kind, Node, surface::part};
+use serde_json::Value;
 
 use crate::{
 	fold::Stat,
@@ -510,8 +510,8 @@ impl Capture<'_> {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::json;
 	use rove_term::{Config, Screen};
+	use serde_json::json;
 
 	use super::*;
 

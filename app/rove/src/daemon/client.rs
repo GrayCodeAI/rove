@@ -1183,9 +1183,8 @@ impl Client {
 		window: &str,
 		attach: Attach,
 	) -> Result<(Self, Welcome), String> {
-		start_daemon(exe, socket).map_err(|e| {
-			rove_i18n::tr!("daemon.client.start", e = rove_i18n::Arg::display(&e),)
-		})?;
+		start_daemon(exe, socket)
+			.map_err(|e| rove_i18n::tr!("daemon.client.start", e = rove_i18n::Arg::display(&e),))?;
 		Self::await_daemon(socket, window, STARTUP, attach).map_err(|e| e.to_string())
 	}
 
@@ -1384,35 +1383,33 @@ impl Client {
 		}
 		timeout(stream.set_read_timeout(None))?;
 		let reader = Arc::clone(&shared);
-		rove_thread::Builder::new("rove-daemon-client", rove_thread::Qos::User).spawn(
-			move || {
-				// Every pane's output crosses this thread on its way to the
-				// window.
-				loop {
-					match wire::read_frame(&mut stream).map(|p| Reply::decode(Bytes::from(p))) {
-						Ok(Ok(reply)) => reader.apply(reply),
-						Ok(Err(DecodeError::Unknown)) => {
-							tracing::debug!("reply of a newer protocol ignored");
-							continue;
-						},
-						Ok(Err(error @ DecodeError::Malformed)) => {
-							tracing::warn!(error = %error, "malformed daemon reply");
-							continue;
-						},
-						Err(error) => {
-							tracing::debug!(error = %error, "daemon connection closed");
-							reader.meta.quit.store(true, Ordering::Relaxed);
-							reader.end_pending("the session daemon stopped");
-							reader.end_feed();
-							reader.push(Update::Lost);
-							reader.wake();
-							return;
-						},
-					}
-					reader.wake();
+		rove_thread::Builder::new("rove-daemon-client", rove_thread::Qos::User).spawn(move || {
+			// Every pane's output crosses this thread on its way to the
+			// window.
+			loop {
+				match wire::read_frame(&mut stream).map(|p| Reply::decode(Bytes::from(p))) {
+					Ok(Ok(reply)) => reader.apply(reply),
+					Ok(Err(DecodeError::Unknown)) => {
+						tracing::debug!("reply of a newer protocol ignored");
+						continue;
+					},
+					Ok(Err(error @ DecodeError::Malformed)) => {
+						tracing::warn!(error = %error, "malformed daemon reply");
+						continue;
+					},
+					Err(error) => {
+						tracing::debug!(error = %error, "daemon connection closed");
+						reader.meta.quit.store(true, Ordering::Relaxed);
+						reader.end_pending("the session daemon stopped");
+						reader.end_feed();
+						reader.push(Update::Lost);
+						reader.wake();
+						return;
+					},
 				}
-			},
-		)?;
+				reader.wake();
+			}
+		})?;
 		let welcome = Welcome { ids, layout, identity, conn, build, version, plugins, window };
 		Ok((Self { shared }, welcome))
 	}
@@ -3026,10 +3023,7 @@ impl Client {
 	/// (`crate::daemon::remote::origin`); `None` for a daemon on this
 	/// machine. The same route every time for the same forwarding.
 	#[cfg(native)]
-	pub fn page_addresses(
-		&self,
-		localhost: RemoteLocalhost,
-	) -> Option<rove_webview::WebAddresses> {
+	pub fn page_addresses(&self, localhost: RemoteLocalhost) -> Option<rove_webview::WebAddresses> {
 		let forward = localhost == RemoteLocalhost::Host && self.forwards();
 		let shared = Arc::downgrade(&self.shared);
 		self.shared.transport.page_addresses(forward, &move || {

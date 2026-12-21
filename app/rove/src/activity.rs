@@ -708,11 +708,11 @@ mod tests {
 
 	/// The v1 vector's sealed text.
 	const VECTOR_SEALED: &str = concat!(
-		"wMHCw8TFxsfIycrLe2pRRU1Junzwto7WEJbKMikFgVBEwDOYRqIpb1tfRZTT--eHsGxlYrgkdjXb",
-		"qQD6_gS4H_D3gljoSUGnwoJfdHkM_1LJtQ7PTfh5dZp5bfV6ZIaNp35Or5lVlnrSbingsbY6ynR0",
-		"ndwxaKtdM55hmfh7pwQUjsPaYAlqGstXlHMXVm47KepopgNQD1ZbJs9ZnEkch-M6p0o-0z9OACjA",
-		"kxs_gkQI1odCjGVZcBnE1Md55zdVsugnudv-Ic4hfVzTgNkEzzHPyIt_RJNovUh_9OqF5bRJKyBT",
-		"uPx0yYwCP7UQAAbGdfNRs17FbGbvDK89mcW0bwP9yNDIQoKZwvgjtYX13fNOIeXP",
+		"wMHCw8TFxsfIycrLe2pRRU1Junzwto7WEJbKMikFgVBEwDOYRqIpb1tfRZTT--eHsGxlYrgkdjXbqQD6_gS4H_D3",
+		"gljoSUGnwoJfdHkM_1LJtQ7PTfh5dZp5bfV6ZIaNp35Or5lVlnrSbingsbY6ynR0ndwxaKtdM55hmfh7pwQUjsPa",
+		"YAlqGstXlHMXVm47KepopgNQD1ZbJs9ZnEkch-M6p0o-0z9OACjAkxs_gkQI1odCjGVZcBnE1Md55zdVsugnudv-",
+		"Ic4hfVzTgNkEzzHPyIt_RJNovUh_9OqF5bRJKyBTuPx0yYwCP7UQAAbGdfNRs17FbGbvDK89mcW0bwP9yNBZvuXN",
+		"btUKtHG8Wda-7Sn_"
 	);
 
 	/// An ask with id `id`.

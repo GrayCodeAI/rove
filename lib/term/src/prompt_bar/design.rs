@@ -21,9 +21,9 @@ mod palettes;
 
 use std::borrow::Cow;
 
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use rove_color::Rgb8;
 use rove_settings::settings;
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 pub use self::palettes::{colors, rove_tinted};
 use super::{

@@ -3,9 +3,9 @@
 
 use std::{cell::Cell, ptr};
 
-use smallvec::SmallVec;
 use rove_color::Rgba;
 use rove_math::Vec2;
+use smallvec::SmallVec;
 
 use super::{
 	PaintCx,

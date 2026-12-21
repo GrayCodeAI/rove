@@ -17,14 +17,14 @@ use std::{
 	process::ExitCode,
 };
 
-use serde_json::{Map, Value, json};
 use rove_kit::Theme;
 use rove_math::Size;
-use rove_term::{Config, Screen};
-use rove_ui::{Document, NodeId, NodeKind, Plugin, Tag, gfx};
 use rove_surface::{
 	Chat, ChatWidth, Env, Hosts, Intro, Output, Place, Tags, View, view::TAB_WIDTH,
 };
+use rove_term::{Config, Screen};
+use rove_ui::{Document, NodeId, NodeKind, Plugin, Tag, gfx};
+use serde_json::{Map, Value, json};
 
 /// `--help`: the options and the input language.
 const USAGE: &str = r#"surface-render [options] FILE...

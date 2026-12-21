@@ -26,7 +26,7 @@
 
 use std::{f32::consts::PI, fmt::Write as _};
 
-use serde_json::Value;
+use rove_app_icons::Icon;
 use rove_kit::components::meter::{
 	self as geometry, MeterSize, block_cells, block_counts, gap_mask, ring_mark,
 };
@@ -37,7 +37,7 @@ use rove_ui::{
 	css::{CssList, Length, Property, Value as CssValue},
 	gfx,
 };
-use rove_app_icons::Icon;
+use serde_json::Value;
 
 use crate::{
 	icons,

@@ -3,7 +3,7 @@
 
 use std::{borrow::Cow, sync::LazyLock};
 
-use smallvec::smallvec;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{ContinuousSliderAction, ContinuousSliderHandle, Slider, prefs};
 use rove_ui::{
@@ -11,7 +11,7 @@ use rove_ui::{
 	css::{FilterFn, Property, Value, grammar},
 	gfx, ui,
 };
-use rove_app_icons::Icon;
+use smallvec::smallvec;
 
 use super::{Rove, defer, defer_tracked, hud::Level, picker};
 use crate::settings::{Adjustment, ColorAdjustments};

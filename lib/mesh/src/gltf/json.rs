@@ -4,9 +4,9 @@
 
 use std::collections::BTreeMap;
 
-use serde::Deserialize;
 use rove_color::Rgba;
 use rove_math::{Mat4, Quat, Vec2, Vec3};
+use serde::Deserialize;
 
 /// Reads a four-component color, the `[r, g, b, a]` shape the glTF schema
 /// writes and [`Rgba`] stores, while `Rgba` itself has no serde support.

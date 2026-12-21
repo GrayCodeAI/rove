@@ -53,6 +53,7 @@ use std::{
 	sync::Arc,
 };
 
+use rove_app_icons::Icon;
 use rove_code::{
 	CodeAction, CodeData, CodeHandle, CodeSource, Diagnostic, Document as CodeDocument, FileMeta,
 	Layout, MenuContext,
@@ -76,7 +77,6 @@ use rove_window::{
 	grammar::{Arg, Grammar, OnOff},
 	system::{DialogResult, FileFilter, MessageBox, MessageKind, OpenDialog, SaveDialog},
 };
-use rove_app_icons::Icon;
 
 use self::hex::HexEditor;
 use super::SqliteView;
@@ -1503,12 +1503,7 @@ fn menu(app: &mut Rove, id: u64, x: f32, y: f32, at: &MenuContext) {
 		));
 	}
 	if selection {
-		items.push(command(
-			&tr!("sqlite.cell.copy"),
-			Icon::Copy,
-			"⌘C",
-			rove_ui::EditCommand::Copy,
-		));
+		items.push(command(&tr!("sqlite.cell.copy"), Icon::Copy, "⌘C", rove_ui::EditCommand::Copy));
 	}
 	if !read_only {
 		items.push(
@@ -2604,12 +2599,7 @@ pub fn open_default(app: &mut Rove, id: u64) {
 				Target::Url(u) => app.system.open_url(u),
 				Target::Path(p) => app.system.open_path(p),
 			}
-			rove_kit::toast_level(
-				&mut app.ui,
-				ToastLevel::Info,
-				&format!("Opening '{shown}'..."),
-				"",
-			);
+			rove_kit::toast_level(&mut app.ui, ToastLevel::Info, &format!("Opening '{shown}'..."), "");
 		},
 		None => rove_kit::toast_level(
 			&mut app.ui,
@@ -2657,10 +2647,8 @@ pub fn copy(app: &mut Rove, id: u64) -> bool {
 	}
 	if cv.mode == Mode::Binary && cv.hex.focused(ui) {
 		if let Some(text) = cv.hex.copied() {
-			system.set_clipboard(rove_window::ClipboardData {
-				text: Some(text),
-				..Default::default()
-			});
+			system
+				.set_clipboard(rove_window::ClipboardData { text: Some(text), ..Default::default() });
 		}
 		return true;
 	}

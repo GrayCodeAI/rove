@@ -44,8 +44,8 @@ use {
 		Driver, FrameTiming,
 		grammar::{CommandSet, Token},
 	},
-	serde_json::Value as Json,
 	rove_ui::InputEvent,
+	serde_json::Value as Json,
 };
 
 /// What a driver does with a raw host event while an extension's drawn

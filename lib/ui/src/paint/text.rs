@@ -26,12 +26,12 @@ use std::{
 	sync::Arc,
 };
 
-use smallvec::SmallVec;
 use rove_color::{Rgba, Rgba8};
 use rove_hash::{HashMap, HashSet};
 use rove_math::{Affine2, Mat4, Vec2, Vec4};
 use rove_path::{DecorationGeometry, DecorationLine, DecorationStyle, FillRule, PathBuilder};
 use rove_svg::eval::{TextInk as SvgTextInk, TextShadow};
+use smallvec::SmallVec;
 
 use super::{
 	background, convert,
@@ -992,12 +992,7 @@ pub fn paint_inline(
 /// border box is at `origin`, may paint inside `view`: some paragraph
 /// [`ParagraphInfo::shows`] in it. The bounds hold every line box, so they
 /// cover the selection highlights inside them.
-pub fn may_paint(
-	e: &Emitter<'_>,
-	root: NodeId,
-	origin: rove_math::Vec2,
-	view: gfx::Rect,
-) -> bool {
+pub fn may_paint(e: &Emitter<'_>, root: NodeId, origin: rove_math::Vec2, view: gfx::Rect) -> bool {
 	if extension::affects_subtree(e.doc, root) {
 		return true;
 	}

@@ -22,12 +22,12 @@ pub mod world;
 
 use std::path::PathBuf;
 
+use rove_app_icons::Icon;
 use rove_code::Mode;
 use rove_editor::FileView;
 use rove_files::model::Load;
 use rove_hash::HashSet;
 use rove_ui::{Document, EventKind, NodeId};
-use rove_app_icons::Icon;
 
 use self::{
 	backend::ExplorerBackend, model::EntryItem, preview::EmbeddedPreview, thumbs::ThumbCache,

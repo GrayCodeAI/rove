@@ -1,9 +1,9 @@
 //! Mission Control shows each tab's blocks: picking one switches to its tab
 //! and focuses it, even a block the tab's zoom hides.
 
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_window::Json;
-use rove::view::Rove;
 
 /// Runs control line `line`; panics on an error.
 fn run(session: &mut Session<Rove>, line: &str) -> Option<Json> {
@@ -17,13 +17,7 @@ fn picking_a_block_opens_its_tab_focused_on_it() {
 	let mut session = Session::<Rove>::new(args).expect("a GPU and a boot");
 	let viewport = Viewport { width: 1200.0, height: 800.0, scale: 1.0 };
 	session
-		.open(
-			"mission-blocks",
-			std::env::temp_dir().join("rove-mission-blocks"),
-			viewport,
-			false,
-			"",
-		)
+		.open("mission-blocks", std::env::temp_dir().join("rove-mission-blocks"), viewport, false, "")
 		.expect("rove boots");
 	// Tab "split": two blocks, the right one focused and zoomed.
 	for line in

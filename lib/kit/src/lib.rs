@@ -35,8 +35,8 @@ mod theme;
 mod tokens;
 
 pub use components::*;
-pub use sheets::{SHEETS, add_sheets};
 use rove_ui::{Document, Plugin, Sheet};
+pub use sheets::{SHEETS, add_sheets};
 pub use theme::{FallbackFace, FontFace, Glyphs, Installed, Theme, ThemePack};
 pub use tokens::{CONTRACT, Token, ValueSyntax, missing_tokens, tokens};
 

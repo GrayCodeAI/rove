@@ -227,9 +227,9 @@ fn load(source: &Source) -> Result<Vec<PremulBitmap>, String> {
 /// it decodes).
 #[cfg(desktop)]
 fn fetch(url: &str) -> Result<Vec<PremulBitmap>, String> {
-	use sha2::{Digest, Sha256};
 	use rove_encoding::hex;
 	use rove_os::user::Env;
+	use sha2::{Digest, Sha256};
 
 	let cached = Env::current()
 		.cache_dir("Rove")

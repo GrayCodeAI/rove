@@ -509,16 +509,16 @@ pub(super) fn action_tags(app: &mut Rove, id: u64, repo: &str) {
 /// Lists an action repository's tags on a worker.
 #[cfg(desktop)]
 fn spawn_tags(repo: String, tx: flume::Sender<Feed>, waker: rove_thread::Wake) {
-	rove_thread::pool(rove_thread::Qos::Utility).spawn(
-		move || match rove_git::actions::tags(&repo) {
+	rove_thread::pool(rove_thread::Qos::Utility).spawn(move || {
+		match rove_git::actions::tags(&repo) {
 			Ok(tags) => {
 				if tx.send(Feed::Tags(tags)).is_ok() {
 					waker.wake();
 				}
 			},
 			Err(error) => tracing::debug!(%error, repo, "cannot list an action's tags"),
-		},
-	);
+		}
+	});
 }
 
 /// Nothing to ask from here.
@@ -584,10 +584,7 @@ fn confirm_untrack(app: &mut Rove, place: rove_git::repos::Place, paths: Vec<Str
 	let message = MessageBox {
 		kind:     MessageKind::Warning,
 		title:    Some(rove_i18n::tr!("files_carly.file_rules.untrack").into_owned()),
-		message:  rove_i18n::tr!(
-			"files_carly.file_rules.stop_tracking_count",
-			count = paths.len()
-		),
+		message:  rove_i18n::tr!("files_carly.file_rules.stop_tracking_count", count = paths.len()),
 		detail:   Some(format!(
 			"{listed}\n\n{}",
 			rove_i18n::tr!("files_carly.file_rules.untrack_detail")
@@ -623,8 +620,8 @@ pub(in crate::view) fn set_synthetic_runs(app: &mut Rove, path: PathBuf, runs: R
 /// [{ "number", "name", "status", "seconds" }] }] }`. Statuses: `queued`,
 /// `running`, `success`, `failure`, `cancelled`, `skipped`.
 pub(in crate::view) fn parse_runs(json: &str) -> Result<Runs, String> {
-	use serde_json::Value;
 	use rove_data::workflow::{JobRun, Run, StepRun};
+	use serde_json::Value;
 	let value: Value = serde_json::from_str(json).map_err(|e| e.to_string())?;
 	let text = |v: &Value, key: &str| {
 		v.get(key)

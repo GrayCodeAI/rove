@@ -283,8 +283,7 @@ pub(super) fn aspect(app: &Rove, pane: u64, mode: Mode) -> Option<Aspect> {
 /// what scripts set); the page is scaled to the card. Expanded, the page
 /// fills its card instead ([`page_vars`]).
 pub(super) fn natural(app: &Rove, pane: u64) -> Option<Size> {
-	app.stage
-		.registered::<rove_kit::browser::Browser>(pane)?;
+	app.stage.registered::<rove_kit::browser::Browser>(pane)?;
 	Some(
 		app.session
 			.pip(pane)

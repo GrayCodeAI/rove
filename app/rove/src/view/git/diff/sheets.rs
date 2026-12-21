@@ -11,6 +11,7 @@
 
 use std::{cell::Cell, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{DiffRequest, Scope, Whitespace},
 	ops::Op,
@@ -19,7 +20,6 @@ use rove_git::{
 use rove_i18n::tr;
 use rove_kit::{Segmented, SegmentedAction};
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{head, open};
 use crate::view::{

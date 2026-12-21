@@ -2,10 +2,10 @@
 //! the caret in omp's composer, which omp draws natively while it hides the
 //! terminal cursor, as they do over a shell's cursor.
 
-use serde_json::json;
+use rove::view::{Rove, park};
 use rove_harness::{Session, Viewport};
 use rove_window::Json;
-use rove::view::{Rove, park};
+use serde_json::json;
 
 /// Runs control line `line`; panics on an error.
 fn run(session: &mut Session<Rove>, line: &str) -> Option<Json> {

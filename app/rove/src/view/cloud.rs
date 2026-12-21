@@ -29,12 +29,12 @@ use std::{
 	path::{Path, PathBuf},
 };
 
+use rove_app_icons::Icon;
 use rove_harness::{CommandError, Settle};
 use rove_i18n::tr;
 use rove_kit::ToastLevel;
 use rove_ui::{Document, NodeId, RetainedComponent, Sheet, sheet, ui};
 use rove_window::grammar::Grammar;
-use rove_app_icons::Icon;
 
 use super::{
 	Rove, account, ask,

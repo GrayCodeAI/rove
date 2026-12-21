@@ -7,6 +7,7 @@
 
 use std::collections::HashMap;
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	ObjectId, Value, ident,
 	ops::{Op, Reply, Ticket},
@@ -15,7 +16,6 @@ use rove_db::sqlite::{
 use rove_i18n::tr;
 use rove_kit::{MenuItem, SelectMode, grid::Pos};
 use rove_ui::{Document, NodeId, PointerButton, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	super::{

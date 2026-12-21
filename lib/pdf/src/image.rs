@@ -816,14 +816,7 @@ fn decode_gray_alpha(bytes: &[u8], width: u32, height: u32, bpc: u32, decode: [f
 
 /// Applies an explicit rove mask (`mask_alpha`) to `rgba` bytes in place,
 /// nearest-neighbor scaling if sizes differ.
-fn apply_rove_mask(
-	rgba: &mut [u8],
-	width: u32,
-	height: u32,
-	mask_alpha: &[u8],
-	mw: u32,
-	mh: u32,
-) {
+fn apply_rove_mask(rgba: &mut [u8], width: u32, height: u32, mask_alpha: &[u8], mw: u32, mh: u32) {
 	if mw == 0 || mh == 0 || mask_alpha.is_empty() {
 		return;
 	}
@@ -1091,11 +1084,7 @@ mod tests {
 		// result should be ~(128, 0, 0, 128).
 		let mut premul = vec![255, 128, 128, 255, 255, 255, 255, 255];
 		let mask = vec![128u8, 0u8];
-		apply_soft_mask_and_premultiply_in_place(
-			&mut premul,
-			&mask,
-			Some(rove_color::Rgba::WHITE),
-		);
+		apply_soft_mask_and_premultiply_in_place(&mut premul, &mask, Some(rove_color::Rgba::WHITE));
 		assert!((i32::from(premul[0]) - 128).abs() <= 2, "r={}", premul[0]);
 		assert!(premul[1] <= 2, "g={}", premul[1]);
 		assert!(premul[2] <= 2, "b={}", premul[2]);

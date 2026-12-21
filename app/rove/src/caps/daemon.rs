@@ -35,12 +35,12 @@ use std::{
 pub type ViewerSettings = Arc<RwLock<HashMap<u64, Json>>>;
 
 use parking_lot::{Mutex, RwLock};
-use serde_json::{Value as Json, json};
 use rove_board::{Board as TaskBoard, History};
 use rove_plugins::{
 	host::{Broker, BrokerCx, BrokerGrant, PaneInfo, Poke},
 	replica::cap::{Access, Caps, Reply, Signal},
 };
+use serde_json::{Value as Json, json};
 
 use super::{Backend, Job, QUEUE_MAX, Query, window::Flight};
 use crate::plugins::ops::{app_id, lua_id};
@@ -93,11 +93,12 @@ impl Backend for Daemon {
 				} else if let Some(dir) = self.dir(pane) {
 					let (tx, rx) = flume::bounded(1);
 					let poke = self.poke.clone();
-					let spawned = rove_thread::Builder::new("plugin-cap", rove_thread::Qos::User)
-						.spawn(move || {
+					let spawned = rove_thread::Builder::new("plugin-cap", rove_thread::Qos::User).spawn(
+						move || {
 							let _ = tx.send(super::io::run(&query, &dir));
 							poke();
-						});
+						},
+					);
 					match spawned {
 						Ok(_) => {
 							self.flight.borrow_mut().push((rx, reply));

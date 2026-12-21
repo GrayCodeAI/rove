@@ -13,11 +13,11 @@
 //! A long press on a commit's SHA in a git lens block ([`sha_menu`]) opens a
 //! menu with Open in Git ([`open_commit_in_git`]) and Copy SHA.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_termview::Control;
 use rove_ui::TimerId;
-use rove_app_icons::Icon;
 
 use super::{
 	Rove, git, menus, phone,

@@ -7,13 +7,13 @@ mod tests;
 
 use std::{borrow::Cow, cell::RefCell, mem, sync::Arc};
 
-use smallvec::SmallVec;
 use rove_color::Rgb8;
 use rove_encoding::data_url::{DataUrl, strip_scheme};
 use rove_hash::HashMap;
 use rove_math::{Affine2, Rect, Size};
 use rove_path::PathBuilder;
 use rove_xml::{Document, Node as XmlNode, NodeId, RootTag, SVG_NS, XLINK_NS, XML_NS};
+use smallvec::SmallVec;
 
 use self::style::{ComputedStyle, StyleIndex};
 use super::{

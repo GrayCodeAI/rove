@@ -192,12 +192,7 @@ impl CodeView {
 	/// Moves the caret to the next change after it (`back`: the one before),
 	/// wrapping around, centered with the goto flash, gliding there; false
 	/// without changes.
-	pub fn step_change(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &Document,
-		back: bool,
-	) -> bool {
+	pub fn step_change(&mut self, ui: &mut rove_ui::Document, doc: &Document, back: bool) -> bool {
 		let line = doc.text.byte_to_line(self.sels.primary().head);
 		let Some(target) = git::step(self.git.changes.hunks(), line, doc.text.len_lines() - 1, back)
 		else {
@@ -514,12 +509,7 @@ impl CodeView {
 
 	/// Starts or finishes the git diff: debounced after edits, on a worker,
 	/// Full tier only. True when new hunks landed.
-	pub(crate) fn pull_git(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &Document,
-		now: f64,
-	) -> bool {
+	pub(crate) fn pull_git(&mut self, ui: &mut rove_ui::Document, doc: &Document, now: f64) -> bool {
 		let pull = self.git.changes.pull(doc, now);
 		if let Some(at) = pull.wake_at {
 			ui.wake_at(at);

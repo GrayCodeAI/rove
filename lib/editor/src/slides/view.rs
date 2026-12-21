@@ -365,11 +365,7 @@ impl SlidesView {
 		self.clear(ui);
 		self.bytes = Some(Arc::clone(bytes));
 		self.reading = Some(work::spawn(
-			ReadTask {
-				bytes:  Arc::clone(bytes),
-				locale: rove_i18n::active_locale(),
-				done:   false,
-			},
+			ReadTask { bytes: Arc::clone(bytes), locale: rove_i18n::active_locale(), done: false },
 			waker.clone(),
 		));
 		ui.add_class(self.root, "loading");

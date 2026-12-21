@@ -4,12 +4,12 @@
 
 use std::ops::Range;
 
-use smallvec::SmallVec;
 use rove_kit::rail;
 use rove_ui::{
 	css::{Length, Property as P},
 	gfx,
 };
+use smallvec::SmallVec;
 
 use crate::{
 	CodeAction, CodeView, Document, Layout, Measure, Metrics, PRIMARY_MS, SETTLE_MS, edit, within,

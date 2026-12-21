@@ -21,10 +21,10 @@
 //! index; the caret stays until the program changes `text` or `cursor`,
 //! which win. Like `el` controls a cell never takes the keyboard focus.
 
-use serde_json::{Value, json};
 use rove_i18n::tr;
 use rove_term::Node;
 use rove_ui::{Document, EventKind, NodeId, PointerButton, Tag};
+use serde_json::{Value, json};
 
 use crate::{
 	props::Props,

@@ -16,11 +16,11 @@
 
 use std::path::Path;
 
+use rove_app_icons::Icon;
 use rove_git::{model::Scope, repo::OpenMode};
 use rove_i18n::tr;
 use rove_kit::{SubmitPolicy, TextArea, TextAreaHandle};
 use rove_ui::{Document, Key, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{DiffSnippet, body, nodes, surface, surface_mut};
 use crate::{

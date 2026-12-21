@@ -512,8 +512,8 @@ pub fn download_grammar_async(
 	if force_retry {
 		clear_download_backoff(grammar);
 	}
-	let spawned = rove_thread::Builder::new("ast-grammar-dl", rove_thread::Qos::Utility)
-		.spawn(move || {
+	let spawned =
+		rove_thread::Builder::new("ast-grammar-dl", rove_thread::Qos::Utility).spawn(move || {
 			let res = download_grammar(grammar, None);
 			on_done(res);
 		});

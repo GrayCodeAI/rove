@@ -7,7 +7,6 @@ use std::{
 };
 
 use mlua::{AnyUserData, Lua, Table, UserData, UserDataMethods, Value};
-use serde_json::{Value as Json, json};
 use rove_git::{
 	GitConfig, Repo,
 	model::{Scope, Snapshot, Working, WorkingFile},
@@ -15,6 +14,7 @@ use rove_git::{
 	read,
 	repos::{Opening, Place},
 };
+use serde_json::{Value as Json, json};
 
 use super::{Shared, app_id, borrow, lua_id, resolve_spec};
 use crate::{plugins::pending, session::hosts, view::Rove};
@@ -43,8 +43,7 @@ impl UserData for GitCx<'_> {
 			let staged = option::<bool>(opts.as_ref(), "staged")?.unwrap_or(false);
 			if staged && rev.is_some() {
 				return Err(mlua::Error::runtime(
-					rove_i18n::tr!("cli.plugins_cx_git.git_diff_takes_staged_or_rev_not")
-						.into_owned(),
+					rove_i18n::tr!("cli.plugins_cx_git.git_diff_takes_staged_or_rev_not").into_owned(),
 				));
 			}
 			background(lua, cx, repo, Read::Diff { path: option(opts.as_ref(), "path")?, rev, staged })

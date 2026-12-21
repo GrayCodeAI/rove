@@ -670,10 +670,7 @@ mod tests {
 	fn borrowed_text_escapes_and_named_arguments() {
 		assert!(matches!(format_message_cow(&Locale::EN, "Literal # text", &[]), Cow::Borrowed(_)));
 		assert_eq!(
-			format_message(&Locale::EN, "Hello, {{ {name} }}! {missing}", &[(
-				"name",
-				"Rove".into()
-			)]),
+			format_message(&Locale::EN, "Hello, {{ {name} }}! {missing}", &[("name", "Rove".into())]),
 			"Hello, { Rove }! {missing}"
 		);
 		assert_eq!(format_message(&Locale::EN, "bad {name", &[]), "bad {name");

@@ -4,9 +4,9 @@
 use std::{fs, io, path::Path};
 
 use jiff::Timestamp;
-use serde_json::{Value, json};
 use rove_acp::{acp, traffic};
 use rove_sdk::wire;
+use serde_json::{Value, json};
 
 use super::{App, CLAUDE, LogView, Ui};
 use crate::{
@@ -270,10 +270,8 @@ impl App {
 			.join(log_name(&self.launch.agent.id, Timestamp::now()));
 		match write_log(&path, &text) {
 			Ok(()) => {
-				let text = rove_i18n::tr!(
-					"app_commands.saved_the_log_to",
-					path = path.display().to_string()
-				);
+				let text =
+					rove_i18n::tr!("app_commands.saved_the_log_to", path = path.display().to_string());
 				match rove_os::path::file_url(&path) {
 					Some(url) => self.transcript.notice_link(Tone::Success, text, url),
 					None => self.transcript.notice(Tone::Success, text),

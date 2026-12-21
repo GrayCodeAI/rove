@@ -8,8 +8,8 @@
 
 use std::collections::{BTreeMap, HashSet};
 
-use serde::{Deserialize, Serialize};
 use rove_settings::settings;
+use serde::{Deserialize, Serialize};
 
 /// The built-in agent ids a custom agent can't take: `rove_acp`'s built-in
 /// table, which the wasm and iOS builds lack.

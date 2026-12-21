@@ -24,8 +24,8 @@ mod i18n;
 
 use std::{sync::Arc, time::Duration};
 
-use serde::de::DeserializeOwned;
 use rove_i18n::{Arg, tr};
+use serde::de::DeserializeOwned;
 use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
 
 pub use crate::{
@@ -502,7 +502,7 @@ mod tests {
 		assert!(client.list(&BTreeMap::new(), &[]).unwrap().is_empty());
 		let requests = fixture.finish();
 		let paths = [
-			("GET", "/api/e2b/templates/aliases/team%2Ftern"),
+			("GET", "/api/e2b/templates/aliases/team%2Frove"),
 			("GET", "/api/e2b/templates/aliases/missing"),
 			("POST", "/api/e2b/v2/sandboxes"),
 			(

@@ -1,16 +1,15 @@
 //! The clipboard, the context menu's commands and drops.
 //!
 //! - **Copy and Cut** put the selection on the clipboard as its text reads,
-//!   without Markdown syntax, with its Markdown
-//!   ([`rove_ui::MARKDOWN_FLAVOR`]) and that Markdown's HTML beside it
-//!   ([`put`]); Copy as Markdown copies the Markdown as the text
-//!   ([`menu_copy_markdown`]). Picked blocks (a selected block, or a selection
-//!   spanning whole blocks) are copied whole, items keeping their list
-//!   ([`blocks_copied`]), and Cut deletes them as blocks. Paste is the editor's
-//!   (Markdown parsed into the tree: the host hands it the clipboard's Markdown
-//!   flavor when it holds one, plain text inside code); a paste without text
-//!   asks the host for a clipboard image, which it saves and answers with
-//!   [`MarkdownEditor::insert_image`].
+//!   without Markdown syntax, with its Markdown ([`rove_ui::MARKDOWN_FLAVOR`])
+//!   and that Markdown's HTML beside it ([`put`]); Copy as Markdown copies the
+//!   Markdown as the text ([`menu_copy_markdown`]). Picked blocks (a selected
+//!   block, or a selection spanning whole blocks) are copied whole, items
+//!   keeping their list ([`blocks_copied`]), and Cut deletes them as blocks.
+//!   Paste is the editor's (Markdown parsed into the tree: the host hands it
+//!   the clipboard's Markdown flavor when it holds one, plain text inside
+//!   code); a paste without text asks the host for a clipboard image, which it
+//!   saves and answers with [`MarkdownEditor::insert_image`].
 //! - **The context menu**: what lies under its press ([`menu_at`]: the block, a
 //!   mermaid diagram) for its Copy with nothing selected, Copy Image and Copy
 //!   Mermaid Source ([`menu_command`], [`menu_diagram`]).
@@ -129,8 +128,7 @@ pub(crate) fn menu_diagram(doc: &mut UiDoc, root: NodeId, source: bool) {
 		return;
 	}
 	let theme = rove_kit::Theme::current(doc);
-	if let Some(picture) = rove_diagram_view::diagram_picture(&diagram, theme, doc.scale.max(2.0))
-	{
+	if let Some(picture) = rove_diagram_view::diagram_picture(&diagram, theme, doc.scale.max(2.0)) {
 		let size = picture.size;
 		rove_ui::picture::copy(
 			doc,
@@ -145,11 +143,7 @@ pub(crate) fn menu_diagram(doc: &mut UiDoc, root: NodeId, source: bool) {
 						doc,
 						rove_kit::ToastLevel::Error,
 						&rove_i18n::tr!("media_image.copy_failed"),
-						&rove_i18n::tr!(
-							"media_image.pixel_dimensions",
-							width = width,
-							height = height
-						),
+						&rove_i18n::tr!("media_image.pixel_dimensions", width = width, height = height),
 					);
 					return;
 				};

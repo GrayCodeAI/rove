@@ -16,11 +16,13 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_kit::{
 	InlineEdit, InlineEditAction, Kbds, Menu, MenuChild, MenuHandle, MenuItem, Slider, SliderAction,
 	place_at,
 };
 use rove_math::Vec2;
+use rove_surface::Misspelling;
 use rove_termview::GridMenu;
 use rove_ui::{
 	Document, Event, EventKind, Key, Modifiers, NodeId,
@@ -29,8 +31,6 @@ use rove_ui::{
 	top_layer::{Anchor, AnchorPlacement, AnchorSizing},
 	ui,
 };
-use rove_app_icons::Icon;
-use rove_surface::Misspelling;
 
 use super::{Rove, ask, browser, commands::Command, file, guard, keys, tabbar};
 #[cfg(cloud)]
@@ -101,32 +101,25 @@ fn copy_figure(app: &mut Rove, source: &str, palette: &rove_diagram_view::figure
 	};
 	let [width, height] = picture.size;
 	let data = rove_ui::ClipboardData::default();
-	rove_ui::picture::copy(
-		&mut app.ui,
-		app.stage.root(),
-		picture,
-		1.0,
-		data,
-		move |doc, data| {
-			super::defer(doc, move |app| {
-				let Some(data) = data else {
-					rove_kit::toast_level(
-						&mut app.ui,
-						rove_kit::ToastLevel::Error,
-						&rove_i18n::tr!("blocks.notebook.couldn_t_copy_the_image"),
-						&rove_i18n::tr!("blocks.notebook.w_h_px", w = width, h = height),
-					);
-					return;
-				};
-				app.system.set_clipboard(data);
-				rove_kit::toast(
+	rove_ui::picture::copy(&mut app.ui, app.stage.root(), picture, 1.0, data, move |doc, data| {
+		super::defer(doc, move |app| {
+			let Some(data) = data else {
+				rove_kit::toast_level(
 					&mut app.ui,
-					&rove_i18n::tr!("core.menus.copied_image"),
-					&format!("{width} × {height}"),
+					rove_kit::ToastLevel::Error,
+					&rove_i18n::tr!("blocks.notebook.couldn_t_copy_the_image"),
+					&rove_i18n::tr!("blocks.notebook.w_h_px", w = width, h = height),
 				);
-			});
-		},
-	);
+				return;
+			};
+			app.system.set_clipboard(data);
+			rove_kit::toast(
+				&mut app.ui,
+				&rove_i18n::tr!("core.menus.copied_image"),
+				&format!("{width} × {height}"),
+			);
+		});
+	});
 }
 
 /// The focused node when it is outside every popover, for
@@ -556,19 +549,9 @@ pub fn field_menu(app: &mut Rove, id: u64, x: f32, y: f32) {
 		items.push(row(&rove_i18n::tr!("core.menus.cut"), Icon::Scissors, "cmd+x", E::Cut));
 	}
 	if applies(E::Copy) {
-		items.push(row(
-			&rove_i18n::tr!("core.menus.copy"),
-			Command::Copy.icon(),
-			"cmd+c",
-			E::Copy,
-		));
+		items.push(row(&rove_i18n::tr!("core.menus.copy"), Command::Copy.icon(), "cmd+c", E::Copy));
 	}
-	items.push(row(
-		&rove_i18n::tr!("core.menus.paste"),
-		Command::Paste.icon(),
-		"cmd+v",
-		E::Paste,
-	));
+	items.push(row(&rove_i18n::tr!("core.menus.paste"), Command::Paste.icon(), "cmd+v", E::Paste));
 	if applies(E::SelectAll) {
 		items.push(row(
 			&rove_i18n::tr!("core.menus.select_all"),
@@ -1404,8 +1387,7 @@ fn tab_moves(app: &Rove, id: u64, inactive: bool) -> Option<MenuItem> {
 		if !moves.is_empty() {
 			moves.push(MenuItem::separator());
 		}
-		moves
-			.push(on_tab(short(Command::MoveTabToWindow, rove_i18n::tr!("core.menus.to_window"))));
+		moves.push(on_tab(short(Command::MoveTabToWindow, rove_i18n::tr!("core.menus.to_window"))));
 	}
 	(!moves.is_empty()).then(|| move_submenu(moves))
 }

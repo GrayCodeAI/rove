@@ -20,11 +20,11 @@
 //! div.pk-lv-ticks > i.pk-lv-tick[.lit][.mid]…, span.pk-lv-chip >
 //! [span.sf-effort, span.pk-lv-name, span.pk-lv-note]]]`.
 
-use serde_json::{Value, json};
 use rove_ui::{
 	Document, Event, EventKind, NodeId, PointerButton, Tag,
 	css::{Length, Property as P},
 };
+use serde_json::{Value, json};
 
 use crate::{
 	icons,

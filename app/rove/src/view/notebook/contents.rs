@@ -18,6 +18,7 @@
 //!   .nb-pane-empty    No headings yet
 //! ```
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	Empty, EmptySkin, Selection, TreeDriver, TreeNav, TreeNavAction, TreeNavRow, TreeNodes,
@@ -25,7 +26,6 @@ use rove_kit::{
 };
 use rove_notebook::CellKind;
 use rove_ui::{Document, Event, Key, NodeId, RetainedComponent, ScrollBlock, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Focus, NotebookView,

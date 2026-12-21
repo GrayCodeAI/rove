@@ -2,11 +2,11 @@
 //! density, motion, the text cursor and how program surfaces read
 //! (headings, diffs, the composer).
 
-use serde::{Deserialize, Serialize};
 use rove_kit::caret::{CaretShape, CursorStyle, Pulse, Trail};
 use rove_settings::settings;
-use rove_window::grammar::Grammar;
 use rove_surface::Chat;
+use rove_window::grammar::Grammar;
+use serde::{Deserialize, Serialize};
 
 /// Window-wide color corrections, independent of the selected light and dark
 /// themes.

@@ -299,10 +299,7 @@ fn pixels(dib: &Dib, data: &[u8], limits: Limits, icon: bool) -> Result<Bitmap, 
 	}
 	let bpp = usize::from(dib.bpp);
 	if !matches!(bpp, 1 | 2 | 4 | 8 | 16 | 24 | 32) {
-		return Err(malformed(rove_i18n::tr!(
-			"error.unsupported_bmp_depth",
-			bpp = bpp.to_string()
-		)));
+		return Err(malformed(rove_i18n::tr!("error.unsupported_bmp_depth", bpp = bpp.to_string())));
 	}
 	let stride = dib.stride().ok_or(Error::TooLarge)?;
 	let rows = |y: usize| {

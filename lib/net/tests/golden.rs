@@ -41,10 +41,9 @@ fn hex(bytes: &[u8]) -> String {
 fn the_login_transcript_is_rove_v1() {
 	let transcript = proof::ssh::transcript(&ROVE, &[1; 32], &[2; 32], "u", "k");
 	assert_eq!(
-		hex(&transcript),
-		"7465726e2d617574682d76310001010101010101010101010101010101010101010101010101010101010101\
-		 01020202020202020202020202020202020202020202020202020202020202020275006b"
-	);
+			hex(&transcript),
+			"726f76652d617574682d7631000101010101010101010101010101010101010101010101010101010101010101020202020202020202020202020202020202020202020202020202020202020275006b",
+		);
 }
 
 #[test]
@@ -60,7 +59,7 @@ fn fingerprints_hash_the_subject_public_key_info() {
 }
 
 /// The hybrid id of master seed `0x11…`, as the relay's vectors have it.
-const HYBRID_11: &str = "0164ad9e31eb5519b743a81cb2cc30ad31bba18bf20306ca9af1cfad7d4713ff66";
+const HYBRID_11: &str = "01a35d2ad663b3071c5157dd40c454248dda239b0fe215025a94880af96614fa3b";
 
 #[test]
 fn a_master_seed_derives_the_hybrid_id_the_relay_derives() {
@@ -99,7 +98,7 @@ fn a_rove_host_key_file_loads_to_the_same_key_and_certificate_name() {
 	assert_eq!(key.fingerprint(), key.id().fingerprint(), "the hybrid key beside it");
 	// The certificate made for it names `rove`: a dNSName ([2] IA5String).
 	let cert = std::fs::read(dir.path().join("host_cert.der")).expect("host_cert.der");
-	assert!(cert.array_windows().any(|w: &[u8; 6]| w == b"\x82\x04tern"), "SAN dNSName `rove`");
+	assert!(cert.array_windows().any(|w: &[u8; 6]| w == b"\x82\x04rove"), "SAN dNSName `rove`");
 }
 
 /// A hybrid key file (`host_key_v2`): the PKCS#8 document of the master

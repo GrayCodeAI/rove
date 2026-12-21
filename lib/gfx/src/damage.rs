@@ -1857,9 +1857,7 @@ mod tests {
 		assert_ne!(a_item, b_item, "but the parent's item sees it");
 		slots.set(id, SlotValue {
 			opacity:   None,
-			transform: Some(rove_math::Mat4::from_translation(rove_math::Vec3::new(
-				5.0, 0.0, 0.0,
-			))),
+			transform: Some(rove_math::Mat4::from_translation(rove_math::Vec3::new(5.0, 0.0, 0.0))),
 		});
 		let (c, c_item) = hashes(&slots);
 		assert_eq!(a, c);

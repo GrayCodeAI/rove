@@ -24,13 +24,13 @@
 use std::collections::HashMap;
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_math::{DSize, DVec2};
 #[cfg(desktop)]
 use rove_procs::Proc;
 use rove_procs::{MemoryParts, Pressure};
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{super::draw::SPAN, Card};
 use crate::{

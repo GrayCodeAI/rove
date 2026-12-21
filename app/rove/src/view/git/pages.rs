@@ -32,6 +32,7 @@
 
 use std::{fmt::Write as _, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{
 		Branch, Commit, Head, Oid, PullMode, ResetMode, Snapshot, Tag as GitTag, WorktreeKind, short,
@@ -43,7 +44,6 @@ use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_math::Vec2;
 use rove_ui::{Document, Event, EventKind, NodeId, PointerButton, Tag, gfx, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Origin,
@@ -667,9 +667,7 @@ fn sync_bar(app: &mut Rove, id: u64, top: NodeId, bar: NodeId, range: NodeId) {
 	);
 	let branch_label = next.head.as_ref().map_or_else(
 		|| tr!("git.pages.switch_branch").into_owned(),
-		|(name, _)| {
-			tr!("git.pages.branch_name_switch_branch", name = rove_i18n::Arg::display(name))
-		},
+		|(name, _)| tr!("git.pages.branch_name_switch_branch", name = rove_i18n::Arg::display(name)),
 	);
 	ui!(patch doc, bar =>
 		<div class="gp-bar" role="toolbar" aria-label={tr!("git.pages.sync")} hidden={ranging}>

@@ -38,10 +38,10 @@ use std::{
 	rc::{Rc, Weak},
 };
 
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_ui::{Document, EventKind, Key, Modifiers, NodeId, ScrollBlock, Tag};
-use rove_app_icons::Icon;
 
 use crate::{
 	Haptic,

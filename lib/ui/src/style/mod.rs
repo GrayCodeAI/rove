@@ -64,9 +64,9 @@ use std::{
 	rc::{Rc, Weak},
 };
 
-use smallvec::SmallVec;
 use rove_color::Rgba;
 use rove_hash::{HashMap, HashSet};
+use smallvec::SmallVec;
 
 #[cfg(feature = "inspect")]
 pub use self::trace::{

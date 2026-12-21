@@ -8,9 +8,9 @@
 
 use std::cell::RefCell;
 
-use smallvec::SmallVec;
 use rove_hash::{HashMap, HashSet};
 use rove_math::Vec2;
+use smallvec::SmallVec;
 
 use super::{
 	convert, geometry,

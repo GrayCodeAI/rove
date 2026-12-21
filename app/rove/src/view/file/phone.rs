@@ -16,9 +16,9 @@
 //! the save state) under it ([`phone_top`]); the file view's toolbar floats
 //! at the foot as one pill (`rove_editor::FileView::set_touch`).
 
+use rove_app_icons::Icon;
 use rove_editor::{Bar, FileView};
 use rove_ui::{Document, NodeId, PointerButton, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{Open, Where, open_from};
 use crate::{

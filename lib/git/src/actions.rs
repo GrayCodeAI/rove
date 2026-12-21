@@ -11,11 +11,11 @@
 
 use std::{fs, io, time::Duration};
 
-use serde::Deserialize;
 use rove_data::{
 	net::{Fetch, NetError},
 	workflow::{JobRun, Run, Runs, Status, StepRun, Tags},
 };
+use serde::Deserialize;
 
 use crate::GitError;
 

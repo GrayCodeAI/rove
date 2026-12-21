@@ -4,10 +4,10 @@
 use std::path::Path;
 
 use mlua::{Error, Lua, LuaSerdeExt, Result, Value};
-use serde::Deserialize;
 use rove_color::Rgba;
 use rove_gfx as gfx;
 use rove_ui::{Document, ImageKey, PaintCx, Painted, Tag};
+use serde::Deserialize;
 
 use super::{RATE, Signal};
 

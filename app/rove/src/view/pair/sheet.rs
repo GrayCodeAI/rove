@@ -22,12 +22,12 @@
 use std::{path::PathBuf, sync::Arc};
 
 use flume::Receiver;
+use rove_app_icons::Icon;
 use rove_encoding::base64::{Engine as _, URL_SAFE_NO_PAD};
 use rove_harness::{CommandError, Settle};
 use rove_kit::{Dialog, DialogHandle, DialogSize, Kbd};
 use rove_ui::{Key, NodeId, PaintCx, Painted, color::Rgba, gfx, ui};
 use rove_window::grammar::Grammar;
-use rove_app_icons::Icon;
 
 use super::super::{Rove, defer, hosts, palette, services::Capability};
 use crate::daemon::remote::pair::{self, LIFETIME, Link, SECRET_LEN};
@@ -249,13 +249,14 @@ fn withdraw(code: &Code) {
 		return;
 	};
 	let offer = code.offer.clone();
-	let spawned = rove_thread::Builder::new("rove-pair-revoke", rove_thread::Qos::Background)
-		.spawn(move || {
+	let spawned = rove_thread::Builder::new("rove-pair-revoke", rove_thread::Qos::Background).spawn(
+		move || {
 			let now = jiff::Timestamp::now().as_second();
 			if let Err(error) = pair::revoke(&dir, &offer, now) {
 				tracing::warn!(error = %error, "cannot withdraw the pairing code");
 			}
-		});
+		},
+	);
 	if let Err(error) = spawned {
 		tracing::warn!(error = %error, "cannot withdraw the pairing code");
 	}
@@ -298,12 +299,11 @@ fn start(app: &mut Rove, job: Job) {
 	let (tx, rx) = flume::bounded(1);
 	app.desktop.pair.job = Some(rx);
 	let wake = app.service_wake(Capability::Pair);
-	let spawned =
-		rove_thread::Builder::new("rove-pair", rove_thread::Qos::User).spawn(move || {
-			let _span = tracing::debug_span!("pair_prepare").entered();
-			let _ = tx.send(prepare(job));
-			wake.wake();
-		});
+	let spawned = rove_thread::Builder::new("rove-pair", rove_thread::Qos::User).spawn(move || {
+		let _span = tracing::debug_span!("pair_prepare").entered();
+		let _ = tx.send(prepare(job));
+		wake.wake();
+	});
 	if let Err(error) = spawned {
 		app.desktop.pair.job = None;
 		app.desktop.pair.phase = Phase::Failed(error.to_string());

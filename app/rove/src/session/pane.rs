@@ -800,8 +800,8 @@ impl Pane {
 	/// Delivers held input against the resumed program's actual editor, even
 	/// without a mounted view.
 	pub(super) fn replay_wake_input(&mut self) -> bool {
-		use serde_json::{Value, json};
 		use rove_term::surface::{Kind, part};
+		use serde_json::{Value, json};
 		if self.restarting || self.waking || !self.handing_over() {
 			return false;
 		}
@@ -1058,9 +1058,7 @@ impl SurfaceFacts {
 		Self {
 			screen:    term.screen_id(),
 			live:      live.map(rove_term::Surface::key),
-			title:     live
-				.and_then(rove_term::Surface::title)
-				.map(str::to_owned),
+			title:     live.and_then(rove_term::Surface::title).map(str::to_owned),
 			app:       surfaces.app().map(str::to_owned),
 			listening: surfaces.listening(),
 			omp:       live.is_some_and(rove_term::Surface::speaks_omp),

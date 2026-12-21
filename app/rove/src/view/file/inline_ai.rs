@@ -16,8 +16,8 @@ use std::{
 	},
 };
 
-use serde_json::{Value, json};
 use rove_code::InlineAiRequest;
+use serde_json::{Value, json};
 
 #[cfg(native)]
 use super::predict::Omp;
@@ -231,8 +231,8 @@ pub fn submit(app: &mut Rove, id: u64, slot: u32, request: InlineAiRequest) {
 		};
 		#[cfg(not(desktop))]
 		let omp: Option<Omp> = None;
-		let spawned = rove_thread::Builder::new("rove-inline-ai", rove_thread::Qos::User)
-			.spawn(move || {
+		let spawned =
+			rove_thread::Builder::new("rove-inline-ai", rove_thread::Qos::User).spawn(move || {
 				let emit = |event: StreamEvent| {
 					let _ = tx.send(StreamEnvelope { block_id: id, slot, stream: stream_id, event });
 					wake.wake();
@@ -410,8 +410,8 @@ mod native_stream {
 		time::Duration,
 	};
 
-	use serde_json::{Value, json};
 	use rove_code::InlineAiRequest;
+	use serde_json::{Value, json};
 
 	use super::{Omp, build_messages, parse_ollama_ndjson, parse_sse_delta};
 	use crate::{settings::Settings, view::file::predict::http_agent};

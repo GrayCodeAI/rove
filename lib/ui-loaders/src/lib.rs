@@ -275,8 +275,7 @@ mod tests {
 	/// A scratch directory holding a 16×8 SVG `a.svg` and a 3×2 blue PNG
 	/// `b.png`.
 	fn files(name: &str) -> PathBuf {
-		let dir =
-			std::env::temp_dir().join(format!("rove-ui-loaders-{name}-{}", std::process::id()));
+		let dir = std::env::temp_dir().join(format!("rove-ui-loaders-{name}-{}", std::process::id()));
 		std::fs::create_dir_all(&dir).unwrap();
 		std::fs::write(
 			dir.join("a.svg"),

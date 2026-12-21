@@ -319,10 +319,8 @@ fn gh_checks(lines: &[OutputLine], status: Option<i32>, _ctx: &Ctx) -> Option<No
 		[_, 0, p] if p > 0 => (format!("{p} pending"), "pending"),
 		[s, ..] => (format!("{s} passed"), "success"),
 	};
-	let head = vec![span(
-		summary.unwrap_or_else(|| rove_i18n::tr!("forge.checks").into_owned()),
-		"strong",
-	)];
+	let head =
+		vec![span(summary.unwrap_or_else(|| rove_i18n::tr!("forge.checks").into_owned()), "strong")];
 	let mut out = Vec::new();
 	let items = capped(items, &mut out);
 	out.insert(0, build::list(items));

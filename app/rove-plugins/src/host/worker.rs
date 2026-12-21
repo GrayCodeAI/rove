@@ -28,12 +28,12 @@ use mlua::{
 	Table, UserData, UserDataFields, UserDataMethods, Value,
 };
 use parking_lot::RwLock;
-use serde_json::Value as Json;
 use rove_i18n::{Locale, active_locale, tr, with_locale};
-use rove_term::LENS_TICK;
-use rove_thread::{Builder, Qos, Wake};
 use rove_lens::{Invocation, OutputLine, command::Command};
 use rove_sdk::reconcile::Doc;
+use rove_term::LENS_TICK;
+use rove_thread::{Builder, Qos, Wake};
+use serde_json::Value as Json;
 
 use super::{
 	Filter, Filters, HostEvent, In, LensRun, LensSeed, Msg, Origin, Out, PaneInfo, Reopening,

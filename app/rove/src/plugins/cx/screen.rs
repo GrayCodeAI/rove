@@ -84,8 +84,7 @@ impl UserData for ScreenCx<'_> {
 			{
 				let _ = (lua, cx);
 				Err::<mlua::AnyUserData, _>(mlua::Error::runtime(
-					rove_i18n::tr!("cli.plugins_cx_screen.display_discovery_unavailable")
-						.into_owned(),
+					rove_i18n::tr!("cli.plugins_cx_screen.display_discovery_unavailable").into_owned(),
 				))
 			}
 		});

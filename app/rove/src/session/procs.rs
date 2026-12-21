@@ -8,8 +8,8 @@
 //! published structure restores; the samples, the filter and the selection
 //! are each window's ([`crate::view::procs`]).
 
-use serde::{Deserialize, Serialize};
 use rove_window::grammar::Grammar;
+use serde::{Deserialize, Serialize};
 
 use super::{Body, Pane, Session};
 

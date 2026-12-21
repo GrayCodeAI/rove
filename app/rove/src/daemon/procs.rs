@@ -21,10 +21,10 @@
 
 use std::io;
 
-use serde::{Deserialize, Serialize};
 use rove_hash::HashMap;
 use rove_os::process::Signal;
 use rove_procs::{Snapshot, Vitals};
+use serde::{Deserialize, Serialize};
 
 /// What a window asks a process session.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

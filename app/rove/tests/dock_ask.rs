@@ -18,10 +18,10 @@
 //! past the strip's end, and Review's answers keep their room, which the
 //! labels used to take whole.
 
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_math::DRect;
 use rove_window::Json;
-use rove::view::Rove;
 
 use crate::checkout;
 

@@ -12,11 +12,11 @@ use std::{
 	sync::{Arc, Weak},
 };
 
-use smallvec::SmallVec;
 use rove_color::Rgba;
 use rove_hash::HashMap;
 use rove_media::{Drawing, Look};
 use rove_thread::Wake;
+use smallvec::SmallVec;
 
 use self::{
 	grid::{Grid, Tile},

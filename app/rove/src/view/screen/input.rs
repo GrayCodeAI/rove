@@ -37,7 +37,7 @@ use rove_termview::Keyboard;
 use rove_ui::{Document, Event, Key, KeyPress, Keymap, Modifiers, NodeId, PointerButton};
 use web_time::Instant;
 
-use super::{Face, ScreenPane, ScreenView, Rove, control_on, paint, paint::Zoom};
+use super::{Face, Rove, ScreenPane, ScreenView, control_on, paint, paint::Zoom};
 use crate::view::{commands::Command, defer, defer_tracked, keymap::Action, keys};
 
 /// USB HID usage of the C key (the copy chord's).

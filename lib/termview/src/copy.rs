@@ -44,10 +44,7 @@ impl PagedCopy {
 	}
 
 	/// Every `PagedCopy`-bound container intersected by `selection`.
-	fn intersected_containers(
-		ui: &Document,
-		selection: rove_ui::input::Selection,
-	) -> Vec<NodeId> {
+	fn intersected_containers(ui: &Document, selection: rove_ui::input::Selection) -> Vec<NodeId> {
 		let anchor = selection.anchor.node;
 		let focus = selection.focus.node;
 		let mut containers = Vec::new();

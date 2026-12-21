@@ -4,10 +4,10 @@
 
 use std::path::PathBuf;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_ui::{Document, Event, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::Rove;
 use crate::{

@@ -492,24 +492,22 @@ mod native {
 			.ok();
 
 		let (out_tx, out_rx) = flume::bounded(1);
-		let _ =
-			rove_thread::Builder::new("fmt-stdout", rove_thread::Qos::User).spawn(move || {
-				let mut buf = Vec::new();
-				if let Some(mut s) = stdout.take() {
-					let _ = s.read_to_end(&mut buf);
-				}
-				let _ = out_tx.send(buf);
-			});
+		let _ = rove_thread::Builder::new("fmt-stdout", rove_thread::Qos::User).spawn(move || {
+			let mut buf = Vec::new();
+			if let Some(mut s) = stdout.take() {
+				let _ = s.read_to_end(&mut buf);
+			}
+			let _ = out_tx.send(buf);
+		});
 
 		let (err_tx, err_rx) = flume::bounded(1);
-		let _ =
-			rove_thread::Builder::new("fmt-stderr", rove_thread::Qos::User).spawn(move || {
-				let mut buf = Vec::new();
-				if let Some(mut s) = stderr.take() {
-					let _ = s.read_to_end(&mut buf);
-				}
-				let _ = err_tx.send(buf);
-			});
+		let _ = rove_thread::Builder::new("fmt-stderr", rove_thread::Qos::User).spawn(move || {
+			let mut buf = Vec::new();
+			if let Some(mut s) = stderr.take() {
+				let _ = s.read_to_end(&mut buf);
+			}
+			let _ = err_tx.send(buf);
+		});
 
 		let deadline = Instant::now() + timeout;
 		let status = loop {

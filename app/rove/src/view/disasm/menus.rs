@@ -9,13 +9,13 @@
 //! imports/exports, segments, problems, type libraries & signatures,
 //! bookmarks), and the address-space navigation band.
 
+use rove_app_icons::Icon;
 use rove_disasm::{
 	DataKind, DisasmOp, ExportKind, FindNextKind, LocalVarInfo, OperandRepr, SearchKind,
 	StringEncoding, TokenKind,
 };
 use rove_kit::{MenuItem, ToastLevel};
 use rove_ui::Document;
-use rove_app_icons::Icon;
 
 use super::{ActiveModal, PendingKind, TopMenuKind};
 use crate::{

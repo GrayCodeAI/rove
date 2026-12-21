@@ -67,9 +67,9 @@ pub use media::{
 	ModelDetails, ModelFacts, ModelHandle, ModelMaterial, ModelView, Zoom,
 };
 pub use pdf::{PdfFacts, PdfHandle, PdfView, PdfZoom};
+use rove_ui::{Sheet, sheet};
 pub use slides::{SlidesHandle, SlidesView};
 pub use sniff::{MAGIC_RULES, MagicRule, SNIFF_LEN, sniff};
-use rove_ui::{Sheet, sheet};
 pub use table::{TableHandle, TableView};
 
 /// The views' stylesheets in cascade order, the code view's last; hosts add

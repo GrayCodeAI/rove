@@ -7,8 +7,8 @@
 //!   shows, moving to another widget moves it there at once, and for
 //!   [`WARM_MS`] after one hid the next rests no time. It stays while the
 //!   pointer is on its widget or on the card (the pointer heading for the card
-//!   keeps its widget hovered: [`rove_ui::Document::set_aim_host`]), and
-//!   goes [`GRACE_MS`] after it left both: the house hover card's timing
+//!   keeps its widget hovered: [`rove_ui::Document::set_aim_host`]), and goes
+//!   [`GRACE_MS`] after it left both: the house hover card's timing
 //!   (`files::flyout`).
 //! - A click on a widget (one without an action of its own, such as a plugin's
 //!   command) pins its card: it stays until a press outside it, Esc, or another
@@ -49,6 +49,7 @@ use rove_kit::{
 	Popover, PopoverAnchor, PopoverDismiss, PopoverHandle, PopoverOwner, Slider, SliderAction,
 	motion::{self, Keyframe, timing},
 };
+use rove_plugins::widget::{CardChart, CardRow, CardSlider, WidgetAction};
 use rove_ui::{
 	Document, Event, EventKind, NodeId, PointerType, Sheet,
 	anim::Fill,
@@ -57,7 +58,6 @@ use rove_ui::{
 	placement::Side,
 	sheet, ui,
 };
-use rove_plugins::widget::{CardChart, CardRow, CardSlider, WidgetAction};
 
 use super::{
 	Rove,

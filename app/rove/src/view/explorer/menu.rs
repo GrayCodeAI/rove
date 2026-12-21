@@ -2,9 +2,9 @@
 
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 use rove_kit::MenuItem;
 use rove_ui::{Document, NodeId};
-use rove_app_icons::Icon;
 
 use super::{model::EntryItem, ops};
 use crate::{
@@ -251,10 +251,8 @@ pub fn show_background_menu(app: &mut Rove, pane_id: u64, x: f32, y: f32) {
 		.registered::<crate::view::explorer::ExplorerView>(pane_id)
 		.is_some_and(|v| v.backend.can_redo());
 
-	let mut make = vec![menus::icon_row(
-		rove_i18n::tr!("files_carly.file_context_menu.new"),
-		Icon::Plus,
-		vec![
+	let mut make =
+		vec![menus::icon_row(rove_i18n::tr!("files_carly.file_context_menu.new"), Icon::Plus, vec![
 			menus::RowButton {
 				icon:  Icon::FilePlus,
 				title: String::from("New File"),
@@ -267,8 +265,7 @@ pub fn show_background_menu(app: &mut Rove, pane_id: u64, x: f32, y: f32) {
 				on:    false,
 				run:   Rc::new(move |app: &mut Rove| ops::create_new(app, pane_id, true)),
 			},
-		],
-	)];
+		])];
 	if can_paste {
 		make.push(
 			MenuItem::new("Paste")

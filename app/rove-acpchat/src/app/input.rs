@@ -3,9 +3,9 @@
 
 use std::time::{Duration, Instant};
 
-use serde_json::Value;
 use rove_acp::{acp, ext::cursor};
 use rove_sdk::{Input, Key, wire};
+use serde_json::Value;
 
 use super::{
 	App, INPUT_ID, Ui, params,
@@ -376,10 +376,9 @@ impl App {
 				}
 			},
 			(Some(_), None) => {
-				self.transcript.notice(
-					Tone::Info,
-					rove_i18n::tr!("app_input.no_session_to_fork_yet").into_owned(),
-				);
+				self
+					.transcript
+					.notice(Tone::Info, rove_i18n::tr!("app_input.no_session_to_fork_yet").into_owned());
 			},
 			(None, _) => {
 				self.transcript.notice(

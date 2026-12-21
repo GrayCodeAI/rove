@@ -8,14 +8,14 @@
 
 use std::{cell::Cell, collections::BinaryHeap, rc::Rc};
 
-use slotmap::{Key, KeyData};
-use smallvec::SmallVec;
 use rove_layout::{
 	self as engine, AbsoluteAxis, AlignItems, AvailableSpace, Bfc, BoxKind, BoxSizing, Cache,
 	CollapsibleMarginSet, Dimension, Display, Float, Layout, LayoutInput, LayoutOutput, LayoutTree,
 	LengthAuto, Line, MarkerLine, Overflow, Point, Rect, RequestedAxis, ResolveOrZero, RunMode,
 	Size, SizingMode, Style, leaf,
 };
+use slotmap::{Key, KeyData};
+use smallvec::SmallVec;
 
 use super::{
 	AnonBox, AnonKey, InlineLayout, MarkerSymbol, SymbolShape, computed,

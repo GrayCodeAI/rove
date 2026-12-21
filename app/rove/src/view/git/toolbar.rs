@@ -6,6 +6,7 @@
 //! quick actions (new branch, stash, pop, more), as compact icon buttons in
 //! `.gb-tools`. Fetch, pull and push spin while they run.
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{Head, LfsOp, PullMode, short},
 	ops::Op,
@@ -14,7 +15,6 @@ use rove_git::{
 use rove_i18n::tr;
 use rove_kit::MenuItem;
 use rove_ui::{Document, NodeId, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{Origin, dialog::Form, menus};
 use crate::view::Rove;

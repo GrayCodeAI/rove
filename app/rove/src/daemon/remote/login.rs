@@ -359,10 +359,7 @@ fn parse(args: &[String]) -> Result<Args, String> {
 	let mut it = args.iter();
 	while let Some(arg) = it.next() {
 		let value = it.next().ok_or_else(|| {
-			rove_i18n::tr!(
-				"daemon.remote_login.needs_value",
-				arg = rove_i18n::Arg::display(&arg),
-			)
+			rove_i18n::tr!("daemon.remote_login.needs_value", arg = rove_i18n::Arg::display(&arg),)
 		})?;
 		match arg.as_str() {
 			"--user" => user = Some(value.clone()),

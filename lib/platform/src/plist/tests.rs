@@ -1,9 +1,9 @@
 use std::collections::BTreeMap;
 
 use quick_xml::{Reader, events::Event, name::QName};
+use rove_encoding::base64::{Engine as _, STANDARD};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
-use rove_encoding::base64::{Engine as _, STANDARD};
 
 use super::*;
 

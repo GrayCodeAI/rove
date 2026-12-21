@@ -23,10 +23,10 @@
 
 use std::path::{Path, PathBuf};
 
-use serde::{Deserialize, Serialize};
 use rove_code::{Kind, Mode};
 use rove_encoding::hex;
 use rove_filetype::{Class, FileType};
+use serde::{Deserialize, Serialize};
 
 use super::{
 	Body, Pane, Session,

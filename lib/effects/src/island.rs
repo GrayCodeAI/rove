@@ -8,7 +8,6 @@
 
 use std::{fmt, sync::LazyLock};
 
-use smallvec::SmallVec;
 use rove_math::{Mat4, Vec2, Vec3, Vec4};
 use rove_ui::{
 	ComputedStyle, Document, ElementExtension, ExtensionDesc, ExtensionId, Interest, NodeId,
@@ -19,6 +18,7 @@ use rove_ui::{
 	gfx::{Radii, Rect},
 	paint, register_extension,
 };
+use smallvec::SmallVec;
 
 use crate::{bridge, grammar};
 

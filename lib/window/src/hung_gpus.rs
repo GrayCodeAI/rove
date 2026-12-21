@@ -11,8 +11,8 @@
 
 use std::path::{Path, PathBuf};
 
-use serde_json::{Value, json};
 use rove_ui::gfx::{GpuChoice, GpuInfo};
+use serde_json::{Value, json};
 
 use crate::GpuPolicy;
 

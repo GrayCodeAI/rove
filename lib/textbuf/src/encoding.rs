@@ -228,11 +228,9 @@ pub struct Restart;
 
 impl std::fmt::Display for Restart {
 	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		f.write_str(&rove_i18n::tr!(
-			"encoding.restart",
-			assumed = "UTF-8",
-			fallback = "Windows-1252",
-		))
+		f.write_str(
+			&rove_i18n::tr!("encoding.restart", assumed = "UTF-8", fallback = "Windows-1252",),
+		)
 	}
 }
 

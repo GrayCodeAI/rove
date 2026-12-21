@@ -39,10 +39,10 @@
 //! omp's thoughts under Rove's "Expand thoughts" never collapse
 //! ([`Cx::held_open`]).
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Kind, Node, surface::Derived};
 use rove_ui::{Document, EventKind, Key, NodeId, PointerButton, Tag, css::Length};
-use rove_app_icons::Icon;
 
 use crate::{
 	icons, irc,

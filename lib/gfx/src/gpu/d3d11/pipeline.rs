@@ -25,7 +25,7 @@ use windows::{
 			D3D11_CULL_NONE, D3D11_DEPTH_STENCIL_DESC, D3D11_DEPTH_STENCILOP_DESC,
 			D3D11_DEPTH_WRITE_MASK_ALL, D3D11_DEPTH_WRITE_MASK_ZERO, D3D11_FILL_SOLID,
 			D3D11_INPUT_ELEMENT_DESC, D3D11_INPUT_PER_INSTANCE_DATA, D3D11_INPUT_PER_VERTEX_DATA,
-			D3D11_RASTERIZER_DESC, D3D11_RENDER_TARGET_BLEND_DESC, D3D11_ROVE_OP_KEEP,
+			D3D11_RASTERIZER_DESC, D3D11_RENDER_TARGET_BLEND_DESC, D3D11_STENCIL_OP_KEEP,
 			ID3D11BlendState, ID3D11ClassLinkage, ID3D11DepthStencilState, ID3D11InputLayout,
 			ID3D11PixelShader, ID3D11RasterizerState, ID3D11VertexShader,
 		},
@@ -482,10 +482,10 @@ fn states(
 		AntialiasedLineEnable: false.into(),
 	};
 	let keep = D3D11_DEPTH_STENCILOP_DESC {
-		RoveFailOp:      D3D11_ROVE_OP_KEEP,
-		RoveDepthFailOp: D3D11_ROVE_OP_KEEP,
-		RovePassOp:      D3D11_ROVE_OP_KEEP,
-		RoveFunc:        D3D11_COMPARISON_ALWAYS,
+		StencilFailOp:      D3D11_STENCIL_OP_KEEP,
+		StencilDepthFailOp: D3D11_STENCIL_OP_KEEP,
+		StencilPassOp:      D3D11_STENCIL_OP_KEEP,
+		StencilFunc:        D3D11_COMPARISON_ALWAYS,
 	};
 	let depth_desc = D3D11_DEPTH_STENCIL_DESC {
 		DepthEnable:      desc.depth.is_some().into(),
@@ -498,9 +498,9 @@ fn states(
 			Some(depth) if depth.compare == Compare::Less => D3D11_COMPARISON_LESS,
 			_ => D3D11_COMPARISON_ALWAYS,
 		},
-		RoveEnable:    false.into(),
-		RoveReadMask:  0xff,
-		RoveWriteMask: 0xff,
+		StencilEnable:    false.into(),
+		StencilReadMask:  0xff,
+		StencilWriteMask: 0xff,
 		FrontFace:        keep,
 		BackFace:         keep,
 	};

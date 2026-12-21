@@ -119,10 +119,8 @@ fn git_change(dir: &Path, paths: &[String], stage: bool) -> Result<Json, String>
 	let repo = rove_vcs::git::GitRepo::discover(dir)
 		.map_err(|e| e.to_string())?
 		.ok_or("not in a repository")?;
-	let repo = rove_git::Repo {
-		root:   repo.root().to_path_buf(),
-		config: rove_git::GitConfig::default(),
-	};
+	let repo =
+		rove_git::Repo { root: repo.root().to_path_buf(), config: rove_git::GitConfig::default() };
 	let op = if stage {
 		rove_git::ops::Op::Stage(paths.to_vec())
 	} else {

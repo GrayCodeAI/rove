@@ -40,6 +40,7 @@ use std::{
 	time::Duration,
 };
 
+use rove_app_icons::Icon;
 use rove_diff::layout::{self, Expand, Layout, Region, Reveal, STEP, Side, Vis};
 use rove_git::{
 	model::{DiffDoc, FileDoc, Hunk, Line, Rev, RowKind, Scope, short},
@@ -54,7 +55,6 @@ use rove_ui::{
 	css::{Length, Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{comments, font, minimap, model, snippet::Picked, split, surface, surface_mut};
 use crate::{

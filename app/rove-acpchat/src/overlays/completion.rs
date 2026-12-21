@@ -9,8 +9,8 @@
 use std::path::Path;
 
 use rove_acp::acp;
-use rove_textbuf::trigger::{self, Start};
 use rove_sdk::{Key, Node, ui};
+use rove_textbuf::trigger::{self, Start};
 
 use crate::{
 	composer::Composer,
@@ -134,8 +134,7 @@ impl Completion {
 				canonical = format!("ck:{skill}");
 				query = &canonical;
 			}
-			let ranked =
-				rove_textbuf::fuzzy::rank(commands.iter(), query, |(name, _)| name.as_str());
+			let ranked = rove_textbuf::fuzzy::rank(commands.iter(), query, |(name, _)| name.as_str());
 			self.rows = ranked
 				.into_iter()
 				.take(LIMIT)

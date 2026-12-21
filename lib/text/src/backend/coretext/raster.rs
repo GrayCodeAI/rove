@@ -148,8 +148,8 @@ pub fn prefetch_rasterization(data: &'static [u8]) {
 	if PREFETCH_FACE.set(data).is_err() {
 		return;
 	}
-	if let Err(err) = rove_thread::Builder::new("font-raster", rove_thread::Qos::Interactive)
-		.spawn(|| {
+	if let Err(err) =
+		rove_thread::Builder::new("font-raster", rove_thread::Qos::Interactive).spawn(|| {
 			LazyLock::force(&DRAW_WARMUP);
 		}) {
 		tracing::debug!(%err, "cannot prefetch CoreText glyph drawing");

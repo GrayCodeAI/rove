@@ -11,10 +11,10 @@
 
 use std::{borrow::Cow, ops::Range, rc::Rc, sync::Arc};
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_notebook::ansi::{self, Color};
 use rove_ui::{Document, Event, ItemSelection, NodeId, ui};
-use rove_app_icons::Icon;
 
 use crate::github::{
 	model::JobLog,

@@ -10,12 +10,12 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_files::model::Load;
 use rove_ui::{
 	Document, Event, EventKind, ItemSelection, Key, Modifiers, NodeId, PointerButton, PointerType,
 	RetainedComponent, ScrollBlock, Tag, css::Length, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	ExplorerView,

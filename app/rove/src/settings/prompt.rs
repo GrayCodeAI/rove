@@ -170,9 +170,9 @@ impl Part {
 			Self::Palette => {
 				rove_i18n::tr!("core.settings_part_hint.every_segment_s_colors_with_a_light_and_a")
 			},
-			Self::Fill => rove_i18n::tr!(
-				"core.settings_part_hint.segments_as_colored_blocks_or_as_colored_text"
-			),
+			Self::Fill => {
+				rove_i18n::tr!("core.settings_part_hint.segments_as_colored_blocks_or_as_colored_text")
+			},
 			Self::Shape => rove_i18n::tr!(
 				"core.settings_part_hint.how_blocks_end_and_divide_applies_to_block_fill"
 			),

@@ -51,9 +51,9 @@
 
 use std::{ops::Range, sync::Arc};
 
-use smallvec::SmallVec;
 use rove_highlight::Tags;
 use rove_textbuf::{Bias, ChangeSet, EditKind, Rope, Selection, Selections, Transaction};
+use smallvec::SmallVec;
 
 use super::{
 	BRACKET_SCAN,

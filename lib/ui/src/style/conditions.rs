@@ -5,8 +5,8 @@ use std::{
 	rc::Rc,
 };
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use super::{
 	Styles,

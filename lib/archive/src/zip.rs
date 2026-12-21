@@ -388,10 +388,7 @@ impl<'a> Archive<'a> {
 							.and_then(parse_winzip_aes_from_extra)
 					})
 					.ok_or_else(|| {
-						malformed(rove_i18n::tr!(
-							"error.the_zip_entry_is_corrupt",
-							name = name.as_str()
-						))
+						malformed(rove_i18n::tr!("error.the_zip_entry_is_corrupt", name = name.as_str()))
 					})?;
 				let decrypted = decrypt_winzip_aes(data, pw, aes)?;
 				let out = decompress_payload(&decrypted, aes.actual_method, entry, limits)?;
@@ -852,9 +849,7 @@ fn inflate(data: &[u8], entry: &Entry, limits: Limits) -> Result<Vec<u8>, Error>
 			"error.the_zip_entry_does_not_inflate_to_its",
 			name = name.as_str()
 		))),
-		_ => {
-			Err(malformed(rove_i18n::tr!("error.the_zip_entry_is_corrupt", name = name.as_str())))
-		},
+		_ => Err(malformed(rove_i18n::tr!("error.the_zip_entry_is_corrupt", name = name.as_str()))),
 	}
 }
 

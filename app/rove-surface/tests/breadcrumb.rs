@@ -2,9 +2,9 @@
 //! linked crumbs open on ⌘-click, long labels lose their middle, and a
 //! surface that does not listen sends nothing.
 
-use serde_json::{Value, json};
-use rove_ui::{Modifiers, NodeId};
 use rove_surface::Output;
+use rove_ui::{Modifiers, NodeId};
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

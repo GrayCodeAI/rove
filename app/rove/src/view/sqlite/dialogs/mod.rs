@@ -27,6 +27,7 @@ use std::{fmt, path::PathBuf, str::FromStr, sync::Arc};
 
 pub use export_data::DataKind;
 pub(crate) use import_sql::Pending;
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	ident::ObjectId,
 	import::Source,
@@ -45,7 +46,6 @@ use rove_window::{
 	grammar::{self, Arg, Grammar},
 	system::{DialogResult, MessageBox, OpenDialog, SaveDialog},
 };
-use rove_app_icons::Icon;
 
 use super::SqliteView;
 use crate::{

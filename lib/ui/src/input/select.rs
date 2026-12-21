@@ -20,9 +20,9 @@
 
 use std::{borrow::Cow, cell::OnceCell, cmp::Ordering, ops::Range, rc::Rc};
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
 use rove_textbuf::segment;
+use smallvec::SmallVec;
 
 use super::{Drag, PaintedText, Selection, SelectionSerializer, SourceCopy, TextPos, Unit};
 use crate::{

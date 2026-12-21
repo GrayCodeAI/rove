@@ -20,11 +20,11 @@
 //! The block registers its mount with the stage ([`FACTORY`]); its tiles
 //! fill on its first sync, where the commands' availability can be read.
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_icons::AnyIcon;
 use rove_ui::{Document, Event, Key, NodeId, RetainedComponent, ScrollBlock, Tag, ui};
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{Rove, addstrip, block::Factory, commands::Command, guard, prefs};
 use crate::session::file::Where;

@@ -46,10 +46,7 @@ fn read_bounded(path: &Path, max_bytes: usize) -> io::Result<Vec<u8>> {
 					})
 				});
 		if object_namespace || device_name {
-			return Err(io::Error::new(
-				io::ErrorKind::InvalidInput,
-				rove_i18n::tr!("fs.disk_file"),
-			));
+			return Err(io::Error::new(io::ErrorKind::InvalidInput, rove_i18n::tr!("fs.disk_file")));
 		}
 	}
 	let before = fs::symlink_metadata(path)?;
@@ -62,10 +59,8 @@ pub fn read_bounded_checked(
 	max_bytes: usize,
 	before: &fs::Metadata,
 ) -> io::Result<Vec<u8>> {
-	let rejected =
-		|| io::Error::new(io::ErrorKind::InvalidInput, rove_i18n::tr!("fs.regular_file"));
-	let oversized =
-		|| io::Error::new(io::ErrorKind::InvalidData, rove_i18n::tr!("fs.over_bound"));
+	let rejected = || io::Error::new(io::ErrorKind::InvalidInput, rove_i18n::tr!("fs.regular_file"));
+	let oversized = || io::Error::new(io::ErrorKind::InvalidData, rove_i18n::tr!("fs.over_bound"));
 	if !before.file_type().is_file() {
 		return Err(rejected());
 	}

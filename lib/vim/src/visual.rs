@@ -3,8 +3,8 @@
 
 use std::ops::Range;
 
-use smallvec::SmallVec;
 use rove_textbuf::{Bias, ChangeSet, Rope, Selection, Selections};
+use smallvec::SmallVec;
 
 use crate::{
 	mode::VimMode,

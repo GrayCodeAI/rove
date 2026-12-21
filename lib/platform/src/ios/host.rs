@@ -69,10 +69,7 @@ pub struct Host {
 
 impl Host {
 	/// Wraps the view and its controller.
-	pub(crate) fn new(
-		view: Retained<RoveView>,
-		controller: Retained<RoveViewController>,
-	) -> Self {
+	pub(crate) fn new(view: Retained<RoveView>, controller: Retained<RoveViewController>) -> Self {
 		Self {
 			view,
 			controller,

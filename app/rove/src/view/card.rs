@@ -1,10 +1,10 @@
 //! Floating block cards: retained pane hosts and mounted cards share chrome and
 //! hooks.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{AttachedPopover, Kbd, Popover, PopoverDismiss};
 use rove_ui::{Document, Event, EventKind, NodeId, PointerButton, ui};
-use rove_app_icons::Icon;
 
 use super::{Rove, defer, defer_tracked};
 
@@ -215,10 +215,7 @@ pub fn dismissible(
 	on_escape: impl Fn(&mut Rove) + Copy + 'static,
 ) -> AttachedPopover {
 	Popover::new()
-		.layer(
-			rove_ui::top_layer::LayerTier::StageOverlay,
-			rove_ui::top_layer::InputTrap::OverStage,
-		)
+		.layer(rove_ui::top_layer::LayerTier::StageOverlay, rove_ui::top_layer::InputTrap::OverStage)
 		.dismiss(PopoverDismiss::Light { invoker })
 		.attach_with_light(
 			ui,

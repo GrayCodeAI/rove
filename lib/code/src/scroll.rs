@@ -217,13 +217,7 @@ impl CodeView {
 	/// Either way it lays out at once, so an edit or a caret move shows this
 	/// frame. Before the first layout it waits for it ([`CodeView::tick`]);
 	/// every caller reveals the primary caret.
-	pub fn reveal(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &Document,
-		at: usize,
-		center: bool,
-	) {
+	pub fn reveal(&mut self, ui: &mut rove_ui::Document, doc: &Document, at: usize, center: bool) {
 		self.catch_up(doc);
 		self.clear_wheel();
 		// A caret revealed inside a fold unfolds it (find, go to line, git

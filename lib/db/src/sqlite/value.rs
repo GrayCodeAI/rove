@@ -2,10 +2,10 @@
 
 use std::fmt;
 
+use rove_encoding::base64::{Engine as _, STANDARD};
 #[cfg(native)]
 use rusqlite::types::{ToSqlOutput, ValueRef};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
-use rove_encoding::base64::{Engine as _, STANDARD};
 
 /// One SQLite value. Text that is not valid UTF-8 is read as
 /// [`Value::Text`] decoded lossily unless the caller decodes the bytes

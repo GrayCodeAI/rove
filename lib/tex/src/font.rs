@@ -10,6 +10,8 @@ mod math_table;
 use std::sync::{Arc, LazyLock};
 
 use parking_lot::RwLock;
+use rove_hash::HashMap;
+use rove_math::Vec2;
 use skrifa::{
 	FontRef, GlyphId, MetadataProvider, OutlineGlyphCollection, Tag,
 	charmap::Charmap,
@@ -21,8 +23,6 @@ use skrifa::{
 		tables::gsub::{AlternateSubstFormat1, SubstitutionSubtables},
 	},
 };
-use rove_hash::HashMap;
-use rove_math::Vec2;
 
 use self::math_table::MathTable;
 pub use self::math_table::{Assembly, Constants, Construction, Part};

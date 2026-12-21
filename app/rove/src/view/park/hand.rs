@@ -61,7 +61,7 @@ use rove_ui::{
 };
 
 use super::{
-	Suit, Rove,
+	Rove, Suit,
 	digest::{Chat, Digest, Reach, Step, Tick, Went},
 	face, pile, slot,
 	table::{self, COLUMNS, Entry, Slot, Table},

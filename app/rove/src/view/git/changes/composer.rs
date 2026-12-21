@@ -25,6 +25,7 @@
 //! tap on the list folds it back, the draft kept. A commit folds it, and its
 //! toast offers Push.
 
+use rove_app_icons::Icon;
 use rove_git::{
 	ops::Op,
 	repo::{AiAsk, AiState, PendingKind, RepoSession},
@@ -32,7 +33,6 @@ use rove_git::{
 use rove_i18n::tr;
 use rove_kit::{FieldAction, MenuItem, SubmitPolicy, TextArea, TextAreaAction, TextField};
 use rove_ui::{Document, EventKind, Key, NodeId, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::files::Sheet;
 use crate::view::{

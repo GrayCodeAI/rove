@@ -47,7 +47,7 @@
 //! card (`/` and `@` suggestions) docks above the composer as a full-width
 //! strip instead (`.ph-strip`).
 
-use serde_json::Value;
+use rove_app_icons::Icon;
 use rove_term::{Node, surface::Derived};
 use rove_ui::{
 	Document, InlineStyle, NodeId, Tag,
@@ -56,7 +56,7 @@ use rove_ui::{
 	placement::Side,
 	top_layer::{Anchor as BoxAnchor, AnchorPlacement, AnchorSizing, LayerTier},
 };
-use rove_app_icons::Icon;
+use serde_json::Value;
 
 use crate::{
 	icons,

@@ -86,8 +86,7 @@ pub fn stage_hunk(repo: &Repo, path: &str, hunk: &str) -> Result<(), GitError> {
 /// reverse: in process, or through `git apply -` when it is not UTF-8.
 fn apply(repo: &Repo, patch: &[u8], cached: bool, reverse: bool) -> Result<(), GitError> {
 	if let Ok(text) = std::str::from_utf8(patch) {
-		let options =
-			rove_vcs::ApplyOptions { cached, index_path: None, reverse, three_way: false };
+		let options = rove_vcs::ApplyOptions { cached, index_path: None, reverse, three_way: false };
 		return Ok(repo.vcs()?.apply_patch(text, &options)?);
 	}
 	let mut args = vec!["apply", "--whitespace=nowarn"];

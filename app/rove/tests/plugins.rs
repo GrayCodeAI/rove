@@ -16,11 +16,6 @@ use std::{
 };
 
 use bytes::Bytes;
-use serde_json::{Value, json};
-use rove_term::{
-	CaptureFormat, Config, SurfaceEnv, Terminal, Theme,
-	surface::{Surface, SurfaceId, SurfaceMode},
-};
 use rove::daemon::{
 	client::{Client, Update, Welcome},
 	wire::{self, ClientKind, PluginLaunch, Reply, Request, Spawn},
@@ -29,6 +24,11 @@ use rove_plugins::{
 	catalog::Catalog,
 	lens::{Lenses, Rules},
 };
+use rove_term::{
+	CaptureFormat, Config, SurfaceEnv, Terminal, Theme,
+	surface::{Surface, SurfaceId, SurfaceMode},
+};
+use serde_json::{Value, json};
 
 use crate::checkout;
 

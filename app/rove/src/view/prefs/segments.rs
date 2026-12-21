@@ -31,6 +31,7 @@
 
 use std::borrow::Cow;
 
+use rove_app_icons::Icon;
 use rove_kit::{
 	FieldAction, SearchField,
 	focus::{self, Axis},
@@ -38,6 +39,7 @@ use rove_kit::{
 	prefs::{self as kit, row, stack},
 };
 use rove_math::{Rect, Vec2};
+use rove_prompt::{CoreFact, Engine, Family, Out, Segment};
 use rove_term::{
 	Layout, PromptBar, PromptConfig, PromptStyle, ShellState, Values,
 	prompt_bar::{icon_glyph, model},
@@ -48,8 +50,6 @@ use rove_ui::{
 	css::{Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
-use rove_prompt::{CoreFact, Engine, Family, Out, Segment};
 
 use super::{Rove, RovePrefsModel, appearance::find as descendant, prompt};
 use crate::{

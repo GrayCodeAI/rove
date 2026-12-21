@@ -21,8 +21,8 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use serde::{Deserialize, Serialize};
 use rove_xml::{Document, Node as XmlNode, RootTag, Writer};
+use serde::{Deserialize, Serialize};
 
 use crate::sqlite::{
 	Error, ObjectId, Result,

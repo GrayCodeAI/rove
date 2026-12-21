@@ -21,6 +21,7 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{Head, Oid, Scope, short},
 	ops::Op,
@@ -33,7 +34,6 @@ use rove_kit::{
 	TextAreaAction, TextField,
 };
 use rove_ui::{Document, Event, EventKind, Key, NodeId, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Origin,

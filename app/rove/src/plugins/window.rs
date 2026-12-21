@@ -27,7 +27,6 @@ use std::{
 use mlua::{Function, Lua, MultiValue, Table, Value};
 use rove_i18n::{Locale, with_locale};
 use rove_kit::ToastLevel;
-use rove_ui::Document;
 use rove_plugins::{
 	catalog::{Entry, Problem, Status},
 	clock::Clock,
@@ -36,6 +35,7 @@ use rove_plugins::{
 	watch::Watcher,
 	widget::{self, WidgetView},
 };
+use rove_ui::Document;
 
 use super::{
 	Command, Decision, EditorHover, Event, FilesButton, FilesInput, Formatters, LinkRequest,
@@ -565,10 +565,7 @@ impl Window {
 		self
 			.format(
 				p,
-				&rove_i18n::tr!(
-					"cli.plugins_window.widget",
-					widget = rove_i18n::Arg::display(&widget),
-				),
+				&rove_i18n::tr!("cli.plugins_window.widget", widget = rove_i18n::Arg::display(&widget),),
 				&func,
 				input,
 				|_, v| widget::view(v),
@@ -745,11 +742,7 @@ impl WindowPlugin {
 
 /// Adds the window context's members to `vm`'s `rove` table, registering
 /// into `handlers`; `wake` wakes the window (`rove.chrome.refresh`).
-fn install(
-	vm: &Vm,
-	handlers: &Rc<RefCell<Handlers>>,
-	wake: rove_thread::Wake,
-) -> mlua::Result<()> {
+fn install(vm: &Vm, handlers: &Rc<RefCell<Handlers>>, wake: rove_thread::Wake) -> mlua::Result<()> {
 	carly::install(vm, handlers)?;
 	secrets::install(vm)?;
 	let lua = vm.lua();
@@ -821,8 +814,7 @@ fn install(
 				},
 				_ => {
 					return Err(mlua::Error::runtime(
-						rove_i18n::tr!("cli.plugins_window.rove_bind_the_action_is_a_name")
-							.into_owned(),
+						rove_i18n::tr!("cli.plugins_window.rove_bind_the_action_is_a_name").into_owned(),
 					));
 				},
 			};
@@ -1073,8 +1065,7 @@ fn segments(plugin: &str, value: Value) -> mlua::Result<Vec<Segment>> {
 		return match value {
 			Value::Nil => Ok(Vec::new()),
 			_ => Err(mlua::Error::runtime(
-				rove_i18n::tr!("cli.plugins_window.a_status_formatter_returns_a_list_of")
-					.into_owned(),
+				rove_i18n::tr!("cli.plugins_window.a_status_formatter_returns_a_list_of").into_owned(),
 			)),
 		};
 	};
@@ -1105,8 +1096,7 @@ fn decision(value: Value) -> mlua::Result<Option<Decision>> {
 		Value::Table(table) => table,
 		_ => {
 			return Err(mlua::Error::runtime(
-				rove_i18n::tr!("cli.plugins_window.a_route_returns_a_decision_table_or")
-					.into_owned(),
+				rove_i18n::tr!("cli.plugins_window.a_route_returns_a_decision_table_or").into_owned(),
 			));
 		},
 	};
@@ -1762,10 +1752,7 @@ pub fn run_action(app: &mut Rove, name: &str) -> bool {
 						.and_then(|n| h.funcs.get(n).cloned()),
 				),
 				None => (
-					rove_i18n::tr!(
-						"cli.plugins_window.command",
-						what = rove_i18n::Arg::display(&what)
-					),
+					rove_i18n::tr!("cli.plugins_window.command", what = rove_i18n::Arg::display(&what)),
 					h.commands
 						.iter()
 						.find(|d| d.id == what)
@@ -1799,10 +1786,8 @@ pub fn files_button(app: &mut Rove, plugin: &str, id: &str, files: &FilesInput) 
 		let Some(func) = func else {
 			return false;
 		};
-		let hook = rove_i18n::tr!(
-			"cli.plugins_window.files_button",
-			id = rove_i18n::Arg::display(&id),
-		);
+		let hook =
+			rove_i18n::tr!("cli.plugins_window.files_button", id = rove_i18n::Arg::display(&id),);
 		let args = |lua: &Lua| -> mlua::Result<MultiValue> {
 			Ok(MultiValue::from_vec(vec![Value::Table(files_table(lua, files)?)]))
 		};
@@ -1835,8 +1820,7 @@ pub fn override_command(app: &mut Rove, id: &str) -> bool {
 		return false;
 	}
 	with(app, true, |w, app| {
-		let hook =
-			rove_i18n::tr!("cli.plugins_window.override", id = rove_i18n::Arg::display(&id),);
+		let hook = rove_i18n::tr!("cli.plugins_window.override", id = rove_i18n::Arg::display(&id),);
 		w.registry.plugins.iter().any(|p| {
 			let funcs: Vec<Function> = p
 				.handlers

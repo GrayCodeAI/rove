@@ -315,9 +315,7 @@ impl work::Task for ConvertTask {
 	fn run(&mut self, _budget: &work::Budget, out: &mut Vec<Self::Out>) -> bool {
 		if !self.done {
 			self.done = true;
-			out.push(rove_i18n::with_locale(self.locale.clone(), || {
-				convert(&self.path, &self.bytes)
-			}));
+			out.push(rove_i18n::with_locale(self.locale.clone(), || convert(&self.path, &self.bytes)));
 		}
 		true
 	}

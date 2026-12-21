@@ -11,11 +11,11 @@
 //! ([`GitRequest::Create`]) and fetches authors' avatars
 //! ([`GitRequest::Avatar`]).
 
-use serde::{Deserialize, Serialize};
 use rove_git::{
 	GitConfig,
 	worker::{Event, Job},
 };
+use serde::{Deserialize, Serialize};
 
 /// What a window asks a git session.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

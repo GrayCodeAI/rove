@@ -28,11 +28,11 @@
 use std::{rc::Rc, time::Duration};
 
 use jiff::Timestamp;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{DotState, StatusDot};
 use rove_term::ProgressState;
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{Card, Plain, Rove};
 use crate::{

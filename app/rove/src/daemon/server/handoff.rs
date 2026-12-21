@@ -40,12 +40,12 @@ use std::{
 #[cfg(hosts)]
 use bytes::Bytes;
 use rove_os::fd::OnExec;
-use rove_term::{Lenses, Screen, Terminal};
 #[cfg(hosts)]
 use rove_plugins::{
 	host::{Handed, HandedChild},
 	vm::{ProcessExit, Running},
 };
+use rove_term::{Lenses, Screen, Terminal};
 
 use super::{Daemon, Note, Pane, attention::Attention, replay::Replay};
 use crate::{
@@ -355,9 +355,7 @@ impl Daemon {
 				},
 			};
 			if !rove_os::user::is_elevated()
-				&& let Some(token) = pane
-					.resume_token
-					.and_then(rove_term::resume::Token::parse)
+				&& let Some(token) = pane.resume_token.and_then(rove_term::resume::Token::parse)
 			{
 				term.set_resume_token(token);
 			}

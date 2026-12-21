@@ -15,13 +15,13 @@
 //!   the left edge drags the page off to the right 1:1; past halfway (a light
 //!   impact) or flung it goes back, short of it it springs home.
 
+use rove_app_icons::Icon;
 use rove_kit::prefs::{self as kit, Feel};
 use rove_ui::{
 	Document, Event, EventKind, NodeId, Tag,
 	css::{Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{Page, RovePrefsModel};
 use crate::{
@@ -364,7 +364,7 @@ mod tests {
 		assert_eq!(folders("~", home, list), ["~/code", "~/Downloads"]);
 		assert_eq!(folders("d", home, list), ["~/Downloads"]);
 		assert_eq!(folders("~/.c", home, list), ["~/.config"]);
-		assert_eq!(folders("~/code/st", home, list), ["~/code/rove"]);
+		assert_eq!(folders("~/code/r", home, list), ["~/code/rove"]);
 		assert_eq!(folders("code/", home, list), ["code/rove", "code/site"]);
 		assert_eq!(folders("/usr/", home, list), ["/usr/bin", "/usr/lib"]);
 		assert!(folders("/nowhere/x", home, list).is_empty());

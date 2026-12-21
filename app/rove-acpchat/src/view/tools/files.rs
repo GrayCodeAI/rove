@@ -9,10 +9,10 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use serde_json::Value;
 use rove_acp::acp;
 use rove_filetype::FileType;
 use rove_sdk::ui::{self, Hunk, Node, Span};
+use serde_json::Value;
 
 use super::{
 	Card, Clamp, Cx, FileRow, NumLine, diff_hunks, diff_meta, display_path, error_message, fail,
@@ -283,9 +283,7 @@ fn read_body(tool: &Tool, file: &ReadFile) -> Vec<Node<Msg>> {
 			return notebook_cells(cells);
 		},
 		Some("file_unchanged") => {
-			return vec![note_text(rove_i18n::tr!(
-				"view_tools_files.unchanged_since_the_last_read"
-			))];
+			return vec![note_text(rove_i18n::tr!("view_tools_files.unchanged_since_the_last_read"))];
 		},
 		Some("pdf" | "parts") => {
 			return output_text(tool)

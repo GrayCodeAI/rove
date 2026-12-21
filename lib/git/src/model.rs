@@ -4,8 +4,8 @@
 //! Paths are repository-relative with `/` separators; object ids are full
 //! 40-hex strings ([`Oid`]); times are Unix seconds.
 
-use serde::{Deserialize, Serialize};
 use rove_i18n::tr;
+use serde::{Deserialize, Serialize};
 
 /// A full hex object id.
 pub type Oid = String;

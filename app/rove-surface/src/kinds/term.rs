@@ -31,6 +31,7 @@
 
 use std::borrow::Cow;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_math::{Size, Vec3};
 use rove_term::{Kind, Node};
@@ -39,7 +40,6 @@ use rove_ui::{
 	Document, EventKind, NodeId, Tag,
 	css::{Length, Property as P},
 };
-use rove_app_icons::Icon;
 
 use crate::{
 	kinds::{chips, layout::Note},

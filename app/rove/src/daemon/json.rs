@@ -21,10 +21,10 @@
 //!   one); answered by `{"id":N,"fork":{"ok":{"block":NEW}}}`, with `"tab":TAB`
 //!   beside `block` when it opened tab `TAB` ([`Forked`]), or an error of a
 //!   [`ForkError`] kind.
-//! - `{"id":N,"rove":{}}`: an access token for Rove services, of the
-//!   account the windows of this machine signed in to (`server/rove.rs`);
-//!   answered by `{"id":N,"rove":{"ok":{"token":T,"expires":E}}}`
-//!   ([`Bearer`]), or an error of a [`NoToken`] kind.
+//! - `{"id":N,"rove":{}}`: an access token for Rove services, of the account
+//!   the windows of this machine signed in to (`server/rove.rs`); answered by
+//!   `{"id":N,"rove":{"ok":{"token":T,"expires":E}}}` ([`Bearer`]), or an error
+//!   of a [`NoToken`] kind.
 //!
 //! Members and message kinds a side does not know are skipped; a frame
 //! that is no such object ends the connection. A JSON script is a
@@ -238,7 +238,7 @@ struct Frame<'a> {
 	fork:    Option<&'a RawValue>,
 	/// A rove op.
 	#[serde(borrow)]
-	rove: Option<&'a RawValue>,
+	rove:    Option<&'a RawValue>,
 }
 
 /// A JSON script's frame `payload`.
@@ -274,9 +274,7 @@ pub(super) fn decode(payload: &[u8]) -> Result<Message, DecodeError> {
 /// [`fork_answer`]s).
 pub(super) fn encode(reply: &Reply) -> Option<Vec<u8>> {
 	match reply {
-		Reply::Welcome { .. } => {
-			Some(br#"{"welcome":{"ops":["browser","fork","rove"]}}"#.to_vec())
-		},
+		Reply::Welcome { .. } => Some(br#"{"welcome":{"ops":["browser","fork","rove"]}}"#.to_vec()),
 		// Every answer the relay hands on is JSON (`Relay::answer`).
 		Reply::Browser { id, json } => {
 			Some(format!(r#"{{"id":{id},"browser":{json}}}"#).into_bytes())

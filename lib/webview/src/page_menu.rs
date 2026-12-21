@@ -10,9 +10,7 @@
 //! comes back to the page on every host rather than going to whatever has
 //! the keyboard.
 
-use rove_platform::{
-	Action, EditCommand, Menu, WebContextMenu, WebNav, WebViewId, menu::Command,
-};
+use rove_platform::{Action, EditCommand, Menu, WebContextMenu, WebNav, WebViewId, menu::Command};
 
 /// Open Link.
 const OPEN_LINK: &str = "page.open-link";

@@ -6,10 +6,10 @@
 
 use std::rc::Rc;
 
-use smallvec::SmallVec;
 use rove_encoding::data_url::DataUrl;
 use rove_hash::HashMap;
 use rove_media::{Look, Svg, SvgFonts};
+use smallvec::SmallVec;
 
 use crate::{Document, NodeId, gfx, text as txt};
 
@@ -226,15 +226,8 @@ impl UrlCache {
 		let [w, h] = dims;
 		let rect = gfx::Rect::new(0.0, 0.0, w as f32, h as f32);
 		svg.drawing().draw(&mut scene, rect, &Look::default());
-		let id = renderer.render_to_texture(
-			gpu,
-			&scene,
-			fonts,
-			w,
-			h,
-			1.0,
-			rove_color::Rgba::TRANSPARENT,
-		);
+		let id =
+			renderer.render_to_texture(gpu, &scene, fonts, w, h, 1.0, rove_color::Rgba::TRANSPARENT);
 		renderer.image_version(id)?;
 		let image = renderer.retire_image_on_drop(id);
 		if entry.vector_tiles.len() == 4 {
@@ -253,9 +246,7 @@ impl UrlCache {
 		}
 		if let Some(data) = DataUrl::parse(url) {
 			let media_type = data.media_type();
-			if rove_filetype::FileType::from_mime(media_type)
-				== Some(rove_filetype::FileType::Svg)
-			{
+			if rove_filetype::FileType::from_mime(media_type) == Some(rove_filetype::FileType::Svg) {
 				let Ok(markup) = data.decode() else {
 					return UrlResource::Failed;
 				};

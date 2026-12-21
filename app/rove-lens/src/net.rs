@@ -454,10 +454,8 @@ impl Lens for Ping {
 				rove_i18n::tr!("net.of_2", received = received, sent = sent),
 				"num",
 			)]));
-			stats.push((label(rove_i18n::tr!("net.loss")), vec![span(
-				percent(loss),
-				loss_tone(loss),
-			)]));
+			stats
+				.push((label(rove_i18n::tr!("net.loss")), vec![span(percent(loss), loss_tone(loss))]));
 		}
 		if !stats.is_empty() {
 			c.push(build::kv(stats));
@@ -1433,8 +1431,8 @@ fn mtr(lines: &[OutputLine], _status: Option<i32>, _ctx: &Ctx) -> Option<Node> {
 			notes: Vec::new(),
 		});
 	}
-	let head = source
-		.map_or_default(|s| vec![span(rove_i18n::tr!("net.from"), "muted"), span(s, "strong")]);
+	let head =
+		source.map_or_default(|s| vec![span(rove_i18n::tr!("net.from"), "muted"), span(s, "strong")]);
 	trace_view(head, &hops, true)
 }
 
@@ -1525,8 +1523,8 @@ fn trace_view(mut head: Vec<Span>, hops: &[Hop], mtr: bool) -> Option<Node> {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::Value;
 	use rove_term::Invocation;
+	use serde_json::Value;
 
 	use super::*;
 	use crate::testing;

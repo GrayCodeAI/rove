@@ -52,8 +52,8 @@
 
 use std::path::{Path, PathBuf};
 
-use serde::Deserialize;
 use rove_i18n::tr;
+use serde::Deserialize;
 
 /// The policy's file name in a server's state directory.
 pub const POLICY_FILE: &str = "access.toml";

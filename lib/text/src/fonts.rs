@@ -14,6 +14,11 @@ use std::{
 };
 
 use harfrust::{ShaperData, ShaperInstance, Tag, Variation};
+use rove_css::{FontLengthMetrics, values::Ligatures};
+use rove_hash::HashMap;
+#[cfg(portable)]
+use rove_hash::HashSet;
+use rove_math::Rect;
 use skrifa::{
 	FontRef, MetadataProvider,
 	attribute::Style,
@@ -25,11 +30,6 @@ use skrifa::{
 	string::StringId,
 };
 use smallvec::SmallVec;
-use rove_css::{FontLengthMetrics, values::Ligatures};
-use rove_hash::HashMap;
-#[cfg(portable)]
-use rove_hash::HashSet;
-use rove_math::Rect;
 
 use crate::{
 	backend::{self, FaceHandle, SizedHandle},

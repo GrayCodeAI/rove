@@ -2263,8 +2263,7 @@ fn rows(format: Format, mesh: &Mesh, bytes: u64) -> Vec<(Cow<'static, str>, Stri
 	}
 	rows.push((rove_i18n::tr!("media_common.file_size"), human_size(bytes)));
 	if s.skipped > 0 {
-		rows
-			.push((rove_i18n::tr!("media_model.skipped"), count(s.skipped, "media_model.records")));
+		rows.push((rove_i18n::tr!("media_model.skipped"), count(s.skipped, "media_model.records")));
 	}
 	rows
 }
@@ -2476,8 +2475,7 @@ mod tests {
 	fn rows_describe_the_mesh() {
 		let obj = b"v 0 0 0\nv 2 0 0\nv 2 1 0\nv 0 1 3\nf 1 2 3 4\nbogus\n";
 		let mesh =
-			rove_mesh::parse(Format::Obj, obj, Input::Complete, &rove_mesh::Files::default())
-				.unwrap();
+			rove_mesh::parse(Format::Obj, obj, Input::Complete, &rove_mesh::Files::default()).unwrap();
 		let rows = rows(Format::Obj, &mesh, 2_400);
 		let get = |l: &str| rows.iter().find(|(k, _)| *k == l).map(|(_, v)| v.as_str());
 		assert_eq!(get("Format"), Some("OBJ"));

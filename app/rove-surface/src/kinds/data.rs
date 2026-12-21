@@ -104,7 +104,7 @@ use std::{
 	rc::Rc,
 };
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_kit::{
@@ -130,7 +130,7 @@ use rove_ui::{
 	css::{Length, Property as P, TrackSize, Value as CssValue},
 	gfx,
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	files,

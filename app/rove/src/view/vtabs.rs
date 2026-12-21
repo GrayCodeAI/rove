@@ -52,6 +52,7 @@
 
 use std::collections::{HashMap, HashSet};
 
+use rove_app_icons::Icon;
 use rove_kit::{
 	FieldAction, FieldHandle, ListboxRow, NavGroup, NavGroupAction, NavGroupHandle, SearchField,
 	motion::{FlipMotion, Keyframe, OUT, flip, timing},
@@ -64,7 +65,6 @@ use rove_ui::{
 	gfx::{Rect, Vec2},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,
@@ -892,8 +892,7 @@ fn list_key(doc: &mut Document, list: NodeId, ev: &mut Event) {
 	let Some(at) = items.iter().position(|&n| n == focused) else {
 		return;
 	};
-	let Some(next) = rove_kit::list_jump(ev, at, items.len(), rove_kit::ListboxQuery::Empty)
-	else {
+	let Some(next) = rove_kit::list_jump(ev, at, items.len(), rove_kit::ListboxQuery::Empty) else {
 		return;
 	};
 	ev.prevent();

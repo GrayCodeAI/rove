@@ -3,10 +3,10 @@
 
 use std::{borrow::Cow, convert::Infallible, path::PathBuf};
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_markdown_view::{MarkdownHandle, MarkdownView};
 use rove_ui::{Document, NodeId, RetainedComponent, Tag};
-use rove_app_icons::Icon;
 
 use crate::{
 	github::{

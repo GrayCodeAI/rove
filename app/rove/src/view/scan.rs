@@ -21,6 +21,7 @@
 use std::sync::Arc;
 
 use parking_lot::Mutex;
+use rove_app_icons::Icon;
 use rove_encoding::base64::{Engine as _, URL_SAFE_NO_PAD};
 use rove_i18n::tr;
 use rove_platform::camera::{self, Camera, CameraConfig, CameraError, Crop, Frame};
@@ -29,7 +30,6 @@ use rove_ui::{
 	gfx::{self, Radii, Rect, Sampling},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

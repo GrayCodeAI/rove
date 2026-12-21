@@ -34,6 +34,7 @@ use std::{
 	time::Duration,
 };
 
+use rove_app_icons::Icon;
 use rove_color::{Rgb8, Rgba};
 use rove_git::{
 	graph::{Segment, Y},
@@ -51,7 +52,6 @@ use rove_ui::{
 	css::{Length, Property as P, Transform},
 	gfx, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{Origin, avatar::AuthorAvatar, fmt, menus, menus::RefTarget, ref_label, refdrag};
 use crate::view::{Rove, stage::Stage, touch::Haptic};

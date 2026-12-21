@@ -290,9 +290,7 @@ pub fn sync(app: &mut Rove) {
 	}
 	let body = ensure_feeds_actions(&mut app.ui);
 	if needs.clock && app.widgets.feeds.tick.is_none() {
-		let ms = rove_time::clock::now()
-			.as_millisecond()
-			.rem_euclid(60_000);
+		let ms = rove_time::clock::now().as_millisecond().rem_euclid(60_000);
 		#[expect(clippy::cast_precision_loss, reason = "ms within a minute")]
 		let left = (60_000 - ms) as f64 + 20.0;
 		app.widgets.feeds.tick = Some(app.ui.after_for(body, left, move |doc| {

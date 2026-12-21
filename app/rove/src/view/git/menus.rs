@@ -13,6 +13,7 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{Change, DiffRequest, Head, ResetMode, ReviewSource, Scope, Snapshot, WorktreeKind},
 	notes::Level,
@@ -24,7 +25,6 @@ use rove_kit::{MenuHandle, MenuItem};
 #[cfg(desktop)]
 use rove_os::console::windowless;
 use rove_ui::NodeId;
-use rove_app_icons::Icon;
 
 use super::{Origin, dialog::Form};
 use crate::{layout::Axis, view::Rove};
@@ -961,14 +961,10 @@ fn this_machine_items(app: &Rove, origin: &Origin, p: &str, items: &mut Vec<Menu
 		let (o, p) = (origin.clone(), p.to_owned());
 		move |app| open_default(app, &o, &p)
 	}));
-	items.push(item(
-		&rove_platform::in_file_manager_label(&tr!("git.menus.show")),
-		Icon::Folder,
-		{
-			let (o, p) = (origin.clone(), p.to_owned());
-			move |app| reveal_file(app, &o, &p)
-		},
-	));
+	items.push(item(&rove_platform::in_file_manager_label(&tr!("git.menus.show")), Icon::Folder, {
+		let (o, p) = (origin.clone(), p.to_owned());
+		move |app| reveal_file(app, &o, &p)
+	}));
 }
 
 // -------------------------------------------------------------------- drop

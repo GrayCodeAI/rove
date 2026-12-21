@@ -296,9 +296,7 @@ pub fn current(lua: &Lua) -> mlua::Result<AnyUserData> {
 /// call returned.
 fn borrow<'b, 'a>(app: &'b Shared<'a>) -> mlua::Result<RefMut<'b, &'a mut Rove>> {
 	let slot = app.try_borrow_mut().map_err(|_| {
-		mlua::Error::runtime(
-			rove_i18n::tr!("cli.plugins_cx_mod.cx_is_already_in_use").into_owned(),
-		)
+		mlua::Error::runtime(rove_i18n::tr!("cli.plugins_cx_mod.cx_is_already_in_use").into_owned())
 	})?;
 	RefMut::filter_map(slot, Option::as_mut).map_err(|_| mlua::Error::UserDataDestructed)
 }

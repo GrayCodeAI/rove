@@ -1719,10 +1719,7 @@ fn install(lines: &[OutputLine], _status: Option<i32>, _ctx: &Ctx) -> Option<Nod
 		.map(|(k, v)| (vec![span(k.clone(), "muted")], vec![span(v.clone(), "num")]))
 		.collect();
 	if let Some(took) = &r.took {
-		facts.push((vec![span(rove_i18n::tr!("js.took"), "muted")], vec![span(
-			took.clone(),
-			"num",
-		)]));
+		facts.push((vec![span(rove_i18n::tr!("js.took"), "muted")], vec![span(took.clone(), "num")]));
 	}
 	if !facts.is_empty() {
 		out.push(build::kv(facts));
@@ -1762,10 +1759,8 @@ fn install(lines: &[OutputLine], _status: Option<i32>, _ctx: &Ctx) -> Option<Nod
 		}
 	}
 	if !r.warnings.is_empty() {
-		let head = vec![span(
-			rove_i18n::tr!("counts.warnings", count = r.warnings.len()),
-			"strong warning",
-		)];
+		let head =
+			vec![span(rove_i18n::tr!("counts.warnings", count = r.warnings.len()), "strong warning")];
 		let many = r.warnings.len() > 5;
 		out.push(
 			build::section(head, capped_list(notes(&r.warnings, "warning")))

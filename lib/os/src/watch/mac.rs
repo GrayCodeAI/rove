@@ -210,10 +210,7 @@ impl Tree {
 		if started {
 			Ok(tree)
 		} else {
-			Err(io::Error::other(rove_i18n::tr!(
-				"watch.operation",
-				operation = "FSEventStreamStart",
-			)))
+			Err(io::Error::other(rove_i18n::tr!("watch.operation", operation = "FSEventStreamStart",)))
 		}
 	}
 

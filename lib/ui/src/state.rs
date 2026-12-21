@@ -18,8 +18,8 @@ use std::{
 	rc::{Rc, Weak},
 };
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use crate::{Document, NodeId};
 

@@ -11,6 +11,7 @@
 //! once (a deliberate change cross-fades the whole window from a capture,
 //! [`Rove::show_theme`]).
 
+use rove_app_icons::Icon;
 use rove_color::{Rgb8, Rgba};
 use rove_i18n::tr;
 use rove_kit::{
@@ -18,7 +19,6 @@ use rove_kit::{
 	ListboxRow, Popover, PopoverDismiss,
 };
 use rove_ui::{Document, Event, Key, NodeId, SheetOrigin, ui};
-use rove_app_icons::Icon;
 
 use super::{Rove, palette};
 use crate::themes::Variant;

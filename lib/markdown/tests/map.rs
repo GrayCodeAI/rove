@@ -6,12 +6,12 @@
 
 use std::{fs, path::PathBuf};
 
-use serde_json::Value;
 use rove_markdown::{
 	Block, BlockKind, Cell, Definitions, Document, Inline, ListItem, Marks, Options, Pos, RunKind,
 	SourceMap, StepsPart, TreeNode, chunk_iter, chunks, definitions, parse, parse_mapped,
 	parse_with,
 };
+use serde_json::Value;
 
 /// Constructs worth mapping that the fixtures do not all cover.
 const CORPUS: &[&str] = &[

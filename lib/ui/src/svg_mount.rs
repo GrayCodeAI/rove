@@ -2,7 +2,6 @@
 
 use std::borrow::Cow;
 
-use smallvec::SmallVec;
 use rove_encoding::hex;
 use rove_math::Size;
 use rove_svg::{
@@ -10,6 +9,7 @@ use rove_svg::{
 	units::{parse_href_id, parse_url_id},
 };
 use rove_xml as xml;
+use smallvec::SmallVec;
 
 use crate::{Document, NodeId, Tag, css};
 

@@ -7,8 +7,8 @@
 //! - [`cli::run`] is a harness app's command line: the runtime's
 //!   ([`rove_window::cli`]: window, `register`, `unregister`, `bundle`) plus
 //!   `shot`, `serve`, `ctl`, `help dev` and the window's `--control` endpoint;
-//!   [`#[app]`](rove_window::app) emits the `main` calling it for an app
-//!   with a world (or the `harness` flag).
+//!   [`#[app]`](rove_window::app) emits the `main` calling it for an app with a
+//!   world (or the `harness` flag).
 //! - The live control hub drives real windows by control lines through their
 //!   control channels ([`rove_window::set_channels`]), from the `--control`
 //!   endpoint and from the control sources a document adds
@@ -48,5 +48,5 @@ pub mod touch;
 
 pub use app::{Awaiting, CommandError, Companion, Harness, Settle, fixture_root};
 pub use help::Help;
-pub use session::{Session, Viewport};
 pub use rove_checkout::SourceCrate;
+pub use session::{Session, Viewport};

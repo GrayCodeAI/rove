@@ -22,10 +22,10 @@
 
 use std::{collections::HashMap, fmt::Write as _, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_math::{DSize, DVec2};
 use rove_ui::{Document, NodeId, gfx::GpuInfo, ui};
-use rove_app_icons::Icon;
 
 use super::{super::draw::SPAN, Card, Cx};
 use crate::{

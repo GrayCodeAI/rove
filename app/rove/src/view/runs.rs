@@ -17,9 +17,9 @@
 use std::mem;
 
 use rove_i18n::tr;
+use rove_surface::{Ran, RunId, Shell};
 use rove_term::SurfaceId;
 use rove_thread::Wake;
-use rove_surface::{Ran, RunId, Shell};
 
 use super::Rove;
 #[cfg(all(unix, hosts))]

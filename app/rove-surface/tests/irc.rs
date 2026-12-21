@@ -2,9 +2,9 @@
 //! calls): one DOM for both, open as they land, folded by themselves a few
 //! seconds later, and folded from the start when already old.
 
-use serde_json::{Value, json};
-use rove_ui::NodeId;
 use rove_surface::irc::FOLD_MS;
+use rove_ui::NodeId;
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

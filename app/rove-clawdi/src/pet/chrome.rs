@@ -4,12 +4,12 @@
 //! Styled by `styles/clawdi.css`; the painted layers live in
 //! [`super::paint`].
 
+use rove_app_icons::Icon;
 use rove_math::{DRect, DSize};
 use rove_ui::{
 	Document, NodeId, Tag,
 	css::{Property as P, Transform},
 };
-use rove_app_icons::Icon;
 
 use super::paint::ease_out_back;
 use crate::{

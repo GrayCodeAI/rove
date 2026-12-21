@@ -11,7 +11,7 @@ use std::{
 
 use rove_ui::{Document, NodeId, RetainedComponent, Sheet};
 
-use super::{ActivePane, SessionVersion, ShellMode, Rove, Theme};
+use super::{ActivePane, Rove, SessionVersion, ShellMode, Theme};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Change {

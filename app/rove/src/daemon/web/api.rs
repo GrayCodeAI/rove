@@ -43,9 +43,9 @@
 
 use std::{io, path::Path, sync::Arc, time::Duration};
 
+use rove_term::{CaptureFormat, MouseAction, MouseButton};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
-use rove_term::{CaptureFormat, MouseAction, MouseButton};
 use tokio::io::AsyncRead;
 
 use super::ws::{self, Message, Reader, Writer};

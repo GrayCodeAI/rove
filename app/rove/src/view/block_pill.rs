@@ -19,9 +19,9 @@
 
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, EventKind, NodeId, PointerButton, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 /// Shared by the block hosts, including the process table's Luau toolbar.
 /// Their scrollers inherit `--bp-clear` and can style their own controls.

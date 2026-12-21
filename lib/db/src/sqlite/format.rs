@@ -221,10 +221,7 @@ pub fn check_custom(
 	if columns == 1 {
 		Ok(())
 	} else {
-		Err(crate::sqlite::Error::Message(rove_i18n::tr!(
-			"display.column_count",
-			columns = columns
-		)))
+		Err(crate::sqlite::Error::Message(rove_i18n::tr!("display.column_count", columns = columns)))
 	}
 }
 

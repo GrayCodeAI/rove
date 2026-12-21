@@ -14,12 +14,12 @@
 //! - **Long press** (a secondary press, what a held finger sends) lifts the row
 //!   into its preview and menu ([`super::acts::lift`]).
 
+use rove_app_icons::Icon;
 use rove_ui::{
 	Document, EventKind, NodeId, PointerButton, Tag,
 	css::{Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{Over, acts};
 use crate::view::{

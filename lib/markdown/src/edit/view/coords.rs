@@ -4,11 +4,11 @@
 //! `rect_now`, `hit_test`) in place of DOM ranges and
 //! `caretPositionFromPoint`.
 
-use smallvec::SmallVec;
 use rove_ui::{
 	Document, NodeId, Tag, TextPos,
 	gfx::{Rect, Vec2},
 };
+use smallvec::SmallVec;
 
 use super::desc::{DescId, Kind, Tree, is_inside, text_len};
 use crate::edit::{

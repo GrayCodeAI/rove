@@ -21,6 +21,8 @@ use std::{fs::File, io::Read as _, path::Path};
 use std::{io, path::PathBuf};
 
 #[cfg(native)]
+use rove_app_icons::Icon;
+#[cfg(native)]
 use rove_filetype::clipboard::PICTURE_HEAD;
 use rove_filetype::clipboard::{CHAT_PICTURES, sniff_picture};
 use rove_i18n::tr;
@@ -29,8 +31,6 @@ use rove_kit::ToastLevel;
 use rove_kit::{Menu, MenuItem};
 use rove_ui::{Blob, NodeId};
 use rove_window::system::{DialogResult, FileFilter, OpenDialog, PickSource};
-#[cfg(native)]
-use rove_app_icons::Icon;
 
 use super::{Rove, menus, touch::Haptic};
 #[cfg(native)]

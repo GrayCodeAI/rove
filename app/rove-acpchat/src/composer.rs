@@ -8,10 +8,10 @@ use std::{
 	time::{Duration, Instant},
 };
 
+use rove_sdk::{Key, wire::Edit};
 use rove_textbuf::segment::{
 	self, next_grapheme, prev_grapheme, word_left as prev_word, word_right as next_word,
 };
-use rove_sdk::{Key, wire::Edit};
 
 use crate::history::{Browse, Dir, History};
 

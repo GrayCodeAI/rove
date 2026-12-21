@@ -14,9 +14,9 @@
 //!
 //! Every component is one of three tiers:
 //!
-//! 1. **Stateless**: a [`RetainedComponent`](rove_ui::RetainedComponent)
-//!    whose mount returns a root `NodeId` or `Copy` handle, everything it
-//!    remembers being in its DOM (classes, `aria-*`): [`Button`], [`Checkbox`],
+//! 1. **Stateless**: a [`RetainedComponent`](rove_ui::RetainedComponent) whose
+//!    mount returns a root `NodeId` or `Copy` handle, everything it remembers
+//!    being in its DOM (classes, `aria-*`): [`Button`], [`Checkbox`],
 //!    [`Segmented`], [`TextField`], [`Kbd`].
 //! 2. **Stateful**: what the DOM does not show (options, an open menu, a drag)
 //!    lives in typed per-node state on the component's root
@@ -144,11 +144,7 @@ use crate::Glyphs;
 /// Mounts `icon` under `parent` as decoration (`aria-hidden="true"`, as the
 /// page's `<svg aria-hidden="true">`): the surrounding element carries the
 /// accessible name. Returns the `<svg>`.
-pub fn decorative_icon(
-	ui: &mut rove_ui::Document,
-	icon: impl IconSet,
-	parent: NodeId,
-) -> NodeId {
+pub fn decorative_icon(ui: &mut rove_ui::Document, icon: impl IconSet, parent: NodeId) -> NodeId {
 	let svg = IconHandle::mount(icon, ui, parent).root;
 	ui.set_attr(svg, "aria-hidden", "true");
 	svg

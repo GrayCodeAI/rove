@@ -8,7 +8,6 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde_json::{Value, json};
 use rove_canvas::{
 	doc::Doc,
 	export::{self, Options},
@@ -23,6 +22,7 @@ use rove_canvas::{
 use rove_math::DVec2;
 use rove_text::FontSystem;
 use rove_thread::{Builder, Qos};
+use serde_json::{Value, json};
 
 /// Points in the adversarial ink stroke.
 const INK_POINTS: usize = 1_000_000;

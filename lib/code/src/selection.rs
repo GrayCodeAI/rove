@@ -61,12 +61,7 @@ impl CodeView {
 
 	/// Replaces the selections (a motion, a click, find), keeping the carets
 	/// on screen and restarting the blink.
-	pub fn set_selections(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &Document,
-		sels: Selections,
-	) {
+	pub fn set_selections(&mut self, ui: &mut rove_ui::Document, doc: &Document, sels: Selections) {
 		self.catch_up(doc);
 		let prev = std::mem::replace(&mut self.sels, sels);
 		self.sels.clamp(&doc.text);
@@ -355,12 +350,7 @@ impl CodeView {
 
 	/// Steps to the next (`back == false`, `Tab`) or previous (`back == true`,
 	/// `⇧Tab`) snippet tabstop. Returns true when handled.
-	pub fn snippet_step(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &Document,
-		back: bool,
-	) -> bool {
+	pub fn snippet_step(&mut self, ui: &mut rove_ui::Document, doc: &Document, back: bool) -> bool {
 		let Some(session) = &mut self.snippet else {
 			return false;
 		};

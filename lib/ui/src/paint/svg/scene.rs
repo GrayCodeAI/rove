@@ -32,11 +32,7 @@ use crate::{
 pub(super) mod filters;
 mod glyphs;
 
-fn box_units(
-	doc: &Document,
-	node: NodeId,
-	border: Rect,
-) -> rove_svg::units::UnitsContext<'static> {
+fn box_units(doc: &Document, node: NodeId, border: Rect) -> rove_svg::units::UnitsContext<'static> {
 	let font_size = doc.node(node).style.computed.font_size();
 	rove_svg::units::UnitsContext {
 		viewport: border.size(),

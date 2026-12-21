@@ -19,6 +19,7 @@ use std::{
 	rc::{Rc, Weak},
 };
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{Value, conn::Rows, ops::Engine};
 use rove_i18n::tr;
 use rove_kit::{
@@ -28,7 +29,6 @@ use rove_kit::{
 };
 use rove_ui::{Document, NodeId, RetainedComponent, Tag, ui};
 use rove_window::grammar::Grammar;
-use rove_app_icons::Icon;
 
 use super::Chord;
 use crate::view::{

@@ -7,6 +7,8 @@
 use std::path::Path;
 
 #[cfg(target_os = "android")]
+use rove_app_icons::Icon;
+#[cfg(target_os = "android")]
 use rove_i18n::tr;
 #[cfg(target_os = "android")]
 use rove_kit::{ToastLevel, prefs::actions};
@@ -14,8 +16,6 @@ use rove_kit::{ToastLevel, prefs::actions};
 use rove_ui::{Blob, Document, NodeId, Tag, ui};
 #[cfg(target_os = "android")]
 use rove_window::system::{DialogResult, OpenDialog, PickSource};
-#[cfg(target_os = "android")]
-use rove_app_icons::Icon;
 
 #[cfg(target_os = "android")]
 use super::{

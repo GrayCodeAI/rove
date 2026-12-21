@@ -31,14 +31,14 @@ use std::{
 	rc::{Rc, Weak},
 };
 
-use serde_json::json;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Document, Kind, Node};
 use rove_ui::{
 	Document as UiDoc, Event, EventKind, InlineStyle, Modifiers, NodeId, PointerButton,
 	ScrollBehavior, ScrollBlock, Tag, css::Length, input::EditMenu,
 };
-use rove_app_icons::Icon;
+use serde_json::json;
 
 use crate::{
 	Haptic,

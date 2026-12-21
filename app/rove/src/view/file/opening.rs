@@ -513,19 +513,12 @@ pub fn associations() -> rove_window::Associations {
 				rove_i18n::tr!("files_carly.file_opening.image"),
 				FileRole::Viewer,
 				rove_image::Format::all_extensions().chain(T::Svgz.extensions().iter().copied()),
-				rove_image::Format::ALL
-					.iter()
-					.map(|f| f.file_type().mime()),
+				rove_image::Format::ALL.iter().map(|f| f.file_type().mime()),
 			),
-			registered(
-				rove_i18n::tr!("files_carly.file_opening.svg_drawing"),
-				FileRole::Editor,
-				&[T::Svg],
-			),
-			registered(rove_code::Kind::Diagram.label(), FileRole::Editor, &[
-				T::Mermaid,
-				T::Graphviz,
+			registered(rove_i18n::tr!("files_carly.file_opening.svg_drawing"), FileRole::Editor, &[
+				T::Svg,
 			]),
+			registered(rove_code::Kind::Diagram.label(), FileRole::Editor, &[T::Mermaid, T::Graphviz]),
 			association(
 				rove_code::Kind::Pdf.label(),
 				FileRole::Viewer,

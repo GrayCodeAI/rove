@@ -1,8 +1,8 @@
 //! Whole-tree preferences shared by Carly and window plugins.
 
 use mlua::{Table, UserData, UserDataMethods, Value as LuaValue};
-use serde_json::{Map, Value, json};
 use rove_plugins::api::json as lua_json;
+use serde_json::{Map, Value, json};
 
 use super::{Shared, borrow};
 use crate::plugins::ops::settings::{

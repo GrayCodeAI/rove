@@ -6,9 +6,9 @@
 
 use std::collections::BTreeMap;
 
-use serde::{Deserialize, Serialize};
 use rove_i18n::{Locale, active_locale};
 use rove_lens::command::Command;
+use serde::{Deserialize, Serialize};
 
 use crate::glob;
 

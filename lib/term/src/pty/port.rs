@@ -272,9 +272,7 @@ impl Port {
 			let error = std::io::Error::last_os_error();
 			match error.kind() {
 				std::io::ErrorKind::Interrupted => Some(true),
-				_ if error.raw_os_error() == Some(libc::ECHILD) => {
-					Some(rove_os::process::alive(pid))
-				},
+				_ if error.raw_os_error() == Some(libc::ECHILD) => Some(rove_os::process::alive(pid)),
 				_ => {
 					tracing::warn!(pid, %error, "cannot watch pty program exit");
 					None

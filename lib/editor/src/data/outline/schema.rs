@@ -16,7 +16,6 @@ use std::{
 };
 
 use flume::{Receiver, TryRecvError};
-use serde_json::Value as Json;
 use rove_data::{
 	NodeId, Seg, Tree, Value,
 	net::{Fetch, get},
@@ -27,6 +26,7 @@ use rove_data::{
 };
 use rove_hash::HashMap;
 use rove_thread::Wake;
+use serde_json::Value as Json;
 
 use super::model::{ROOT_HASH, SegRef, path_hash, step};
 use crate::data::{Net, background};

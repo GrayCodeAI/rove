@@ -4,9 +4,9 @@
 use std::rc::Rc;
 
 use jiff::{Timestamp, ToSpan, Zoned, civil::Date, tz::TimeZone};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::Card;
 use crate::{view::widgets::face::Cx, widgets::Builtin};

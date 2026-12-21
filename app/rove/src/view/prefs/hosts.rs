@@ -16,6 +16,7 @@
 #[cfg(native)]
 use std::path::PathBuf;
 
+use rove_app_icons::Icon;
 use rove_kit::prefs::{self as kit, actions, section};
 #[cfg(cloud)]
 use rove_kit::prefs::{Steps, row, stepper, text};
@@ -24,7 +25,6 @@ use rove_kit::prefs::{segmented, switch};
 use rove_ui::{Document, NodeId, Tag, ui};
 #[cfg(cloud)]
 use rove_ui::{Event, Key};
-use rove_app_icons::Icon;
 
 use super::{HostSnapshot, RovePrefsModel};
 #[cfg(desktop)]

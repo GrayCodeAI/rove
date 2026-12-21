@@ -6,9 +6,7 @@
 
 use std::{cell::RefCell, fmt::Write as _, rc::Rc};
 
-use rove_code::{
-	CodeHandle, CodeView, Document, FileMeta, Kind, Layout, keys::Chord, run_chord,
-};
+use rove_code::{CodeHandle, CodeView, Document, FileMeta, Kind, Layout, keys::Chord, run_chord};
 use rove_textbuf::{Builder, Rope, Selection, Selections, encoding};
 use rove_thread::Wake;
 use rove_ui::{

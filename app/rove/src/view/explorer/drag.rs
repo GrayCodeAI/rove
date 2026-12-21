@@ -21,9 +21,7 @@
 use std::path::{Path, PathBuf};
 
 use rove_kit::drag::{self as kit, AutoScroll};
-use rove_ui::{
-	Document, DragOps, DropOp, Event, EventKind, Modifiers, NodeId, TimerId, gfx::Vec2,
-};
+use rove_ui::{Document, DragOps, DropOp, Event, EventKind, Modifiers, NodeId, TimerId, gfx::Vec2};
 
 use super::{
 	ExplorerView,

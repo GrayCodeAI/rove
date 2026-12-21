@@ -22,11 +22,11 @@
 
 use std::time::Duration;
 
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_kit::ToastLevel;
 use rove_ui::{Document, NodeId, TimerId, ui};
-use rove_app_icons::Icon;
 
 use super::Rove;
 #[cfg(desktop)]
@@ -410,8 +410,8 @@ fn upload(app: &mut Rove, id: u64, cast: bytes::Bytes) {
 	let (tx, rx) = flume::bounded(1);
 	let wake = app.service_wake(Capability::Recordings);
 	let worker = cast.clone();
-	let spawned = rove_thread::Builder::new("rove-clip-upload", rove_thread::Qos::Utility)
-		.spawn(move || {
+	let spawned =
+		rove_thread::Builder::new("rove-clip-upload", rove_thread::Qos::Utility).spawn(move || {
 			let _span = tracing::debug_span!("clip_upload", bytes = worker.len()).entered();
 			let clip = post(&bearer, &worker).map_err(|error| {
 				tracing::warn!(%error, "cannot upload a recording");

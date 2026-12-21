@@ -9,12 +9,12 @@
 
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 use rove_disasm::{DecompiledFunc, DisasmOp, Token, TokenKind};
 use rove_kit::MenuItem;
 use rove_ui::{
 	Document, EventKind, Key, NodeId, PointerButton, RetainedComponent, ScrollBlock, Tag, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{ActiveModal, BackendPhase, DisasmView, PendingKind, PseudoState};
 use crate::{

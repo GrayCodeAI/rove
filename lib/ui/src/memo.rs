@@ -22,8 +22,8 @@
 
 use std::hash::{Hash, Hasher};
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use crate::{Document, Extents, NodeId, gfx};
 
@@ -625,10 +625,7 @@ mod tests {
 		assert_eq!(model(&doc, list).serial(0), serial);
 		assert_eq!(model(&doc, list).extent(0), 80.0);
 		assert!(!model(&doc, list).exact(0), "changed nested stamp keeps only an inexact size");
-		assert_eq!(
-			doc.nodes[before].visibility.remembered,
-			Some(rove_math::Size::new(80.0, 20.0))
-		);
+		assert_eq!(doc.nodes[before].visibility.remembered, Some(rove_math::Size::new(80.0, 20.0)));
 		assert_eq!(
 			doc.nodes[row].visibility.remembered, None,
 			"outer freshness cannot refresh an inner stamp"
@@ -747,10 +744,7 @@ mod tests {
 		super::arrived(&mut doc, before);
 		doc.set_mounted_items(outer, 0, &[item]);
 		super::restore(&mut doc);
-		assert_eq!(
-			doc.nodes[before].visibility.remembered,
-			Some(rove_math::Size::new(80.0, 20.0))
-		);
+		assert_eq!(doc.nodes[before].visibility.remembered, Some(rove_math::Size::new(80.0, 20.0)));
 	}
 
 	#[test]

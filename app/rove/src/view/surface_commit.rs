@@ -25,8 +25,8 @@ use std::path::{Path, PathBuf};
 
 #[cfg(desktop)]
 use rove_git::repos::Place;
-use rove_term::SurfaceId;
 use rove_surface::{CommitCard, ReadId};
+use rove_term::SurfaceId;
 
 use super::Rove;
 #[cfg(desktop)]

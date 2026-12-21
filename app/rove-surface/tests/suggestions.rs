@@ -1,7 +1,7 @@
 //! `suggestions`: a click sends `activate` with the item id.
 
-use serde_json::{Value, json};
 use rove_surface::Output;
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

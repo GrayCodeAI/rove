@@ -40,6 +40,7 @@
 
 use std::{path::Path, sync::Arc};
 
+use rove_app_icons::Icon;
 use rove_code::{Feel, Kind, MenuContext};
 use rove_editor::{
 	EditorAction, EditorPolicy, FailureKind, Media as Content, MediaFacts, MediaHandle, MediaView,
@@ -54,7 +55,6 @@ use rove_git::{
 use rove_i18n::tr;
 use rove_kit::{Empty, MenuItem};
 use rove_ui::{Document, Event, Key, NodeId, PointerButton, ui};
-use rove_app_icons::Icon;
 
 use super::{Zoom, split, surface, surface_mut};
 use crate::view::{
@@ -840,10 +840,8 @@ pub fn asset(app: &mut Rove, view: u64, rel: &str) {
 		return deliver(app, rel, Err(tr!("git.diff_media.outside_the_repository").into_owned()));
 	};
 	let Some(rev) = rev else {
-		let file = FileRef {
-			host: place.host,
-			path: rove_files::proto::join(&place.root, path.as_bytes()),
-		};
+		let file =
+			FileRef { host: place.host, path: rove_files::proto::join(&place.root, path.as_bytes()) };
 		let rel_owned = rel.to_owned();
 		crate::view::file::read_through(
 			app,

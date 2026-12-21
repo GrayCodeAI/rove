@@ -3,10 +3,10 @@
 
 use std::{fmt, fs, path::Path};
 
-use serde::Deserialize;
-use serde_json::Value;
 use rove_harness::synth::parse_combo;
 use rove_window::grammar::quoted;
+use serde::Deserialize;
+use serde_json::Value;
 
 use crate::settings::Layout;
 
@@ -279,8 +279,8 @@ fn key(e: &Value, mods: &Value) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::json;
 	use rove_window::grammar::tokenize;
+	use serde_json::json;
 
 	use super::*;
 

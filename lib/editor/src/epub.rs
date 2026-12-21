@@ -2323,8 +2323,7 @@ mod tests {
 	/// Collects every heading's `heading_slug` produced by
 	/// `rove_markdown::parse`.
 	fn rendered_heading_anchors(markdown: &str) -> Vec<String> {
-		let doc =
-			rove_markdown::parse(markdown, &Options { math: Math::Off, ..Options::default() });
+		let doc = rove_markdown::parse(markdown, &Options { math: Math::Off, ..Options::default() });
 		let mut out = Vec::new();
 		fn walk(blocks: &[Block<'_>], out: &mut Vec<String>) {
 			for block in blocks {

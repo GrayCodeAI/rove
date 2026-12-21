@@ -9,8 +9,8 @@ use std::{
 };
 
 use jiff::{SignedDuration, civil::DateTime};
-use serde_json::json;
 use rove_term::{Color, Lens, OutputLine};
+use serde_json::json;
 
 use crate::{
 	Builtin, Ctx, Family, Incremental,
@@ -908,10 +908,9 @@ fn ls_view(lines: &[OutputLine], status: Option<i32>, ctx: &Ctx) -> Option<Node>
 					path_label(d, d, Kind::Dir, cwd),
 					span(format!("  {}", entries.len() + hidden), "muted"),
 				],
-				None => vec![span(
-					rove_i18n::tr!("files.entries", count = entries.len() + hidden),
-					"muted",
-				)],
+				None => {
+					vec![span(rove_i18n::tr!("files.entries", count = entries.len() + hidden), "muted")]
+				},
 			};
 			body.push(build::section(head, c));
 		} else {
@@ -1960,10 +1959,7 @@ impl Incremental for FindStream {
 		let cwd = self.cwd.as_deref();
 		let extra = has_extra.then_some(&extra_trie);
 		let mut out = vec![
-			build::row(vec![build::badge(
-				rove_i18n::tr!("counts.paths", count = count),
-				"neutral",
-			)]),
+			build::row(vec![build::badge(rove_i18n::tr!("counts.paths", count = count), "neutral")]),
 			build::tree(trie_nodes(Some(&self.trie), extra, None, 0, cwd)),
 		];
 		if count > MAX_ROWS {
@@ -2627,8 +2623,8 @@ fn which_view(lines: &[OutputLine], status: Option<i32>, ctx: &Ctx) -> Option<No
 mod tests {
 	use std::{fmt::Write, path::Path};
 
-	use serde_json::Value;
 	use rove_term::Invocation;
+	use serde_json::Value;
 
 	use super::*;
 	use crate::testing::{find, view};

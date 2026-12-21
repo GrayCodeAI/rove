@@ -623,13 +623,9 @@ impl<B: Backend> Device<B> {
 			}
 			if parallel {
 				let mut built: [Option<Pipeline<B>>; N] = [const { None }; N];
-				rove_thread::fan_out(
-					Qos::Interactive,
-					built.iter_mut().zip(&descs),
-					|(slot, desc)| {
-						*slot = Some(self.pipeline(desc));
-					},
-				);
+				rove_thread::fan_out(Qos::Interactive, built.iter_mut().zip(&descs), |(slot, desc)| {
+					*slot = Some(self.pipeline(desc));
+				});
 				return built.map(|built| built.expect("fan_out builds every pipeline"));
 			}
 		}

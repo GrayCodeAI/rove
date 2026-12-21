@@ -18,9 +18,7 @@ use rove_db::sqlite::{
 };
 use rove_i18n::tr;
 use rove_kit::{FieldAction, FieldHandle, MenuItem, SearchField, TextField};
-use rove_ui::{
-	Document, EventKind, Key, NodeId, PointerButton, TimerId, css::Property as P, ui,
-};
+use rove_ui::{Document, EventKind, Key, NodeId, PointerButton, TimerId, css::Property as P, ui};
 
 use super::super::SqliteView;
 use crate::view::{Rove, keymap::sqlite::browse::Key as Chord, menus};
@@ -221,16 +219,14 @@ pub fn invalid(text: &str) -> Option<String> {
 /// Why `pattern` does not compile in the dialect `REGEXP` runs.
 #[cfg(native)]
 fn pattern_error(pattern: &str) -> Option<String> {
-	rove_db::sqlite::regex::Regex::new(pattern)
-		.err()
-		.map(|e| {
-			e.to_string()
-				.lines()
-				.last()
-				.unwrap_or_default()
-				.trim()
-				.to_owned()
-		})
+	rove_db::sqlite::regex::Regex::new(pattern).err().map(|e| {
+		e.to_string()
+			.lines()
+			.last()
+			.unwrap_or_default()
+			.trim()
+			.to_owned()
+	})
 }
 
 /// A browser tab has no regex engine of its own: the query reports a bad

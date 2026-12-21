@@ -12,8 +12,8 @@
 
 use std::path::{Path, PathBuf};
 
-use serde::{Deserialize, Serialize};
 use rove_window::grammar::Grammar;
+use serde::{Deserialize, Serialize};
 
 use super::{
 	Body, Pane, Session,

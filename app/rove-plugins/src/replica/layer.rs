@@ -2,13 +2,13 @@
 //! layer stack: tier, input/focus trap, opening focus and its return, and a
 //! placement next to another node of the same instance.
 
-use serde::{Deserialize, Serialize};
 use rove_ui::{
 	Document, NodeId, PxRect,
 	gfx::{Rect, Vec2},
 	placement::{Overflow, Side},
 	top_layer::{Anchor, AnchorPlacement, AnchorSizing, InputTrap, LayerTier},
 };
+use serde::{Deserialize, Serialize};
 
 /// How a node is presented.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

@@ -1177,12 +1177,9 @@ fn trace_line(
 ) -> TraceLine {
 	let (label, sheet, line, column) = match block {
 		rove_ui::TracedBlock::Inline => ("element.style".to_owned(), String::new(), 0, 0),
-		rove_ui::TracedBlock::Hints => (
-			rove_i18n::tr!("inspect.styles.presentation_attribute").into_owned(),
-			String::new(),
-			0,
-			0,
-		),
+		rove_ui::TracedBlock::Hints => {
+			(rove_i18n::tr!("inspect.styles.presentation_attribute").into_owned(), String::new(), 0, 0)
+		},
 		rove_ui::TracedBlock::Rule(rule) => {
 			let selector = rule
 				.selectors

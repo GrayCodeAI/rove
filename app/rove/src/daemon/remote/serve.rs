@@ -36,7 +36,6 @@ use std::{
 	time::Duration,
 };
 
-use rustls::pki_types::{CertificateDer, pem::PemObject as _};
 use rove_net::{
 	NodeKey,
 	direct::Candidates,
@@ -53,6 +52,7 @@ use rove_os::user::Account;
 #[cfg(unix)]
 use rove_sshkey::PublicKey;
 use rove_trace::{errln, outln};
+use rustls::pki_types::{CertificateDer, pem::PemObject as _};
 use tokio::sync::Semaphore;
 
 #[cfg(unix)]
@@ -405,10 +405,7 @@ fn parse(args: &[String]) -> Result<Args, String> {
 	while let Some(arg) = it.next() {
 		let mut value = || {
 			it.next().ok_or_else(|| {
-				rove_i18n::tr!(
-					"daemon.remote_serve.needs_value",
-					arg = rove_i18n::Arg::display(&arg),
-				)
+				rove_i18n::tr!("daemon.remote_serve.needs_value", arg = rove_i18n::Arg::display(&arg),)
 			})
 		};
 		match arg.as_str() {
@@ -597,10 +594,7 @@ pub(super) fn main(args: &[String]) -> ExitCode {
 		tracing::error!(error = message, "remote server startup failed");
 		errln!(
 			"{}",
-			rove_i18n::tr!(
-				"daemon.remote_serve.serve",
-				message = rove_i18n::Arg::display(&message),
-			)
+			rove_i18n::tr!("daemon.remote_serve.serve", message = rove_i18n::Arg::display(&message),)
 		);
 		ExitCode::FAILURE
 	};
@@ -609,10 +603,7 @@ pub(super) fn main(args: &[String]) -> ExitCode {
 		Err(error) => {
 			errln!(
 				"{}",
-				rove_i18n::tr!(
-					"daemon.remote_serve.serve_2",
-					error = rove_i18n::Arg::display(&error),
-				)
+				rove_i18n::tr!("daemon.remote_serve.serve_2", error = rove_i18n::Arg::display(&error),)
 			);
 			return ExitCode::from(2);
 		},

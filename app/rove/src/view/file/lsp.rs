@@ -17,7 +17,6 @@
 pub(super) mod hover;
 pub(super) mod words;
 
-use serde_json::{Value, json};
 use rove_code::{
 	Diagnostic as CodeDiag, InlayHint as CodeInlay, InlayKind, InlayTooltip, Severity,
 };
@@ -43,6 +42,7 @@ use rove_textbuf::{EditKind, fuzzy, segment::identifier_at};
 use rove_ui::{
 	Document, Key, KeyPress, Modifiers, NodeId, RetainedComponent, Tag, css::Property as P, gfx, ui,
 };
+use serde_json::{Value, json};
 
 use super::*;
 use crate::{

@@ -18,10 +18,10 @@
 
 use std::{fmt::Write as _, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::Screen;
 use rove_ui::{Document, Event, NodeId, css::Length, ui};
-use rove_app_icons::Icon;
 
 use super::{Card, Cx, Rove};
 use crate::view::{
@@ -215,10 +215,7 @@ fn column(at: usize, total: usize) -> u16 {
 fn scrollback(doc: &mut Document, body: NodeId, k: &Kept) -> NodeId {
 	let full = k.lines >= k.limit;
 	let cap = if full {
-		tr!(
-			"widgets.cards_lines.full",
-			value = rove_i18n::Arg::display(&(grouped(k.limit as u64)))
-		)
+		tr!("widgets.cards_lines.full", value = rove_i18n::Arg::display(&(grouped(k.limit as u64))))
 	} else {
 		tr!(
 			"widgets.cards_lines.of",

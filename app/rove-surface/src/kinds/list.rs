@@ -50,7 +50,7 @@
 
 use std::{cell::RefCell, ops::Range, rc::Rc};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_kit::{Kbds, Tab, Tabs, TabsAction};
@@ -62,7 +62,7 @@ use rove_ui::{
 	Document as UiDoc, Event, EventKind, NodeId, ScrollBehavior, Tag,
 	css::{Length, Property as P},
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	files, icons,
@@ -771,12 +771,7 @@ impl ListState {
 		self.row_h = tallest;
 		self.row_css = tallest / zoom;
 		self.generation += 1;
-		ui.set_uniform_items(
-			dom.slot,
-			rove_ui::ItemSelection::Widget,
-			self.rows.len(),
-			self.row_h,
-		);
+		ui.set_uniform_items(dom.slot, rove_ui::ItemSelection::Widget, self.rows.len(), self.row_h);
 		true
 	}
 

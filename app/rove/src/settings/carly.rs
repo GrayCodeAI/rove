@@ -2,8 +2,8 @@
 //! voice, whether opening her starts it, and the interval of the scheduler's
 //! built-in heartbeat task (id 0).
 
-use serde::{Deserialize, Serialize};
 use rove_settings::settings;
+use serde::{Deserialize, Serialize};
 
 /// The model Carly uses by default: omp's fast role.
 pub const DEFAULT_MODEL: &str = "@smol";

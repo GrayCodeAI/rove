@@ -46,8 +46,7 @@ const PULL_MAX: f32 = 48.0;
 /// The glimpse's stylesheet, registered on the stage (`.tn-stage`) its
 /// scrim and panes live in (and on any other host a glimpse pane lives on,
 /// such as the draft's); its foot's Esc keycap is kit's host (`kbd`).
-pub(in crate::view) const GLIMPSE: rove_ui::Sheet =
-	rove_ui::sheet!("../../styles/glimpse.css");
+pub(in crate::view) const GLIMPSE: rove_ui::Sheet = rove_ui::sheet!("../../styles/glimpse.css");
 
 /// The glimpse's view state.
 #[derive(Default)]

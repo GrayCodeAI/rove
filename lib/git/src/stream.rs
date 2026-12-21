@@ -561,12 +561,8 @@ fn unified(old: &[u8], new: &[u8]) -> Option<Vec<u8>> {
 	let runs = rove_diff::line_runs_bytes(old, new, MAX_EDIT)?;
 	let old_tokens = rove_diff::line_tokens_bytes(old);
 	let new_tokens = rove_diff::line_tokens_bytes(new);
-	let hunks = rove_diff::structured_patch_hunks_from_runs(
-		Some(CONTEXT),
-		&old_tokens,
-		&new_tokens,
-		&runs,
-	);
+	let hunks =
+		rove_diff::structured_patch_hunks_from_runs(Some(CONTEXT), &old_tokens, &new_tokens, &runs);
 	let mut out = Vec::new();
 	for hunk in hunks {
 		let range = |start: u32, lines: u32| match lines {

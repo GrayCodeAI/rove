@@ -12,9 +12,9 @@
 
 use std::{fmt::Write as _, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_git::{model::Branch, ops::Op, repos::Place};
 use rove_ui::{Document, NodeId, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Over,
@@ -572,10 +572,7 @@ pub fn lift_items(app: &Rove, target: &Target) -> Vec<LiftItem> {
 					let n = b.clone();
 					confirm(
 						app,
-						rove_i18n::tr!(
-							"files_carly.files_phone_branches.delete_tag_n",
-							n = n.as_str()
-						),
+						rove_i18n::tr!("files_carly.files_phone_branches.delete_tag_n", n = n.as_str()),
 						rove_i18n::tr!(
 							"files_carly.files_phone_branches.\
 							 only_this_repository_s_tag_goes_a_pushed_tag_stays_on_i"

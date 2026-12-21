@@ -13,10 +13,10 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use serde_json::Value as Json;
 use rove_platform::{App as _, Event, Host, Proxy, WindowOptions};
 use rove_thread::{Builder, Qos};
 use rove_ui::gfx::{Gpu, GpuOptions};
+use serde_json::Value as Json;
 
 use crate::{App, Doc, DocWindow};
 
@@ -97,8 +97,8 @@ impl<T, W> Completion<T, W> {
 		// Capture the publisher before the worker starts, so dropping it
 		// also reports an exit before `work` runs.
 		let (completion, publisher) = Self::pair(wake);
-		let worker = Builder::new("rove-gpu-open", Qos::Interactive)
-			.spawn(move || publisher.run_then(work))?;
+		let worker =
+			Builder::new("rove-gpu-open", Qos::Interactive).spawn(move || publisher.run_then(work))?;
 		// A graphics driver can end the worker in place (a raw exit, a
 		// seccomp kill), so its publisher never drops: once the thread is
 		// gone, a result still missing reads as an exit without one instead

@@ -15,8 +15,8 @@
 //! and saves it at once, so it exists on disk. `[[name#Heading]]` scrolls
 //! to the heading, `[[#Heading]]` in the document itself.
 
-use rove_kit::{Dialog, DialogHandle};
 use rove_app_icons::Icon;
+use rove_kit::{Dialog, DialogHandle};
 
 use super::*;
 

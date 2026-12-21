@@ -191,15 +191,16 @@ impl Drop for Mapping {
 		if let Ok(runtime) = tokio::runtime::Handle::try_current() {
 			runtime.spawn(delete);
 		} else {
-			let _ = rove_thread::Builder::new("punch-unmap", rove_thread::Qos::Background)
-				.spawn(move || {
+			let _ = rove_thread::Builder::new("punch-unmap", rove_thread::Qos::Background).spawn(
+				move || {
 					if let Ok(runtime) = tokio::runtime::Builder::new_current_thread()
 						.enable_all()
 						.build()
 					{
 						runtime.block_on(delete);
 					}
-				});
+				},
+			);
 		}
 	}
 }

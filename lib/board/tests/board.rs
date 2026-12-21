@@ -352,8 +352,8 @@ fn matches_needs_every_word() {
 	assert!(refactor.matches(""));
 	let board = Board::parse(OBSIDIAN);
 	let ship = board.card(id(&board, "Ship")).unwrap();
-	assert!(ship.matches("#TE board"));
-	assert!(!ship.matches("#ern"));
+	assert!(ship.matches("#RO board"));
+	assert!(!ship.matches("#ove"));
 	// `#123` is an issue reference, not a tag, so it filters as text.
 	let fix = board.card(id(&board, "Fix")).unwrap();
 	assert!(fix.meta().tags.is_empty());

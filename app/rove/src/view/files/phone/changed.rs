@@ -13,6 +13,7 @@
 
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{Change, DiffRequest, Scope, WorkingFile},
 	ops::Op,
@@ -20,7 +21,6 @@ use rove_git::{
 	repos::Place,
 };
 use rove_ui::ui;
-use rove_app_icons::Icon;
 
 use super::{
 	gesture::Target,

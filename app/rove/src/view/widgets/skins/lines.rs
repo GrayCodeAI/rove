@@ -15,12 +15,12 @@
 
 use std::fmt::Write as _;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{
 	InlineStyle, SvgElement, Tag,
 	css::{Length, Property},
 };
-use rove_app_icons::Icon;
 
 use super::{Cx, Face, StyleDef, reading};
 use crate::{

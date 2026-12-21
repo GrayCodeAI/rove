@@ -15,8 +15,8 @@ use std::{
 	time::{Duration, Instant, SystemTime},
 };
 
-use serde::Serialize;
 use rove_term::{CaptureFormat, Mods, MouseAction, MouseButton};
+use serde::Serialize;
 
 use super::{
 	client::{Client, Restarted},
@@ -584,9 +584,7 @@ fn run(name: &str, args: &Args) -> Result<ExitCode, Fail> {
 			args.allow(&[])?;
 			let command = args.text(1);
 			if command.is_empty() {
-				return Err(Fail::Usage(
-					rove_i18n::tr!("daemon.cli.run_takes_command").into_owned(),
-				));
+				return Err(Fail::Usage(rove_i18n::tr!("daemon.cli.run_takes_command").into_owned()));
 			}
 			let script = args.script()?;
 			let block = script.resolve(block)?;
@@ -776,10 +774,9 @@ fn run(name: &str, args: &Args) -> Result<ExitCode, Fail> {
 			if json {
 				print_json(&serde_json::json!({ "removed": id }))?;
 			} else {
-				out(&rove_i18n::tr!(
-					"daemon.cli.extension_removed",
-					id = rove_i18n::Arg::display(&id),
-				));
+				out(
+					&rove_i18n::tr!("daemon.cli.extension_removed", id = rove_i18n::Arg::display(&id),),
+				);
 			}
 			Ok(ExitCode::SUCCESS)
 		},
@@ -1025,9 +1022,7 @@ fn run(name: &str, args: &Args) -> Result<ExitCode, Fail> {
 			args.allow(&["--html", "--ansi", "--scrollback", "--surfaces"])?;
 			let format = match (args.has("--html"), args.has("--ansi")) {
 				(true, true) => {
-					return Err(Fail::Usage(
-						rove_i18n::tr!("daemon.cli.pick_html_ansi",).into_owned(),
-					));
+					return Err(Fail::Usage(rove_i18n::tr!("daemon.cli.pick_html_ansi",).into_owned()));
 				},
 				(true, false) => CaptureFormat::Html,
 				(false, true) => CaptureFormat::Ansi,
@@ -1284,10 +1279,7 @@ fn run(name: &str, args: &Args) -> Result<ExitCode, Fail> {
 			Ok(ExitCode::SUCCESS)
 		},
 		_ => Err(Fail::Usage(if handles(name) {
-			rove_i18n::tr!(
-				"daemon.cli.takes_other_arguments",
-				name = rove_i18n::Arg::display(&name),
-			)
+			rove_i18n::tr!("daemon.cli.takes_other_arguments", name = rove_i18n::Arg::display(&name),)
 		} else {
 			rove_i18n::tr!("daemon.cli.no_command", name = rove_i18n::Arg::display(&name))
 		})),
@@ -1342,10 +1334,7 @@ fn mouse(args: &Args, action: &str, (col, row): (&str, &str)) -> Result<MouseArg
 	};
 	let mods = args.value("--mods").unwrap_or_default();
 	let mods = wire::parse_mods(mods).ok_or_else(|| {
-		Fail::Usage(rove_i18n::tr!(
-			"daemon.cli.no_modifiers",
-			mods = rove_i18n::Arg::display(&mods),
-		))
+		Fail::Usage(rove_i18n::tr!("daemon.cli.no_modifiers", mods = rove_i18n::Arg::display(&mods),))
 	})?;
 	let cell = |s: &str| {
 		s.parse::<u16>().map_err(|_| {
@@ -1473,10 +1462,7 @@ fn record(args: &Args, dir: Option<&Path>, stop: bool) -> Result<ExitCode, Fail>
 		if args.has("--json") {
 			print_json(&serde_json::json!({ "dir": dir }))?;
 		} else {
-			out(&rove_i18n::tr!(
-				"daemon.cli.recorded_into",
-				dir = rove_i18n::Arg::display(&dir),
-			));
+			out(&rove_i18n::tr!("daemon.cli.recorded_into", dir = rove_i18n::Arg::display(&dir),));
 		}
 		return Ok(ExitCode::SUCCESS);
 	}
@@ -1747,11 +1733,9 @@ fn stops(running: u32, working: u32) -> String {
 	match (running, working) {
 		(0, _) => rove_i18n::tr!("daemon.cli.stops_session_no_program_running").into_owned(),
 		(_, 0) => rove_i18n::tr!("daemon.cli.stop_programs", running = running),
-		_ => rove_i18n::tr!(
-			"daemon.cli.stop_programs_and_agents",
-			running = running,
-			working = working,
-		),
+		_ => {
+			rove_i18n::tr!("daemon.cli.stop_programs_and_agents", running = running, working = working,)
+		},
 	}
 }
 

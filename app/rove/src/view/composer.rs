@@ -102,13 +102,13 @@
 //! those keys until it runs. Scrolling, selecting, copying, Find and
 //! resizing never wake it.
 
+use rove_surface::{EditOp, EditSent, kinds::editing::byte_to_utf16};
 use rove_term::{
 	Key as TermKey, Mods,
 	surface::{Kind, part},
 };
 use rove_termview::{Keyboard, Sending};
 use rove_ui::{EditCommand, Key, KeyPress, Modifiers};
-use rove_surface::{EditOp, EditSent, kinds::editing::byte_to_utf16};
 
 use super::Rove;
 use crate::session::{Pane, WakeInput};

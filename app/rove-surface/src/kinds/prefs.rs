@@ -57,7 +57,7 @@
 //! div.pf-scroll > div.pf-doc, div.pf-editor]` (page and sheet alike close
 //! through `.pf-close`, `esc` named in its tooltip).
 
-use serde_json::{Map, Value, json};
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_kit::{Kbd, keycap, prefs};
@@ -66,7 +66,7 @@ use rove_ui::{
 	Document as UiDoc, Event, EventKind, NodeId, ScrollBlock, Tag,
 	css::{Length, Property},
 };
-use rove_app_icons::Icon;
+use serde_json::{Map, Value, json};
 
 use super::{chips::append_icon, editor::utf16_to_byte, forms_phone};
 use crate::{

@@ -20,12 +20,7 @@ use std::collections::HashMap;
 use std::path::Path;
 use std::{path::PathBuf, sync::Arc, time::Duration};
 
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
 use rove_kit::ToastLevel;
-#[cfg(desktop)]
-use rove_term::{Inbox, Terminal};
-use rove_term::{Screen, SurfaceId, SurfaceMode};
 use rove_plugins::{
 	catalog::{Catalog, Status},
 	effect::Effect,
@@ -36,6 +31,11 @@ use rove_plugins::{
 	host::{BlockLaunch, HostEvent, Out, PaneInfo, Runtime, SpawnSpec, Target},
 	manifest::Paths,
 };
+#[cfg(desktop)]
+use rove_term::{Inbox, Terminal};
+use rove_term::{Screen, SurfaceId, SurfaceMode};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use web_time::Instant;
 
 use super::{
@@ -911,8 +911,7 @@ impl Session {
 				pane.error = Some(error.clone());
 				self.out.toasts.push(Toast {
 					level: ToastLevel::Error,
-					text:  rove_i18n::tr!("cli.session_plugin.could_not_start_the_block")
-						.into_owned(),
+					text:  rove_i18n::tr!("cli.session_plugin.could_not_start_the_block").into_owned(),
 					sub:   error,
 					pane:  Some(id),
 				});
@@ -1209,12 +1208,12 @@ impl Session {
 mod tests {
 	use std::path::PathBuf;
 
-	use serde_json::json;
-	use rove_term::{Inbox, Link, Screen, SurfaceEnv, SurfaceMode, Terminal};
 	use rove_plugins::{
 		catalog::{Catalog, Entry, LensRule, Status},
 		lens::{Lenses, Rules},
 	};
+	use rove_term::{Inbox, Link, Screen, SurfaceEnv, SurfaceMode, Terminal};
+	use serde_json::json;
 	use web_time::Instant;
 
 	use super::{Session, VIEW_WAIT};
@@ -1488,8 +1487,7 @@ mod tests {
 		app.render();
 		let before = input.load(Ordering::Relaxed);
 		app.ui.click(shared[0]);
-		app.ui
-			.handle_input(rove_ui::InputEvent::Text("x".into()));
+		app.ui.handle_input(rove_ui::InputEvent::Text("x".into()));
 		app.ui
 			.handle_input(rove_ui::InputEvent::Paste("never forward".into()));
 		app.drain_deferred();

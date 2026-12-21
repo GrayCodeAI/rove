@@ -5,8 +5,8 @@
 //! shell `history`, `cal` month grids and Homebrew (`brew
 //! list`/`outdated`/`info`/`search`/`install`).
 
-use serde_json::json;
 use rove_term::{Attrs, Lens, OutputLine};
+use serde_json::json;
 
 use crate::{
 	Builtin, Ctx, Family,
@@ -1661,11 +1661,10 @@ fn brew_versions(texts: &[&str]) -> Option<Node> {
 	if rows.is_empty() {
 		return None;
 	}
-	let cols =
-		vec![Col { priority: 3, ..Col::new("name", rove_i18n::tr!("system.name")) }, Col {
-			grow: 1.0,
-			..Col::new("versions", rove_i18n::tr!("system.versions"))
-		}];
+	let cols = vec![Col { priority: 3, ..Col::new("name", rove_i18n::tr!("system.name")) }, Col {
+		grow: 1.0,
+		..Col::new("versions", rove_i18n::tr!("system.versions"))
+	}];
 	Some(capped(build::table(cols, rows), texts.len()))
 }
 
@@ -1894,8 +1893,8 @@ fn brew_steps(texts: &[&str], status: Option<i32>) -> Option<Node> {
 mod tests {
 	use std::path::Path;
 
-	use serde_json::Value;
 	use rove_term::Invocation;
+	use serde_json::Value;
 
 	use super::*;
 	use crate::testing::{self, find};

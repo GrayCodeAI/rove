@@ -13,8 +13,8 @@ use std::{
 	fmt::Write as _,
 };
 
-use serde_json::Value as Json;
 use rove_ui::{Document, NodeId, RetainedComponent, Sheet, Tag, css::Property, sheet};
+use serde_json::Value as Json;
 
 /// The `data-component` identity of a [`JsonTree`] host.
 pub const JSON_TREE_HOST: &str = "json-tree";
@@ -526,8 +526,8 @@ fn flatten<V: JsonValue>(
 
 #[cfg(test)]
 mod tests {
-	use serde_json::json;
 	use rove_ui::Document;
+	use serde_json::json;
 
 	use super::{JsonAction, JsonTree, PAGE, path};
 

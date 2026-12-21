@@ -54,8 +54,8 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use serde_json::json;
 use rove_ui::{FlushTimes, PaintCounts, gfx::FrameTimings};
+use serde_json::json;
 use web_time::Instant;
 
 /// Launch marks: `main`'s instant and wall-clock time (ms since the Unix

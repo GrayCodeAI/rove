@@ -129,12 +129,7 @@ impl CodeView {
 	/// A finger's tap on hunk `i`'s gutter bar: unfolds its bar (another
 	/// hunk's closes), or folds it when it is that hunk's. True when it
 	/// opened.
-	pub(crate) fn tap_hunk(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &Document,
-		i: usize,
-	) -> bool {
+	pub(crate) fn tap_hunk(&mut self, ui: &mut rove_ui::Document, doc: &Document, i: usize) -> bool {
 		let Some(h) = self.git.changes.hunks().get(i) else {
 			return false;
 		};

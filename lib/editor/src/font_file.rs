@@ -9,6 +9,8 @@ pub mod woff;
 
 use std::sync::Arc;
 
+use rove_gfx::{Path, PathBuilder};
+use rove_math::{Affine2, Vec2};
 use skrifa::{
 	FontRef, GlyphId, MetadataProvider as _, Tag,
 	instance::{LocationRef, Size},
@@ -16,8 +18,6 @@ use skrifa::{
 	raw::{FileRef, TableProvider as _},
 	string::StringId,
 };
-use rove_gfx::{Path, PathBuilder};
-use rove_math::{Affine2, Vec2};
 pub use view::FontView;
 pub use woff::{ContainerFormat, FontDecodeError};
 

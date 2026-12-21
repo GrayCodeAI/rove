@@ -22,13 +22,13 @@ use std::{
 	path::{Path, PathBuf},
 };
 
+use rove_app_icons::Icon;
 use rove_harness::Settle;
 use rove_i18n::tr;
 use rove_kit::{Dialog, DialogHandle, DialogSize};
 use rove_platform::Permission;
 use rove_ui::{Document, DragData, DragOps, DropOp, EventKind, NodeId, PointerButton, ui};
 use rove_window::grammar::Grammar;
-use rove_app_icons::Icon;
 
 use super::Rove;
 use crate::session::Launch;

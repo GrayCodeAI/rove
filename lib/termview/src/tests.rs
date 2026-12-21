@@ -1033,9 +1033,7 @@ impl Reader {
 				el
 			})
 			.collect();
-		ui.sync_items(column, rove_ui::ItemSelection::Widget, (0..20).map(|k| (k, 0)), |_, _| {
-			100.0
-		});
+		ui.sync_items(column, rove_ui::ItemSelection::Widget, (0..20).map(|k| (k, 0)), |_, _| 100.0);
 		let mut reader = Self { ui, handle, key, column, children, heights: Vec::new() };
 		reader.style(|_| 100.0);
 		reader.mount();
@@ -1186,12 +1184,10 @@ fn another_document_in_the_block_starts_at_its_end() {
 	let mut r = Reader::new();
 	// The view shows another list in its place: every child it held
 	// went.
-	r.ui.sync_items(
-		r.column,
-		rove_ui::ItemSelection::Widget,
-		(100..120).map(|k| (k, 0)),
-		|_, _| 100.0,
-	);
+	r.ui
+		.sync_items(r.column, rove_ui::ItemSelection::Widget, (100..120).map(|k| (k, 0)), |_, _| {
+			100.0
+		});
 	for el in std::mem::take(&mut r.children) {
 		r.ui.remove(el);
 	}

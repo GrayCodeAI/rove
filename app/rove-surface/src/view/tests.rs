@@ -1,4 +1,3 @@
-use serde_json::{Value, json};
 use rove_hash::HashMap;
 use rove_math::Size;
 use rove_term::{
@@ -6,6 +5,7 @@ use rove_term::{
 	surface::{EpochId, InstanceUid},
 };
 use rove_ui::{Document as UiDocument, EditCommand, ScrollBehavior, Tag, css::Property};
+use serde_json::{Value, json};
 
 use super::{
 	Chat, ChatWidth, DESIGN_FONT, EditOp, EditSent, Env, FIT_SIGHT_READS, Hosts, Intro, Output,

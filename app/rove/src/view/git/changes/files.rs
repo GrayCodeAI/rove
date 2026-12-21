@@ -26,6 +26,7 @@
 
 use std::{borrow::Cow, collections::BTreeMap, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_diff::patch::Diffstat;
 use rove_git::{
 	model::{Change, DiffRequest, FileChange, Oid, Scope, WorkingFile},
@@ -43,7 +44,6 @@ use rove_ui::{
 	Document, Event, EventKind, Items, Key, Modifiers, NodeId, PointerButton, ScrollBlock, Tag,
 	css::Property as P, ui,
 };
-use rove_app_icons::Icon;
 
 use super::Panel;
 use crate::view::{

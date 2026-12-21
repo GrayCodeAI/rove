@@ -1,5 +1,6 @@
 //! The General, Terminal, Sessions and Advanced pages.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	Select, SelectAction,
@@ -8,7 +9,6 @@ use rove_kit::{
 #[cfg(any(target_os = "macos", target_os = "linux", windows))]
 use rove_kit::{Switch, SwitchAction};
 use rove_ui::{Document, Modifiers, NodeId, Tag, ui};
-use rove_app_icons::Icon;
 
 #[cfg(native)]
 use super::At;
@@ -1093,10 +1093,7 @@ pub fn sessions(doc: &mut Document, prefs: kit::Prefs, model: &mut RovePrefsMode
 		model,
 		sec,
 		&rove_i18n::tr!("prefs.pages.reconnect_to_remote_hosts"),
-		&rove_i18n::tr!(
-			"prefs.pages.reconnect_hosts_hint",
-			machine = hosts::this_machine().as_ref(),
-		),
+		&rove_i18n::tr!("prefs.pages.reconnect_hosts_hint", machine = hosts::this_machine().as_ref(),),
 		|s| s.reconnect_hosts,
 		|s, v| s.reconnect_hosts = v,
 	);

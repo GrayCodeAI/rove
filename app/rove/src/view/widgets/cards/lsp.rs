@@ -1,7 +1,7 @@
 //! Language Server widget: the focused file's server and its controls.
 
-use rove_ui::{Document, NodeId, ui};
 use rove_app_icons::Icon;
+use rove_ui::{Document, NodeId, ui};
 
 use super::{Card, Cx};
 use crate::view::{

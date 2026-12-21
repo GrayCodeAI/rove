@@ -45,10 +45,10 @@ use std::borrow::Cow;
 
 #[cfg(native)]
 use flume::Receiver;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{FieldAction, Kbd, Kbds};
 use rove_ui::{Document, Event, Key, NodeId, Tag, sheet, ui};
-use rove_app_icons::Icon;
 
 #[cfg(native)]
 use super::services::Capability;
@@ -681,8 +681,7 @@ fn popover_key(doc: &mut Document, ev: &mut Event) {
 		.iter()
 		.position(|&a| a == ev.target)
 		.unwrap_or_else(|| if ev.key == Some(Key::Down) { last } else { 0 });
-	let Some(to) = rove_kit::list_jump(ev, at, acts.len(), rove_kit::ListboxQuery::Empty)
-	else {
+	let Some(to) = rove_kit::list_jump(ev, at, acts.len(), rove_kit::ListboxQuery::Empty) else {
 		return;
 	};
 	rove_kit::focus::focus(doc, acts[to]);
@@ -1249,10 +1248,7 @@ fn unpin(app: &mut Rove, spec: &crate::daemon::remote::HostSpec) -> Vec<(String,
 /// way to it pinned to the same key (its relay endpoint id, its other
 /// addresses), as `(authority, fingerprint)` in file order.
 #[cfg(native)]
-pub(crate) fn pins_of(
-	known: &rove_net::pins::KnownHosts,
-	names: &[&str],
-) -> Vec<(String, String)> {
+pub(crate) fn pins_of(known: &rove_net::pins::KnownHosts, names: &[&str]) -> Vec<(String, String)> {
 	let entries = known.entries();
 	let keys: Vec<&str> = entries
 		.iter()
@@ -1503,12 +1499,7 @@ fn copy_print(app: &mut Rove) {
 		},
 	};
 	app.ui.copy(print.clone());
-	rove_kit::toast_level(
-		&mut app.ui,
-		rove_kit::ToastLevel::Info,
-		&tr!("stage.hosts.copied"),
-		"",
-	);
+	rove_kit::toast_level(&mut app.ui, rove_kit::ToastLevel::Info, &tr!("stage.hosts.copied"), "");
 }
 
 /// `fingerprint` (`SHA256:Vn8Rt2Lw…`) in the 4-character blocks the phone
@@ -2075,8 +2066,7 @@ fn peer_key(doc: &mut Document, ev: &Event) -> bool {
 	let Some(at) = peers.iter().position(|&p| p == ev.target) else {
 		return false;
 	};
-	let Some(to) = rove_kit::list_jump(ev, at, peers.len(), rove_kit::ListboxQuery::Empty)
-	else {
+	let Some(to) = rove_kit::list_jump(ev, at, peers.len(), rove_kit::ListboxQuery::Empty) else {
 		return false;
 	};
 	if let Some(choice) = doc.attr(peers[to], "data-choice").and_then(|v| v.text()) {
@@ -2192,11 +2182,7 @@ fn sync_dialog(app: &mut Rove) {
 			super::touch::haptic(app, super::touch::Haptic::Success);
 		}
 		close_shown(app);
-		rove_kit::toast(
-			&mut app.ui,
-			&message,
-			&tr!("stage.hosts.its_sessions_are_in_the_tab_list"),
-		);
+		rove_kit::toast(&mut app.ui, &message, &tr!("stage.hosts.its_sessions_are_in_the_tab_list"));
 		super::stage::focus_grid(app);
 		// Connecting opened a new session there: its running ones may be
 		// what the user came for.

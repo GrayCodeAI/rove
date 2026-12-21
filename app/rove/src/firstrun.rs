@@ -185,8 +185,7 @@ impl Relocation {
 			));
 		}
 		if self.origin == Origin::Downloads
-			&& let Some(Err(error)) =
-				rove_os::trash::trash(std::slice::from_ref(&self.bundle)).pop()
+			&& let Some(Err(error)) = rove_os::trash::trash(std::slice::from_ref(&self.bundle)).pop()
 		{
 			tracing::warn!(path = %self.bundle.display(), error = %error, "cannot trash old bundle");
 		}

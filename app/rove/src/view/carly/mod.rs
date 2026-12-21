@@ -66,9 +66,15 @@ pub mod world;
 use std::{borrow::Cow, rc::Rc, time::Duration};
 
 use jiff::Timestamp;
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
+use rove_carly::{
+	Answer, Attachment, Call, Event, Origin, ToolState, Voice,
+	history::Exchange,
+	prompt::{Asked, Mention, MentionKind},
+};
 use rove_kit::{Button, Composer, ToastLevel};
 use rove_markdown_view::{Fence, MarkdownHandle, MarkdownView};
+use rove_surface::clock::{self, Format};
 use rove_thread::Wake;
 use rove_ui::{
 	Document, EventKind, Key, NodeId, PointerButton, RetainedComponent, Tag, TimerId,
@@ -76,13 +82,7 @@ use rove_ui::{
 	top_layer::{InputTrap, LayerTier},
 	ui,
 };
-use rove_carly::{
-	Answer, Attachment, Call, Event, Origin, ToolState, Voice,
-	history::Exchange,
-	prompt::{Asked, Mention, MentionKind},
-};
-use rove_app_icons::Icon;
-use rove_surface::clock::{self, Format};
+use serde_json::{Value, json};
 use web_time::Instant;
 
 use self::brain::{Brain, HostBrain};

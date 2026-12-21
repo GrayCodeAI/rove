@@ -14,12 +14,12 @@
 
 use std::{collections::BTreeMap, convert::Infallible, ops::Range, rc::Rc, sync::Arc};
 
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_kit::{CheckAction, Checkbox};
 use rove_markdown_view::{MarkdownHandle, MarkdownView};
 use rove_ui::{Document, Event, NodeId, RetainedComponent, ScrollBlock, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

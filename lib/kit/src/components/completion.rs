@@ -381,9 +381,7 @@ fn row_parts(doc: &Document, row: NodeId) -> ListboxRowNodes {
 mod tests {
 	use std::{cell::RefCell, rc::Rc};
 
-	use rove_ui::{
-		Document, InputEvent, Modifiers, NodeId, Pointer, PointerButton, Tag, gfx::Rect,
-	};
+	use rove_ui::{Document, InputEvent, Modifiers, NodeId, Pointer, PointerButton, Tag, gfx::Rect};
 
 	use super::{Completion, CompletionHover, CompletionPointer, LIMIT};
 	use crate::{Activation, ActivationVia, ListboxAction, ListboxReveal, ListboxRow};

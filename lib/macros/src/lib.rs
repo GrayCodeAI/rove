@@ -23,8 +23,8 @@
 //! );
 //! ```
 //!
-//! - Lowercase tags are `rove_ui::Tag` variants (`h1` → `Tag::H1`);
-//!   uppercase (or path) tags are `rove_ui::RetainedComponent`s built with
+//! - Lowercase tags are `rove_ui::Tag` variants (`h1` → `Tag::H1`); uppercase
+//!   (or path) tags are `rove_ui::RetainedComponent`s built with
 //!   `Props::default()` plus one setter per attribute (`is-open={x}` →
 //!   `.is_open(x)`), whose children mount into the component's slot;
 //!   `<i:name/>` is the `Icon::Name` component of whichever `Icon` set the

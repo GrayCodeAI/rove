@@ -5,6 +5,7 @@
 
 use std::collections::BTreeSet;
 
+use rove::view::retro;
 use rove_ui::{
 	color::Rgba,
 	gfx::{
@@ -12,7 +13,6 @@ use rove_ui::{
 		Scene,
 	},
 };
-use rove::view::retro;
 
 struct NoGlyphs;
 

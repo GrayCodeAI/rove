@@ -12,12 +12,12 @@
 
 use std::{fmt::Write as _, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_disasm::{
 	DisasmOp, ExportInfo, FunctionInfo, ImportInfo, ListSort, NameInfo, ProblemInfo, SegmentInfo,
 	StringInfo, TypeDetail, TypeKind, TypeSummary, static_list_names,
 };
 use rove_ui::{Document, Key, NodeId, PointerButton, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{ActiveModal, BackendPhase, DisasmView, PendingKind, SidebarState};
 use crate::{

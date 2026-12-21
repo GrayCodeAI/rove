@@ -19,10 +19,10 @@
 use std::sync::Arc;
 
 use parking_lot::Mutex;
-use serde::Deserialize;
 use rove_hash::HashSet;
 use rove_thread::Wake;
 use rove_ui::text::FaceData;
+use serde::Deserialize;
 use wasm_bindgen::{JsCast as _, JsValue};
 use wasm_bindgen_futures::{JsFuture, spawn_local};
 use web_sys::{Cache, Response};

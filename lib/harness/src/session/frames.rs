@@ -269,10 +269,10 @@ impl<A: Harness> Session<A> {
 	/// time advances a display frame at a time (at least one, as a window
 	/// draws after input) while any of these holds:
 	/// - a document has a finite CSS transition or CSS or WAAPI animation
-	///   ([`rove_ui::Document::finishing_motion`]: kit `glide`, the
-	///   `.closing` exits of `motion::leave`) that ends within [`SETTLE_MS`] of
-	///   the shot; one under way at the shot that ends later (a hint fading in
-	///   after seconds) is shot as it stands;
+	///   ([`rove_ui::Document::finishing_motion`]: kit `glide`, the `.closing`
+	///   exits of `motion::leave`) that ends within [`SETTLE_MS`] of the shot;
+	///   one under way at the shot that ends later (a hint fading in after
+	///   seconds) is shot as it stands;
 	/// - an app timer comes due within [`SETTLE_TIMER_MS`] after the motion
 	///   waited for ends, or after the settle began: the timer ending an exit. A
 	///   periodic timer re-arming later is not chased;

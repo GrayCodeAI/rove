@@ -338,8 +338,7 @@ fn parse_uris(list: &str) -> (Vec<PathBuf>, Vec<String>) {
 
 /// A PNG as an image at scale 1.
 fn decode_png(bytes: &[u8]) -> Option<Image> {
-	let decoded =
-		rove_image::decode(rove_image::Format::Png, bytes, rove_image::Limits::NONE);
+	let decoded = rove_image::decode(rove_image::Format::Png, bytes, rove_image::Limits::NONE);
 	let image = match decoded {
 		Ok(image) => image,
 		Err(err) => {

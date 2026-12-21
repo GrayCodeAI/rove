@@ -32,9 +32,9 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use rusqlite::{Connection, OptionalExtension, params};
 use rove_hash::{HashMap, HashSet};
 use rove_trace::summary::Summary;
+use rusqlite::{Connection, OptionalExtension, params};
 
 /// The schema version (`PRAGMA user_version`).
 const VERSION: i64 = 1;

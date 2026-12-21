@@ -11,12 +11,12 @@
 //! ([`NotebookRequest::Attach`]). Built on every target: the window side
 //! runs everywhere.
 
-use serde::{Deserialize, Serialize};
 use rove_notebook::{
 	kernel::{self, FigureFormat, Info, Kind, RequestId},
 	python::Interpreter,
 	store::Export,
 };
+use serde::{Deserialize, Serialize};
 
 /// What a window asks a notebook session.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -154,13 +154,13 @@ pub enum NotebookReply {
 mod tests {
 	use std::path::PathBuf;
 
-	use serde_json::Map;
 	use rove_notebook::{
 		Output, Stream,
 		kernel::{Event, Execute, FigureFormat, Info, Kind, Request},
 		python::{Interpreter, Source},
 		store::Export,
 	};
+	use serde_json::Map;
 
 	use super::{NotebookReply, NotebookRequest, Running};
 

@@ -215,10 +215,7 @@ fn client_main(target: &str, punch: bool) -> ExitCode {
 		Err(error) => {
 			rove_trace::errln!(
 				"{}",
-				rove_i18n::tr!(
-					"daemon.remote_doctor.doctor",
-					error = rove_i18n::Arg::display(&error),
-				)
+				rove_i18n::tr!("daemon.remote_doctor.doctor", error = rove_i18n::Arg::display(&error),)
 			);
 			return ExitCode::FAILURE;
 		},
@@ -298,10 +295,10 @@ fn resolve(
 		None => match target.parse::<HostSpec>() {
 			Ok(spec) => (spec, String::new()),
 			Err(error) => {
-				report
-					.add(Check::fail("spec", format!("{target:?}: {error}")).fix(rove_i18n::tr!(
-						"daemon.remote_doctor.name_user_host_port_user_endpoint"
-					)));
+				report.add(
+					Check::fail("spec", format!("{target:?}: {error}"))
+						.fix(rove_i18n::tr!("daemon.remote_doctor.name_user_host_port_user_endpoint")),
+				);
 				return None;
 			},
 		},
@@ -385,9 +382,8 @@ fn identities(spec: &HostSpec, network: Option<Network>, report: &mut Report) {
 					keys = rove_i18n::Arg::display(&keys.len()),
 				),
 			),
-			Err(error) => Check::warn("agent", format!("{}: {error}", path.display())).fix(
-				rove_i18n::tr!("daemon.remote_doctor.socket_stale_tmux_after_reattaching_eval"),
-			),
+			Err(error) => Check::warn("agent", format!("{}: {error}", path.display()))
+				.fix(rove_i18n::tr!("daemon.remote_doctor.socket_stale_tmux_after_reattaching_eval")),
 		},
 	});
 	let (credentials, skipped) = match proof::ssh::inventory(
@@ -1345,9 +1341,8 @@ mod host {
 			Verdict::Refused { user, refusal: Refusal::NoRule } => {
 				Check::fail("key", line).fix(rule(user))
 			},
-			Verdict::Refused { .. } => Check::fail("key", line).fix(rove_i18n::tr!(
-				"daemon.remote_doctor.name_existing_account_spelled_system_does",
-			)),
+			Verdict::Refused { .. } => Check::fail("key", line)
+				.fix(rove_i18n::tr!("daemon.remote_doctor.name_existing_account_spelled_system_does",)),
 			Verdict::Failed { user, authorized, rule: allowed } => {
 				let listing = match authorized {
 					Authorized::Listed => None,
@@ -1956,10 +1951,7 @@ mod host {
 		let Ok(output) = Command::new("lsof")
 			.args([
 				"-nP",
-				&rove_i18n::tr!(
-					"daemon.remote_doctor.iudp",
-					port = rove_i18n::Arg::display(&port),
-				),
+				&rove_i18n::tr!("daemon.remote_doctor.iudp", port = rove_i18n::Arg::display(&port),),
 				"-Fpc",
 			])
 			.stdin(Stdio::null())

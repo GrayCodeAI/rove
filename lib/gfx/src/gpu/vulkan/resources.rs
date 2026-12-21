@@ -16,9 +16,9 @@ use naga::{
 	proc::{BoundsCheckPolicies, BoundsCheckPolicy},
 };
 use parking_lot::Mutex;
-use smallvec::SmallVec;
 use rove_hash::HashMap;
 use rove_thread::Qos;
+use smallvec::SmallVec;
 
 use super::{
 	Vulkan, conv,
@@ -911,9 +911,7 @@ pub fn read_texture(core: &Arc<Core>, texture: &Texture, rect: [u32; 4]) -> Resu
 		return Err(Core::gone("read_texture"));
 	}
 	let Some(mapped) = readback.allocation.mapped else {
-		return Err(Error::Gpu(
-			rove_i18n::tr!("error.readback_memory_is_not_mapped").into_owned(),
-		));
+		return Err(Error::Gpu(rove_i18n::tr!("error.readback_memory_is_not_mapped").into_owned()));
 	};
 	// SAFETY: the copy ran and its writes are visible to the host (the
 	// memory is coherent); `len` bytes are mapped.
@@ -1507,9 +1505,8 @@ fn build(
 	fragment: vk::ShaderModule,
 ) -> Result<vk::Pipeline, Error> {
 	let entry = |name: &str| {
-		CString::new(name).map_err(|_| {
-			Error::Gpu(rove_i18n::tr!("error.entry_point_name", name = name.to_string()))
-		})
+		CString::new(name)
+			.map_err(|_| Error::Gpu(rove_i18n::tr!("error.entry_point_name", name = name.to_string())))
 	};
 	let (vertex_name, fragment_name) = (entry(desc.vertex)?, entry(desc.fragment)?);
 	let stages = [

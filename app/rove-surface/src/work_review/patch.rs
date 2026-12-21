@@ -2,9 +2,9 @@
 //! the selected file's captured lines; even the syntax grammar is picked by
 //! name.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, Key, NodeId, Tag};
-use rove_app_icons::Icon;
 
 use super::{control, el};
 use crate::{

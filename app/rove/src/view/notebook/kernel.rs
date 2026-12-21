@@ -18,7 +18,6 @@ use std::{
 	sync::Arc,
 };
 
-use serde_json::{Value, json};
 use rove_i18n::tr;
 use rove_kit::{MenuItem, ToastLevel};
 use rove_math::Vec2;
@@ -34,6 +33,7 @@ use rove_notebook::{
 };
 use rove_ui::{Document, NodeId};
 use rove_window::system::{FileFilter, MessageBox, MessageKind};
+use serde_json::{Value, json};
 use web_time::Instant;
 
 use super::{
@@ -840,9 +840,7 @@ fn apply(view: &mut super::NotebookView, event: KernelEvent, record: bool) -> Op
 		},
 		KernelEvent::Status(status) => runner.status = Some(status),
 		KernelEvent::Started { request, count } => {
-			runner
-				.started
-				.insert(request, rove_time::clock::instant());
+			runner.started.insert(request, rove_time::clock::instant());
 			if let Some(cell) = runner
 				.requests
 				.get(&request)
@@ -943,12 +941,7 @@ fn apply(view: &mut super::NotebookView, event: KernelEvent, record: bool) -> Op
 			return Some(if message.trim().is_empty() {
 				code.map_or_else(
 					|| tr!("blocks.notebook.the_kernel_exited").into_owned(),
-					|c| {
-						tr!(
-							"blocks.notebook.the_kernel_exited_with_c",
-							c = rove_i18n::Arg::display(&c)
-						)
-					},
+					|c| tr!("blocks.notebook.the_kernel_exited_with_c", c = rove_i18n::Arg::display(&c)),
 				)
 			} else {
 				message
@@ -1301,8 +1294,8 @@ fn list_interpreters(app: &mut Rove, id: u64, at: Vec2, chip: Option<NodeId>) {
 fn list_here(app: &mut Rove, id: u64, dir: PathBuf) {
 	let wake = app.notebooks.wake();
 	let (tx, rx) = flume::bounded(1);
-	let spawned = rove_thread::Builder::new("notebook-interpreters", rove_thread::Qos::User)
-		.spawn(move || {
+	let spawned =
+		rove_thread::Builder::new("notebook-interpreters", rove_thread::Qos::User).spawn(move || {
 			let _ = tx.send(host::interpreters(&dir));
 			wake.wake();
 		});

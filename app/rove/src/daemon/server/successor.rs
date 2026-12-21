@@ -587,9 +587,7 @@ pub(in crate::daemon) fn end_reapers(socket: &Path) {
 		};
 		if reaping(socket, pid) {
 			tracing::info!(pid, "ending the old daemon reaping its programs");
-			if let Err(error) =
-				rove_os::process::signal(pid, rove_os::process::Signal::Terminate)
-			{
+			if let Err(error) = rove_os::process::signal(pid, rove_os::process::Signal::Terminate) {
 				tracing::warn!(pid, %error, "cannot end the old daemon reaping its programs");
 			}
 		}
@@ -639,8 +637,7 @@ fn start(exe: &Path, socket: &Path) -> io::Result<()> {
 				if ask_reaper_to_spawn(socket, pid, &target) {
 					return Ok(());
 				}
-				if !reaping(socket, pid) && rove_platform::start_agent(&crate::daemon::AGENT).is_ok()
-				{
+				if !reaping(socket, pid) && rove_platform::start_agent(&crate::daemon::AGENT).is_ok() {
 					return Ok(());
 				}
 			},

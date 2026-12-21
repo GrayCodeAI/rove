@@ -8,9 +8,9 @@
 //! later alone ([`open_parked`]); a session head's `⋯` opens its actions
 //! ([`session_actions`]).
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, EventKind, NodeId, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

@@ -22,12 +22,12 @@
 
 use std::collections::{HashSet, hash_map::Entry};
 
+use rove_clawdi::agents::{AgentNews, Ask, FileEdit};
 use rove_i18n::tr;
 use rove_term::{
 	status::{Blocker, State},
 	surface::{Document, EpochId, Kind, Node, SurfaceId, part},
 };
-use rove_clawdi::agents::{AgentNews, Ask, FileEdit};
 
 use crate::{
 	plugins::ops::agents::{chat, content, exited, find, role},
@@ -555,8 +555,8 @@ fn title(pane: &Pane) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::{Value, json};
 	use rove_term::{Config, Screen};
+	use serde_json::{Value, json};
 
 	use super::*;
 

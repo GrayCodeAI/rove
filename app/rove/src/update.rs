@@ -140,11 +140,11 @@ use std::{
 };
 
 use flume::{Receiver, RecvTimeoutError, Sender};
-use serde::{Deserialize, Serialize};
-use sha2::{Digest, Sha256};
 use rove_encoding::hex;
 use rove_os::user::Env;
 use rove_thread::Wake;
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 
 use crate::{
 	account::{self, Access},
@@ -728,8 +728,7 @@ impl Install {
 				.and_then(Path::parent)
 				.filter(|b| b.extension().is_some_and(|e| e == "app"))
 				.ok_or_else(|| {
-					rove_i18n::tr!("core.update.this_rove_isn_t_running_from_an_app_bundle")
-						.into_owned()
+					rove_i18n::tr!("core.update.this_rove_isn_t_running_from_an_app_bundle").into_owned()
 				})?;
 			let name = bundle
 				.file_name()
@@ -740,9 +739,7 @@ impl Install {
 				.to_owned();
 			let dir = bundle
 				.parent()
-				.ok_or_else(|| {
-					rove_i18n::tr!("core.update.the_app_bundle_has_no_folder").into_owned()
-				})?
+				.ok_or_else(|| rove_i18n::tr!("core.update.the_app_bundle_has_no_folder").into_owned())?
 				.to_path_buf();
 			return Ok(Self { dir, exe, bundle: Some(name) });
 		}
@@ -885,8 +882,7 @@ impl Install {
 		verified.status.success().ok_or_else(|| {
 			rove_i18n::tr!(
 				"core.update.the_update_isn_t_signed_like_this_rove_value1",
-				value1 =
-					rove_i18n::Arg::display(&(String::from_utf8_lossy(&verified.stderr).trim()))
+				value1 = rove_i18n::Arg::display(&(String::from_utf8_lossy(&verified.stderr).trim()))
 			)
 		})
 	}
@@ -1058,8 +1054,7 @@ static INSTALLATION: LazyLock<Result<Install, String>> = LazyLock::new(|| {
 pub fn installation(exe: &Path) -> Result<Install, String> {
 	if crate::commit().is_none() {
 		return Err(
-			rove_i18n::tr!("core.update.this_is_a_development_build_it_doesn_t_update")
-				.into_owned(),
+			rove_i18n::tr!("core.update.this_is_a_development_build_it_doesn_t_update").into_owned(),
 		);
 	}
 	Install::locate(exe)
@@ -1339,10 +1334,7 @@ fn unpack(archive: &Path, root: &Path) -> Result<(), String> {
 		.stdin(Stdio::null())
 		.output()
 		.map_err(|e| {
-			rove_i18n::tr!(
-				"core.update.couldn_t_unpack_the_update_e",
-				e = rove_i18n::Arg::display(&e)
-			)
+			rove_i18n::tr!("core.update.couldn_t_unpack_the_update_e", e = rove_i18n::Arg::display(&e))
 		})?;
 	tracing::debug!(
 		program = %command.get_program().display(),
@@ -2185,10 +2177,7 @@ pub(crate) fn download(
 	let _span = tracing::debug_span!("update_download", bytes = size).entered();
 	tracing::info!(bytes = size, "update download started");
 	let mut response = account::http_agent(None).get(url).call().map_err(|e| {
-		rove_i18n::tr!(
-			"core.update.couldn_t_download_the_update_e",
-			e = rove_i18n::Arg::display(&e)
-		)
+		rove_i18n::tr!("core.update.couldn_t_download_the_update_e", e = rove_i18n::Arg::display(&e))
 	})?;
 	let status = response.status().as_u16();
 	if status != 200 {
@@ -2521,10 +2510,7 @@ pub fn relaunch(why: Relaunch, windows: &[String], place: &Place) -> Result<(), 
 		(Ok(install), _) => install.exe.clone(),
 		(Err(reason), Relaunch::Update) => return Err(reason.clone()),
 		(Err(_), Relaunch::Restart) => std::env::current_exe().map_err(|e| {
-			rove_i18n::tr!(
-				"core.update.rove_can_t_find_itself_e",
-				e = rove_i18n::Arg::display(&e)
-			)
+			rove_i18n::tr!("core.update.rove_can_t_find_itself_e", e = rove_i18n::Arg::display(&e))
 		})?,
 	};
 	let mut command = Command::new(exe);
@@ -2574,16 +2560,10 @@ pub fn relaunch(why: Relaunch, windows: &[String], place: &Place) -> Result<(), 
 	// lose Rove's privacy permissions with it.
 	#[cfg(target_os = "macos")]
 	rove_os::responsibility::disclaim(&mut command).map_err(|e| {
-		rove_i18n::tr!(
-			"core.update.couldn_t_start_rove_again_e",
-			e = rove_i18n::Arg::display(&e)
-		)
+		rove_i18n::tr!("core.update.couldn_t_start_rove_again_e", e = rove_i18n::Arg::display(&e))
 	})?;
 	command.spawn().map_err(|e| {
-		rove_i18n::tr!(
-			"core.update.couldn_t_start_rove_again_e",
-			e = rove_i18n::Arg::display(&e)
-		)
+		rove_i18n::tr!("core.update.couldn_t_start_rove_again_e", e = rove_i18n::Arg::display(&e))
 	})?;
 	RELAUNCHED.store(true, Ordering::Relaxed);
 	Ok(())
@@ -2689,12 +2669,13 @@ pub fn after_predecessor(then: impl FnOnce() + Send + 'static) {
 		then();
 		return;
 	};
-	let spawned = rove_thread::Builder::new("rove-predecessor", rove_thread::Qos::Background)
-		.spawn(move || {
+	let spawned = rove_thread::Builder::new("rove-predecessor", rove_thread::Qos::Background).spawn(
+		move || {
 			while !rove_os::process::exited_within(pid, Duration::from_hours(1)) {}
 			tracing::info!(pid, "the Rove this restart replaces exited");
 			then();
-		});
+		},
+	);
 	if let Err(error) = spawned {
 		tracing::warn!(error = %error, "cannot wait for the Rove this restart replaces");
 	}

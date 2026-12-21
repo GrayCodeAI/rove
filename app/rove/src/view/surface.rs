@@ -80,23 +80,23 @@
 use std::rc::Rc;
 use std::{collections::VecDeque, fmt, path::PathBuf, str::FromStr, sync::Arc};
 
-use serde_json::{Value, json};
 #[cfg(native)]
 use rove_harness::{CommandError, Settle};
 use rove_i18n::tr;
 use rove_math::{Size, Vec2};
-use rove_term::{
-	RevealAt, SurfaceId, SurfaceMode, SurfaceState, Terminal, status::State, surface::part,
-};
-use rove_termview::{Align, Cover, Fit, Grid, GridHandle, Target};
-use rove_ui::{Document, EventKind, Key, KeyPress, Modifiers, NodeId, ui};
-use rove_window::grammar::{Arg, Grammar};
 use rove_surface::{
 	Caption, CaptionState, Chat, ChatWidth, EditOp, Edited, Env, Hosts, Intro, Output, Ran, RunId,
 	Shell, View,
 	find::{Hit, Query},
 	view::DoubleLeft,
 };
+use rove_term::{
+	RevealAt, SurfaceId, SurfaceMode, SurfaceState, Terminal, status::State, surface::part,
+};
+use rove_termview::{Align, Cover, Fit, Grid, GridHandle, Target};
+use rove_ui::{Document, EventKind, Key, KeyPress, Modifiers, NodeId, ui};
+use rove_window::grammar::{Arg, Grammar};
+use serde_json::{Value, json};
 
 use super::{Rove, fixture::Fixture, lightbox, menus, runs, surface_media};
 #[cfg(native)]
@@ -2327,12 +2327,7 @@ impl Views {
 	}
 
 	/// The viewport rectangle of node `id` of surface `key`, when mounted.
-	pub fn rect(
-		&self,
-		ui: &mut Document,
-		key: SurfaceId,
-		id: &str,
-	) -> Option<rove_ui::gfx::Rect> {
+	pub fn rect(&self, ui: &mut Document, key: SurfaceId, id: &str) -> Option<rove_ui::gfx::Rect> {
 		self
 			.mounted
 			.iter()
@@ -3450,8 +3445,8 @@ fn kit_menu(
 				MenuRow::Header => rove_kit::MenuItem::section(entry.label),
 				MenuRow::Item if !entry.items.is_empty() => {
 					let sub = kit_menu(pane, key, node, item, entry.items, detail);
-					let mut row = rove_kit::MenuItem::submenu(entry.label, sub)
-						.disabled(entry.disabled.is_some());
+					let mut row =
+						rove_kit::MenuItem::submenu(entry.label, sub).disabled(entry.disabled.is_some());
 					if let Some(icon) = entry.icon.as_deref().and_then(rove_surface::icons::named) {
 						row = row.lead(icon);
 					}
@@ -3474,11 +3469,8 @@ fn kit_menu(
 						row = row.lead(icon);
 					}
 					if !entry.keys.is_empty() {
-						let caps: Vec<String> = entry
-							.keys
-							.iter()
-							.map(|key| rove_kit::keycap(key))
-							.collect();
+						let caps: Vec<String> =
+							entry.keys.iter().map(|key| rove_kit::keycap(key)).collect();
 						row = row.sub(crate::view::menus::chord(&caps));
 					}
 					if let Some(on) = entry.checked {

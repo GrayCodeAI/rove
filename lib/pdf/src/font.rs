@@ -22,6 +22,9 @@
 use std::sync::{Arc, LazyLock, OnceLock};
 
 use parking_lot::RwLock;
+use rove_hash::HashMap;
+use rove_math::{Affine2, Vec2};
+use rove_path::{Path, PathBuilder};
 use skrifa::{
 	FontRef, GlyphId, GlyphId16, MetadataProvider,
 	instance::{LocationRef, Size},
@@ -36,9 +39,6 @@ use skrifa::{
 		tables::cmap::{Cmap, PlatformId},
 	},
 };
-use rove_hash::HashMap;
-use rove_math::{Affine2, Vec2};
-use rove_path::{Path, PathBuilder};
 
 use crate::{
 	agl::glyph_name_to_unicode,

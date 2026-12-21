@@ -176,11 +176,7 @@ fn taken(app: &mut Rove, image: gfx::Image) {
 				.unwrap_or_default()
 				.to_string_lossy()
 				.into_owned();
-			rove_kit::toast(
-				&mut app.ui,
-				&tr!("stage.screenshot.screenshot_copied_and_saved"),
-				&name,
-			);
+			rove_kit::toast(&mut app.ui, &tr!("stage.screenshot.screenshot_copied_and_saved"), &name);
 		},
 		Some(Err(error)) => {
 			tracing::warn!(error = %error, "cannot save screenshot");

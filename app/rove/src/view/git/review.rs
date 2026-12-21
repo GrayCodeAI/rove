@@ -68,6 +68,7 @@
 
 use std::{fmt::Write as _, path::Path, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{DiffRequest, ReviewDetail, ReviewSource, Scope, WorkingFile, short},
 	repo::{OpenMode, RepoSession, adjacent},
@@ -77,7 +78,6 @@ use rove_hash::HashSet;
 use rove_i18n::tr;
 use rove_kit::{Empty, MenuItem, Segmented, SegmentedAction, ToastLevel};
 use rove_ui::{Document, NodeId, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	GitView,
@@ -949,14 +949,11 @@ fn source_menu(app: &mut Rove, id: u64, anchor: NodeId) {
 	if let Some(branch) = repo.snap.head.branch() {
 		let source = ReviewSource::Branch { tip: branch.to_owned(), base: None };
 		items.push(
-			MenuItem::new(tr!(
-				"git.review.branch_branch",
-				branch = rove_i18n::Arg::display(&branch)
-			))
-			.lead(Icon::Branch)
-			.detail(tr!("git.review.since_it_left_the_default_branch"))
-			.radio(now.as_ref() == Some(&source))
-			.on_click(pick(Some(source.clone()))),
+			MenuItem::new(tr!("git.review.branch_branch", branch = rove_i18n::Arg::display(&branch)))
+				.lead(Icon::Branch)
+				.detail(tr!("git.review.since_it_left_the_default_branch"))
+				.radio(now.as_ref() == Some(&source))
+				.on_click(pick(Some(source.clone()))),
 		);
 		offered.push(Some(source));
 	}

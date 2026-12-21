@@ -29,8 +29,8 @@ use std::{
 
 use jiff::Timestamp;
 use parking_lot::Mutex;
-use serde_json::Value;
 use rove_thread::{Builder, Qos, Wake};
+use serde_json::Value;
 
 /// How many messages the connection keeps.
 pub const CAPACITY: usize = 2000;

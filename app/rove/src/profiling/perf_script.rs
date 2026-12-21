@@ -394,7 +394,7 @@ rove 4242 [001] 100.500000:   1000000 cycles:ppp:
 		};
 		assert_eq!(p.stacks.len(), 2);
 		assert_eq!(p.stacks[0].weight, 2_000_000);
-		assert_eq!(names(&p.stacks[0]), ["__libc_start_main", "rove::main", "__schedule"]);
+		assert_eq!(names(&p.stacks[0]), ["__libc_start_main", "tern::main", "__schedule"]);
 		assert_eq!(p.module(p.calls(&p.stacks[0])[0]), Some("libc.so.6"));
 		assert_eq!(p.module(p.calls(&p.stacks[0])[1]), Some("rove"));
 		assert_eq!(p.module(p.calls(&p.stacks[0])[2]), Some("kernel"));

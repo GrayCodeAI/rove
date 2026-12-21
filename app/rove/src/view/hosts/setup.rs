@@ -10,10 +10,10 @@
 //! the window cannot give, Open in terminal: a tab on this machine running
 //! `rove remote setup` where ssh can ask.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::Kbd;
 use rove_ui::{NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{DialogAction, Rove, address, cancel_dialog, show_error, sync_dialog};
 use crate::{

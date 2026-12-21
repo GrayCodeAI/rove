@@ -14,11 +14,6 @@
 
 use std::rc::Rc;
 
-use serde_json::Value as Json;
-use rove_ui::{
-	Document, NodeId,
-	top_layer::{InputTrap, LayerTier},
-};
 use rove_plugins::{
 	catalog::UiBundle,
 	replica::{
@@ -26,6 +21,11 @@ use rove_plugins::{
 		slots::{self, Slot},
 	},
 };
+use rove_ui::{
+	Document, NodeId,
+	top_layer::{InputTrap, LayerTier},
+};
+use serde_json::Value as Json;
 
 use super::providers::{Leaves, Recipient, TextLook, link_incarnation, metrics};
 use crate::{

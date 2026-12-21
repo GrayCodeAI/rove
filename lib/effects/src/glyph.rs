@@ -61,7 +61,6 @@ use std::{
 	sync::OnceLock,
 };
 
-use smallvec::SmallVec;
 use rove_hash::{HashMap, HashSet};
 use rove_math::{Affine2, Mat4, Size, Vec2, Vec4};
 use rove_ui::{
@@ -72,6 +71,7 @@ use rove_ui::{
 	glyphs::{GlyphCluster, GlyphSnapshot},
 	layout, register_extension, text,
 };
+use smallvec::SmallVec;
 
 use crate::{grammar, props};
 
@@ -2856,7 +2856,10 @@ mod tests {
 	#[test]
 	fn css_class_and_plain_text_mutation_capture_shared_and_removed_glyphs() {
 		let (mut doc, node) = label("cab!");
-		assert!(doc.add_sheet("morph.css", r"
+		assert!(
+			doc.add_sheet(
+				"morph.css",
+				r"
 			.morph {
 				-rove-text-effect: morph;
 				-rove-text-duration: 100ms;
@@ -2865,7 +2868,10 @@ mod tests {
 				-rove-text-blur: 3px;
 			}
 			.numeric { -rove-text-effect: numeric; -rove-text-duration: 100ms; -rove-text-offset: 0 20px; }
-		").is_empty());
+		"
+			)
+			.is_empty()
+		);
 		doc.add_class(node, "morph");
 		// No caller flush and no special morph API: pending CSS is resolved
 		// before the ordinary DOM mutation captures the old runs.
@@ -2917,8 +2923,7 @@ mod tests {
 		doc.set_text(other, "unrelated");
 		let style = |width: u32| {
 			format!(
-				"-rove-text-effect:numeric;-rove-text-duration:10s;width:{width}px;text-align:\
-				 right"
+				"-rove-text-effect:numeric;-rove-text-duration:10s;width:{width}px;text-align:right"
 			)
 		};
 		doc.set_style(node, style(200));

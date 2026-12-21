@@ -8,12 +8,12 @@ use std::{
 	process::{Command, ExitStatus},
 };
 
+use rove_thread::Wake;
 use serde::{
 	Deserialize as _, Serialize,
 	de::{self, value::MapDeserializer},
 };
 use serde_json::{Value, json};
-use rove_thread::Wake;
 
 use crate::{
 	acp, ext,

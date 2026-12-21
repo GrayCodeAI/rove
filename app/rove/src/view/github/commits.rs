@@ -3,10 +3,10 @@
 //! its authors, headline (its message's rest behind a disclosure), when and
 //! its short hash to copy.
 
+use rove_app_icons::Icon;
 use rove_hash::HashSet;
 use rove_i18n::tr;
 use rove_ui::{Document, Event, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{Rove, parts};
 use crate::{

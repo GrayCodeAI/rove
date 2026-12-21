@@ -117,13 +117,10 @@ fn render(dir: &Path, script: &str, output: Output) -> io::Result<Rendered> {
 		Output::Still(beat) => beat,
 	};
 	let Plan { to } = serde_json::from_slice(&fs::read(plan)?).map_err(io::Error::other)?;
-	let bitmap = rove_image::decode(
-		rove_image::Format::Png,
-		&fs::read(still)?,
-		rove_image::Limits::EMBEDDED,
-	)
-	.map_err(io::Error::other)?
-	.premultiply();
+	let bitmap =
+		rove_image::decode(rove_image::Format::Png, &fs::read(still)?, rove_image::Limits::EMBEDDED)
+			.map_err(io::Error::other)?
+			.premultiply();
 	let pixels = gfx::ImageData {
 		width:  bitmap.width,
 		height: bitmap.height,

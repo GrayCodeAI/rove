@@ -4,10 +4,10 @@
 //! system's events to the document and runs the `system` words.
 
 #[cfg(native)]
-use serde_json::{Value as Json, json};
-#[cfg(native)]
 use rove_platform::DialogId;
 use rove_platform::{Event, Host};
+#[cfg(native)]
+use serde_json::{Value as Json, json};
 
 use super::{HasSystem, SystemEvent, SystemService, system_event};
 #[cfg(native)]

@@ -171,9 +171,7 @@ impl Decompressor {
 			}
 			if consumed == 0 && written == 0 {
 				if pos != input.len() {
-					return Err(invalid(&rove_i18n::tr!(
-						"transfer_zlib.zlib_stream_made_no_progress"
-					)));
+					return Err(invalid(&rove_i18n::tr!("transfer_zlib.zlib_stream_made_no_progress")));
 				}
 				break;
 			}

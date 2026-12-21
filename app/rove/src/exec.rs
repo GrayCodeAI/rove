@@ -15,10 +15,7 @@ pub fn command(cli: &str) -> Result<Command, ExitCode> {
 	let Some(program) = rove_os::path::which(cli, &path, None) else {
 		rove_trace::errln!(
 			"{}",
-			rove_i18n::tr!(
-				"cli.exec.rove_command_not_found",
-				cli = rove_i18n::Arg::display(&cli),
-			)
+			rove_i18n::tr!("cli.exec.rove_command_not_found", cli = rove_i18n::Arg::display(&cli),)
 		);
 		return Err(ExitCode::from(127));
 	};

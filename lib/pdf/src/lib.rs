@@ -299,7 +299,10 @@ mod tests {
 		let annots = page1.annotations().expect("annotations");
 		assert_eq!(annots.len(), 1);
 		assert_eq!(annots[0].subtype, AnnotationType::Link);
-		assert_eq!(annots[0].action, Some(AnnotationAction::Uri("https://graycodeai.com".to_owned())));
+		assert_eq!(
+			annots[0].action,
+			Some(AnnotationAction::Uri("https://graycodeai.com".to_owned()))
+		);
 
 		// 9. Page 1 SVG export (valid XML)
 		let svg = page1.to_svg().expect("svg export");

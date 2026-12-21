@@ -1,8 +1,8 @@
 //! `menubar`: titles open their menus, hovering switches while one is open,
 //! picks and outside presses close it, and a changed `open` wins.
 
-use serde_json::{Value, json};
 use rove_ui::NodeId;
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

@@ -3,8 +3,8 @@
 //! as omp's status line names its own:
 //!
 //! - in a linked git worktree: the project it belongs to (`rove`), then the
-//!   worktree's directory unless it is the branch's name
-//!   (`rove/fix-scroll`), then any subdirectory;
+//!   worktree's directory unless it is the branch's name (`rove/fix-scroll`),
+//!   then any subdirectory;
 //! - under a scratch root (`/tmp`, `/var/tmp`, the system's temporary
 //!   directory, `~/tmp`): the path below it, under a plain folder (a trash
 //!   glyph in a status bar reads as a delete button; the tooltip's whole path
@@ -22,8 +22,8 @@ use std::{
 	sync::LazyLock,
 };
 
-use rove_filetype::FileType;
 use rove_app_icons::Icon;
+use rove_filetype::FileType;
 
 use super::tilde;
 use crate::gitinfo::{Checkout, Worktree};

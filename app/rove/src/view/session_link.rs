@@ -346,8 +346,8 @@ fn find(app: &Rove, host: HostId, link: &Link) -> Option<u64> {
 fn ask_daemon(app: &mut Rove, link: Link) {
 	let (tx, rx) = flume::bounded(1);
 	let wake = app.service_wake(Capability::SessionLink);
-	let spawned = rove_thread::Builder::new("rove-session-link", rove_thread::Qos::User)
-		.spawn(move || {
+	let spawned =
+		rove_thread::Builder::new("rove-session-link", rove_thread::Qos::User).spawn(move || {
 			let _span = tracing::debug_span!("session_link_lookup").entered();
 			let found = look_up(&link);
 			if tx.send((link, found)).is_ok() {

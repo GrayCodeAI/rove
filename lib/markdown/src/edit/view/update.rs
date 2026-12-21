@@ -12,12 +12,12 @@
 
 use std::{ops::Range, rc::Rc};
 
-use smallvec::{SmallVec, smallvec};
 use rove_hash::{HashMap, HashSet};
 use rove_ui::{
 	Document, NodeId, Tag,
 	css::{Keyword, Length, Property as P, Value},
 };
+use smallvec::{SmallVec, smallvec};
 
 use super::{
 	desc::{Deco, Desc, DescId, Dirty, Kind, Lead, Tree},

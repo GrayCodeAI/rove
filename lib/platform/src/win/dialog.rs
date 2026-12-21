@@ -147,9 +147,9 @@ pub fn answer(owner: HWND, id: DialogId, answer: DialogResponse<'_>) -> Result<(
 			.find(|entry| entry.id == id && entry.owner == owner)
 			.map(|entry| entry.native.clone())
 	});
-	match native.ok_or_else(|| {
-		HostError::Failed(rove_i18n::tr!("dialog_error.none_showing").into_owned())
-	})? {
+	match native
+		.ok_or_else(|| HostError::Failed(rove_i18n::tr!("dialog_error.none_showing").into_owned()))?
+	{
 		Native::Unsupported => Err(HostError::Unsupported),
 		Native::File { picker, chosen, save, multiple } => {
 			let response = match answer {
@@ -175,9 +175,7 @@ pub fn answer(owner: HWND, id: DialogId, answer: DialogResponse<'_>) -> Result<(
 						HostError::Failed(rove_i18n::tr!("dialog_error.missing_filename").into_owned())
 					})?;
 					let directory = path.parent().ok_or_else(|| {
-						HostError::Failed(
-							rove_i18n::tr!("dialog_error.missing_directory").into_owned(),
-						)
+						HostError::Failed(rove_i18n::tr!("dialog_error.missing_directory").into_owned())
 					})?;
 					let directory = wide_path(directory);
 					let name = wide_path(Path::new(name));

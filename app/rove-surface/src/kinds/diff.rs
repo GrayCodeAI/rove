@@ -58,7 +58,6 @@ use std::{
 	rc::Rc,
 };
 
-use serde_json::Value;
 use rove_hash::HashMap;
 use rove_highlight::{Grammar, Spans};
 use rove_i18n::tr;
@@ -67,6 +66,7 @@ use rove_term::{
 	surface::{Derived, EpochId, InstanceUid},
 };
 use rove_ui::{Document, Event, EventKind, NodeId, ScrollBlock, Tag, css::Length, gfx};
+use serde_json::Value;
 
 use crate::{
 	find::Query,
@@ -379,8 +379,7 @@ impl Model {
 					adds.push(n);
 				}
 				for (&o, &n) in dels.iter().zip(&adds) {
-					if let Some([eo, en]) =
-						rove_diff::emphasis(&m.sides[0][o].text, &m.sides[1][n].text)
+					if let Some([eo, en]) = rove_diff::emphasis(&m.sides[0][o].text, &m.sides[1][n].text)
 					{
 						m.sides[0][o].emph = eo;
 						m.sides[1][n].emph = en;

@@ -36,8 +36,8 @@
 //! ([`Document::set_timeline_scroll`]); that element then is a scroll
 //! container to timelines, at that position.
 
-use smallvec::SmallVec;
 use rove_hash::HashMap;
+use smallvec::SmallVec;
 
 use super::{Effect, NodeAnim, effect::ScrollLink, refresh, slots, timing::Timing};
 use crate::{

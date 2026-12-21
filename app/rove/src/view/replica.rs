@@ -5,7 +5,6 @@
 //! ([`mount`]), which need no pane.
 
 use rove_math::Size;
-use rove_ui::{Document, NodeId, Tag, ui};
 use rove_plugins::{
 	catalog::UiBundle,
 	replica::{
@@ -13,6 +12,7 @@ use rove_plugins::{
 		slots::{self, Slot},
 	},
 };
+use rove_ui::{Document, NodeId, Tag, ui};
 
 use crate::session::Session;
 
@@ -100,9 +100,7 @@ pub(crate) fn grant_images(
 			.decode(data)
 			.ok()
 			.filter(|bytes| rove_image::Format::sniff(bytes) == Some(rove_image::Format::Png))
-			.and_then(|bytes| {
-				rove_image::decode(rove_image::Format::Png, &bytes, IMAGE_LIMITS).ok()
-			});
+			.and_then(|bytes| rove_image::decode(rove_image::Format::Png, &bytes, IMAGE_LIMITS).ok());
 		let Some(bitmap) = bitmap else {
 			tracing::warn!(image = %stem, "plugin UI image does not decode");
 			continue;

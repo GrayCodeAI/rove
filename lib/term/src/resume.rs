@@ -25,11 +25,11 @@
 
 use std::{fmt, path::Path};
 
-use sha2::{Digest as _, Sha256};
 use rove_encoding::{
 	base64::{Engine as _, STANDARD, STANDARD_NO_PAD},
 	hex,
 };
+use sha2::{Digest as _, Sha256};
 use web_time::{SystemTime, UNIX_EPOCH};
 
 /// Environment variable carrying the per-terminal authentication token.

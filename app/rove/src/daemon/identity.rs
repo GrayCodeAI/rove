@@ -23,8 +23,8 @@
 
 use std::fmt;
 
-use serde::{Deserialize, Serialize};
 use rove_os::user;
+use serde::{Deserialize, Serialize};
 
 /// Pane environment variable holding the pane's [`Identity`] as JSON.
 pub const IDENTITY_ENV: &str = "ROVE_IDENTITY";

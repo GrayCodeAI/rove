@@ -5,8 +5,8 @@
 
 use std::{collections::VecDeque, path::PathBuf};
 
-use serde_json::{Map, Value};
 use rove_term::{Lens, OutputLine};
+use serde_json::{Map, Value};
 
 use crate::{
 	Builtin, Ctx, Family, Incremental,

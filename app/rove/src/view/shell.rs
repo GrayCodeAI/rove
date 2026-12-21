@@ -10,7 +10,7 @@
 use rove_ui::{NodeId, Retention, sheet, ui};
 
 use super::{
-	Regions, ShellMode, Rove,
+	Regions, Rove, ShellMode,
 	reactive::{self, Change, Phase, Reaction},
 };
 use crate::settings::{Layout, PaneHeaders};
@@ -38,7 +38,8 @@ pub fn mount(app: &mut Rove) {
 	// paints the whole window again.
 	ui.set_retention(body, Retention::FRAGMENT);
 	ui!(retain ui, body => <div id="ambient"/>);
-	let sidebar = ui!(retain ui, body => <aside id="sidebar" aria-label={rove_i18n::tr!("core.shell.tabs")}/>);
+	let sidebar =
+		ui!(retain ui, body => <aside id="sidebar" aria-label={rove_i18n::tr!("core.shell.tabs")}/>);
 	// The tab column paints into a retained fragment (see `tabbar::mount`).
 	ui.set_retention(sidebar, Retention::FRAGMENT);
 	let panel = ui!(retain ui, body => <main id="panel"/>);

@@ -21,9 +21,9 @@ use std::{
 };
 
 use flume::{Receiver, RecvTimeoutError};
-use serde::Serialize;
 use rove_hash::HashMap;
 use rove_thread::{Builder, Qos};
+use serde::Serialize;
 
 use super::{Kind, live::Event};
 

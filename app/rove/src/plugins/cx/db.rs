@@ -4,12 +4,12 @@
 use std::{cell::RefCell, collections::HashMap, path::PathBuf, rc::Rc};
 
 use mlua::{Lua, Table, UserData, UserDataMethods};
-use serde_json::{Value as Json, json};
 use rove_db::sqlite::{
 	Db,
 	conn::{OpenOptions, Rows, Source, Target},
 	ops::{Engine, Event, Op, Reply, Ticket},
 };
+use serde_json::{Value as Json, json};
 
 use super::{Shared, borrow};
 use crate::{
@@ -252,9 +252,9 @@ fn hold(
 fn rows(reply: Reply) -> Result<Rows, String> {
 	match reply {
 		Reply::Rows(rows) => rows,
-		_ => Err(
-			rove_i18n::tr!("cli.plugins_cx_db.db_the_engine_answered_something_else").into_owned(),
-		),
+		_ => {
+			Err(rove_i18n::tr!("cli.plugins_cx_db.db_the_engine_answered_something_else").into_owned())
+		},
 	}
 }
 

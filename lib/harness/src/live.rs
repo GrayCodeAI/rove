@@ -66,7 +66,6 @@ use std::{
 	},
 };
 
-use serde_json::{Value, json};
 use rove_platform::{
 	self as platform, EditCommand, Event, Host, Pointer, PointerButton, Proxy, Size, Vec2,
 };
@@ -77,6 +76,7 @@ use rove_window::{
 	grammar::{Grammar as _, Token, tokenize},
 	no_menus_json, set_channels,
 };
+use serde_json::{Value, json};
 
 use crate::{
 	Awaiting, Harness, Settle,
@@ -373,11 +373,11 @@ fn next(me: &'static str) -> Option<Request> {
 						hub.target = name;
 						Ok(None)
 					},
-					Ok(Some(Op::Target(name))) => Err(rove_i18n::tr!(
-						"control.window_not_found",
-						name = name,
-						windows = names(hub),
-					)),
+					Ok(Some(Op::Target(name))) => {
+						Err(
+							rove_i18n::tr!("control.window_not_found", name = name, windows = names(hub),),
+						)
+					},
 					_ => Ok(None),
 				};
 				let _ = request.reply.send(control::reply(result));
@@ -1489,8 +1489,7 @@ fn compare(
 fn render(
 	window: &mut dyn ChannelWindow,
 ) -> Result<(PathBuf, &'static str, rove_ui::gfx::Image), String> {
-	let (out, page) =
-		shot_target().ok_or_else(|| rove_i18n::tr!("control.no_hub").into_owned())?;
+	let (out, page) = shot_target().ok_or_else(|| rove_i18n::tr!("control.no_hub").into_owned())?;
 	window.update();
 	let (transparent, now) = (window.transparent(), window.now());
 	let (gpu, renderer, pane) = window.gpu();

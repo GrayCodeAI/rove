@@ -11,8 +11,8 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use rusqlite::{OpenFlags, functions::FunctionFlags};
 use rove_thread::Wake;
+use rusqlite::{OpenFlags, functions::FunctionFlags};
 
 use super::{
 	Collations, Log, LogInner, NewEncoding, ObjectKind, OpenOptions, OpenReport, RESTOREPOINT, Rows,

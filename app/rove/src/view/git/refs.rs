@@ -32,6 +32,7 @@
 
 use std::{cmp::Ordering, ffi::OsString, path::PathBuf, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{Branch, Head, Oid, OperationKind, SubmoduleState, WorktreeKind, short},
 	ops::Op,
@@ -47,7 +48,6 @@ use rove_ui::{
 	Document, EventKind, Key, NodeId, PointerButton, ScrollBlock, Tag, css::Keyword, ui,
 };
 use rove_window::grammar::Grammar;
-use rove_app_icons::Icon;
 
 use super::{
 	Origin,

@@ -4,13 +4,13 @@
 
 use std::{fmt::Write as _, ops::Range, sync::Arc};
 
-use serde::Serialize;
-use serde_json::Value;
 use rove_encoding::base64::{Engine as _, STANDARD};
 use rove_image::{Format, Limits};
 use rove_input::Image;
 use rove_term::Surfaces;
 use rove_ui::ClipboardData;
+use serde::Serialize;
+use serde_json::Value;
 
 use crate::{
 	kinds::media::MAX_SIDE,

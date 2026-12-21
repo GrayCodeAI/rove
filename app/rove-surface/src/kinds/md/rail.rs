@@ -51,6 +51,7 @@
 
 use std::borrow::Cow;
 
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_kit::motion::{Keyframe, OUT, timing};
@@ -60,7 +61,6 @@ use rove_ui::{
 	anim::Fill,
 	css::{Keyword, Property},
 };
-use rove_app_icons::Icon;
 
 use super::{MdState, Seat};
 use crate::{

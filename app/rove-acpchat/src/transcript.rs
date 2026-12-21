@@ -93,13 +93,13 @@ use std::{
 	time::{SystemTime, UNIX_EPOCH},
 };
 
-use serde_json::{Value, json};
 use rove_acp::{
 	acp,
 	ext::{self, Quota, RateLimit, Subagent, SubagentState, cursor},
 };
 use rove_filetype::FileType;
 use rove_image::Format;
+use serde_json::{Value, json};
 
 use crate::model::{
 	Attachment, Block, CardAction, Compaction, CompactionStatus, Entry, Failure, Notice, PlanBody,
@@ -1471,10 +1471,7 @@ impl Transcript {
 	fn codex_status(&mut self, status: ext::CodexStatus, now: u64) {
 		if let Some(error) = status.error {
 			let (tone, text) = if error.will_retry {
-				(
-					Tone::Warning,
-					rove_i18n::tr!("transcript.retrying", error = error.message.as_str()),
-				)
+				(Tone::Warning, rove_i18n::tr!("transcript.retrying", error = error.message.as_str()))
 			} else {
 				(Tone::Error, error.message)
 			};
@@ -1569,8 +1566,7 @@ impl Transcript {
 				},
 			},
 			acp::ContentBlock::Image(image) => {
-				let Ok(bytes) = rove_encoding::base64::decode_forgiving(image.data.as_bytes())
-				else {
+				let Ok(bytes) = rove_encoding::base64::decode_forgiving(image.data.as_bytes()) else {
 					tracing::warn!(mime = image.mime_type, "agent image isn't base64; dropped");
 					return;
 				};

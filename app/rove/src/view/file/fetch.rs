@@ -288,10 +288,7 @@ pub(super) fn fetched(app: &mut Rove, fetch: Fetch) {
 			let Some(text) = files.doc_of_block(block).and_then(|d| d.text.clone()) else {
 				return;
 			};
-			let Some(handle) = stage
-				.registered::<rove_editor::FileHandle>(block)
-				.copied()
-			else {
+			let Some(handle) = stage.registered::<rove_editor::FileHandle>(block).copied() else {
 				return;
 			};
 			let text = text.borrow();

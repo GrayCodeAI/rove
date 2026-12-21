@@ -760,13 +760,8 @@ fn dashoffset_keyframes_advance_with_time() {
 		.replace("@keyframes flow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}", "");
 	let out = Path::new("../../target/svg-tests");
 	std::fs::create_dir_all(out).unwrap();
-	rove_image::write_png(
-		&out.join("keyframes-ours.png"),
-		image.width,
-		image.height,
-		&image.pixels,
-	)
-	.unwrap();
+	rove_image::write_png(&out.join("keyframes-ours.png"), image.width, image.height, &image.pixels)
+		.unwrap();
 	let refr = reference(&gpu, &mut doc, &still, 200, 60);
 	rove_image::write_png(&out.join("keyframes-ref.png"), 400, 120, &refr).unwrap();
 	let (all, ink) = diff(&image.pixels, &refr);
@@ -1003,13 +998,8 @@ fn glow_blur_scales_with_ctm_under_group_opacity() {
 	let refr = reference(&gpu, &mut doc, &refsvg, 200, 120);
 	let out = Path::new("../../target/svg-tests");
 	std::fs::create_dir_all(out).unwrap();
-	rove_image::write_png(
-		&out.join("glowscale-ours.png"),
-		image.width,
-		image.height,
-		&image.pixels,
-	)
-	.unwrap();
+	rove_image::write_png(&out.join("glowscale-ours.png"), image.width, image.height, &image.pixels)
+		.unwrap();
 	rove_image::write_png(&out.join("glowscale-ref.png"), 400, 240, &refr).unwrap();
 	let (all, ink) = diff(&image.pixels, &refr);
 	eprintln!("glowscale: mean |Δ| {all:.3} (ink {ink:.2})");

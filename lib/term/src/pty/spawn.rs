@@ -335,8 +335,7 @@ fn resolve(program: &str, cwd: &Path, env: &[(OsString, OsString)]) -> Result<Pa
 		return Ok(PathBuf::from(program));
 	}
 	let path = variable(env, "PATH").unwrap_or_else(|| OsStr::new("/usr/bin:/bin"));
-	rove_os::path::which(program, path, Some(cwd))
-		.ok_or_else(|| format!("{program} is not in PATH"))
+	rove_os::path::which(program, path, Some(cwd)).ok_or_else(|| format!("{program} is not in PATH"))
 }
 
 /// A step of the child's preparation, reported with `errno` when it fails.

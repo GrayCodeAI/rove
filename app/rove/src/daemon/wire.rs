@@ -19,12 +19,12 @@ use std::{
 
 use bytes::Bytes;
 use prost::Message;
-use serde::{Serialize, Serializer};
 use rove_color::Rgb8;
 use rove_term::{
 	CaptureFormat, Key, Mods, MouseAction, MouseButton, PromptConfig, PromptStyle, SurfaceEnv,
 	Theme, Values,
 };
+use serde::{Serialize, Serializer};
 
 use super::{
 	identity::{Hop, Identity, MAX_HOPS, Method},

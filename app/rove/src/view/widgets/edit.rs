@@ -22,6 +22,7 @@
 //!
 //! [`TAB_SPRING`]: super::super::tabbar::TAB_SPRING
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	Segmented, SegmentedAction,
@@ -36,10 +37,9 @@ use rove_ui::{
 	gfx::Rect,
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
-	EditKey, Seen, Rove, draw::Face, face, index_of, menus, set, slot_at, slots, widget_items,
+	EditKey, Rove, Seen, draw::Face, face, index_of, menus, set, slot_at, slots, widget_items,
 };
 use crate::widgets::{Builtin, Group, Look, Placed, plugin_id, usage_id};
 
@@ -1155,12 +1155,8 @@ mod tests {
 		app.ui.focus(root);
 		let press = |app: &mut Rove, key: Key, alt: bool| {
 			let mods = rove_ui::Modifiers { alt, ..Default::default() };
-			let event = rove_ui::InputEvent::KeyDown {
-				key,
-				mods,
-				repeat: false,
-				physical: Default::default(),
-			};
+			let event =
+				rove_ui::InputEvent::KeyDown { key, mods, repeat: false, physical: Default::default() };
 			app.ui.handle_input(event);
 			app.drain_deferred();
 		};

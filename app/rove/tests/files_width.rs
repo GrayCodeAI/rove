@@ -1,7 +1,7 @@
 //! Files pane layout and scrolling in a headless window.
 
-use rove_harness::{Session, Viewport};
 use rove::view::{Rove, quicklook};
+use rove_harness::{Session, Viewport};
 
 /// Runs control line `line`; panics on an error.
 fn run(session: &mut Session<Rove>, line: &str) {

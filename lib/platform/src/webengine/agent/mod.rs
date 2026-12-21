@@ -69,8 +69,8 @@ use std::{
 pub use page::Inspected;
 pub use page::Page;
 use parking_lot::Mutex;
-use serde_json::{Value as Json, json};
 use rove_thread::{Builder, Qos, Wake};
+use serde_json::{Value as Json, json};
 #[cfg(target_os = "macos")]
 pub use wire::MenuEntry;
 use wire::{Answer, Fault, Message};
@@ -311,8 +311,7 @@ impl Host {
 	/// it.
 	fn start(caps: Caps, wake: Wake) -> Result<Self, String> {
 		let executable = wpe::host().ok_or(
-			"no ABHost is installed (~/.o2/lib/abkit; ROVE_WEBKIT_DIR names the directory of a \
-			 build)",
+			"no ABHost is installed (~/.o2/lib/abkit; ROVE_WEBKIT_DIR names the directory of a build)",
 		)?;
 		let channel = Channel::open()?;
 		let launched = match launch(&executable, &wake, &channel) {

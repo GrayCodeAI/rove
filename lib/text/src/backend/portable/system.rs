@@ -16,13 +16,13 @@ use std::{
 
 use fontdb::{Database, FaceInfo, ID, Source, Style};
 use parking_lot::Mutex;
+use rove_hash::{HashMap, HashSet};
+use rove_thread::{Builder, Qos};
 use skrifa::{
 	FontRef, MetadataProvider,
 	raw::{TableProvider, collections::int_set::U32Set},
 };
 use smallvec::SmallVec;
-use rove_hash::{HashMap, HashSet};
-use rove_thread::{Builder, Qos};
 
 use super::FaceHandle;
 use crate::{

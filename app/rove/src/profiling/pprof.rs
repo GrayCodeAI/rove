@@ -608,13 +608,13 @@ mod tests {
 			assert_eq!(p.stacks.len(), 2);
 			assert_eq!(p.stacks[0].weight, 50_000);
 			assert_eq!(names(&p.stacks[0]), [
-				"rove::main (src/main.rs:12)",
-				"rove::work (src/work.rs:42)",
+				"tern::main (src/main.rs:12)",
+				"tern::work (src/work.rs:42)",
 				"inlined_helper (src/work.rs:88)",
 			]);
 			assert_eq!(p.module(p.calls(&p.stacks[0])[0]), Some("rove"));
 			assert_eq!(p.stacks[1].weight, 10_000);
-			assert_eq!(names(&p.stacks[1]), ["rove::main (src/main.rs:12)"]);
+			assert_eq!(names(&p.stacks[1]), ["tern::main (src/main.rs:12)"]);
 
 			let tree = p.tree(Shape::default());
 			assert_eq!(tree.nodes[0].total, 60_000);

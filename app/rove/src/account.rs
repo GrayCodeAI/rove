@@ -66,11 +66,11 @@ use std::{
 };
 
 use flume::{Receiver, Sender};
+use rove_encoding::base64::{Engine as _, URL_SAFE_NO_PAD};
+use rove_secrets::Secrets;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
-use rove_encoding::base64::{Engine as _, URL_SAFE_NO_PAD};
-use rove_secrets::Secrets;
 use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
 
 mod tcp;
@@ -646,10 +646,7 @@ impl Flow {
 			},
 			Callback::Error { code, description } => {
 				let message = description.unwrap_or_else(|| {
-					rove_i18n::tr!(
-						"core.account.the_sign_in_server_answered_code",
-						code = code.as_str()
-					)
+					rove_i18n::tr!("core.account.the_sign_in_server_answered_code", code = code.as_str())
 				});
 				respond_page(
 					&mut stream,
@@ -708,8 +705,7 @@ impl Flow {
 		};
 		let (Some(refresh_token), Some(account)) = (tokens.refresh_token, tokens.account) else {
 			let message =
-				rove_i18n::tr!("core.account.the_sign_in_server_sent_no_refresh_token_or")
-					.into_owned();
+				rove_i18n::tr!("core.account.the_sign_in_server_sent_no_refresh_token_or").into_owned();
 			respond_page(
 				stream,
 				"502 Bad Gateway",
@@ -962,9 +958,7 @@ pub fn no_token(check: &Check) -> String {
 		Check::Refreshed(_) => {
 			rove_i18n::tr!("core.account.the_sign_in_server_sent_no_access_token").into_owned()
 		},
-		Check::SignedOut => {
-			rove_i18n::tr!("core.account.rove_is_signed_out_of_rove").into_owned()
-		},
+		Check::SignedOut => rove_i18n::tr!("core.account.rove_is_signed_out_of_rove").into_owned(),
 		Check::Unreachable(message) => message.clone(),
 	}
 }

@@ -50,9 +50,9 @@ pub mod worker;
 
 use std::{fmt, time::Duration};
 
-use serde::{Deserialize, Serialize};
 use rove_secrets::Secrets;
 use rove_window::system::{PushKey, PushService, PushToken};
+use serde::{Deserialize, Serialize};
 
 pub use self::gateway::{GatewayError, Method, Reply, Request, Transport};
 use crate::{
@@ -297,8 +297,8 @@ struct Grant {
 
 /// A 32-byte key as base64url text in the stored JSON.
 mod key_text {
-	use serde::{Deserialize, Deserializer, Serializer, de::Error};
 	use rove_encoding::base64::{Engine as _, URL_SAFE_NO_PAD};
+	use serde::{Deserialize, Deserializer, Serializer, de::Error};
 
 	/// Writes `key` as text.
 	pub(super) fn serialize<S: Serializer>(key: &[u8; 32], to: S) -> Result<S::Ok, S::Error> {
@@ -625,10 +625,7 @@ impl<S: Store> Machine<S> {
 			return Ok(());
 		}
 		let bytes = self.store.read().map_err(|e| {
-			rove_i18n::tr!(
-				"cli.push_mod.cannot_read_the_push_state",
-				e = rove_i18n::Arg::display(&e),
-			)
+			rove_i18n::tr!("cli.push_mod.cannot_read_the_push_state", e = rove_i18n::Arg::display(&e),)
 		})?;
 		let stored = bytes.map_or_else(Stored::default, |bytes| {
 			serde_json::from_slice(&bytes).unwrap_or_else(|error| {
@@ -652,10 +649,7 @@ impl<S: Store> Machine<S> {
 		};
 		let bytes = serde_json::to_vec(state).map_err(|e| e.to_string())?;
 		self.store.write(&bytes).map_err(|e| {
-			rove_i18n::tr!(
-				"cli.push_mod.cannot_keep_the_push_state",
-				e = rove_i18n::Arg::display(&e),
-			)
+			rove_i18n::tr!("cli.push_mod.cannot_keep_the_push_state", e = rove_i18n::Arg::display(&e),)
 		})
 	}
 
@@ -867,10 +861,7 @@ impl<S: Store> Machine<S> {
 	fn keep<L>(&mut self, host: &HostWant<L>, minted: gateway::Made) -> Result<(), String> {
 		let mut key = [0; 32];
 		getrandom::fill(&mut key).map_err(|e| {
-			rove_i18n::tr!(
-				"cli.push_mod.cannot_make_a_push_key",
-				e = rove_i18n::Arg::display(&e),
-			)
+			rove_i18n::tr!("cli.push_mod.cannot_make_a_push_key", e = rove_i18n::Arg::display(&e),)
 		})?;
 		self.state().grants.push(Grant {
 			host: host.address.clone(),

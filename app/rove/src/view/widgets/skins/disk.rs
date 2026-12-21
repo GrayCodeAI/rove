@@ -17,9 +17,9 @@
 
 use std::f64::consts::TAU;
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{InlineStyle, SvgElement, Tag};
-use rove_app_icons::Icon;
 
 use super::{
 	super::{

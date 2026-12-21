@@ -46,8 +46,8 @@ pub fn start(app: &mut Rove, id: u64, url: &str) {
 	let address = url.to_owned();
 	#[cfg(native)]
 	{
-		let spawned = rove_thread::Builder::new("rove-web-image", rove_thread::Qos::User)
-			.spawn(move || {
+		let spawned =
+			rove_thread::Builder::new("rove-web-image", rove_thread::Qos::User).spawn(move || {
 				let bytes = crate::view::notebook::output::images::fetch(&address);
 				let _ = tx.send((id, address, bytes));
 				wake.wake();

@@ -221,12 +221,11 @@ fn listen() -> io::Result<()> {
 		};
 		connected.fetch_add(1, Ordering::SeqCst);
 		let connected = Arc::clone(&connected);
-		let served = rove_thread::Builder::new("sandbox-helper", rove_thread::Qos::User).spawn(
-			move || {
+		let served =
+			rove_thread::Builder::new("sandbox-helper", rove_thread::Qos::User).spawn(move || {
 				serve_governor(&stream);
 				connected.fetch_sub(1, Ordering::SeqCst);
-			},
-		);
+			});
 		if let Err(error) = served {
 			errln!(
 				"{}",

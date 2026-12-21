@@ -17,10 +17,10 @@
 //! dispatches input; one that finds the terminal back with the app goes
 //! once the app runs ([`tell`]).
 
-use serde_json::{Value, json};
 use rove_term::{Terminal, surface::Kind};
 use rove_termview::GridHandle;
 use rove_ui::{Code, Document, Event, EventKind, Key, KeyPress, NodeId, Shortcut, TimerId};
+use serde_json::{Value, json};
 
 use crate::view::Rove;
 

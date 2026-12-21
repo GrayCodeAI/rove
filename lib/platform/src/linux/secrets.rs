@@ -306,10 +306,7 @@ fn prompt_through(bus: &Bus, prompt: &OwnedObjectPath) -> Result<(), HostError> 
 		})
 		.map_err(|error| {
 			tracing::warn!(%error, "cannot start the secret prompt thread");
-			HostError::Failed(rove_i18n::tr!(
-				"secret_error.prompt_failed",
-				error = error.to_string()
-			))
+			HostError::Failed(rove_i18n::tr!("secret_error.prompt_failed", error = error.to_string()))
 		})?;
 	bus.call_unit(prompt.as_str(), PROMPT, "Prompt", &("",))?;
 	match rx.recv_timeout(PROMPT_TIMEOUT) {

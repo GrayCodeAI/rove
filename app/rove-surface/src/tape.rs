@@ -117,7 +117,7 @@ mod overview;
 
 use std::borrow::Cow;
 
-use serde_json::json;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Document, Kind, Node};
 use rove_ui::{
@@ -125,7 +125,7 @@ use rove_ui::{
 	css::{Length, Property},
 	gfx,
 };
-use rove_app_icons::Icon;
+use serde_json::json;
 
 use self::{
 	axis::{Axis, Ruler, Tick, TickKind, View, clock, duration},

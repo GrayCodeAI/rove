@@ -14,7 +14,6 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use serde_json::{Value, json};
 use rove_lsp::{
 	LspConfig, LspManager, ManagerEvent, ServerStatus,
 	manager::{DocumentStatus, HostEnvironment},
@@ -24,6 +23,7 @@ use rove_lsp::{
 };
 use rove_textbuf::{ChangeSet, Rope};
 use rove_thread::{Builder, Qos};
+use serde_json::{Value, json};
 
 // Pause exactly one executable search on demand so the test edits an open
 // buffer during startup without timing sleeps or depending on machine load.

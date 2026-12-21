@@ -286,9 +286,7 @@ fn depth_state(
 	desc.setDepthCompareFunction(compare);
 	desc.setDepthWriteEnabled(write);
 	raw.newDepthStencilStateWithDescriptor(&desc)
-		.ok_or_else(|| {
-			Error::Device(rove_i18n::tr!("error.metal_made_no_depth_state").into_owned())
-		})
+		.ok_or_else(|| Error::Device(rove_i18n::tr!("error.metal_made_no_depth_state").into_owned()))
 }
 
 impl Device {
@@ -357,10 +355,7 @@ impl Device {
 		autoreleasepool(|_| {
 			let raw = Retained::clone(raw);
 			let queue = Self::queue(&raw).ok_or_else(|| {
-				Error::Device(rove_i18n::tr!(
-					"error.no_command_queue",
-					detail = raw.name().to_string()
-				))
+				Error::Device(rove_i18n::tr!("error.no_command_queue", detail = raw.name().to_string()))
 			})?;
 			// A launch whose shader cache misses compiles dozens of libraries
 			// at once, and Metal's compiler runs only a few at a time unless
@@ -586,9 +581,7 @@ impl Shared {
 		let buffer = self.command_buffer()?;
 		let Some(blit) = buffer.blitCommandEncoder() else {
 			self.release_command_buffer();
-			return Err(Error::Gpu(
-				rove_i18n::tr!("error.metal_made_no_blit_encoder").into_owned(),
-			));
+			return Err(Error::Gpu(rove_i18n::tr!("error.metal_made_no_blit_encoder").into_owned()));
 		};
 		// SAFETY: the rect lies inside mip 0 of the texture (the caller checked),
 		// and the buffer holds at least `height` rows of `stride` bytes.

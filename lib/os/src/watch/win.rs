@@ -469,8 +469,7 @@ impl Files {
 		let stop = Arc::new(AtomicBool::new(false));
 		let thread = {
 			let (set, port, stop) = (Arc::clone(&set), Arc::clone(&port), Arc::clone(&stop));
-			Builder::new("rove-watch-rdcw", Qos::User)
-				.spawn(move || run_files(port.0, &set, &stop))?
+			Builder::new("rove-watch-rdcw", Qos::User).spawn(move || run_files(port.0, &set, &stop))?
 		};
 		Ok(Self { set, port, stop, thread: Some(thread) })
 	}

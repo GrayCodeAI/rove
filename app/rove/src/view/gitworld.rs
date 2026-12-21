@@ -6,7 +6,6 @@
 
 use std::{fmt, path::PathBuf, rc::Rc, str::FromStr};
 
-use serde_json::{Value, json};
 #[cfg(desktop)]
 use rove_git::fixture;
 use rove_git::{
@@ -17,6 +16,7 @@ use rove_git::{
 use rove_harness::{CommandError, Settle};
 use rove_i18n::tr;
 use rove_window::grammar::{Arg, Grammar, OnOff};
+use serde_json::{Value, json};
 
 use super::{
 	Rove,

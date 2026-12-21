@@ -1,7 +1,7 @@
 //! The coat pattern: base/eye/outline colors plus per-part spot grids.
 
-use serde::{Deserialize, Deserializer, Serialize};
 use rove_color::{Rgb8, Rgba8};
+use serde::{Deserialize, Deserializer, Serialize};
 
 /// Fur color when a pattern names none (or an invalid one).
 pub const DEFAULT_BASE_COLOR: &str = "#1A1A1A";

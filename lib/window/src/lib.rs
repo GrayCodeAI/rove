@@ -4,8 +4,8 @@
 //! scenarios, the control protocol and the `shot`, `serve` and `ctl`
 //! commands on top.
 //!
-//! - [`DocWindow`] runs a document in a `rove-platform` window: GPU surface
-//!   and renderer, input translation ([`translate`]), `-webkit-app-region`
+//! - [`DocWindow`] runs a document in a `rove-platform` window: GPU surface and
+//!   renderer, input translation ([`translate`]), `-webkit-app-region`
 //!   dragging, host sync ([`HostSync`]), frame pacing, frame timing
 //!   (`ROVE_PERF`), frozen timelines and, with a control channel
 //!   ([`set_channels`]: the harness's live control hub), control lines.
@@ -32,8 +32,8 @@
 //!   through the scenario `menu` command).
 //! - Tooltips are in-app: the document decides when the hovered element's
 //!   `title` shows
-//!   ([`InputState::tooltip`](rove_ui::input::InputState::tooltip)), and
-//!   every driver runs the app's [`Extension`]s per document after each update
+//!   ([`InputState::tooltip`](rove_ui::input::InputState::tooltip)), and every
+//!   driver runs the app's [`Extension`]s per document after each update
 //!   ([`Extension::updated`]), one of which draws it (`rove-kit`'s
 //!   `chrome::Chrome`: a glass overlay, shortcuts as keycaps); timing is the
 //!   document's, so headless `hover SEL` + `wait 700` shows it.
@@ -71,9 +71,9 @@
 //!   it to the host, and the outcome reaches the source element as `DragEnd`.
 //!   iOS and Android drag nothing out of the window: there the drag follows the
 //!   press inside it
-//!   ([`Document::drag_inside`](rove_ui::Document::drag_inside)), over the
-//!   same events. Headless (and over `--control`), the scenario's `drop TARGET
-//!   …` plays a drag from another app and fails when the target rejects it,
+//!   ([`Document::drag_inside`](rove_ui::Document::drag_inside)), over the same
+//!   events. Headless (and over `--control`), the scenario's `drop TARGET …`
+//!   plays a drag from another app and fails when the target rejects it,
 //!   `drag-end [OP]` ends the document's drag out, and `ctl stats` shows it
 //!   (`drag`).
 //! - Native views (`rove-webview`'s web views, Electron's `WebContentsView`)
@@ -103,9 +103,9 @@
 //!   on`, `open-files`, `power lock`, `push-token TOKEN`, `live-activity-answer
 //!   ID ASK ANSWER`, `share-finish SERVICE`, …); registration there only flips
 //!   the recorded state.
-//! - `rove-secrets` is the app's secure storage (Electron's `safeStorage`
-//!   and keychain secrets), for handlers and workers: the system's store under
-//!   the app id in a window (owner-only files under the app's state directory
+//! - `rove-secrets` is the app's secure storage (Electron's `safeStorage` and
+//!   keychain secrets), for handlers and workers: the system's store under the
+//!   app id in a window (owner-only files under the app's state directory
 //!   instead in an ad-hoc signed or unsigned macOS build, which the keychain
 //!   would re-ask about after every rebuild), a fresh in-memory store per boot
 //!   headless (its extension's `secrets` word lists the account names of both,
@@ -289,8 +289,6 @@ pub use menus::no_menus_json;
 pub use menus::{Menus, swallowed_release};
 #[cfg(native)]
 pub use pane::Pane;
-pub use serde_json::Value as Json;
-pub use shared::Shared;
 pub use rove_macros::app;
 use rove_platform as platform;
 #[cfg(feature = "tray")]
@@ -315,6 +313,8 @@ pub use rove_trace::Config as TraceConfig;
 pub use rove_ui::Plugin;
 pub use rove_ui::gfx::{GpuChoice, GpuOptions, RenderOptions};
 use rove_ui::{Document, HostRequest, Preferences, color::Rgba};
+pub use serde_json::Value as Json;
+pub use shared::Shared;
 pub use window::{DocClock, DocWindow, INPUT_HOLD_MS, Refusal, SystemMedia};
 #[cfg(any(target_os = "macos", target_os = "linux", windows))]
 pub use window::{open, open_app};

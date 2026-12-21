@@ -7,11 +7,11 @@
 //! A tap on a row pushes its row page; a tap on a header steps its sort
 //! (↑ ↓ off); a long press on a header lifts the column menu.
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::query::{Direction, OrderBy};
 use rove_i18n::tr;
 use rove_kit::{MenuItem, grid::Pos};
 use rove_ui::{Document, EventKind, NodeId, PointerButton, PointerType, Tag, css::Length, ui};
-use rove_app_icons::Icon;
 
 use super::super::{
 	SqliteView,

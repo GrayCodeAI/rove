@@ -11,8 +11,8 @@
 //! the field losing the keys or the window going to the background stops it
 //! without sending.
 
-use rove_ui::{Document, EventKind, Key, NodeId, TimerId};
 use rove_carly::Dictation;
+use rove_ui::{Document, EventKind, Key, NodeId, TimerId};
 
 use super::Brain;
 use crate::view::{Rove, surface::hold::HOLD};

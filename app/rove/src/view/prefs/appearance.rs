@@ -36,7 +36,7 @@
 
 use std::{borrow::Cow, collections::BTreeMap};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_color::Rgba;
 use rove_i18n::tr;
 use rove_kit::{
@@ -50,14 +50,14 @@ use rove_kit::{
 	},
 };
 use rove_math::Vec2;
+use rove_surface::{ChatWidth, view::TAB_WIDTH};
 use rove_termview::FONT_RANGE;
 use rove_ui::{
 	Document, Event, EventKind, InlineStyle, Key, NodeId, PointerButton, ScrollBlock, Tag,
 	css::{Length, Property as P},
 	ui,
 };
-use rove_app_icons::Icon;
-use rove_surface::{ChatWidth, view::TAB_WIDTH};
+use serde_json::{Value, json};
 
 use super::{
 	super::touch::{self, Haptic},
@@ -1570,8 +1570,8 @@ fn import(app: &mut Rove) {
 	}
 	let (tx, rx) = flume::bounded(1);
 	let wake = app.service_wake(crate::view::services::Capability::Prefs);
-	let spawned = rove_thread::Builder::new("rove-theme-import", rove_thread::Qos::User)
-		.spawn(move || {
+	let spawned =
+		rove_thread::Builder::new("rove-theme-import", rove_thread::Qos::User).spawn(move || {
 			let result = crate::themes::import::import(&source, None).map_err(|e| e.to_string());
 			let _ = tx.send(result);
 			wake.wake();
@@ -2057,12 +2057,7 @@ fn list_rows(model: &RovePrefsModel) -> (Vec<ListRow>, Option<usize>) {
 	// Themes row's hint names both).
 	let follow = omp_source(model, "");
 	let entries = std::iter::once(themes.get(model.omp_theme(dark)).map(|t| {
-		(
-			None,
-			rove_i18n::tr!("prefs.appearance.following_omp").into_owned(),
-			Some(follow),
-			t.variant,
-		)
+		(None, rove_i18n::tr!("prefs.appearance.following_omp").into_owned(), Some(follow), t.variant)
 	}))
 	.flatten()
 	.chain(rows.into_iter().filter_map(|(i, recent)| {

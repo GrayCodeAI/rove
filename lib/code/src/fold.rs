@@ -491,12 +491,7 @@ impl CodeView {
 	}
 
 	/// Runs a fold chord: fold, unfold, toggle, fold all, unfold all.
-	pub(crate) fn fold_chord(
-		&mut self,
-		ui: &mut rove_ui::Document,
-		doc: &Document,
-		chord: Chord,
-	) {
+	pub(crate) fn fold_chord(&mut self, ui: &mut rove_ui::Document, doc: &Document, chord: Chord) {
 		if !self.folding(doc) {
 			return;
 		}

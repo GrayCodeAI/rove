@@ -27,7 +27,6 @@ use std::{
 	time::Duration,
 };
 
-use smallvec::SmallVec;
 use rove_db::sqlite::{
 	Class, ObjectId, Value, data,
 	ops::{Engine, Failed, Op, Page, Reply, Thumb, Ticket},
@@ -38,6 +37,7 @@ use rove_ui::{
 	Document, ImageKey, NodeId,
 	gfx::{ImageData, ImageFormat},
 };
+use smallvec::SmallVec;
 use web_time::Instant;
 
 use super::super::Inbox;

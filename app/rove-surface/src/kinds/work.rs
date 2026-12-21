@@ -12,8 +12,8 @@
 //!   span.t (the active item) + span.n` over a glass `div.sf-ck-pop` holding
 //!   the `full` list; a click opens or closes the popover and tells the program
 //!   (`activate`, item `hud`), as input outside the checklist closing it does
-//!   ([`rove_ui::Document::show_top_layer`]). The pill stays between draws:
-//!   a new active item swaps in where the CSS asks (`--sf-swap`,
+//!   ([`rove_ui::Document::show_top_layer`]). The pill stays between draws: a
+//!   new active item swaps in where the CSS asks (`--sf-swap`,
 //!   `view::swap_text`), the count changes as text (so a CSS text effect can
 //!   roll it) and the ring's fill moves on by its transition.
 //! - `reminder`: `div.sf-checklist.reminder[.open] > [div.sf-ck-rh` (role
@@ -52,7 +52,7 @@
 
 use std::collections::HashSet;
 
-use serde_json::Value;
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Kind, Node, RevealAt, surface::Derived};
 use rove_ui::{
@@ -60,7 +60,7 @@ use rove_ui::{
 	css::{Length, Property as P, Value as CssValue},
 	top_layer::{InputTrap, LayerTier},
 };
-use rove_app_icons::Icon;
+use serde_json::Value;
 
 use crate::{
 	clock::{Format, Timer},

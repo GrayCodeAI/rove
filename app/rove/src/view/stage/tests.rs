@@ -242,10 +242,8 @@ pub(in crate::view) fn asleep() -> Asleep {
 	let lenses = std::sync::Arc::new(rove_lens::Registry::default());
 	let config = crate::profile::config(rove_term::Theme::default(), 1000, lenses);
 	let mut screen = rove_term::Screen::with_config(80, 24, config.clone());
-	screen.set_surface_env(rove_term::SurfaceEnv {
-		enabled: true,
-		..rove_term::SurfaceEnv::default()
-	});
+	screen
+		.set_surface_env(rove_term::SurfaceEnv { enabled: true, ..rove_term::SurfaceEnv::default() });
 	screen.feed(&chat_surface(10));
 	let surface = screen
 		.surfaces()
@@ -264,10 +262,8 @@ pub(in crate::view) fn asleep() -> Asleep {
 	// As on the daemon, the saved terminal already contains the frozen
 	// document. The window restores paging information, not a second copy.
 	let mut tail = rove_term::Screen::with_config(80, 24, config);
-	tail.set_surface_env(rove_term::SurfaceEnv {
-		enabled: true,
-		..rove_term::SurfaceEnv::default()
-	});
+	tail
+		.set_surface_env(rove_term::SurfaceEnv { enabled: true, ..rove_term::SurfaceEnv::default() });
 	tail.feed(b"\x1b[?1004h");
 	tail.load_hibernated_surface(&archive.header, &[archive.decode_chunk(newest).unwrap()]);
 	let meta = HibernatedMeta {
@@ -374,10 +370,8 @@ fn woke(app: &mut Rove, client: &Client, id: u64) {
 	let lenses = std::sync::Arc::new(rove_lens::Registry::default());
 	let config = crate::profile::config(rove_term::Theme::default(), 1000, lenses);
 	let mut live = rove_term::Screen::with_config(80, 24, config);
-	live.set_surface_env(rove_term::SurfaceEnv {
-		enabled: true,
-		..rove_term::SurfaceEnv::default()
-	});
+	live
+		.set_surface_env(rove_term::SurfaceEnv { enabled: true, ..rove_term::SurfaceEnv::default() });
 	live.feed(&chat_surface(10));
 	client.replay(wire::Reply::Snapshot {
 		pane:       crate::session::hosts::native(id),
@@ -776,9 +770,7 @@ fn sleeping_focus_reports_stay_local() {
 }
 
 /// A program whose received keys, pastes and surface events are observable.
-fn capture_terminal(
-	screen: rove_term::Screen,
-) -> (rove_term::Terminal, flume::Receiver<Vec<u8>>) {
+fn capture_terminal(screen: rove_term::Screen) -> (rove_term::Terminal, flume::Receiver<Vec<u8>>) {
 	struct Input(flume::Sender<Vec<u8>>);
 	impl rove_term::Link for Input {
 		fn write(&mut self, bytes: &[u8]) {

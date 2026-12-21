@@ -5,9 +5,9 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde_json::{Value, json};
-use rove_term::{Config, Screen, SurfaceId};
 use rove_lens::{Invocation, OutputLine, Registry, command::Command};
+use rove_term::{Config, Screen, SurfaceId};
+use serde_json::{Value, json};
 
 use super::*;
 
@@ -1419,8 +1419,7 @@ rove.block.define("hello", {
 	fs::create_dir(&locales).unwrap();
 	fs::write(locales.join("en.toml"), "greeting = 'Hello'").unwrap();
 	fs::write(locales.join("ar.toml"), "greeting = 'مرحبا بالعالم'\nfallback = 'default'").unwrap();
-	let mut rt =
-		rove_i18n::with_locale(Locale::EN, || runtime(&plugins, &tmp.path().join("data")));
+	let mut rt = rove_i18n::with_locale(Locale::EN, || runtime(&plugins, &tmp.path().join("data")));
 	ready(&rt, "greeting");
 	let launch = BlockLaunch { kind: "greeting.hello".into(), ..BlockLaunch::default() };
 	let _link = rt.start_block(9, &launch, 80, 24).unwrap();

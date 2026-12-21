@@ -510,11 +510,7 @@ impl rove_git::repos::Link for GitLink {
 		state.finds.insert(id, (request, done));
 	}
 
-	fn open(
-		&self,
-		root: &Path,
-		config: rove_git::GitConfig,
-	) -> Box<dyn rove_git::worker::Engine> {
+	fn open(&self, root: &Path, config: rove_git::GitConfig) -> Box<dyn rove_git::worker::Engine> {
 		let id = self.line.id();
 		let track = Arc::new(GitTrack {
 			root:  rove_files::proto::path_string(root),
@@ -535,12 +531,7 @@ impl rove_git::repos::Link for GitLink {
 	/// Below [`crate::daemon::wire::GIT_HOST_LEVEL`] answers "too old" without
 	/// sending; a create in flight when the link drops fails (it may have
 	/// run), it is never asked again.
-	fn create(
-		&self,
-		how: rove_git::repos::Create,
-		config: &rove_git::GitConfig,
-		done: GitFound,
-	) {
+	fn create(&self, how: rove_git::repos::Create, config: &rove_git::GitConfig, done: GitFound) {
 		let mut state = self.line.state.lock();
 		if state.down {
 			drop(state);

@@ -4,7 +4,6 @@
 
 use std::{cell::RefCell, fs, path::PathBuf, rc::Rc};
 
-use serde_json::{Value, json};
 use rove_harness::{Harness, Session, Viewport, scenario::NoWorld};
 use rove_platform as platform;
 use rove_ui::{Document, EventKind};
@@ -12,6 +11,7 @@ use rove_window::{
 	App, ClipboardData, Doc, Extensions, Mode, Service,
 	system::{HasSystem, Integration, System, SystemEvent},
 };
+use serde_json::{Value, json};
 
 /// Click handlers' deferred app mutations, flushed when the extension reads
 /// [`HasSystem::system`].
@@ -488,16 +488,12 @@ impl App for Launcher {
 			q.borrow_mut().push(Box::new(|app: &mut Self| {
 				let waits = app.live > 0;
 				app.live += 1;
-				app.system
-					.live_activity(rove_window::system::LiveActivity {
-						id:      "g1".to_owned(),
-						state:   format!(
-							r#"{{"state":"{}"}}"#,
-							if waits { "waiting" } else { "working" }
-						),
-						alert:   waits,
-						stale_s: 180,
-					});
+				app.system.live_activity(rove_window::system::LiveActivity {
+					id:      "g1".to_owned(),
+					state:   format!(r#"{{"state":"{}"}}"#, if waits { "waiting" } else { "working" }),
+					alert:   waits,
+					stale_s: 180,
+				});
 			}));
 		});
 		let q = Rc::clone(&pending);

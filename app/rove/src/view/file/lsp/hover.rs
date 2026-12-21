@@ -2,10 +2,10 @@
 //! listening to `editor_hover` hear the word first; the first one to reply
 //! fills the card instead of the server.
 
-use serde_json::json;
 use rove_lsp::{position::byte_to_position, types::Hover};
 use rove_markdown_view::{Builder, Hooks};
 use rove_ui::{Document, NodeId, TimerId, css::Property as P, gfx, ui};
+use serde_json::json;
 
 use super::{Pending, caret_rect_of, focused_code_context};
 use crate::view::Rove;

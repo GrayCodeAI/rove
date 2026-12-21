@@ -1,11 +1,11 @@
 //! The GPU monochrome filter keeps the silhouette's edge in full ink
 //! within the stroke's square window.
 
+use rove::view::monochrome;
 use rove_ui::{
 	color::Rgba,
 	gfx::{GlyphImage, GlyphKey, GlyphSource, Gpu, Layer, Paint, Radii, Rect, Renderer, Scene},
 };
-use rove::view::monochrome;
 
 struct NoGlyphs;
 

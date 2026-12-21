@@ -693,8 +693,8 @@ mod tests {
 
 		use super::imp::{Handover, UnixListener};
 
-		let path =
-			std::env::temp_dir().join(format!("com.graycodeai.test-answer-{}.sock", std::process::id()));
+		let path = std::env::temp_dir()
+			.join(format!("com.graycodeai.test-answer-{}.sock", std::process::id()));
 		let _ = std::fs::remove_file(&path);
 		let listener = UnixListener::bind(&path).expect("binds");
 		let launch = Forwarded { args: vec![String::from("y")], cwd: PathBuf::from("/") };

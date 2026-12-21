@@ -1141,12 +1141,7 @@ impl View {
 }
 
 /// A quiet, full-pane crash page; its game sleeps until explicitly started.
-fn notice(
-	ui: &mut rove_ui::Document,
-	main: NodeId,
-	why: &str,
-	reload: &Rc<Cell<bool>>,
-) -> Crashed {
+fn notice(ui: &mut rove_ui::Document, main: NodeId, why: &str, reload: &Rc<Cell<bool>>) -> Crashed {
 	let node = |ui: &mut rove_ui::Document, parent: NodeId, tag: Tag, class: &str| {
 		let el = ui.create(tag);
 		ui.add_class(el, class);

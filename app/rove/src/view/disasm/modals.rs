@@ -3073,12 +3073,7 @@ fn submit_active(app: &mut Rove, id: u64) {
 		ActiveModal::ExportFile { kind, path } => {
 			let p = path.trim().to_owned();
 			if p.is_empty() {
-				rove_kit::toast_level(
-					&mut app.ui,
-					ToastLevel::Error,
-					"Enter an output file path",
-					"",
-				);
+				rove_kit::toast_level(&mut app.ui, ToastLevel::Error, "Enter an output file path", "");
 				return;
 			}
 			let func_ea = if kind == ExportKind::C {
@@ -3108,12 +3103,7 @@ fn submit_active(app: &mut Rove, id: u64) {
 		ActiveModal::RunScript { path } => {
 			let p = path.trim().to_owned();
 			if p.is_empty() {
-				rove_kit::toast_level(
-					&mut app.ui,
-					ToastLevel::Error,
-					"Enter a script file path",
-					"",
-				);
+				rove_kit::toast_level(&mut app.ui, ToastLevel::Error, "Enter a script file path", "");
 				return;
 			}
 			super::submit_op(

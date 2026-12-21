@@ -28,13 +28,13 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	Completion, CompletionHover, CompletionPointer, CompletionProps, Empty, EmptySize, FieldAction,
 	ListboxAction, ListboxReveal, ListboxRow, TextField,
 };
 use rove_ui::{Document, Event, EventKind, Key, NodeId, Tag, ui};
-use rove_app_icons::Icon;
 
 use crate::{browse::Source, daemon::client::Depth, view::Rove};
 
@@ -266,10 +266,7 @@ fn empty_note(kind: Kind, prefix: &str, missing: Option<String>) -> String {
 	} else if kind == Kind::File {
 		tr!("git.pathpick.prefix_is_a_new_file", prefix = rove_i18n::Arg::display(&prefix))
 	} else {
-		tr!(
-			"git.pathpick.nothing_named_prefix_here_yet",
-			prefix = rove_i18n::Arg::display(&prefix)
-		)
+		tr!("git.pathpick.nothing_named_prefix_here_yet", prefix = rove_i18n::Arg::display(&prefix))
 	}
 }
 
@@ -615,12 +612,9 @@ mod tests {
 
 	#[test]
 	fn completion_descends_through_typed_paths() {
-		let tree = Tree::new(
-			"complete",
-			&["work/rove/crates", "work/scratch", "music"],
-			&["work/tools"],
-			&[],
-		);
+		let tree =
+			Tree::new("complete", &["work/rove/crates", "work/scratch", "music"], &["work/tools"], &[
+			]);
 		let root = tree.0.display().to_string();
 		let typed = format!("{root}/wo");
 		let found = completions(&typed, Kind::Dir, None);
@@ -628,7 +622,7 @@ mod tests {
 		let next = complete(&typed, &found[0]);
 		assert_eq!(next, format!("{root}/work/"));
 		let found = completions(&next, Kind::Dir, None);
-		assert_eq!(names(&found), ["scratch", "rove", "tools"]);
+		assert_eq!(names(&found), ["rove", "scratch", "tools"]);
 		assert!(found[2].repo);
 		let home = tree.0.clone();
 		let found = completions("~/mu", Kind::Dir, Some(&home));

@@ -24,6 +24,7 @@
 
 use std::{convert::Infallible, path::Path};
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	ToastLevel,
@@ -31,7 +32,6 @@ use rove_kit::{
 };
 use rove_ui::{Document, NodeId, RetainedComponent, ui};
 use rove_window::system::{DialogResult, MessageBox, MessageKind};
-use rove_app_icons::Icon;
 
 use super::{Rove, git::pathpick::tilde, services::Capability};
 use crate::managed::{
@@ -761,8 +761,8 @@ pub fn section(doc: &mut Document, prefs: rove_kit::prefs::Prefs, tool: &'static
 	super::update::status_line(doc, sec, Some(tool));
 	let what = match tool.kind {
 		Kind::Command(_) => format!(
-			"Rove installs {name} from build.graycodeai.com, keeps it up to date, puts it first on PATH \
-			 in its terminals and links it where your shell finds it."
+			"Rove installs {name} from build.graycodeai.com, keeps it up to date, puts it first on \
+			 PATH in its terminals and links it where your shell finds it."
 		),
 		Kind::Engine(_) => format!(
 			"Rove installs {name}, the web engine of omp's browser and Rove's web views, from \

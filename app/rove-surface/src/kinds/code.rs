@@ -120,6 +120,7 @@ use std::{
 	},
 };
 
+use rove_app_icons::Icon;
 use rove_cache::Lru;
 use rove_hash::HashMap;
 use rove_highlight::{Checkpoint, Checkpoints, Grammar, Job, Spans};
@@ -131,7 +132,6 @@ use rove_ui::{
 	css::{self, Length, Property},
 	gfx,
 };
-use rove_app_icons::Icon;
 
 use crate::{
 	hovercard::Hover,

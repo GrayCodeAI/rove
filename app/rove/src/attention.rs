@@ -9,13 +9,13 @@
 //! that answers it from outside its own buttons ([`Approval::event`]): a
 //! notification's, or a phone's Lock Screen through the daemon.
 
-use serde::{Deserialize, Serialize};
-use serde_json::{Map, Value, json};
 use rove_term::{
 	Notification, Screen,
 	status::{Record, State},
 	surface::{Document, Kind, Node},
 };
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value, json};
 
 use crate::{
 	agent_snapshot::{edit_stat, find_node, node_text, role, short_question, summarize_question},

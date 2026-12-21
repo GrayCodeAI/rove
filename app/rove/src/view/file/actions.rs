@@ -493,8 +493,7 @@ pub fn insert_snippet(app: &mut Rove, id: u64, body: &str) {
 			} else {
 				doc.text.text(primary.range()).into_owned()
 			};
-			let env =
-				rove_code::SnippetEnv::from_path(path.as_deref(), line, selected, String::new());
+			let env = rove_code::SnippetEnv::from_path(path.as_deref(), line, selected, String::new());
 			view.focus(ui);
 			view.insert_snippet(ui, doc, body, &env)
 		})

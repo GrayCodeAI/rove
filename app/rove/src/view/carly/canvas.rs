@@ -8,15 +8,15 @@
 
 use std::{cell::RefCell, fmt::Write as _, rc::Rc, time::Duration};
 
-use serde_json::{Map, Value, json};
 use rove_canvas::{
 	doc::{Entry, Write},
 	editor::{Command, Editor, Inspect},
 	geom,
 	model::{Kind, Shape},
 };
-use rove_encoding::base64::{Engine as _, STANDARD};
 use rove_carly::{Answer, Image, Tool};
+use rove_encoding::base64::{Engine as _, STANDARD};
+use serde_json::{Map, Value, json};
 use web_time::Instant;
 
 use super::tools::{Builtin, Outcome, Pending};

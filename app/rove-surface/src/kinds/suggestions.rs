@@ -14,10 +14,10 @@
 //! span.sf-sug-body > (span.sf-sug-text + span.sf-sug-detail?) +
 //! span.sf-sug-keys.kbds? (rows)`.
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_term::Node;
 use rove_ui::{Document, Event, EventKind, NodeId, Tag};
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	icons,

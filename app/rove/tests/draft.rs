@@ -9,10 +9,10 @@
 
 use std::fs;
 
-use serde_json::{Value, json};
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_window::Json;
-use rove::view::Rove;
+use serde_json::{Value, json};
 
 use crate::checkout;
 
@@ -401,8 +401,7 @@ fn a_tldraw_copy_is_an_attachment_not_markup_in_the_draft() {
 fn a_picture_pasted_into_the_draft_lands_at_its_caret_once_the_program_attaches_it() {
 	let dir = tempfile::tempdir().expect("a temporary directory");
 	let mut png = Vec::new();
-	rove_image::encode_png(1, 1, &[rove_color::Rgba8::new(9, 8, 7, 255)], &mut png)
-		.expect("a PNG");
+	rove_image::encode_png(1, 1, &[rove_color::Rgba8::new(9, 8, 7, 255)], &mut png).expect("a PNG");
 	let shot = dir.path().join("shot.png");
 	std::fs::write(&shot, &png).expect("written");
 	let path = checkout::crate_dir().join(ATTACHED);

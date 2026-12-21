@@ -59,8 +59,8 @@
 
 use std::{ops::Range, sync::Arc};
 
-use smallvec::SmallVec;
 use rove_textbuf::{ChangeSet, Rope};
+use smallvec::SmallVec;
 
 use crate::{
 	document::{Change, Document, Since, Splice},

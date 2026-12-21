@@ -4,9 +4,9 @@
 //! finger's tap on a row inserts it. In the `/` strip a tap runs a command
 //! and its fill arrow puts it in the prompt, the keyboard staying up.
 
-use serde_json::{Value, json};
-use rove_ui::{EditCommand, NodeId};
 use rove_surface::EditOp;
+use rove_ui::{EditCommand, NodeId};
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

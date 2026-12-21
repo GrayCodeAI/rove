@@ -14,15 +14,6 @@
 
 use std::sync::{Arc, LazyLock};
 
-use skrifa::{
-	FontRef, GlyphId, MetadataProvider, Tag,
-	bitmap::{BitmapData, BitmapGlyph, Origin},
-	color::{Brush, Color, ColorGlyph, ColorPainter, ColorStop, CompositeMode, Extend},
-	instance::{LocationRef, Size},
-	outline::{DrawSettings, OutlineGlyphCollection},
-	raw::{TableProvider, types::BoundingBox},
-};
-use smallvec::SmallVec;
 use rove_color::{PremulRgba8, Rgb8};
 use rove_image::Limits;
 use rove_math::{Affine2, Vec2};
@@ -33,6 +24,15 @@ use rove_svg::{
 	SpreadMethod as SvgSpreadMethod, Stop, Tree, decompress_svgz, text::ColorGlyphLayer,
 };
 use rove_xml as xml;
+use skrifa::{
+	FontRef, GlyphId, MetadataProvider, Tag,
+	bitmap::{BitmapData, BitmapGlyph, Origin},
+	color::{Brush, Color, ColorGlyph, ColorPainter, ColorStop, CompositeMode, Extend},
+	instance::{LocationRef, Size},
+	outline::{DrawSettings, OutlineGlyphCollection},
+	raw::{TableProvider, types::BoundingBox},
+};
+use smallvec::SmallVec;
 use tiny_skia::{
 	BlendMode, FillRule, FilterQuality, GradientStop, IntSize, LinearGradient, Mask, Paint, Path,
 	PathBuilder, Pixmap, PixmapPaint, Point, RadialGradient, Rect, Shader, SpreadMode,

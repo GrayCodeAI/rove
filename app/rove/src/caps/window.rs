@@ -13,8 +13,8 @@ use std::{
 	rc::Rc,
 };
 
-use serde_json::{Map, Value as Json, json};
 use rove_plugins::replica::cap::{Reply, Signal};
+use serde_json::{Map, Value as Json, json};
 
 use super::{Backend, Job, QUEUE_MAX, Query};
 use crate::{
@@ -238,13 +238,12 @@ fn remote(
 fn spawn(backend: &Window, query: Query, dir: std::path::PathBuf, reply: Reply) {
 	let (tx, rx) = flume::bounded(1);
 	let wake = backend.wake.borrow().clone();
-	let spawned =
-		rove_thread::Builder::new("plugin-cap", rove_thread::Qos::User).spawn(move || {
-			let _ = tx.send(super::io::run(&query, &dir));
-			if let Some(wake) = wake {
-				wake.wake();
-			}
-		});
+	let spawned = rove_thread::Builder::new("plugin-cap", rove_thread::Qos::User).spawn(move || {
+		let _ = tx.send(super::io::run(&query, &dir));
+		if let Some(wake) = wake {
+			wake.wake();
+		}
+	});
 	match spawned {
 		Ok(_) => backend.flight.borrow_mut().push((rx, reply)),
 		Err(error) => reply.settle(Err(error.to_string())),

@@ -3,17 +3,17 @@
 
 use std::{fmt, path::PathBuf, str::FromStr, sync::Arc, time::Instant};
 
-use serde_json::Value;
+use rove_carly::{
+	Answer, Call, Event, Origin, ToolState, Voice,
+	schedule::{By, TaskId},
+};
 use rove_color::Rgba8;
 use rove_harness::{CommandError, Settle};
 use rove_window::{
 	ClipboardData,
 	grammar::{self, Arg, Grammar, Token},
 };
-use rove_carly::{
-	Answer, Call, Event, Origin, ToolState, Voice,
-	schedule::{By, TaskId},
-};
+use serde_json::Value;
 
 use super::{VoiceView, tools};
 use crate::view::{Rove, fixture::Fixture};

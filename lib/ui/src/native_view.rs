@@ -386,10 +386,7 @@ mod tests {
 		assert_eq!(layer.clip, Some(Rect::new(300.0, 200.0, 100.0, 100.0)), "the stage clips it");
 		assert!((layer.alpha - 0.25).abs() < 1e-6, "own and ancestors' opacity multiply");
 		assert!(!layer.interactive && !layer.wheel);
-		doc.set_style(
-			stage,
-			"position:relative;width:400px;height:300px;pointer-events:-rove-wheel",
-		);
+		doc.set_style(stage, "position:relative;width:400px;height:300px;pointer-events:-rove-wheel");
 		doc.set_style(page, "position:absolute;width:100px;height:100px");
 		let layer = derive(&mut doc).0.remove(0);
 		assert!(!layer.interactive && layer.wheel, "the wheel alone stays with the view");

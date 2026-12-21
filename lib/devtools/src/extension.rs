@@ -26,7 +26,6 @@
 
 use std::cell::Cell;
 
-use serde_json::Value as Json;
 use rove_i18n::tr;
 use rove_kit::chrome::Chrome;
 use rove_platform::{Event, Host, Key, Size, WindowOptions};
@@ -38,6 +37,7 @@ use rove_window::{
 	Doc, Driver, Extension, Extensions, FrameTiming, Opening,
 	grammar::{CommandSet, Form, Token},
 };
+use serde_json::Value as Json;
 
 use crate::{Effect, FrameStats, Front, Inspector, fps};
 
@@ -326,8 +326,7 @@ const TITLE_ATTR: &str = "data-window-title";
 
 impl Doc for Front {
 	#[cfg(any(desktop, feature = "sources"))]
-	const SERVICES: &'static [rove_window::Service] =
-		&[rove_window::system::service::<Self>()];
+	const SERVICES: &'static [rove_window::Service] = &[rove_window::system::service::<Self>()];
 
 	fn ui(&mut self) -> &mut Document {
 		&mut self.ui

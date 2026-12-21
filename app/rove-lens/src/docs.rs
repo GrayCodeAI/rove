@@ -947,8 +947,7 @@ fn unit_card(lines: &[OutputLine]) -> Node {
 		c.push(build::kv(kv));
 	}
 	if let Some((path, tree)) = cgroup {
-		let head =
-			vec![build::span(rove_i18n::tr!("docs.cgroup"), "muted"), build::span(path, "")];
+		let head = vec![build::span(rove_i18n::tr!("docs.cgroup"), "muted"), build::span(path, "")];
 		c.push(build::section(head, vec![build::tree(cgroup_tree(&tree))]));
 	}
 	let logs: Vec<&OutputLine> = lines[i..]
@@ -1353,8 +1352,8 @@ fn flush_log(out: &mut Vec<Node>, rows: &mut Vec<Vec<Vec<Span>>>, hosts: bool) {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::Value;
 	use rove_term::Invocation;
+	use serde_json::Value;
 
 	use super::*;
 	use crate::testing::{find, view};

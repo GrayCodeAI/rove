@@ -4,11 +4,11 @@
 use std::path::{Path, PathBuf};
 
 use jiff::Timestamp;
-use serde_json::Value;
 use rove_acp::{
 	acp,
 	ext::{self, legacy},
 };
+use serde_json::Value;
 
 use super::{
 	App, CLAUDE, Ui,
@@ -296,10 +296,7 @@ impl App {
 	pub(super) fn renewed(&mut self, id: &acp::SessionId, place: Place) {
 		self.transcript.notice(
 			Tone::Warning,
-			rove_i18n::tr!(
-				"app_session.can_t_reopen_sessions_this_is_a_new_one",
-				agent = self.name()
-			),
+			rove_i18n::tr!("app_session.can_t_reopen_sessions_this_is_a_new_one", agent = self.name()),
 		);
 		self.session.moving = Some((id.clone(), place));
 	}
@@ -443,8 +440,7 @@ impl App {
 		if self.opening_session() {
 			self.transcript.notice(
 				Tone::Warning,
-				rove_i18n::tr!("app_session.wait_for_the_session_to_open_before_moving")
-					.into_owned(),
+				rove_i18n::tr!("app_session.wait_for_the_session_to_open_before_moving").into_owned(),
 			);
 			return;
 		}

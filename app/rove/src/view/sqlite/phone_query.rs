@@ -25,11 +25,11 @@
 //! Back named for the level above ([`crumbs`], [`pop`]). Each pushed page
 //! slides in from the right on a smooth spring ([`push_in`]).
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::ident::ObjectId;
 use rove_i18n::tr;
 use rove_kit::DialogHandle;
 use rove_ui::{Document, EventKind, NodeId, Props, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::super::{
 	Rove,
@@ -287,11 +287,10 @@ pub fn open_db_sheet(app: &mut Rove, id: u64) {
 	let open = view.is_open();
 	let pending = view.status.dirty;
 	let pragmas = super::pragmas::phone_pending(view);
-	let logged = view.db.as_ref().map_or(0, |db| {
-		db.log()
-			.entries(rove_db::sqlite::conn::Source::User)
-			.len()
-	});
+	let logged = view
+		.db
+		.as_ref()
+		.map_or(0, |db| db.log().entries(rove_db::sqlite::conn::Source::User).len());
 	let sub = db_sub(app, id);
 	let title = db_label(app, id);
 	phone_sheet::open(

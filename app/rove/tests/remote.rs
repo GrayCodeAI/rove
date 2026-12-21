@@ -37,11 +37,6 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use rove_color::Rgba8;
-use rove_net::{pins::KnownHosts, testing::relay::LoopbackRelay};
-use rove_sshkey::PrivateKey;
-use rove_term::{Config, SurfaceEnv, SurfaceMode, Terminal, Theme};
-use rove_window::{ClipboardData, Doc, Image};
 use rove::{
 	browse::{Listing, Source},
 	daemon::{
@@ -59,6 +54,11 @@ use rove::{
 	settings::Settings,
 	view::{self, Rove},
 };
+use rove_color::Rgba8;
+use rove_net::{pins::KnownHosts, testing::relay::LoopbackRelay};
+use rove_sshkey::PrivateKey;
+use rove_term::{Config, SurfaceEnv, SurfaceMode, Terminal, Theme};
+use rove_window::{ClipboardData, Doc, Image};
 
 use crate::{
 	checkout,
@@ -907,8 +907,7 @@ fn a_windows_splits_run_the_accounts_login_shell_over_its_one_connection() {
 			thread::sleep(Duration::from_millis(10));
 		}
 	};
-	let (walked, _, error) =
-		finish(source.walk(&dir.join("tree"), false, rove_thread::Wake::Noop));
+	let (walked, _, error) = finish(source.walk(&dir.join("tree"), false, rove_thread::Wake::Noop));
 	assert_eq!(error, None);
 	assert!(walked.contains(&String::from("sub/deep.txt")), "{walked:?}");
 	let (_, home, error) = finish(source.children(&source.home(), true, false));
@@ -1150,8 +1149,7 @@ fn a_pasted_image_reaches_a_program_there_that_reads_no_pastes_as_a_file_on_the_
 		.unwrap_or_else(|| panic!("a path and a space, as a drop types: {typed:?}"));
 	let bytes = std::fs::read(path).expect("the saved image");
 	let saved =
-		rove_image::decode(rove_image::Format::Png, &bytes, rove_image::Limits::NONE)
-			.expect("a PNG");
+		rove_image::decode(rove_image::Format::Png, &bytes, rove_image::Limits::NONE).expect("a PNG");
 	assert_eq!((saved.width, saved.height), (2, 2));
 	assert_eq!(saved.pixels.as_slice(), pixels.as_ref());
 	assert_eq!(
@@ -1367,8 +1365,7 @@ fn the_devices_own_key_logs_in_without_an_agent_or_key_files() {
 	// Whatever the agent and `~/.ssh` hold, the host authorizes only the
 	// device key: the login below proves it is offered and signs.
 	let device = key(&dir.join("id_device"));
-	rove::device::import(&rove_secrets::secrets(), &dir.join("id_device"))
-		.expect("the device key");
+	rove::device::import(&rove_secrets::secrets(), &dir.join("id_device")).expect("the device key");
 	std::fs::remove_file(dir.join("id_device")).expect("no key file left");
 	authorize(&dir, &[&device]);
 	let server = serve(&dir, 0);

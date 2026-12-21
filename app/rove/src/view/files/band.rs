@@ -28,8 +28,8 @@
 //! span.tb-fv-at          where the control ends while the pane shows ([`fit`])
 //! ```
 
-use rove_ui::{NodeId, css::Length, ui};
 use rove_app_icons::Icon;
+use rove_ui::{NodeId, css::Length, ui};
 
 use super::{FilesTab, Rove};
 use crate::view::{tabbar, zoom};

@@ -1078,8 +1078,7 @@ mod tests {
 		host.set_cell_size(crate::CellSize::new(10, 20));
 		// Upload and place a 10x20 RGB image on the main screen.
 		let rgb = vec![0x40u8; 10 * 20 * 3];
-		let b64 =
-			rove_encoding::base64::Engine::encode(&*rove_encoding::base64::STANDARD, &rgb);
+		let b64 = rove_encoding::base64::Engine::encode(&*rove_encoding::base64::STANDARD, &rgb);
 		let cmd = format!("\x1b_Ga=T,f=24,i=7,s=10,v=20,q=2;{b64}\x1b\\");
 		host.feed(cmd.as_bytes());
 		assert_eq!(host.layers().len(), 1);

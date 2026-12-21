@@ -2,13 +2,13 @@
 
 use std::iter;
 
+use rove_math::{Affine2, Vec2};
+use rove_path::{Path, PathBuilder, PathSink};
 use skrifa::{
 	FontRef, GlyphId, MetadataProvider,
 	instance::{LocationRef, Size},
 	outline::{DrawSettings, OutlinePen},
 };
-use rove_math::{Affine2, Vec2};
-use rove_path::{Path, PathBuilder, PathSink};
 
 use crate::{FontSystem, GlyphRun, PlacedGlyph};
 

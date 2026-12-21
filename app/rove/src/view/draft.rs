@@ -31,7 +31,7 @@
 
 use std::{borrow::Cow, cell::RefCell, rc::Rc};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_code::{CodeAction, Document, FileMeta, Kind, MenuContext, Mode};
 use rove_editor::{
 	ContextCommand, EditorAction, EditorPolicy, EditorSource, FileAction, FileHandle, FileView,
@@ -46,7 +46,7 @@ use rove_ui::{
 	css::{Length, Property},
 	ui,
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 pub use self::attach::paste;
 use super::{Rove, file, glimpse, services::Capability};
@@ -571,10 +571,7 @@ fn present(app: &mut Rove, mut open: Open) {
 
 fn dismissible(ui: &mut UiDocument, root: NodeId) -> AttachedPopover {
 	Popover::new()
-		.layer(
-			rove_ui::top_layer::LayerTier::StageOverlay,
-			rove_ui::top_layer::InputTrap::OverStage,
-		)
+		.layer(rove_ui::top_layer::LayerTier::StageOverlay, rove_ui::top_layer::InputTrap::OverStage)
 		.dismiss(PopoverDismiss::Light { invoker: None })
 		.attach_with(ui, root, move |doc| {
 			super::defer(doc, move |app| {

@@ -4,11 +4,11 @@
 
 use std::path::{Path, PathBuf};
 
-use serde::{Deserialize, Serialize};
 use rove_settings::settings;
 use rove_term::{ClipboardPolicy, PromptConfig, PromptStyle};
 use rove_termview::{Pointer, Scrollbar as GridScrollbar};
 use rove_window::grammar::Grammar;
+use serde::{Deserialize, Serialize};
 
 use super::{Settings, agents};
 

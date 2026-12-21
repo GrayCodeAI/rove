@@ -47,11 +47,9 @@ impl fmt::Display for BundleError {
 				rove_i18n::tr!("bundle.not_a_bundle", path = path.to_string_lossy(),)
 			},
 			Self::Helper(helper) => rove_i18n::tr!("bundle.helper", helper = helper),
-			Self::Icon { path, source } => rove_i18n::tr!(
-				"bundle.icon",
-				path = path.to_string_lossy(),
-				error = source.to_string(),
-			),
+			Self::Icon { path, source } => {
+				rove_i18n::tr!("bundle.icon", path = path.to_string_lossy(), error = source.to_string(),)
+			},
 			Self::Write { path, source } => rove_i18n::tr!(
 				"bundle.write",
 				path = path.to_string_lossy(),

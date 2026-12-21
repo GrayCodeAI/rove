@@ -47,6 +47,7 @@ pub mod world;
 
 use std::{borrow::Cow, cell::RefCell, path::PathBuf, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_kit::{
@@ -59,11 +60,10 @@ use rove_ui::{
 	css::{Length, Property as P},
 	sheet, ui,
 };
-use rove_app_icons::Icon;
 
 pub use self::world::Script;
 use self::{flame::Flame, functions::Sort, input::HoverCard};
-use super::{ShellMode, Rove, services::Capability};
+use super::{Rove, ShellMode, services::Capability};
 use crate::{
 	daemon::{
 		client::{Client, ProfileSession},
@@ -851,8 +851,7 @@ fn mount_table(
 				}
 			}}/>
 	);
-	let table =
-		Table::mount_pull(doc, head, list, &functions::columns(labels), rove_kit::TREE_ROW);
+	let table = Table::mount_pull(doc, head, list, &functions::columns(labels), rove_kit::TREE_ROW);
 	doc.add_class(table.root, "fl-table");
 	doc.on_action::<TableAction>(table.root, move |doc, action| {
 		match *action {

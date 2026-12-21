@@ -31,15 +31,13 @@ use std::{cell::RefCell, path::PathBuf, rc::Rc};
 
 pub(super) use light::{Landed, Light};
 use results::{At, Results, Row, snippet};
-use rove_files::search::{
-	CaseMode, File as SearchFile, ReplaceFilter, SearchOptions, parse_globs,
-};
+use rove_app_icons::Icon;
+use rove_files::search::{CaseMode, File as SearchFile, ReplaceFilter, SearchOptions, parse_globs};
 use rove_ui::{
 	Document, Event, ItemSelection, Key, NodeId, ScrollBlock,
 	top_layer::{InputTrap, LayerTier},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

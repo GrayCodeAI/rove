@@ -39,6 +39,7 @@
 //! mark as a pip on its corner. A mark that changes on a mounted icon
 //! eases in; newly mounted icons show theirs at rest.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::status::{Records, State};
 use rove_ui::{
@@ -46,7 +47,6 @@ use rove_ui::{
 	css::{Keyword, Length, Property},
 	sheet, ui,
 };
-use rove_app_icons::Icon;
 
 use super::Rove;
 use crate::{

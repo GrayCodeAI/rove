@@ -52,12 +52,7 @@ pub fn droplet(from: DropRect, to: DropRect, open: bool) -> (Vec<DropRect>, f64)
 		// The page's operation order, so formatted strings match it.
 		let r = lerp(from.r, to.r, ss.x.clamp(0.0, 1.0)) + pinch * 0.7;
 		out.push(DropRect {
-			rect: rove_math::DRect::new(
-				left,
-				top,
-				(right - left).max(8.0),
-				(bottom - top).max(8.0),
-			),
+			rect: rove_math::DRect::new(left, top, (right - left).max(8.0), (bottom - top).max(8.0)),
 			r,
 		});
 		if t > 2.0 || (t > 0.15 && rest(&st) && rest(&sb) && rest(&ss)) {

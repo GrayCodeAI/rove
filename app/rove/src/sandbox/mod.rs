@@ -85,10 +85,7 @@ fn run(args: Args) -> ExitCode {
 	host::run(args).unwrap_or_else(|error| {
 		errln!(
 			"{}",
-			rove_i18n::tr!(
-				"cli.sandbox_mod.rove_sandbox_2",
-				error = rove_i18n::Arg::display(&error),
-			)
+			rove_i18n::tr!("cli.sandbox_mod.rove_sandbox_2", error = rove_i18n::Arg::display(&error),)
 		);
 		ExitCode::from(error.code())
 	})

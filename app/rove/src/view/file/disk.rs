@@ -71,11 +71,7 @@ pub(super) fn sync(app: &mut Rove) {
 		}
 	}
 	for (id, head) in heads {
-		if let Some(handle) = app
-			.stage
-			.registered::<rove_editor::FileHandle>(id)
-			.copied()
-		{
+		if let Some(handle) = app.stage.registered::<rove_editor::FileHandle>(id).copied() {
 			handle.with_view(&mut app.ui, |ui, view| view.set_merge_head(ui, Some(head)));
 		}
 	}
@@ -124,10 +120,7 @@ pub(super) fn fetched(app: &mut Rove, block: u64, bytes: &[u8]) {
 	let Some(text) = files.doc_of_block(block).and_then(|d| d.text.clone()) else {
 		return;
 	};
-	let Some(handle) = stage
-		.registered::<rove_editor::FileHandle>(block)
-		.copied()
-	else {
+	let Some(handle) = stage.registered::<rove_editor::FileHandle>(block).copied() else {
 		return;
 	};
 	let text = text.borrow();
@@ -232,10 +225,7 @@ pub(super) fn staged(app: &mut Rove, id: u64) {
 		return;
 	}
 	let Some(root) = crate::gitinfo::root_of(&file.path) else {
-		fail(
-			app,
-			rove_i18n::tr!("files_carly.file_disk.it_isn_t_in_a_git_repository").into_owned(),
-		);
+		fail(app, rove_i18n::tr!("files_carly.file_disk.it_isn_t_in_a_git_repository").into_owned());
 		return;
 	};
 	// Spelled as the repositories resolve roots (symlinks followed).
@@ -244,8 +234,7 @@ pub(super) fn staged(app: &mut Rove, id: u64) {
 	let Ok(rel) = path.strip_prefix(&root) else {
 		fail(
 			app,
-			rove_i18n::tr!("files_carly.file_disk.it_isn_t_in_its_repository_s_worktree")
-				.into_owned(),
+			rove_i18n::tr!("files_carly.file_disk.it_isn_t_in_its_repository_s_worktree").into_owned(),
 		);
 		return;
 	};
@@ -256,10 +245,8 @@ pub(super) fn staged(app: &mut Rove, id: u64) {
 		Opening::Finding => {
 			fail(
 				app,
-				rove_i18n::tr!(
-					"files_carly.file_disk.its_repository_is_still_being_opened_try_again"
-				)
-				.into_owned(),
+				rove_i18n::tr!("files_carly.file_disk.its_repository_is_still_being_opened_try_again")
+					.into_owned(),
 			);
 			return;
 		},

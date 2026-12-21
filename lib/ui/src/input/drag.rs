@@ -25,8 +25,8 @@
 
 use std::sync::Arc;
 
-use smallvec::{SmallVec, smallvec};
 use rove_color::Rgba8;
+use smallvec::{SmallVec, smallvec};
 
 use super::{
 	DragData, DragKinds, DragOps, DropOp, Event, EventKind, InputEvent, InputState, Key, Modifiers,

@@ -1,14 +1,14 @@
 //! [`Accounts`]: the extension owning the `secrets` command word, which
 //! lists the account names (never values) of the running driver's store.
 
-#[cfg(native)]
-use serde_json::Value as Json;
 use rove_window::Extension;
 #[cfg(native)]
 use rove_window::{
 	Driver,
 	grammar::{Args, CommandSet, Form, Token},
 };
+#[cfg(native)]
+use serde_json::Value as Json;
 
 /// The extension's command word.
 #[cfg(native)]
@@ -37,8 +37,7 @@ impl<A: 'static> Extension<A> for Accounts {
 		_line: &str,
 		words: &[Token],
 	) -> Result<Option<Json>, String> {
-		let a =
-			Args::new(words).ok_or_else(|| rove_i18n::tr!("command.empty_line").into_owned())?;
+		let a = Args::new(words).ok_or_else(|| rove_i18n::tr!("command.empty_line").into_owned())?;
 		match a.head {
 			"secrets" => {
 				a.arity(0)?;

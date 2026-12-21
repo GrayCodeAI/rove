@@ -18,15 +18,15 @@ use std::time::Instant;
 use std::{path::PathBuf, sync::Arc};
 
 #[cfg(hosts)]
-use serde_json::Value;
-#[cfg(hosts)]
-use rove_term::{Inbox, Screen, Terminal, surface::SurfaceId};
-#[cfg(hosts)]
 use rove_plugins::clock::Clock;
 #[cfg(hosts)]
 use rove_plugins::host::{
 	BlockLaunch, HostEvent, Origin, Out, PaneInfo, Reopening, Runtime, SpawnSpec, Target,
 };
+#[cfg(hosts)]
+use rove_term::{Inbox, Screen, Terminal, surface::SurfaceId};
+#[cfg(hosts)]
+use serde_json::Value;
 
 #[cfg(hosts)]
 use super::Note;

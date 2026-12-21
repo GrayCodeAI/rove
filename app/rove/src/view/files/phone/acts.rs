@@ -24,6 +24,7 @@
 
 use std::path::PathBuf;
 
+use rove_app_icons::Icon;
 use rove_files::{
 	model::Load,
 	ops::{Op, validate_name},
@@ -31,7 +32,6 @@ use rove_files::{
 use rove_kit::{MenuItem, Segmented, SegmentedAction};
 use rove_ui::{Document, Key, NodeId, RetainedComponent, Tag, ui};
 use rove_window::ClipboardData;
-use rove_app_icons::Icon;
 
 type SegmentedBar = Segmented<()>;
 
@@ -644,8 +644,7 @@ fn rename(app: &mut Rove, rel: Vec<u8>) {
 			.iter()
 			.position(|e| Some(&e.rel) == app.tree.phone.rename.as_ref().map(|r| &r.rel))
 	{
-		app.ui
-			.reveal_item(items, i, rove_ui::ScrollBlock::Nearest);
+		app.ui.reveal_item(items, i, rove_ui::ScrollBlock::Nearest);
 	}
 	app.render();
 }
@@ -967,11 +966,9 @@ fn lift_items(app: &Rove, target: &Target) -> Vec<Item> {
 				},
 			));
 			v.push(
-				item(
-					&rove_i18n::tr!("files_carly.files_phone_acts.rename"),
-					Icon::Pen,
-					move |app| rename(app, r6.clone()),
-				)
+				item(&rove_i18n::tr!("files_carly.files_phone_acts.rename"), Icon::Pen, move |app| {
+					rename(app, r6.clone())
+				})
 				.gap(),
 			);
 			v.push(item(
@@ -1243,9 +1240,7 @@ fn fill_picker(app: &mut Rove) {
 	}
 	let root_name = super::root_name(app);
 	if let Some(n) = ask {
-		app.session
-			.files
-			.list(n, rove_files::proto::Prio::Reveal);
+		app.session.files.list(n, rove_files::proto::Prio::Reveal);
 	}
 	let into = super::leaf(app, dir);
 	let mut crumbs = vec![(root_name, Vec::new())];
@@ -1662,9 +1657,7 @@ fn open_dest(app: &mut Rove, host: NodeId, dir: Vec<u8>) {
 		&& let Some(n) = root.tree.resolve(&dir)
 		&& root.tree.load(n) == Load::Unloaded
 	{
-		app.session
-			.files
-			.list(n, rove_files::proto::Prio::Reveal);
+		app.session.files.list(n, rove_files::proto::Prio::Reveal);
 	}
 	if let Some(d) = app.tree.phone.draft.as_mut() {
 		d.destination = Some((host, dir.clone()));

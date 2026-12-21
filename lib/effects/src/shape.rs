@@ -270,10 +270,7 @@ fn parse(input: &mut Parser<'_>) -> PResult<Value> {
 					2.0
 				};
 				if !(2.0..=8.0).contains(&exponent) {
-					return invalid(rove_i18n::tr!(
-						"css.round-rect-exponent",
-						function = "round-rect",
-					));
+					return invalid(rove_i18n::tr!("css.round-rect-exponent", function = "round-rect",));
 				}
 				Ok(RoundRect { rect, radius, exponent })
 			})

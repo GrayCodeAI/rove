@@ -35,8 +35,8 @@ mod view;
 
 use std::{io::Write as _, path::PathBuf, process::Command};
 
-use serde_json::json;
 use rove_sdk::{Font, Input, Options, Session, Surface, SurfaceOptions};
+use serde_json::json;
 
 pub use self::transcript::End;
 use self::{

@@ -17,8 +17,8 @@ use std::{
 	rc::Rc,
 };
 
-use serde_json::{Value as Json, json};
 use rove_plugins::replica::cap::{Access, Capability, Caps, Reply, Signal};
+use serde_json::{Value as Json, json};
 
 #[cfg(hosts)]
 pub mod daemon;

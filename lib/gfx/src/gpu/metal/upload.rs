@@ -152,9 +152,7 @@ impl Batch {
 		let buffer = shared.command_buffer()?;
 		let Some(blit) = buffer.blitCommandEncoder().map(Obj) else {
 			shared.release_command_buffer();
-			return Err(Error::Gpu(
-				rove_i18n::tr!("error.metal_made_no_blit_encoder").into_owned(),
-			));
+			return Err(Error::Gpu(rove_i18n::tr!("error.metal_made_no_blit_encoder").into_owned()));
 		};
 		if let Some(label) = super::label("rove writes") {
 			buffer.setLabel(Some(&label));

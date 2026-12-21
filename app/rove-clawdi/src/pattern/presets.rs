@@ -10,8 +10,8 @@ use std::borrow::Cow;
 
 use jiff::Timestamp;
 use prost::Message as _;
-use serde::{Deserialize, Deserializer, Serialize};
 use rove_i18n::tr;
+use serde::{Deserialize, Deserializer, Serialize};
 
 use crate::{
 	assets::{self, pb},

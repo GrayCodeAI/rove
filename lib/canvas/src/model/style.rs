@@ -3,8 +3,8 @@
 
 use std::fmt;
 
-use serde::{Deserialize, Deserializer, Serialize, Serializer, de::Error as _};
 use rove_color::Rgba8;
+use serde::{Deserialize, Deserializer, Serialize, Serializer, de::Error as _};
 
 /// One of the canvas palette's 16 slots (`@0`–`@f`).
 ///

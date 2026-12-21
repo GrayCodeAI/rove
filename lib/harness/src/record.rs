@@ -21,9 +21,9 @@ use std::{
 };
 
 use flume::{Receiver, Sender, bounded};
-use serde_json::{Value, json};
 use rove_thread::{Builder, Qos};
 use rove_ui::gfx;
+use serde_json::{Value, json};
 
 /// Frames captured ahead of the encoder before capturing waits for it.
 const QUEUE: usize = 4;
@@ -70,11 +70,7 @@ impl Recording {
 	) -> Result<Self, String> {
 		if let Some(dir) = path.parent() {
 			std::fs::create_dir_all(dir).map_err(|e| {
-				rove_i18n::tr!(
-					"record.create_dir",
-					path = dir.to_string_lossy(),
-					error = e.to_string(),
-				)
+				rove_i18n::tr!("record.create_dir", path = dir.to_string_lossy(), error = e.to_string(),)
 			})?;
 		}
 		let size = [first.width, first.height];
@@ -364,12 +360,9 @@ mod mkv {
 			uint(DOC_TYPE_READ_VERSION, 2),
 		]
 		.concat();
-		let info = [
-			uint(TIMESTAMP_SCALE, 1000),
-			element(MUXING_APP, b"rove"),
-			element(WRITING_APP, b"rove"),
-		]
-		.concat();
+		let info =
+			[uint(TIMESTAMP_SCALE, 1000), element(MUXING_APP, b"rove"), element(WRITING_APP, b"rove")]
+				.concat();
 		let video = [
 			uint(PIXEL_WIDTH, w.into()),
 			uint(PIXEL_HEIGHT, h.into()),

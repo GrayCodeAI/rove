@@ -423,14 +423,12 @@ impl ModelPipes {
 	fn new(device: &gpu::Device) -> Self {
 		let _span = tracing::debug_span!("model_pipelines").entered();
 		let samples = samples(device);
-		let layout = device.layout(&LayoutDesc {
-			label:  "rove model",
-			groups: &[&VIEW_GROUP, &material_group()],
-		});
-		let backdrop_layout = device
-			.layout(&LayoutDesc { label: "rove model backdrop", groups: &[&BACKDROP_GROUP] });
-		let shader = device
-			.shader("rove model", &rove_gfx::patch_wgsl(include_str!("shaders/model.wgsl")));
+		let layout = device
+			.layout(&LayoutDesc { label: "rove model", groups: &[&VIEW_GROUP, &material_group()] });
+		let backdrop_layout =
+			device.layout(&LayoutDesc { label: "rove model backdrop", groups: &[&BACKDROP_GROUP] });
+		let shader =
+			device.shader("rove model", &rove_gfx::patch_wgsl(include_str!("shaders/model.wgsl")));
 		let pipeline = |(topology, pass, cull): (Topology, Pass, Cull)| {
 			let coverage = pass == Pass::Coverage && samples > 1;
 			let (primitive, step, vertex, fragment) = match topology {

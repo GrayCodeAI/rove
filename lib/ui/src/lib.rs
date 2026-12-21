@@ -184,8 +184,6 @@ pub use painted::Painted;
 pub use painter_animation::PainterTimeline;
 pub use plugin::Plugin;
 pub use retention::Retention;
-pub use scroll_glide::ScrollGlide;
-pub use state::{Signal, SiteKey};
 pub use rove_color as color;
 pub use rove_css as css;
 pub use rove_css::{FilterFnId, ImageFnId, PaintSourceId};
@@ -200,6 +198,8 @@ pub use rove_macros::Props;
 /// The SVG evaluator's element vocabulary, used by [`Tag::SvgElement`].
 pub use rove_svg::eval::Element as SvgElement;
 pub use rove_text as text;
+pub use scroll_glide::ScrollGlide;
+pub use state::{Signal, SiteKey};
 pub use style::{
 	Bound, ComputedStyle, InlineStyle, PatchStyle, Reload, SCOPE_ATTR, Sheet, SheetInfo,
 	SheetOrigin, Style, VarColor, VarValue,

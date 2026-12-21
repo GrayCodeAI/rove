@@ -53,6 +53,7 @@
 
 use std::{borrow::Cow, num::NonZero, rc::Rc, str::FromStr};
 
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_kit::{
 	MenuItem,
@@ -70,7 +71,6 @@ use rove_ui::{
 	gfx, ui,
 };
 use rove_window::grammar::{Arg, Grammar};
-use rove_app_icons::Icon;
 
 use super::{Rove, commands::Command, menus};
 use crate::{

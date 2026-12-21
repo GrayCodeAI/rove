@@ -204,12 +204,7 @@ pub(super) fn tick(app: &mut Rove, visible: &[u64]) {
 
 /// Runs cached `git blame --porcelain` off the UI thread.
 #[cfg(desktop)]
-fn spawn_blame(
-	path: PathBuf,
-	disk_seq: u64,
-	tx: flume::Sender<Reply>,
-	waker: rove_thread::Wake,
-) {
+fn spawn_blame(path: PathBuf, disk_seq: u64, tx: flume::Sender<Reply>, waker: rove_thread::Wake) {
 	rove_thread::pool(rove_thread::Qos::Utility).spawn(move || {
 		let reply = match rove_git::blame::blame_path(&path, rove_git::GitConfig::default()) {
 			Ok((root, rel, blame)) => Reply {

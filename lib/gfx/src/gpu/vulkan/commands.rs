@@ -7,8 +7,8 @@ use std::{
 };
 
 use ash::vk;
-use smallvec::SmallVec;
 use rove_math::Rect;
+use smallvec::SmallVec;
 
 use super::{
 	Vulkan,

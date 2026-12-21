@@ -9,8 +9,8 @@ use std::{
 };
 
 use hashbrown::{HashTable, hash_table::Entry};
-use smallvec::SmallVec;
 use rove_hash::{FixedState, HashMap, HashSet};
+use smallvec::SmallVec;
 
 use crate::{
 	Atom, AttrValue, Document, ElementState, Node, NodeId, Nodes, Tag,

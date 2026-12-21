@@ -65,6 +65,7 @@ mod switch;
 
 use std::path::{Path, PathBuf};
 
+use rove_app_icons::Icon;
 use rove_files::{
 	model::{Load, NodeIx},
 	proto::{Prio, rel_of},
@@ -81,7 +82,6 @@ use rove_ui::{
 	gfx::Rect,
 	sheet, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove, file,
@@ -1475,10 +1475,7 @@ fn filter_props(app: &Rove) -> (bool, String, bool) {
 		.and_then(|r| r.filter.as_ref())
 		.map(|f| {
 			if !f.done && f.indexed > 0 {
-				rove_i18n::tr!(
-					"files_carly.files_mod.indexing_count",
-					count = compact_count(f.indexed)
-				)
+				rove_i18n::tr!("files_carly.files_mod.indexing_count", count = compact_count(f.indexed))
 			} else if f.answered {
 				f.total.to_string()
 			} else {
@@ -1845,10 +1842,7 @@ fn auto_reveal(app: &mut Rove) {
 	let (node, _) = root.tree.nearest(&rel);
 	let mut at = node;
 	while at != NodeIx::NONE && at != root.tree.root() {
-		if root
-			.tree
-			.flags(at)
-			.has(rove_files::listing::Flags::IGNORED)
+		if root.tree.flags(at).has(rove_files::listing::Flags::IGNORED)
 			|| root
 				.collapsed_at
 				.get(&at)

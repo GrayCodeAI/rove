@@ -13,9 +13,9 @@ use std::{
 	process::{Command, ExitStatus, Stdio},
 };
 
-use serde::{Deserialize, Serialize};
 use rove_os::path::which;
 use rove_thread::Qos;
+use serde::{Deserialize, Serialize};
 use tokio::io::AsyncRead;
 
 use crate::{

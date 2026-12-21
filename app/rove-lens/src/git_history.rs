@@ -1351,11 +1351,7 @@ fn reflog_rows(
 		Col { priority: 8, ..Col::new("sha", rove_i18n::tr!("git_history.commit")) },
 		Col { priority: 6, ..Col::new("selector", rove_i18n::tr!("git_history.ref")) },
 		Col { priority: 7, ..Col::new("action", rove_i18n::tr!("git_history.action")) },
-		Col {
-			priority: 10,
-			grow: 1.0,
-			..Col::new("message", rove_i18n::tr!("git_history.message"))
-		},
+		Col { priority: 10, grow: 1.0, ..Col::new("message", rove_i18n::tr!("git_history.message")) },
 	];
 	let rows = committed
 		.iter()
@@ -1387,8 +1383,7 @@ fn stash_item(line: &str) -> Option<Item> {
 			.split_once(' ')
 			.filter(|(s, _)| is_sha(s))
 			.unwrap_or(("", commit));
-		let mut detail =
-			vec![span(rove_i18n::tr!("git_history.wip_on", branch = branch), "muted")];
+		let mut detail = vec![span(rove_i18n::tr!("git_history.wip_on", branch = branch), "muted")];
 		if !sha.is_empty() {
 			detail.push(span(" · ", "muted"));
 			detail.push(span(sha, "muted"));
@@ -1488,11 +1483,7 @@ fn blame_rows(committed: &[OwnedBlameLine], tail: &[OwnedBlameLine], now: i64) -
 	}
 	let cols = vec![
 		Col { priority: 6, ..Col::new("commit", rove_i18n::tr!("git_history.commit")) },
-		Col {
-			priority: 4,
-			align: Align::End,
-			..Col::new("age", rove_i18n::tr!("git_history.age"))
-		},
+		Col { priority: 4, align: Align::End, ..Col::new("age", rove_i18n::tr!("git_history.age")) },
 		Col {
 			priority: 8,
 			align: Align::End,
@@ -1581,11 +1572,7 @@ fn author_counts(counts: &[(&str, u64)]) -> Node {
 			.collect(),
 	);
 	let cols = vec![
-		Col {
-			priority: 10,
-			grow: 1.0,
-			..Col::new("author", rove_i18n::tr!("git_history.author"))
-		},
+		Col { priority: 10, grow: 1.0, ..Col::new("author", rove_i18n::tr!("git_history.author")) },
 		Col {
 			priority: 8,
 			align: Align::End,
@@ -1726,8 +1713,8 @@ const fn days(year: i64, month: i64, day: i64) -> i64 {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::Value;
 	use rove_term::Invocation;
+	use serde_json::Value;
 
 	use super::*;
 	use crate::testing;

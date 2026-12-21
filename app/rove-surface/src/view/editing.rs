@@ -827,11 +827,7 @@ pub fn paste_at(
 /// A picker asks while its search bar shows that text
 /// ([`kinds::picker`]'s `anchor.query`); [`Editing::elided`] keeps the
 /// range for the editor's next frames.
-pub fn elide(
-	ui: &mut rove_ui::Document,
-	st: &mut State,
-	want: Option<(String, (usize, usize))>,
-) {
+pub fn elide(ui: &mut rove_ui::Document, st: &mut State, want: Option<(String, (usize, usize))>) {
 	if st.editing.elided == want {
 		return;
 	}

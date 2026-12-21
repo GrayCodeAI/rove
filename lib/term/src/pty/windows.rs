@@ -73,10 +73,7 @@ impl Local {
 	pub(super) fn spawn(spawn: &Spawn<'_>, wake: Wake) -> Result<Self, TermError> {
 		// `canonicalize` spells a share `\\?\UNC\…`, which wsl.exe can't
 		// translate: it would start at home.
-		let legacy = spawn
-			.cwd
-			.to_str()
-			.and_then(rove_os::path::legacy_windows);
+		let legacy = spawn.cwd.to_str().and_then(rove_os::path::legacy_windows);
 		let cwd = legacy.as_deref().map_or(spawn.cwd, Path::new);
 		// The program inherits whether this process ignores Ctrl+C; one a
 		// launcher left ignoring it (a new process group, `start /b`) would

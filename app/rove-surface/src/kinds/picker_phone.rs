@@ -41,14 +41,14 @@
 
 use std::hash::{Hash, Hasher};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_ui::{
 	Document, Event, EventKind, NodeId, PointerButton, Tag,
 	css::{Length, Property as P},
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	Haptic,

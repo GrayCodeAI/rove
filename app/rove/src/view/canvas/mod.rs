@@ -37,7 +37,7 @@ pub mod world;
 
 use std::cell::Ref;
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_canvas::{
 	camera::Camera,
 	editor::{CLIP_TYPE, Clip, Command, Editor, Measure},
@@ -58,10 +58,10 @@ use rove_window::{
 	Clipboard, ClipboardData,
 	system::{DialogResult, FileFilter, OpenDialog},
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{
-	ShellMode, Rove,
+	Rove, ShellMode,
 	annotate::{self, Annotator},
 	keymap::CanvasChord,
 	phone_sheet::{self, Detent, Dismiss, Row, Spec},
@@ -1441,10 +1441,7 @@ fn answer(app: &mut Rove, ask: Ask, result: &DialogResult) {
 					Err(error) => rove_kit::toast_level(
 						&mut app.ui,
 						ToastLevel::Error,
-						&tr!(
-							"blocks.canvas.couldn_t_open_name",
-							name = rove_i18n::Arg::display(&name)
-						),
+						&tr!("blocks.canvas.couldn_t_open_name", name = rove_i18n::Arg::display(&name)),
 						&error.to_string(),
 					),
 				}

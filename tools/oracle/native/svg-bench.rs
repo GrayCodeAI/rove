@@ -32,8 +32,7 @@ fn measure<T>(name: &str, mut work: impl FnMut() -> T) {
 #[test]
 #[ignore = "release-only microbenchmark, see tools/oracle/native/bench.py"]
 fn svg_microbench() {
-	let fixture =
-		std::env::var_os("ROVE_SVG_BENCH_SOURCE").expect("set ROVE_SVG_BENCH_SOURCE");
+	let fixture = std::env::var_os("ROVE_SVG_BENCH_SOURCE").expect("set ROVE_SVG_BENCH_SOURCE");
 	let source = std::fs::read_to_string(fixture).unwrap();
 	let opts = Options::default();
 	measure("svg_parse", || Tree::from_str(black_box(&source), &opts).unwrap());

@@ -106,7 +106,7 @@ use std::{
 	},
 };
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_kit::motion::{Keyframe, timing};
@@ -127,7 +127,7 @@ use rove_ui::{
 	input::Preedit,
 	layout::PlacementEpoch,
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	clock::{Format, Rate, Timers},

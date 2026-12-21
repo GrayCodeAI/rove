@@ -28,8 +28,8 @@ use arrow_array::{
 	builder::{BooleanBuilder, Float64Builder, Int64Builder, StringViewBuilder},
 };
 use arrow_schema::{DataType, Field, Fields};
-use serde_json::Value;
 use rove_hash::HashMap;
+use serde_json::Value;
 
 use crate::table::{Batches, Error, Statistics, Table};
 

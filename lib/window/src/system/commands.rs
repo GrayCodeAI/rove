@@ -253,8 +253,7 @@ impl Word {
 	/// # Errors
 	/// The line does not read.
 	pub fn parse(words: &[Token]) -> Result<Self, String> {
-		let a =
-			Args::new(words).ok_or_else(|| rove_i18n::tr!("command.empty_line").into_owned())?;
+		let a = Args::new(words).ok_or_else(|| rove_i18n::tr!("command.empty_line").into_owned())?;
 		Ok(match a.head {
 			"system" if a.is_empty() => Self::Inspect,
 			"system" => return Err(rove_i18n::tr!("error.system_arity", count = a.len())),
@@ -327,9 +326,7 @@ impl Word {
 						.iter()
 						.find(|(name, _)| *name == word)
 						.map(|(_, event)| *event)
-						.ok_or_else(|| {
-							rove_i18n::tr!("error.power_event", word = format!("{word:?}"))
-						})?,
+						.ok_or_else(|| rove_i18n::tr!("error.power_event", word = format!("{word:?}")))?,
 				)
 			},
 			"app-phase" => {
@@ -339,9 +336,7 @@ impl Word {
 						.iter()
 						.find(|(name, _)| *name == word)
 						.map(|(_, phase)| *phase)
-						.ok_or_else(|| {
-							rove_i18n::tr!("error.app_phase", word = format!("{word:?}"))
-						})?,
+						.ok_or_else(|| rove_i18n::tr!("error.app_phase", word = format!("{word:?}")))?,
 				)
 			},
 			"push-token" => match a.args {

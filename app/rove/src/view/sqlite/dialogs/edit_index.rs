@@ -19,6 +19,7 @@
 use std::num::NonZero;
 use std::sync::Arc;
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	conn::generate_savepoint_name,
 	ident::ObjectId,
@@ -34,7 +35,6 @@ use rove_kit::{
 use rove_ui::{Document, EventKind, Key, NodeId, RetainedComponent, Tag, ui};
 #[cfg(native)]
 use rove_window::grammar::{Grammar, OnOff};
-use rove_app_icons::Icon;
 
 #[cfg(native)]
 use super::Words;

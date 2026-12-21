@@ -28,13 +28,13 @@
 //! mark in a ring, what Rove is doing, the host's address, state and who
 //! you are there, then Switch host… and Retry now in the thumb zone.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{
 	Document, Event, NodeId, PointerButton, TimerId,
 	css::{Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

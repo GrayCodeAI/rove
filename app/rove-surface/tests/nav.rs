@@ -1,9 +1,9 @@
 //! `nav`: picking items and sub-items, the program's props winning over the
 //! user's local choice, and inert surfaces.
 
-use serde_json::{Value, json};
-use rove_ui::NodeId;
 use rove_surface::Output;
+use rove_ui::NodeId;
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

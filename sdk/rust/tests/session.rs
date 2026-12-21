@@ -3,13 +3,13 @@
 
 use std::{cell::RefCell, collections::VecDeque, io, rc::Rc, time::Duration};
 
-use serde_json::{Value, json};
 use rove_sdk::{
 	Error, Input, Options, Session, SurfaceOptions, Waker, nodes,
 	term::Terminal,
 	ui::{self, View, html},
 	wire::Event,
 };
+use serde_json::{Value, json};
 
 /// Answers the terminal gives to what the program writes.
 type Responder = Box<dyn FnMut(&[u8]) -> Vec<Vec<u8>>>;

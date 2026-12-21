@@ -369,9 +369,7 @@ fn check(ed: &MarkdownEditor, ui: &mut UiDoc, text: &str) {
 		return;
 	};
 	let error = match s.kind {
-		Kind::Math(style) => rove_tex::render(text, style)
-			.err()
-			.map(|e| e.to_string()),
+		Kind::Math(style) => rove_tex::render(text, style).err().map(|e| e.to_string()),
 		Kind::Image if parse_image(text).is_none() => {
 			Some(rove_i18n::tr!("markdown_source.invalid_image").into_owned())
 		},

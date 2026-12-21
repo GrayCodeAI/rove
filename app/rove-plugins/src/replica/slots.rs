@@ -6,8 +6,8 @@
 //! the window's slots and command lens blocks belong to a window entry's
 //! `rove.ui.mount`, which needs no pane.
 
-use serde::{Deserialize, Serialize};
 use rove_ui::{Document, NodeId};
+use serde::{Deserialize, Serialize};
 
 /// A manifest-addressable host in the window, pane or inline command's scope.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

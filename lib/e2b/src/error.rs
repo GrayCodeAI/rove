@@ -12,8 +12,8 @@
 
 use std::fmt;
 
-use serde::Deserialize;
 use rove_i18n::tr;
+use serde::Deserialize;
 
 /// A failed E2B or envd request.
 #[derive(Clone, Debug, PartialEq, Eq)]

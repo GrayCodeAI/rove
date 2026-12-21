@@ -401,12 +401,7 @@ const LIBRARY: &str = "WPEWebKit-2.0.dll";
 /// The ABKit engine installed for this user: `~/.o2/lib/abkit`, where omp
 /// runs it from too.
 fn installed_dir() -> Option<PathBuf> {
-	Some(
-		rove_os::user::home()?
-			.join(".o2")
-			.join("lib")
-			.join("abkit"),
-	)
+	Some(rove_os::user::home()?.join(".o2").join("lib").join("abkit"))
 }
 
 /// The directory of the user's ABKit engine (its library with its helper

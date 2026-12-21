@@ -25,9 +25,9 @@ use std::{
 };
 
 use parking_lot::{Mutex, MutexGuard};
-use smallvec::SmallVec;
 use rove_hash::{HashMap, HashSet};
 use rove_thread::{Builder, Qos, blocking};
+use smallvec::SmallVec;
 use windows::Win32::Graphics::DirectWrite::{
 	DWRITE_FACTORY_TYPE_SHARED, DWRITE_FONT_AXIS_RANGE, DWRITE_FONT_AXIS_TAG_WIDTH,
 	DWRITE_FONT_FAMILY_MODEL_TYPOGRAPHIC, DWRITE_FONT_PROPERTY, DWRITE_FONT_PROPERTY_ID,

@@ -4,9 +4,9 @@
 
 use std::{cell::Cell, rc::Rc};
 
-use serde_json::{Value, json};
-use rove_ui::{EventKind, Key, NodeId};
 use rove_surface::Output;
+use rove_ui::{EventKind, Key, NodeId};
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

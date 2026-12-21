@@ -11,9 +11,9 @@
 //!
 //! Styles: `styles/cards/version.css`.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::{super::draw::Act, Card, Cx};
 use crate::{view::Rove, widgets::Builtin};

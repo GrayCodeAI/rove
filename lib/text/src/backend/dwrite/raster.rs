@@ -11,13 +11,13 @@
 
 use std::{mem::ManuallyDrop, sync::LazyLock};
 
+use rove_color::Rgb8;
 use skrifa::{
 	FontRef, MetadataProvider, Tag,
 	outline::{HintingInstance, OutlineGlyphFormat},
 	raw::{TableProvider, tables::gasp::GaspRangeBehavior},
 };
 use smallvec::SmallVec;
-use rove_color::Rgb8;
 use windows::Win32::{
 	Foundation::ERROR_SUCCESS,
 	Graphics::{

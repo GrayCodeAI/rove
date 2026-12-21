@@ -9,10 +9,10 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde::Deserialize;
-use sha2::{Digest as _, Sha256};
 use rove_e2b::{Client, NewSandbox, SandboxRef};
 use rove_git::{GitConfig, GitError, Repo};
+use serde::Deserialize;
+use sha2::{Digest as _, Sha256};
 
 use super::{
 	capture,
@@ -87,8 +87,8 @@ fn launch(
 	}
 	let worker_store = store.clone();
 	let worker_key = key.clone();
-	let spawned = rove_thread::Builder::new("rove-environment-build", rove_thread::Qos::User)
-		.spawn(move || {
+	let spawned = rove_thread::Builder::new("rove-environment-build", rove_thread::Qos::User).spawn(
+		move || {
 			let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
 				worker(&worker_store, &provider, &project, &worker_key, root, poll, distributions)
 			}));
@@ -116,7 +116,8 @@ fn launch(
 					}
 				}
 			}
-		});
+		},
+	);
 	if let Err(error) = spawned {
 		let mut state = store.state.lock();
 		state.running.remove(&key);

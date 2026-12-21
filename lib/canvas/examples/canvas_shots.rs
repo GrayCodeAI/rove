@@ -72,8 +72,7 @@ fn main() {
 		}
 		let path = out.join(format!("canvas-shot-dense-{zoom}.png"));
 		let image = h.image();
-		rove_image::write_png(&path, image.width, image.height, &image.pixels)
-			.expect("png writes");
+		rove_image::write_png(&path, image.width, image.height, &image.pixels).expect("png writes");
 		println!("{}", path.display());
 	}
 }

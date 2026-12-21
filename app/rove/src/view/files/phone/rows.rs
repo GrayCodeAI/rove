@@ -19,6 +19,7 @@
 
 use std::collections::HashMap;
 
+use rove_app_icons::Icon;
 use rove_files::{
 	kind::FileKind,
 	listing::Flags,
@@ -30,7 +31,6 @@ use rove_git::{model::Change, repos::Place};
 use rove_icons::{Entry as IconEntry, Icon as FileIcon};
 use rove_kit::{InlineEditAction, InlineSelection};
 use rove_ui::{Document, NodeId, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 type InlineEditField = rove_kit::InlineEdit<()>;
 
@@ -493,10 +493,7 @@ fn sub_parts(sub: &RowSub) -> Vec<(&'static str, String)> {
 			out.push(("d", format!("−{d}")));
 		},
 		RowSub::Fact(Fact::New) => {
-			out.push((
-				"",
-				rove_i18n::tr!("files_carly.files_phone_rows.new_untracked").into_owned(),
-			));
+			out.push(("", rove_i18n::tr!("files_carly.files_phone_rows.new_untracked").into_owned()));
 		},
 		RowSub::Fact(Fact::Ignored) => {
 			out.push(("", rove_i18n::tr!("files_carly.files_phone_rows.ignored").into_owned()));

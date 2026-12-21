@@ -8,10 +8,10 @@
 //! key hints), then three of omp's frames that follow (the Contents cursor
 //! moving, the plan's text sent again unchanged).
 
-use serde_json::Value;
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_window::Json;
-use rove::view::Rove;
+use serde_json::Value;
 
 use crate::checkout;
 

@@ -1,8 +1,8 @@
 //! The one keyed event shape every replica path carries: a native listener,
 //! the pane script's `event(ui, ev)` hook, the service's `event` hook and the
 //! daemon wire (postcard). Hosts never see a raw document event.
-use serde::{Deserialize, Serialize};
 use rove_ui::{Document, Event, EventKind, Key, Modifiers, NodeId, PointerButton, PointerType};
+use serde::{Deserialize, Serialize};
 
 use super::{MAX_BATCH, MAX_PACKET, UiOp, data};
 

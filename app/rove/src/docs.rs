@@ -16,10 +16,10 @@
 
 use std::process::ExitCode;
 
-use serde::Serialize;
+use rove_docs::{Hit, Page};
 use rove_harness::style::{self, ACCENT, DIM, LINK, LITERAL, MARK, PLACEHOLDER};
 use rove_i18n::{Arg, tr};
-use rove_docs::{Hit, Page};
+use serde::Serialize;
 
 use crate::daemon::open::{self, Place, Target};
 
@@ -264,10 +264,7 @@ fn pane(words: &[String]) -> ExitCode {
 			}
 			let query = query.join(" ");
 			let Some(hit) = rove_docs::search(&query, 1).into_iter().next() else {
-				rove_trace::errln!(
-					"{}",
-					tr!("cli.docs.nothing_matches", query = Arg::display(&query))
-				);
+				rove_trace::errln!("{}", tr!("cli.docs.nothing_matches", query = Arg::display(&query)));
 				return ExitCode::SUCCESS;
 			};
 			(Some(hit.page), u32::try_from(hit.line).ok())
@@ -633,7 +630,7 @@ mod tests {
 		assert_eq!(plain(&out), text);
 		for styled in [
 			"\x1b[1;35m# Remote hosts\x1b[0m",
-			"\x1b[2m- \x1b[0mRun \x1b[2m`\x1b[0m\x1b[36mtern remote update HOST\x1b[0m\x1b[2m`\x1b[0m",
+			"\x1b[2m- \x1b[0mRun \x1b[2m`\x1b[0m\x1b[36mrove remote update HOST\x1b[0m\x1b[2m`\x1b[0m",
 			"\x1b[2m``\x1b[0m\x1b[36ma ` b\x1b[0m\x1b[2m``\x1b[0m",
 			"\x1b[2m**\x1b[0m\x1b[1mBold\x1b[0m\x1b[2m**\x1b[0m",
 			"\x1b[2m[\x1b[0m\x1b[4mthe guide\x1b[0m\x1b[2m](guide/remote.md)\x1b[0m",

@@ -24,16 +24,16 @@
 //! as it starts and a result haptic when it finishes. Only an offscreen
 //! result needs a Peek action to bring the output back into view.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	ToastLevel,
 	motion::{Keyframe, OUT, timing},
 };
+use rove_surface::{RunId, Shell};
 use rove_term::{CommandOutput, SurfaceId};
 use rove_termview::{Align, Target};
 use rove_ui::{Document, NodeId, anim::Fill, css::Property as P, ui};
-use rove_app_icons::Icon;
-use rove_surface::{RunId, Shell};
 
 use super::{
 	Rove,
@@ -103,8 +103,7 @@ pub fn peeked(app: &Rove) -> Option<u64> {
 /// long press is) in a split tab raises the peek, with a medium impact; a
 /// tab of one pane leaves the press alone.
 pub fn title_hold(app: &mut Rove, ev: &mut rove_ui::Event) {
-	if ev.button != rove_ui::PointerButton::Secondary || !phone::on(app) || others(app).is_none()
-	{
+	if ev.button != rove_ui::PointerButton::Secondary || !phone::on(app) || others(app).is_none() {
 		return;
 	}
 	ev.prevent();

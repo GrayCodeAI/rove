@@ -11,10 +11,7 @@ use super::*;
 /// transition's held box draws none, so placement neither moves nor
 /// detaches it; a drawn block the work fold closes still draws its node and
 /// stays placed.
-fn placed_children(
-	ui: &rove_ui::Document,
-	slot: NodeId,
-) -> impl Iterator<Item = NodeId> + Clone {
+fn placed_children(ui: &rove_ui::Document, slot: NodeId) -> impl Iterator<Item = NodeId> + Clone {
 	ui.children(slot).iter().copied().filter(move |&c| {
 		let node = ui.node(c);
 		node.pseudo.is_none()
@@ -130,12 +127,7 @@ pub fn place(ui: &mut rove_ui::Document, slot: NodeId, els: &[NodeId]) {
 }
 
 /// Repairs a slot only when its drawn children are not already in DOM order.
-pub(super) fn place_mounted(
-	ui: &mut rove_ui::Document,
-	st: &State,
-	slot: NodeId,
-	kids: &[String],
-) {
+pub(super) fn place_mounted(ui: &mut rove_ui::Document, st: &State, slot: NodeId, kids: &[String]) {
 	let ported = &st.walk.ported;
 	let els = kids
 		.iter()
@@ -472,13 +464,7 @@ fn revoid_parent(cx: &mut Cx<'_>, id: &str) {
 /// when that parent already drew it in this sync, else lifted out and kept
 /// in [`Walk::orphans`] for that parent ([`sweep_orphans`] drops it if
 /// none draws it).
-pub fn release(
-	ui: &mut rove_ui::Document,
-	st: &mut State,
-	doc: &Document,
-	id: &str,
-	from: &str,
-) {
+pub fn release(ui: &mut rove_ui::Document, st: &mut State, doc: &Document, id: &str, from: &str) {
 	let moved = doc.get(id).is_some_and(|node| node.parent() != Some(from));
 	if !moved {
 		drop_node(ui, st, doc, id);

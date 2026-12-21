@@ -27,10 +27,10 @@ use std::{
 	time::Instant,
 };
 
-use serde::Deserialize;
-use sha2::{Digest, Sha256};
 use rove_encoding::hex;
 use rove_os::fs::LinkTo;
+use serde::Deserialize;
+use sha2::{Digest, Sha256};
 
 use super::{PROGRESS_EVERY, is_sha256};
 
@@ -178,8 +178,7 @@ pub fn reconstruct(
 	})?;
 	if digest(&entries) != tree {
 		return Err(
-			rove_i18n::tr!("cli.update_tree.it_doesn_t_make_the_package_rove_signed")
-				.into_owned(),
+			rove_i18n::tr!("cli.update_tree.it_doesn_t_make_the_package_rove_signed").into_owned(),
 		);
 	}
 	let total = entries
@@ -270,10 +269,7 @@ fn read(file: &mut (impl Read + Seek)) -> Result<(Vec<Entry>, u64), String> {
 	let mut json = vec![0; size as usize];
 	file.read_exact(&mut json).map_err(|e| e.to_string())?;
 	let manifest: Manifest = serde_json::from_slice(&json).map_err(|e| {
-		rove_i18n::tr!(
-			"cli.update_tree.its_manifest_is_invalid",
-			e = rove_i18n::Arg::display(&e),
-		)
+		rove_i18n::tr!("cli.update_tree.its_manifest_is_invalid", e = rove_i18n::Arg::display(&e),)
 	})?;
 	let blobs = 12 + u64::from(size);
 	check(&manifest.entries, len - blobs)?;
@@ -643,11 +639,11 @@ pub mod tests {
 	const VECTOR: [(&[u8], &str); 2] = [
 		(
 			include_bytes!("../../tests/fixtures/update/tree-vector.tar.gz.treepatch"),
-			"ab1d0b3e6dc0006090d00ee1711a824e47fa6e9ec93aea0eb6cc8a4645d8ef68",
+			"3948dac65243a4b7b4da52e867a1e26b1a1e31747baf3ed3472975744a55a154",
 		),
 		(
 			include_bytes!("../../tests/fixtures/update/tree-vector.zip.treepatch"),
-			"2f156bd6f63df4cddefb09e9e744e6e08d124fb61b4a4c189e3a223baa672de8",
+			"d77292cbf8addbcb98563fa5b79b8fd6113d09aae75986c9dcb1281028473d1a",
 		),
 	];
 

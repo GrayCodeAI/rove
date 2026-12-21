@@ -21,8 +21,8 @@ use aes_gcm::{
 	Aes256Gcm, KeyInit,
 	aead::{AeadInOut, inout::InOutBuf},
 };
-use serde::Deserialize;
 use rove_encoding::base64::{Engine as _, URL_SAFE_NO_PAD};
+use serde::Deserialize;
 
 /// AES-GCM nonce length.
 const NONCE_LEN: usize = 12;
@@ -165,17 +165,17 @@ mod tests {
 	const KEY: &str = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8";
 	/// `{"v":1,"seq":8,…,"title":"","body":"","actions":[]}` sealed by
 	/// `CryptoKit` under that key as kind `clear` for [`ID`].
-	const CLEAR_8: &str = r"sLGys7S1tre4ubq74ncsidb8l300neaA92Wk4OVIa-gkGbYBbf2ywWqy3jRtJFBOQeSE3MAtwiVEm66XXQx5ojkBc8JhqBhZcPdF3YjKHJgo3gm-YP6YfLwqwFAl5KDdxgtX566mBXoDn5-ooqFZaIaweGhs0qA";
+	const CLEAR_8: &str = r"sLGys7S1tre4ubq74ncsidb8l300neaA92Wk4OVIa-gkGbYBbf2ywWqy3jRtJFBOQeSE3MAtwiVEm66XXQx5ojkBc8JhqBhZcPdF3YjKHJgo3gm-YP6YfLwqwFAl5KDdxgtX566mBRj64oE4JmwszzXYJYQYbbs";
 	/// The same with `seq` 18446744073709551615.
-	const CLEAR_MAX: &str = r"8PHy8_T19vf4-fr7EiQ1IkYL_lbskoa4tHtagiTXbvYMN3irYWYKlWwC5DYpPDTlNKGLqK9h-kAkCcO5-3AlHBkHZKJw9Aq7KwmD3y0XULRaB2FVC0EfQEuVsCUx5BR4LAeuxptLYMlYtwd16tY-4r6GrdDwmmu2F4CpOJmwq8JpbsipS1z74AA_";
+	const CLEAR_MAX: &str = r"8PHy8_T19vf4-fr7EiQ1IkYL_lbskoa4tHtagiTXbvYMN3irYWYKlWwC5DYpPDTlNKGLqK9h-kAkCcO5-3AlHBkHZKJw9Aq7KwmD3y0XULRaB2FVC0EfQEuVsCUx5BR4LAeuxptLYMlYtwd16tY-4r6GrdDwmmu2F4DIcT1zyNfMUAdBXYuORoXz";
 	/// The same with `seq` 8 in a version 2 plaintext.
-	const CLEAR_V2: &str = r"4OHi4-Tl5ufo6errT-C_oc_ypgmzZg9sZCTUoaTRGd3Ps_Qsr7JaTToBBKg7jZKGW5_aBFS4x99DeC-jFDO-Ij_ZKqLvm83OhtvvD84Qy_voll4Sl6CB-WjRYmZ70I5VkkTKiD2L4rdSmqO7S27_oDvrGq4qVIc";
+	const CLEAR_V2: &str = r"4OHi4-Tl5ufo6errT-C_oc_ypgmzZg9sZCTUoaTRGd3Ps_Qsr7JaTToBBKg7jZKGW5_aBFS4x99DeC-jFDO-Ij_ZKqLvm83OhtvvD84Qy_voll4Sl6CB-WjRYmZ70I5VkkTKiD2L4tWr570rz6OKB4iDR0Je65w";
 	/// `seq` 8 sealed as kind `clear` for [`LOCAL_ID`].
-	const CLEAR_LOCAL_ID: &str = r"wMHCw8TFxsfIycrLe2pRRU1JunzrvIyACJTEdC0HwQUN1SaOGfB7OgFNU5TU-eTTUOFnZ607NnaB5kmr_QSxH_D3kSuoB1q5lotePzcOqRHLpBPIG7ciPtZ7PecmMsPAqH4Ht_hzyZTiDTPE9SBfxrc5sXCBDpo";
+	const CLEAR_LOCAL_ID: &str = r"wMHCw8TFxsfIycrLe2pRRU1JunzrvIyACJTEdC0HwQUN1SaOGfB7OgFNU5TU-eTTUOFnZ607NnaB5kmr_QSxH_D3kSuoB1q5lotePzcOqRHLpBPIG7ciPtZ7PecmMsPAqH4Ht_hzyaUxaAAoU1nhB6hkLmVccOQ";
 	/// `seq` 8 sealed as kind `clear` for [`OTHER_GRANT_ID`].
-	const CLEAR_OTHER_GRANT_ID: &str = r"0NHS09TV1tfY2drbV4WQTFKW3YMrOlmdzO6rw65-f-9xqoFyALl-pjkDAuW0eBJ4gCQdDUTSTpQBJKgrf30cZbbFiGwAj_YmirO8-rAmOQNT0bNlyuHScF655GIh97E6zHFdfvkLZLhMxY1CkhvE4s1PnU25FI8";
+	const CLEAR_OTHER_GRANT_ID: &str = r"0NHS09TV1tfY2drbV4WQTFKW3YMrOlmdzO6rw65-f-9xqoFyALl-pjkDAuW0eBJ4gCQdDUTSTpQBJKgrf30cZbbFiGwAj_YmirO8-rAmOQNT0bNlyuHScF655GIh97E6zHFdfvkLZNq1uJPSFtaxRX4nwKHNq5Q";
 	/// The vector's `sealed`: `seq` 7 as kind `needs-you` for [`ID`].
-	const NEEDS_YOU_7: &str = r"oKGio6SlpqeoqaqrnToKD3_6Lp0RAPbxPU3s_BHYeyqjgHtYrz0Wtk-bWSO6GTSLjRhxWTrqZqdxWK_bN3ooLUDqK0xtfH830Bzgko6e6gJAhSZX1JGLfeGtpdbvJ4nGqqXgWNRXafvY7iT66KRNxHGO9vTr4SYR6eSCXwQ1BceqFe9TD7ysx5s4kySrP8IM7GCsNVY6iuJ9JOL0soLwFg_M4KwlO76GlS1lyQYy9eY";
+	const NEEDS_YOU_7: &str = r"oKGio6SlpqeoqaqrnToKD3_6Lp0RAPbxPU3s_BHYeyqjgHtYrz0Wtk-bWSO6GTSLjRhxWTrqZqdxWK_bN3ooLUDqK0xtfH830Bzgko6e6gJAhSZX1JGLfeGtpdbvJ4nGqqXgWNRXafvY7iT66KRNxHGO9vTr4SYR6eSCXwQ1BceqFe9TD7ysx5s4kySrP8IM7GCsNVY6iuJ9JOL0soLwFrinMQNhXhEDImPqCkdSowE";
 	/// The id of a notification the app posts itself.
 	const LOCAL_ID: &str = "pane:12";
 	/// A pane of another grant.

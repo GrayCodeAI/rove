@@ -3,9 +3,9 @@
 //! elsewhere (⇧⌘[ / ⇧⌘]) leaves their alerts and inbox entries unread, and
 //! time with the window in the background does not count.
 
+use rove::{session::Alert, view::Rove};
 use rove_harness::{Session, Viewport};
 use rove_window::Json;
-use rove::{session::Alert, view::Rove};
 
 /// Runs control line `line`; panics on an error.
 fn run(session: &mut Session<Rove>, line: &str) -> Option<Json> {

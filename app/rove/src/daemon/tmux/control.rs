@@ -337,8 +337,7 @@ impl Control {
 				let _ = child.wait().await;
 			});
 			return Err(io::Error::other(
-				rove_i18n::tr!("daemon.tmux_control.tmux_control_client_without_pipes",)
-					.into_owned(),
+				rove_i18n::tr!("daemon.tmux_control.tmux_control_client_without_pipes",).into_owned(),
 			));
 		};
 		let (tx, rx) = flume::unbounded::<Vec<u8>>();

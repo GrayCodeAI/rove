@@ -4,9 +4,9 @@
 
 use std::path::{Path, PathBuf};
 
+use rove_app_icons::Icon;
 use rove_files::model::Load;
 use rove_ui::{Document, Key, NodeId, PointerButton, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	ExplorerView, GripDrag,
@@ -283,8 +283,7 @@ impl RetainedComponent for ExplorerPane {
 	type Props<'a> = ExplorerProps;
 	type State = ExplorerProps;
 
-	const SHEET: Option<(&'static str, &'static rove_ui::Sheet)> =
-		Some(("tn-explorer", &EXPLORER));
+	const SHEET: Option<(&'static str, &'static rove_ui::Sheet)> = Some(("tn-explorer", &EXPLORER));
 
 	fn mount(doc: &mut Document, parent: NodeId, props: ExplorerProps) -> (NodeId, ExplorerProps) {
 		let root = doc.create(Tag::Div);

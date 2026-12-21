@@ -18,10 +18,10 @@
 //!
 //! Done, a swipe down, the scrim or Esc dismisses it.
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{NodeId, Tag, ui};
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{
 	Rove,

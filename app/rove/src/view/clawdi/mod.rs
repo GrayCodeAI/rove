@@ -30,15 +30,15 @@ use std::{
 };
 
 use flume::Sender;
+use rove_clawdi::{
+	agents::AgentNews,
+	pet::{Pet, world::Request},
+};
 use rove_i18n::tr;
 use rove_kit::ToastLevel;
 use rove_platform::{Host, Window};
 use rove_ui::gfx::RenderOptions;
 use rove_window::Mode;
-use rove_clawdi::{
-	agents::AgentNews,
-	pet::{Pet, world::Request},
-};
 
 pub(super) use self::control::Commands;
 use self::watch::Watch;

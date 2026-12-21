@@ -43,13 +43,13 @@
 
 use std::{cell::RefCell, fmt::Write as _, rc::Rc};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_term::Node;
 use rove_textbuf::segment;
 use rove_ui::{Document, EventKind, Key, NodeId, Tag, VarValue, css::Length};
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{chips, layout};
 use crate::{

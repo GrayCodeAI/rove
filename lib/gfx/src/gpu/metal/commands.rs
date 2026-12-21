@@ -12,9 +12,9 @@ use objc2_metal::{
 	MTLStoreAction, MTLViewport, MTLWinding,
 };
 use parking_lot::Mutex;
-use smallvec::SmallVec;
 use rove_color::PremulRgba;
 use rove_math::Rect;
+use smallvec::SmallVec;
 
 use super::{
 	Metal, Obj,

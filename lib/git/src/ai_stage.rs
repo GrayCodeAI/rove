@@ -28,9 +28,9 @@ use std::fmt::Write as _;
 #[cfg(desktop)]
 use std::{io::Read as _, path::Path};
 
-use serde_json::{Value, json};
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
+use serde_json::{Value, json};
 
 #[cfg(desktop)]
 use crate::{Repo, lines};

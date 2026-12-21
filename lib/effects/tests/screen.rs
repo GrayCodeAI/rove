@@ -4,12 +4,12 @@
 
 use std::{cell::Cell, rc::Rc};
 
-use smallvec::SmallVec;
 use rove_effects::{
 	Effects,
 	screen::{self, FilterTransition, ScreenTransition},
 };
 use rove_ui::{Document, Plugin, gfx};
+use smallvec::SmallVec;
 
 fn app(reduced_motion: bool) -> Document {
 	Effects::register();

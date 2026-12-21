@@ -18,8 +18,8 @@
 //! a busy synthetic history (12 lanes) lay out in about 10 ms in release
 //! builds (`cargo test -p rove-git --release -- --ignored graph`).
 
-use serde::{Deserialize, Serialize};
 use rove_hash::HashMap;
+use serde::{Deserialize, Serialize};
 
 use crate::model::Commit;
 

@@ -34,14 +34,14 @@ use jiff::{
 	ToSpan,
 	civil::{Date, Weekday},
 };
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Kind, Node};
 use rove_ui::{
 	Document, Event, EventKind, NodeId, PointerButton, Tag,
 	top_layer::{InputTrap, LayerTier},
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	kinds::chips,

@@ -78,14 +78,14 @@ use std::{
 
 use flume::{Receiver, RecvTimeoutError};
 use parking_lot::Mutex;
-use serde::Deserialize;
-use sha2::{Digest as _, Sha256};
 use rove_encoding::{
 	base64::{Engine as _, STANDARD},
 	hex,
 };
 use rove_net::{Interfaces, pins::KnownHosts};
 use rove_window::grammar::Grammar;
+use serde::Deserialize;
+use sha2::{Digest as _, Sha256};
 
 use super::{
 	DEFAULT_PORT, HostSpec,
@@ -875,15 +875,13 @@ impl Setup {
 		let shared = Arc::new(Shared::default());
 		let (tx, events) = flume::unbounded();
 		let (destination, worker) = (destination.trim().to_owned(), Arc::clone(&shared));
-		rove_thread::Builder::new("rove-remote-setup", rove_thread::Qos::User).spawn(
-			move || {
-				let mut emit = |event| {
-					let _ = tx.send(event);
-					wake.wake();
-				};
-				work(&destination, &options, &worker, &mut emit);
-			},
-		)?;
+		rove_thread::Builder::new("rove-remote-setup", rove_thread::Qos::User).spawn(move || {
+			let mut emit = |event| {
+				let _ = tx.send(event);
+				wake.wake();
+			};
+			work(&destination, &options, &worker, &mut emit);
+		})?;
 		Ok(Self { shared, events })
 	}
 
@@ -1950,10 +1948,7 @@ impl<'a> Ssh<'a> {
 		if let Some((url, sha)) = overrides
 			&& let Some(build) = overridden(env::var(url).ok(), env::var(sha).ok())
 		{
-			return Ok((
-				build,
-				rove_i18n::tr!("daemon.remote_setup.development_build",).into_owned(),
-			));
+			return Ok((build, rove_i18n::tr!("daemon.remote_setup.development_build",).into_owned()));
 		}
 		let host = self.host();
 		let offer = update::newest(target).map_err(|e| {
@@ -2189,10 +2184,11 @@ impl<'a> Ssh<'a> {
 		for (at, spec) in candidates.iter().enumerate() {
 			let (spec, options, flag, tx) =
 				(spec.clone(), options.clone(), Arc::clone(&stop), tx.clone());
-			let spawned = rove_thread::Builder::new("rove-setup-probe", rove_thread::Qos::User)
-				.spawn(move || {
+			let spawned = rove_thread::Builder::new("rove-setup-probe", rove_thread::Qos::User).spawn(
+				move || {
 					let _ = tx.send((at, probe(&spec, &options, &flag)));
-				});
+				},
+			);
 			if let Err(error) = spawned {
 				stop.store(true, Ordering::Relaxed);
 				return Err(Halt::failed(
@@ -2288,9 +2284,7 @@ fn download(build: &Build, to: &Path, shared: &Shared) -> Result<(), Halt> {
 		.get(&build.url)
 		.call()
 		.map_err(|e| {
-			fail(
-				rove_i18n::tr!("daemon.remote_setup.download", e = rove_i18n::Arg::display(&e),),
-			)
+			fail(rove_i18n::tr!("daemon.remote_setup.download", e = rove_i18n::Arg::display(&e),))
 		})?;
 	let status = response.status().as_u16();
 	if status != 200 {
@@ -2337,10 +2331,7 @@ fn spawn_failure(step: SetupStep, error: &io::Error) -> Halt {
 	} else {
 		Halt::failed(
 			step,
-			rove_i18n::tr!(
-				"daemon.remote_setup.run_ssh",
-				error = rove_i18n::Arg::display(&error),
-			),
+			rove_i18n::tr!("daemon.remote_setup.run_ssh", error = rove_i18n::Arg::display(&error),),
 		)
 	}
 }
@@ -2495,10 +2486,7 @@ pub(super) fn main(args: &[String]) -> ExitCode {
 		Err(error) => {
 			rove_trace::errln!(
 				"{}",
-				rove_i18n::tr!(
-					"daemon.remote_setup.setup",
-					error = rove_i18n::Arg::display(&error),
-				)
+				rove_i18n::tr!("daemon.remote_setup.setup", error = rove_i18n::Arg::display(&error),)
 			);
 			return ExitCode::FAILURE;
 		},

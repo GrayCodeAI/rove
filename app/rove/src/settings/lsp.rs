@@ -3,9 +3,9 @@
 
 use std::collections::BTreeMap;
 
-use serde::{Deserialize, Serialize};
 use rove_lsp::{LspConfig, ServerOverride};
 use rove_settings::settings;
+use serde::{Deserialize, Serialize};
 
 /// Language Server Protocol (LSP) preferences.
 #[settings]

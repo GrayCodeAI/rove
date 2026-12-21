@@ -18,12 +18,12 @@ use std::{
 	time::Duration,
 };
 
-use serde_json::{Map, Value};
 use rove_code::{Document, FileMeta, Kind};
 use rove_hash::HashMap;
 use rove_i18n::tr;
 use rove_notebook::{Cell as NbCell, CellKind, MimeBundle, Notebook, outputs::Outputs};
 use rove_textbuf::{Rope, encoding};
+use serde_json::{Map, Value};
 
 /// Most cell operations kept for undo.
 const UNDO_DEPTH: usize = 200;

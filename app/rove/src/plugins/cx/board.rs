@@ -7,8 +7,8 @@ use std::{
 };
 
 use mlua::{AnyUserData, Lua, Table, UserData, UserDataMethods, Value};
-use serde_json::json;
 use rove_plugins::api::json as luajson;
+use serde_json::json;
 
 use super::{Shared, app_id, borrow, lua_id};
 use crate::{
@@ -58,8 +58,7 @@ impl UserData for BoardCx<'_> {
 				.map(lua_id)
 				.ok_or_else(|| {
 					mlua::Error::runtime(
-						rove_i18n::tr!("cli.plugins_cx_board.this_machine_is_not_attached")
-							.into_owned(),
+						rove_i18n::tr!("cli.plugins_cx_board.this_machine_is_not_attached").into_owned(),
 					)
 				})
 		});

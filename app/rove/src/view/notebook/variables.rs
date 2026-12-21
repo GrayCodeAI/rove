@@ -24,6 +24,7 @@ use std::{
 	rc::Rc,
 };
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	Empty, EmptyKind, EmptySkin, FieldAction, MenuItem, SearchField, Table,
@@ -34,7 +35,6 @@ use rove_ui::{
 	Document, Event, EventKind, Items, Key, NodeId, PointerButton, RetainedComponent, ScrollBlock,
 	Tag, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{NotebookView, model::Run, sheets};
 use crate::view::{
@@ -509,8 +509,7 @@ fn move_cursor(doc: &mut Document, nav: &NavState, ev: &mut Event, from_filter: 
 		return;
 	}
 	let current = nav.cursor.get().min(len - 1);
-	let Some(mut next) = rove_kit::list_jump(ev, current, len, rove_kit::ListboxQuery::Empty)
-	else {
+	let Some(mut next) = rove_kit::list_jump(ev, current, len, rove_kit::ListboxQuery::Empty) else {
 		return;
 	};
 	let page = (doc.client_size(nav.scroller).h / doc.zoom_of(nav.scroller).window(26.0))

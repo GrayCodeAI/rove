@@ -21,13 +21,6 @@ use std::{
 
 use bytes::Bytes;
 use json_script::JsonScript;
-use serde_json::json;
-use rove_os::process::{Signal, signal};
-use rove_screen::{
-	Button, Buttons, FailureKind, Mods as ScreenMods,
-	proto::{Event as ScreenEvent, Open, Request as ScreenRequest},
-};
-use rove_term::{CaptureFormat, Config, ProgressState, SurfaceEnv, Terminal};
 use rove::{
 	daemon::{
 		client::{Attach, Client, ConnectError, ScreenSession, Update, Welcome},
@@ -36,6 +29,13 @@ use rove::{
 	},
 	layout::{Axis, Node},
 };
+use rove_os::process::{Signal, signal};
+use rove_screen::{
+	Button, Buttons, FailureKind, Mods as ScreenMods,
+	proto::{Event as ScreenEvent, Open, Request as ScreenRequest},
+};
+use rove_term::{CaptureFormat, Config, ProgressState, SurfaceEnv, Terminal};
+use serde_json::json;
 
 use crate::{checkout, json_script};
 
@@ -310,9 +310,6 @@ fn eventually<T>(what: &str, mut probe: impl FnMut() -> Option<T>) -> T {
 
 #[test]
 fn a_read_only_client_gets_bounded_thumbnail_pngs_not_source_media() {
-	use rove_av::thumbnail::MAX_SIDE;
-	use rove_color::Rgba8;
-	use rove_image::{Format, Limits};
 	use rove::{
 		files::{
 			client::{FileEvent, Files},
@@ -320,6 +317,9 @@ fn a_read_only_client_gets_bounded_thumbnail_pngs_not_source_media() {
 		},
 		session::{file::FileRef, hosts::LOCAL},
 	};
+	use rove_av::thumbnail::MAX_SIDE;
+	use rove_color::Rgba8;
+	use rove_image::{Format, Limits};
 
 	let d = daemon("thumbnail");
 	let (client, _) = connect_cli(&d.socket);
@@ -1583,10 +1583,7 @@ fn capture_reads_the_daemons_screen_as_text_html_and_ansi() {
 	let text = capture_until(&script, id, "the marker", |t| t.contains("marker <tag> & bold"));
 	assert!(text.ends_with("bold\n"), "trailing blanks trimmed: {text:?}");
 	let html = script
-		.capture(id, CaptureFormat::Html, rove_term::Capture {
-			scrollback: true,
-			surfaces:   false,
-		})
+		.capture(id, CaptureFormat::Html, rove_term::Capture { scrollback: true, surfaces: false })
 		.expect("html");
 	assert!(html.starts_with("<pre"), "{html}");
 	assert!(

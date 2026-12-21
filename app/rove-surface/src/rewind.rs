@@ -42,6 +42,7 @@
 
 use std::{cell::RefCell, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::card_stack;
 use rove_term::{
@@ -52,7 +53,6 @@ use rove_term::{
 	},
 };
 use rove_ui::{Document as UiDocument, EventKind, NodeId, Tag};
-use rove_app_icons::Icon;
 
 use crate::{
 	Haptic, Output,

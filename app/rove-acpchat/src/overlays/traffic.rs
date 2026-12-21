@@ -7,9 +7,9 @@
 //! selection was on the last row.
 
 use jiff::{Timestamp, tz::TimeZone};
-use serde_json::{Map, Value, json};
 use rove_acp::traffic::{CAPACITY, Direction, Message};
 use rove_sdk::{Key, Node, ui};
+use serde_json::{Map, Value, json};
 
 use crate::{
 	msg::Msg,

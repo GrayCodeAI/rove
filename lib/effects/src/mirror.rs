@@ -117,9 +117,8 @@ fn draw_tiles(
 			let ty = source.y + y as f32 * source.h + if sy < 0.0 { source.h } else { 0.0 };
 			let mut tile =
 				gfx::Layer::new(gfx::Rect::from_origin_size(gfx::Vec2::ZERO, source.size()));
-			tile.transform =
-				rove_math::Mat4::from_translation(rove_math::Vec3::new(tx, ty, 0.0))
-					* rove_math::Mat4::from_scale(rove_math::Vec3::new(sx, sy, 1.0));
+			tile.transform = rove_math::Mat4::from_translation(rove_math::Vec3::new(tx, ty, 0.0))
+				* rove_math::Mat4::from_scale(rove_math::Vec3::new(sx, sy, 1.0));
 			scene.push_layer(tile);
 			snapshot.draw(scene, gfx::Rect::from_origin_size(gfx::Vec2::ZERO, source.size()), opacity);
 			scene.pop_layer();

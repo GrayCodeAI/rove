@@ -9,6 +9,7 @@
 
 use std::hash::{Hash, Hasher};
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{Change, Operation, Scope, Working},
 	ops::Op,
@@ -17,7 +18,6 @@ use rove_git::{
 use rove_i18n::tr;
 use rove_kit::Empty;
 use rove_ui::{Document, NodeId, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::files::{self, Entry, ListKind, Pick, Sheet};
 use crate::view::{

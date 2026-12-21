@@ -740,8 +740,7 @@ mod tests {
 			quote!(.with(<rove_kit::chrome::Chrome as ::std::default::Default>::default())),
 			quote!(.with(rove_devtools::Devtools::new().shortcut(false))),
 			quote!(
-				const CONTROL_SOURCES: &'static [::rove_harness::control::Source] =
-					&[crate::ctl::PANE];
+				const CONTROL_SOURCES: &'static [::rove_harness::control::Source] = &[crate::ctl::PANE];
 			),
 			quote!(::rove_harness::cli::run::<Example>()),
 		] {

@@ -75,12 +75,12 @@ use bytes::Bytes;
 use flume::RecvTimeoutError;
 use flume::{Receiver, Sender};
 use rove_files::{proto as fs, worker::Worker};
+use rove_lens::Registry;
 use rove_screen::{Failure, FailureKind, proto as screen};
 use rove_term::{
 	CellSize, Inbox, MouseEvent, PromptStyle, RelayedBlob, RelayedImage, ShellIntegration,
 	ShellState, SpawnOptions, SurfaceBlind, SurfaceClock, SurfaceEnv, SurfaceId, Tee, Terminal,
 };
-use rove_lens::Registry;
 
 use super::{
 	QUICK_WINDOW,
@@ -156,10 +156,10 @@ mod recordings;
 mod reopen;
 mod replay;
 mod restart;
+mod rove;
 mod sessions;
 mod shared_hosts;
 mod sqlite;
-mod rove;
 #[cfg(unix)]
 mod successor;
 #[cfg(target_os = "macos")]
@@ -760,10 +760,9 @@ fn serve_with(socket: &Path, host: Host<'_>) -> io::Result<Option<i32>> {
 	#[cfg(target_os = "macos")]
 	if process
 		&& asks_local_network(socket)
-		&& let Err(error) =
-			rove_thread::Builder::new("rove-local-network", rove_thread::Qos::Utility).spawn(
-				|| rove_platform::request_permission(rove_platform::Permission::LocalNetwork),
-			) {
+		&& let Err(error) = rove_thread::Builder::new("rove-local-network", rove_thread::Qos::Utility)
+			.spawn(|| rove_platform::request_permission(rove_platform::Permission::LocalNetwork))
+	{
 		tracing::warn!(error = %error, "cannot ask for local network access");
 	}
 	// Builds from October to November 2026 wrote Start at login's autostart
@@ -2144,11 +2143,12 @@ impl Daemon {
 		if !pane.tmux.asking {
 			pane.tmux.asking = true;
 			let notes = Arc::clone(&self.notes);
-			let asked = rove_thread::Builder::new("rove-daemon-tmux", rove_thread::Qos::User)
-				.spawn(move || {
+			let asked = rove_thread::Builder::new("rove-daemon-tmux", rove_thread::Qos::User).spawn(
+				move || {
 					let answer = tmux::ask(&client);
 					notes.send(Note::Tmux { pane: id, client, answer });
-				});
+				},
+			);
 			if let Err(error) = asked {
 				tracing::warn!(id, error = %error, "cannot ask tmux where its pane works");
 				pane.tmux.asking = false;

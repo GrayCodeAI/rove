@@ -24,6 +24,7 @@
 
 use std::convert::Infallible;
 
+use rove_app_icons::Icon;
 use rove_kit::gesture::SwipeFollow;
 use rove_ui::{
 	Document, Event, EventKind, InlineStyle, NodeId, RetainedComponent, ScrollPhase, SwipeDirection,
@@ -31,7 +32,6 @@ use rove_ui::{
 	css::{Property as P, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{Rove, commands::Command, deck, palette, peek, picker, thumbs::Thumb};
 

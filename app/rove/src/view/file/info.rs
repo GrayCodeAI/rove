@@ -65,11 +65,8 @@ pub(super) fn info(app: &mut Rove, id: u64) {
 		let ui = &mut app.ui;
 		match facts {
 			Facts::Image(rows) => {
-				let group = phone_sheet::group(
-					ui,
-					parts.page,
-					&rove_i18n::tr!("files_carly.file_info.facts"),
-				);
+				let group =
+					phone_sheet::group(ui, parts.page, &rove_i18n::tr!("files_carly.file_info.facts"));
 				for (label, value) in rows {
 					Row::new(label).value(value).mount(ui, group);
 				}
@@ -90,11 +87,7 @@ fn image_rows(f: &ImageFacts) -> Vec<(std::borrow::Cow<'static, str>, String)> {
 	if f.depth > 0 {
 		rows.push((
 			rove_i18n::tr!("files_carly.file_info.color"),
-			rove_i18n::tr!(
-				"files_carly.file_info.color_depth_bit",
-				color = f.color,
-				depth = f.depth
-			),
+			rove_i18n::tr!("files_carly.file_info.color_depth_bit", color = f.color, depth = f.depth),
 		));
 	}
 	if let Some((_, of)) = f.frame {

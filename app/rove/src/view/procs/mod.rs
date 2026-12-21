@@ -59,7 +59,7 @@ pub(crate) mod units;
 
 use std::{cell::RefCell, collections::HashMap, rc::Rc, sync::Arc, time::Duration};
 
-use serde_json::{Value as Json, json};
+use rove_app_icons::Icon;
 #[cfg(native)]
 use rove_harness::{CommandError, Settle};
 use rove_i18n::tr;
@@ -68,7 +68,7 @@ use rove_os::process::Signal;
 use rove_procs::{Proc, Snapshot};
 use rove_ui::{Document, NodeId};
 use rove_window::grammar::{Grammar, OnOff};
-use rove_app_icons::Icon;
+use serde_json::{Value as Json, json};
 
 use self::cap::Shared;
 use super::{

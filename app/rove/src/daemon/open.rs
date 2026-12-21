@@ -60,8 +60,8 @@ use std::{
 };
 
 use flume::Receiver;
-use serde::{Deserialize, Serialize};
 use rove_thread::Wake;
+use serde::{Deserialize, Serialize};
 
 use super::{
 	client::Client,
@@ -625,9 +625,7 @@ pub fn crash_pane() -> io::Result<()> {
 		(Some(Script::connect_here_in(&socket)?), pane)
 	};
 	let pane = pane.ok_or_else(|| {
-		io::Error::other(
-			rove_i18n::tr!("daemon.open.crash_pane_must_run_inside_pane",).into_owned(),
-		)
+		io::Error::other(rove_i18n::tr!("daemon.open.crash_pane_must_run_inside_pane",).into_owned())
 	})?;
 	let request = Request {
 		files:    Vec::new(),

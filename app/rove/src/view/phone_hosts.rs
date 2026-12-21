@@ -12,9 +12,9 @@
 //! welcome's `‹ Hosts` open it; it covers the window until a host is
 //! chosen (Esc or Android Back go to the current host's Home).
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, Key, NodeId, PointerButton, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	Rove,

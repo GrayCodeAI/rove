@@ -29,8 +29,8 @@
 //!   redraw loads and stores only the tiles under it; `Uses::TRANSIENT`
 //!   attachments are transient images on lazily allocated memory where the
 //!   device has it. Passes run as dynamic rendering where the device has it
-//!   (`ROVE_VULKAN_RENDER_PASSES=1` turns it off), else through render
-//!   passes and framebuffers cached by their attachments.
+//!   (`ROVE_VULKAN_RENDER_PASSES=1` turns it off), else through render passes
+//!   and framebuffers cached by their attachments.
 //! - **Streams are rings of regions in host-visible memory the GPU reads in
 //!   place** ([`stream`]): a write fills the first region no submitted work
 //!   reads, so it never waits for the GPU or disturbs it, and copies once.

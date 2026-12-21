@@ -3,9 +3,9 @@
 
 use std::time::Duration;
 
-use serde_json::{Value, json};
-use rove_os::process::Signal;
 use rove_carly::Answer;
+use rove_os::process::Signal;
+use serde_json::{Value, json};
 use web_time::Instant;
 
 use crate::{
@@ -168,10 +168,8 @@ pub fn signal(app: &mut Rove, host: HostId, args: &Value) -> Result<Value, Value
 		let _ = signal;
 		Err(std::io::Error::new(
 			std::io::ErrorKind::Unsupported,
-			rove_i18n::tr!(
-				"cli.plugins_ops_procs.process_signaling_is_unavailable_on_this_platform"
-			)
-			.into_owned(),
+			rove_i18n::tr!("cli.plugins_ops_procs.process_signaling_is_unavailable_on_this_platform")
+				.into_owned(),
 		))
 	};
 	match result {

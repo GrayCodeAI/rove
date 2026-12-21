@@ -22,11 +22,11 @@
 //! `sizes` drops the local fractions, so a program mirroring `change` stays the
 //! owner. Surfaces that do not listen draw handles that do not move.
 
-use serde_json::{Value, json};
 use rove_i18n::tr;
 use rove_kit::{Axis, MultiSplit, pane_fractions};
 use rove_term::{Node, surface::Derived};
 use rove_ui::{Document, Event, EventKind, NodeId, PointerButton, Tag, css::Property};
+use serde_json::{Value, json};
 
 use crate::{
 	props::{Extent, Props},

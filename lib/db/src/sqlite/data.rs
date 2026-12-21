@@ -471,10 +471,7 @@ pub fn size_text(kind: Kind, bytes: &[u8]) -> String {
 	match kind {
 		Kind::Null => rove_i18n::tr!("data.bytes", count = 0),
 		Kind::Text | Kind::RtlText | Kind::Xml | Kind::Json => {
-			rove_i18n::tr!(
-				"data.characters",
-				count = String::from_utf8_lossy(bytes).chars().count()
-			)
+			rove_i18n::tr!("data.characters", count = String::from_utf8_lossy(bytes).chars().count())
 		},
 		Kind::Svg { width, height } => {
 			rove_i18n::tr!(

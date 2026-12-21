@@ -39,12 +39,12 @@ use objc2_core_text::{
 	kCTFontVariationAttribute, kCTFontWeightTrait,
 };
 use objc2_foundation::NSData;
+use rove_hash::{HashMap, HashSet};
 use skrifa::{
 	FontRef,
 	raw::{FontData, FontRead, tables::fvar::Fvar},
 };
 use smallvec::SmallVec;
-use rove_hash::{HashMap, HashSet};
 
 #[cfg(target_os = "macos")]
 pub use self::raster::prefetch_rasterization;

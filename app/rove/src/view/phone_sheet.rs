@@ -33,7 +33,7 @@
 
 use std::rc::Rc;
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{
 	ToastLevel, ToastSpec,
@@ -48,7 +48,7 @@ use rove_ui::{
 	css::{InsetRect, Keyword, Length, Property as P, Transform, Value as Css},
 	ui,
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{
 	Rove, menus, palette,
@@ -57,8 +57,7 @@ use super::{
 	touch::{self, Haptic},
 };
 
-pub(in crate::view) const SHEET: rove_ui::Sheet =
-	rove_ui::sheet!("../../styles/phone-sheet.css");
+pub(in crate::view) const SHEET: rove_ui::Sheet = rove_ui::sheet!("../../styles/phone-sheet.css");
 
 /// The scrim lives with the presentation slot, not the current page.
 /// Its layer rank is renewed with the dialog on each presentation.
@@ -76,8 +75,7 @@ impl Reaction for PhoneSheet {
 	type Props = ();
 
 	const PHASE: Phase = Phase::Details;
-	const SHEET: Option<(&'static str, &'static rove_ui::Sheet)> =
-		Some(("tn-phone-sheet", &SHEET));
+	const SHEET: Option<(&'static str, &'static rove_ui::Sheet)> = Some(("tn-phone-sheet", &SHEET));
 
 	fn react(app: &mut Rove, owner: NodeId, _: &(), _: Change) {
 		if !super::phone::on(app) {

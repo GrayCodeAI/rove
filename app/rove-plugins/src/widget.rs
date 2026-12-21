@@ -436,9 +436,8 @@ mod lua {
 	/// # Errors
 	/// No name or render function, an unknown icon or style.
 	pub fn spec(lua: &mlua::Lua, id: &str, spec: &Table) -> mlua::Result<Spec> {
-		let fail = |why: String| {
-			mlua::Error::runtime(rove_i18n::tr!("widget.spec", id = id, reason = why))
-		};
+		let fail =
+			|why: String| mlua::Error::runtime(rove_i18n::tr!("widget.spec", id = id, reason = why));
 		let name: String = spec
 			.get::<Option<String>>("name")?
 			.ok_or_else(|| fail(rove_i18n::tr!("widget.no_name").into_owned()))?;
@@ -491,8 +490,8 @@ mod lua {
 			_ => return Err(mlua::Error::runtime(rove_i18n::tr!("widget.render_table"))),
 		};
 		let string = |key: &str| field(&t, key, "widget.string", lua_string);
-		let text = string("text")?
-			.ok_or_else(|| mlua::Error::runtime(rove_i18n::tr!("widget.view_text")))?;
+		let text =
+			string("text")?.ok_or_else(|| mlua::Error::runtime(rove_i18n::tr!("widget.view_text")))?;
 		let value = field(&t, "value", "widget.number", |v| lua_number(&v))?;
 		let series = field(&t, "series", "widget.numbers", |v| {
 			let Value::Table(list) = v else {

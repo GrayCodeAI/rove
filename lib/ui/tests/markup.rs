@@ -3,9 +3,7 @@
 
 use std::{cell::Cell, path::Path, rc::Rc};
 
-use rove_ui::{
-	Document, EventKind, InlineStyle, NodeId, Props, RetainedComponent, css, sheet, ui,
-};
+use rove_ui::{Document, EventKind, InlineStyle, NodeId, Props, RetainedComponent, css, sheet, ui};
 
 #[derive(Props)]
 struct RowProps<'a> {

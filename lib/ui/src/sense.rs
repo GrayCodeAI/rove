@@ -9,13 +9,13 @@
 //! the details). From them
 //! the engine keeps three pseudo-classes and a custom property:
 //!
-//! - `:-rove-backdrop-dark` matches once the backdrop's mean relative
-//!   luminance falls below 0.40 and until it rises above 0.50.
-//! - `:-rove-backdrop-light` mirrors it: matches once the mean rises above
-//!   0.50 and until it falls below 0.40. Before the first reading neither
-//!   matches, so a face that flips with its backdrop keys each side on its own
-//!   pseudo-class (`:-rove-backdrop-light`, not `:-rove-backdrop-light`)
-//!   and shows its default until it knows.
+//! - `:-rove-backdrop-dark` matches once the backdrop's mean relative luminance
+//!   falls below 0.40 and until it rises above 0.50.
+//! - `:-rove-backdrop-light` mirrors it: matches once the mean rises above 0.50
+//!   and until it falls below 0.40. Before the first reading neither matches,
+//!   so a face that flips with its backdrop keys each side on its own
+//!   pseudo-class (`:-rove-backdrop-light`, not `:-rove-backdrop-light`) and
+//!   shows its default until it knows.
 //! - `:-rove-backdrop-busy` matches once the luminance's standard deviation
 //!   across the box rises above 0.12 (text, detail) and until it falls below
 //!   0.08.
@@ -53,10 +53,10 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use slotmap::{Key, KeyData};
-use smallvec::SmallVec;
 use rove_hash::{HashMap, HashSet};
 use rove_thread::Wake;
+use slotmap::{Key, KeyData};
+use smallvec::SmallVec;
 use web_time::Instant;
 
 use crate::{

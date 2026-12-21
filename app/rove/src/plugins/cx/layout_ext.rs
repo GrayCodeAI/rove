@@ -492,8 +492,7 @@ fn arrange_spec(s: &Session, table: &Table) -> mlua::Result<Arrange> {
 			Value::Integer(id) => Ok(app_id(id)),
 			Value::Number(id) => Ok(app_id(id as i64)),
 			_ => Err(mlua::Error::runtime(
-				rove_i18n::tr!("cli.plugins_cx_layout_ext.session_must_be_an_id_or_name")
-					.into_owned(),
+				rove_i18n::tr!("cli.plugins_cx_layout_ext.session_must_be_an_id_or_name").into_owned(),
 			)),
 		})
 		.transpose()?;

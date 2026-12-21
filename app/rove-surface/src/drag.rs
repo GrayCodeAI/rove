@@ -31,7 +31,6 @@
 //! drag started, a lost pointer or a frame that redraws the container
 //! mid-drag puts it back, gliding home.
 
-use serde_json::json;
 use rove_hash::HashMap;
 use rove_kit::motion::{Keyframe, OUT, timing};
 use rove_math::Vec2;
@@ -42,6 +41,7 @@ use rove_ui::{
 	css::{Length, Property, Transform},
 	gfx::Rect,
 };
+use serde_json::json;
 
 use crate::{
 	Haptic,

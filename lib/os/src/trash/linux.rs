@@ -92,10 +92,9 @@ fn trash_one(path: &Path) -> io::Result<Trashed> {
 			},
 		}
 	}
-	Err(io::Error::other(rove_i18n::tr!(
-		"trash.name_exhausted",
-		path = files.display().to_string(),
-	)))
+	Err(io::Error::other(
+		rove_i18n::tr!("trash.name_exhausted", path = files.display().to_string(),),
+	))
 }
 
 /// Whether `path` (absolute) has a usable trash: the home trash's device,

@@ -9,11 +9,11 @@ use std::{
 	rc::Rc,
 };
 
-use slotmap::SlotMap;
-use smallvec::SmallVec;
 use rove_hash::{HashMap, HashSet};
 use rove_svg::eval::Element as SvgElement;
 use rove_thread::Later;
+use slotmap::SlotMap;
+use smallvec::SmallVec;
 
 use crate::{
 	Atom, Event, EventKind, InlineStyle, a11y, anim, css, gfx, input, layout, paint, style, text,

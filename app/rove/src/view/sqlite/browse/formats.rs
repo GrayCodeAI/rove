@@ -21,6 +21,7 @@
 
 use std::{cell::RefCell, collections::BTreeMap, sync::Arc};
 
+use rove_app_icons::Icon;
 use rove_color::{Rgba, Rgba8};
 use rove_db::sqlite::{
 	Class, Value,
@@ -36,7 +37,6 @@ use rove_kit::{
 	grid::{Align as GridAlign, CellStyle},
 };
 use rove_ui::{Document, Handle as _, NodeId, ui};
-use rove_app_icons::Icon;
 
 use super::super::{Inbox, SqliteView};
 use crate::{
@@ -68,9 +68,8 @@ impl Rule {
 	/// Compiles `format`.
 	fn new(format: &CondFormat) -> Self {
 		#[cfg(native)]
-		let regex = regex_pattern(&format.filter).map(|p| {
-			rove_db::sqlite::regex::Regex::new(p).map_or(Pattern::Invalid, Pattern::Valid)
-		});
+		let regex = regex_pattern(&format.filter)
+			.map(|p| rove_db::sqlite::regex::Regex::new(p).map_or(Pattern::Invalid, Pattern::Valid));
 		Self {
 			format: format.clone(),
 			#[cfg(native)]

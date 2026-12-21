@@ -416,10 +416,9 @@ fn item(data: &ClipboardData, svg_png: Option<Promise>) -> Option<ClipboardItem>
 		return None;
 	}
 	let record = Object::new();
-	for (kind, text) in [
-		(rove_filetype::mime::TEXT_PLAIN, &data.text),
-		(rove_filetype::mime::TEXT_HTML, &data.html),
-	] {
+	for (kind, text) in
+		[(rove_filetype::mime::TEXT_PLAIN, &data.text), (rove_filetype::mime::TEXT_HTML, &data.html)]
+	{
 		let Some(text) = text else {
 			continue;
 		};

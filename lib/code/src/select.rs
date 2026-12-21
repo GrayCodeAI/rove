@@ -24,12 +24,12 @@
 
 use std::ops::Range;
 
-use smallvec::SmallVec;
 use rove_textbuf::{
 	Rope, Selection, Selections,
 	search::{Matcher, Query},
 	segment,
 };
+use smallvec::SmallVec;
 
 use super::display::DisplayMap;
 use crate::limits;

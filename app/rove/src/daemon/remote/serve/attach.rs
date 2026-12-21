@@ -85,8 +85,7 @@ pub(super) async fn own_daemon() -> io::Result<AsyncClientStream> {
 		match connect_daemon(&socket).await {
 			Ok(daemon) => return Ok(daemon),
 			Err(error) if Instant::now() >= deadline => {
-				let log =
-					rove_trace::log_dir().map_or_default(|dir| format!(" in {}", dir.display()));
+				let log = rove_trace::log_dir().map_or_default(|dir| format!(" in {}", dir.display()));
 				return Err(io::Error::new(
 					error.kind(),
 					format!(

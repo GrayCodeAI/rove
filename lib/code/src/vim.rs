@@ -273,11 +273,7 @@ pub const fn key_press_to_vim(press: &KeyPress) -> Option<KeyStroke> {
 ///
 /// Returns `true` if Vim consumed the key event (preventing default
 /// chords/typing).
-pub(crate) fn handle_keydown(
-	ui: &mut rove_ui::Document,
-	root: NodeId,
-	press: &KeyPress,
-) -> bool {
+pub(crate) fn handle_keydown(ui: &mut rove_ui::Document, root: NodeId, press: &KeyPress) -> bool {
 	let Some(stroke) = key_press_to_vim(press) else {
 		return false;
 	};

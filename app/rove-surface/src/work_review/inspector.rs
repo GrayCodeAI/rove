@@ -1,9 +1,9 @@
 //! The review's file inspector. Paths are labels from the frozen transcript;
 //! directory disclosure and reviewed marks live only for this review.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_ui::{Document, Key, NodeId, ScrollBlock, Tag, css::Property, ui};
-use rove_app_icons::Icon;
 
 use crate::{
 	kinds::code,

@@ -645,11 +645,7 @@ pub(crate) static TIME: Core = Core {
 	about_key: "core.the_time_of_day_updated_every_second",
 	watch:     Watch { every: Some(Duration::from_secs(1)), prompt: true, ..Watch::NONE },
 	compute:   |_| {
-		Out::Core(CoreFact::Time(
-			rove_time::clock::zoned()
-				.strftime("%H:%M:%S")
-				.to_string(),
-		))
+		Out::Core(CoreFact::Time(rove_time::clock::zoned().strftime("%H:%M:%S").to_string()))
 	},
 	sample:    || Out::Core(CoreFact::Time(String::from("09:41:00"))),
 };

@@ -150,9 +150,8 @@ fn dpapi(service: &str, data: &[u8], direction: Direction) -> Result<Vec<u8>, Ho
 
 /// A DPAPI blob over `data` (only read by the calls it is passed to).
 fn blob(data: &[u8]) -> Result<CRYPT_INTEGER_BLOB, HostError> {
-	let size = u32::try_from(data.len()).map_err(|_| {
-		HostError::Failed(rove_i18n::tr!("secret_error.data_too_large").into_owned())
-	})?;
+	let size = u32::try_from(data.len())
+		.map_err(|_| HostError::Failed(rove_i18n::tr!("secret_error.data_too_large").into_owned()))?;
 	Ok(CRYPT_INTEGER_BLOB { cbData: size, pbData: data.as_ptr().cast_mut() })
 }
 

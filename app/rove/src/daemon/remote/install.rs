@@ -146,7 +146,8 @@ pub(super) const PAM_PATH: &str = "etc/pam.d/rove";
 pub(super) const SYSTEMD_UNIT_PATH: &str = "etc/systemd/system/rove-remote.service";
 /// The launchd daemon, relative to `/`.
 #[cfg(unix)]
-pub(super) const LAUNCHD_PLIST_PATH: &str = "Library/LaunchDaemons/com.graycodeai.rove.remote.plist";
+pub(super) const LAUNCHD_PLIST_PATH: &str =
+	"Library/LaunchDaemons/com.graycodeai.rove.remote.plist";
 /// Where `sudo rove remote install` copies Rove for the system service when
 /// the running Rove is not root's alone ([`serve::root_only_exe`] names it in
 /// its fix).
@@ -634,10 +635,7 @@ fn plist(service: &Service<'_>, args: &[String], log: &Path) -> String {
 				""
 			},
 		)
-		.replace(
-			"@ROVE@",
-			&rove_xml::value(&service.exe.to_string_lossy(), rove_xml::Escape::Text),
-		)
+		.replace("@ROVE@", &rove_xml::value(&service.exe.to_string_lossy(), rove_xml::Escape::Text))
 		.replace("@ARGS@\n", &args)
 		.replace("@ENV@\n", &env)
 		.replace("@LOG@", &rove_xml::value(&log.to_string_lossy(), rove_xml::Escape::Text))
@@ -834,10 +832,7 @@ fn parse(args: &[String]) -> Result<Args, String> {
 	while let Some(arg) = it.next() {
 		let mut value = || {
 			it.next().ok_or_else(|| {
-				rove_i18n::tr!(
-					"daemon.remote_install.needs_value",
-					arg = rove_i18n::Arg::display(&arg),
-				)
+				rove_i18n::tr!("daemon.remote_install.needs_value", arg = rove_i18n::Arg::display(&arg),)
 			})
 		};
 		match arg.as_str() {
@@ -1436,14 +1431,10 @@ pub(super) fn enable_user() -> Result<(), String> {
 	let exe = std::env::current_exe()
 		.and_then(|e| e.canonicalize())
 		.map_err(|e| {
-			rove_i18n::tr!(
-				"daemon.remote_install.s_own_program",
-				e = rove_i18n::Arg::display(&e),
-			)
+			rove_i18n::tr!("daemon.remote_install.s_own_program", e = rove_i18n::Arg::display(&e),)
 		})?;
-	let account = Account::current().ok_or_else(|| {
-		rove_i18n::tr!("daemon.remote_install.user_has_no_password_database_entry")
-	})?;
+	let account = Account::current()
+		.ok_or_else(|| rove_i18n::tr!("daemon.remote_install.user_has_no_password_database_entry"))?;
 	let state = serve::state_dir(true, None)
 		.ok_or_else(|| rove_i18n::tr!("daemon.remote_install.no_config_directory_host_key"))?;
 	let env = proxy_env();
@@ -1488,10 +1479,7 @@ pub(super) fn enable_user() -> Result<(), String> {
 	let exe = std::env::current_exe()
 		.and_then(|e| e.canonicalize())
 		.map_err(|e| {
-			rove_i18n::tr!(
-				"daemon.remote_install.s_own_program",
-				e = rove_i18n::Arg::display(&e),
-			)
+			rove_i18n::tr!("daemon.remote_install.s_own_program", e = rove_i18n::Arg::display(&e),)
 		})?;
 	let state = serve::state_dir(true, None)
 		.ok_or_else(|| rove_i18n::tr!("daemon.remote_install.no_config_directory_host_key"))?;
@@ -1705,10 +1693,7 @@ fn run_detached(program: &str, args: &[String]) -> Result<(), String> {
 			let _ = child.wait();
 		})
 		.map_err(|e| {
-			rove_i18n::tr!(
-				"daemon.remote_install.s_service_runs_but",
-				e = rove_i18n::Arg::display(&e),
-			)
+			rove_i18n::tr!("daemon.remote_install.s_service_runs_but", e = rove_i18n::Arg::display(&e),)
 		})?;
 	Ok(())
 }
@@ -1925,8 +1910,7 @@ fn user_next(account: &Account) {
 		"{}",
 		rove_i18n::tr!(
 			"daemon.remote_install.who_may_log_keys_only",
-			value_1 =
-				rove_i18n::Arg::display(&(account.home.join(r".ssh\authorized_keys").display())),
+			value_1 = rove_i18n::Arg::display(&(account.home.join(r".ssh\authorized_keys").display())),
 			name = rove_i18n::Arg::display(&account.name),
 		)
 	);
@@ -1963,8 +1947,7 @@ fn user_next(account: &Account) {
 		"{}",
 		rove_i18n::tr!(
 			"daemon.remote_install.who_may_log_keys_only",
-			value_1 =
-				rove_i18n::Arg::display(&(account.home.join(".ssh/authorized_keys").display())),
+			value_1 = rove_i18n::Arg::display(&(account.home.join(".ssh/authorized_keys").display())),
 			name = rove_i18n::Arg::display(&account.name),
 		)
 	);

@@ -2,10 +2,10 @@
 //! three categories and scores each 0–100.
 //!
 //! - **Accessibility**: controls without an accessible name and icon-only
-//!   buttons, tabs and links without a `title` ([`rove_ui::a11y::audit`]);
-//!   text whose contrast with its effective background (the ancestors'
-//!   background colors composited) is below 4.5:1, or 3:1 for large text (24px,
-//!   or 18.66px bold).
+//!   buttons, tabs and links without a `title` ([`rove_ui::a11y::audit`]); text
+//!   whose contrast with its effective background (the ancestors' background
+//!   colors composited) is below 4.5:1, or 3:1 for large text (24px, or 18.66px
+//!   bold).
 //! - **Performance**: DOM size, depth and widest parent, elements with many
 //!   handlers, detached subtrees kept alive.
 //! - **Best practices**: inline styles, `!important` in author sheets, and

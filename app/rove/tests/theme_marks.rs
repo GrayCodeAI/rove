@@ -2,8 +2,8 @@
 //! without one (`termview.css`): `--tv-m2` the theme's accent, `--tv-m3` its
 //! live color, so groups 2 and 3 never read as one.
 
-use rove_ui::{Document, sheet};
 use rove::themes::Themes;
+use rove_ui::{Document, sheet};
 
 #[test]
 fn themed_mark_groups_take_the_accent_and_the_live_color() {
@@ -14,8 +14,7 @@ fn themed_mark_groups_take_the_accent_and_the_live_color() {
 	ui.add_class(root, "tn-themed");
 	for theme in &Themes::builtin() {
 		for (name, value) in theme.variant.tokens() {
-			ui.style(root)
-				.var(name, rove_ui::color::Rgba::from(value));
+			ui.style(root).var(name, rove_ui::color::Rgba::from(value));
 		}
 		ui.update(0.0);
 		let style = &ui.node(root).style().computed;

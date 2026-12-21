@@ -35,10 +35,10 @@ use std::{
 };
 
 use flate2::{Compression, write::GzEncoder};
-use serde::{Deserialize, Serialize};
 use rove_encoding::hex;
 use rove_thread::{Builder, Qos};
 use rove_trace::crash::Snapshot;
+use serde::{Deserialize, Serialize};
 
 use crate::{account, crash, update};
 

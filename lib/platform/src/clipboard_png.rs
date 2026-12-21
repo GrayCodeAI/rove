@@ -6,15 +6,9 @@ use crate::Image;
 /// Encodes the image's straight-alpha pixels at their original point size.
 pub(crate) fn encode(image: &Image) -> Option<Vec<u8>> {
 	let mut png = Vec::new();
-	rove_image::encode_png_at_scale(
-		image.width,
-		image.height,
-		&image.pixels,
-		image.scale,
-		&mut png,
-	)
-	.inspect_err(|e| tracing::warn!(error = %e, "cannot encode the clipboard PNG"))
-	.ok()?;
+	rove_image::encode_png_at_scale(image.width, image.height, &image.pixels, image.scale, &mut png)
+		.inspect_err(|e| tracing::warn!(error = %e, "cannot encode the clipboard PNG"))
+		.ok()?;
 	Some(png)
 }
 

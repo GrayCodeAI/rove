@@ -1694,8 +1694,7 @@ fn opentype_svg_glyphs_draw_in_color_on_the_gpu() {
 	// SVG text draws it as a document of its own, padded by a 64th of an em.
 	let (tree, extent) = fonts.vector_color_svg(font, rect_glyph, 50.0).unwrap();
 	let pad = 50.0 / 64.0;
-	let expected =
-		rove_math::Rect::new(5.0 - pad, -40.0 - pad, 25.0 + 2.0 * pad, 40.0 + 2.0 * pad);
+	let expected = rove_math::Rect::new(5.0 - pad, -40.0 - pad, 25.0 + 2.0 * pad, 40.0 + 2.0 * pad);
 	assert!(
 		[extent.x - expected.x, extent.y - expected.y, extent.w - expected.w, extent.h - expected.h]
 			.iter()

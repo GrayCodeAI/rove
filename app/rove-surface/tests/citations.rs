@@ -1,9 +1,9 @@
 //! Inline citations on `text` spans: clicks open the source, copies keep the
 //! markers.
 
-use serde_json::{Value, json};
-use rove_ui::{Modifiers, NodeId};
 use rove_surface::Output;
+use rove_ui::{Modifiers, NodeId};
+use serde_json::{Value, json};
 
 use crate::support::Pane;
 

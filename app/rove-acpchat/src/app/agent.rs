@@ -7,8 +7,6 @@ use std::{
 };
 
 use flume::Sender;
-use serde::Serialize;
-use serde_json::{Value, json};
 use rove_acp::{
 	Client, Event, HostTools, ProtocolVersion, acp,
 	catalog::{Launch as Via, Source},
@@ -16,6 +14,8 @@ use rove_acp::{
 	launch,
 };
 use rove_thread::{Builder, Qos};
+use serde::Serialize;
+use serde_json::{Value, json};
 
 use super::{
 	Agent, App, CLAUDE, CLOSE_WAIT, LogView, Ui, params,

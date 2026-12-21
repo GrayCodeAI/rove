@@ -181,9 +181,8 @@ fn user_node(user: &User, index: usize, key: &str) -> Node<Msg> {
 	// Images that are only counted (a typed path's, a failed upload).
 	let counted = user.images.saturating_sub(user.blobs.len());
 	if counted > 0 {
-		card = card.child(
-			ui::badge(rove_i18n::tr!("view_transcript.images", count = counted)).key("images"),
-		);
+		card = card
+			.child(ui::badge(rove_i18n::tr!("view_transcript.images", count = counted)).key("images"));
 	}
 	if !user.attachments.is_empty() {
 		card = card.child(
@@ -546,15 +545,13 @@ fn compaction(transcript: &Transcript, c: &Compaction, cx: &Context<'_>) -> Node
 	let label = match c.status {
 		CompactionStatus::Running => {
 			head = head.child(ui::spinner().key("spin").style("starburst"));
-			Span::new(rove_i18n::tr!("view_transcript.compacting_context").into_owned())
-				.style("muted")
+			Span::new(rove_i18n::tr!("view_transcript.compacting_context").into_owned()).style("muted")
 		},
 		CompactionStatus::Done => {
 			Span::new(rove_i18n::tr!("view_transcript.compacted").into_owned()).style("muted")
 		},
 		CompactionStatus::Failed => {
-			Span::new(rove_i18n::tr!("view_transcript.compaction_failed").into_owned())
-				.style("error")
+			Span::new(rove_i18n::tr!("view_transcript.compaction_failed").into_owned()).style("error")
 		},
 		CompactionStatus::Cancelled => {
 			Span::new(rove_i18n::tr!("view_transcript.compaction_cancelled").into_owned())
@@ -809,9 +806,7 @@ fn setup_card(
 	let mut card = ui::card()
 		.key(key)
 		.role("omp.custom")
-		.head(
-			Span::new(rove_i18n::tr!("view_transcript.setting_up", agent = name)).style("strong"),
-		)
+		.head(Span::new(rove_i18n::tr!("view_transcript.setting_up", agent = name)).style("strong"))
 		.status(match state {
 			SetupState::Running => "running",
 			SetupState::Done => "done",

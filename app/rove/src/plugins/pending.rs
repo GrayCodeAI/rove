@@ -10,8 +10,8 @@
 use std::time::{Duration, Instant};
 
 use mlua::{AnyUserData, Lua};
-use serde_json::Value as Json;
 use rove_plugins::{api::json::from_json, vm::Awaitable};
+use serde_json::Value as Json;
 
 use crate::view::Rove;
 #[cfg(desktop)]

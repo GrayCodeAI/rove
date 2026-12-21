@@ -10,13 +10,13 @@
 //! move the highlight, ⏎/Space (or a double click) moves the item across, and
 //! ⌥↑/⌥↓ reorder the selected columns.
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{FieldAction, Select, SelectAction, SelectOption, TextField};
 use rove_ui::{
 	Document, Event, EventKind, InlineStyle, Key, NodeId, RetainedComponent, Tag,
 	css::Property as P, ui,
 };
-use rove_app_icons::Icon;
 
 use super::edit_table::{Picked, Target};
 use crate::view::Rove;

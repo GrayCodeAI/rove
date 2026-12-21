@@ -1,7 +1,7 @@
 //! `otp`: cell clicks, the caret's precedence and clamping.
 
-use serde_json::{Value, json};
 use rove_ui::NodeId;
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

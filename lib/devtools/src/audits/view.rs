@@ -156,13 +156,7 @@ const fn grade(score: u8) -> &'static str {
 
 /// Appends a `tag` with the space-separated `classes` and `text` to
 /// `parent`.
-fn el(
-	ui: &mut rove_ui::Document,
-	parent: NodeId,
-	tag: Tag,
-	classes: &str,
-	text: &str,
-) -> NodeId {
+fn el(ui: &mut rove_ui::Document, parent: NodeId, tag: Tag, classes: &str, text: &str) -> NodeId {
 	let n = ui.create(tag);
 	for class in classes.split_whitespace() {
 		ui.add_class(n, class);

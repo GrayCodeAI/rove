@@ -3,9 +3,9 @@
 
 use std::path::PathBuf;
 
-use serde::{Deserialize, Serialize};
 use rove_disasm::{BackendChoice, BackendConfig};
 use rove_settings::settings;
+use serde::{Deserialize, Serialize};
 
 /// Default primary view when opening an executable.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

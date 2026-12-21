@@ -15,13 +15,13 @@ use std::{
 };
 
 #[cfg(native)]
-use rusqlite::types::ValueRef;
-use serde::{Deserialize, Serialize};
-#[cfg(native)]
 use rove_encoding::{
 	base64::{Engine as _, STANDARD},
 	hex,
 };
+#[cfg(native)]
+use rusqlite::types::ValueRef;
+use serde::{Deserialize, Serialize};
 
 use crate::{
 	csv::CsvOptions,

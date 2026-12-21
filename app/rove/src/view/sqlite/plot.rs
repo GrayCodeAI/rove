@@ -45,6 +45,7 @@ use std::{
 	str::FromStr,
 };
 
+use rove_app_icons::Icon;
 use rove_db::sqlite::{
 	ObjectId, Value,
 	project::{LineStyle, PlotSeries, PlotSettings, PointShape},
@@ -66,7 +67,6 @@ use rove_window::{
 	grammar::{Arg, Grammar, OnOff},
 	system::{DialogResult, FileFilter, SaveDialog},
 };
-use rove_app_icons::Icon;
 
 use self::chart::{ColumnType, Data, Options, Scene, Series, YAxis, Zoom};
 use super::SqliteView;
@@ -1065,8 +1065,7 @@ pub fn sync(
 			|s| (s.line_style, s.point_shape),
 		);
 	let phone = super::phone_query::on(ui);
-	let chrome =
-		(plot.built_seq, plot.loaded, plot.line, plot.shape, phone, rove_i18n::revision());
+	let chrome = (plot.built_seq, plot.loaded, plot.line, plot.shape, phone, rove_i18n::revision());
 	ui.memo::<PlotPane, _>(plot.root, chrome, |ui, _| show(ui, plot, phone));
 	phone::sync(ui, plot, phone);
 	draw(ui, plot);
@@ -2266,11 +2265,7 @@ fn saved(app: &mut Rove, path: &Path, result: Result<(), String>) {
 	match result {
 		Ok(()) => {
 			tracing::debug!(path = %path.display(), "plot saved");
-			rove_kit::toast(
-				&mut app.ui,
-				&tr!("sqlite.plot.saved_the_plot"),
-				&path.to_string_lossy(),
-			);
+			rove_kit::toast(&mut app.ui, &tr!("sqlite.plot.saved_the_plot"), &path.to_string_lossy());
 		},
 		Err(e) => {
 			tracing::error!(path = %path.display(), error = %e, "cannot save the plot");

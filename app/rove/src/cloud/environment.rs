@@ -6,10 +6,10 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use serde::{Deserialize, Serialize};
-use sha2::{Digest as _, Sha256};
 use rove_encoding::hex;
 use rove_git::{GitConfig, GitError, Repo};
+use serde::{Deserialize, Serialize};
+use sha2::{Digest as _, Sha256};
 
 /// A cloud environment's machine size, shared with the cloud preferences.
 pub use crate::settings::cloud::MachineSize as Size;

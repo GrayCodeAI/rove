@@ -6,8 +6,8 @@ use std::{
 	rc::Rc,
 };
 
-use serde::{Deserialize, Serialize};
 use rove_ui::{Document, NodeId, Retention, Tag};
+use serde::{Deserialize, Serialize};
 
 pub mod cap;
 mod data;
@@ -743,9 +743,9 @@ impl Tree {
 				// last.
 				let (at, before) = next.entry(p).or_insert_with(|| {
 					let children = doc.children(p);
-					let after = children.last().is_some_and(|&c| {
-						doc.node(c).pseudo == Some(rove_ui::css::PseudoElement::After)
-					});
+					let after = children
+						.last()
+						.is_some_and(|&c| doc.node(c).pseudo == Some(rove_ui::css::PseudoElement::After));
 					(children.len() - usize::from(after), None)
 				});
 				if *at > 0 && doc.children(p)[*at - 1] == n {

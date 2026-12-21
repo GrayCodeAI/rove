@@ -20,9 +20,8 @@ use std::{
 	rc::Rc,
 };
 
-use rove_code::{
-	CodeAction, CodeHandle, CodePolicy, CodeSource, Document, FileMeta, Kind, Layout,
-};
+use rove_app_icons::Icon;
+use rove_code::{CodeAction, CodeHandle, CodePolicy, CodeSource, Document, FileMeta, Kind, Layout};
 use rove_db::sqlite::project::{SqlSource, SqlTab};
 use rove_editor::Load;
 use rove_i18n::tr;
@@ -30,7 +29,6 @@ use rove_kit::{InlineEdit, InlineEditAction, ToastLevel};
 use rove_textbuf::{ChangeSet, EditKind, Rope, Selections, Transaction, encoding};
 use rove_ui::{Document as UiDocument, Key, NodeId, PointerButton, RetainedComponent, Tag, ui};
 use rove_window::system::{FileFilter, MessageBox, MessageKind};
-use rove_app_icons::Icon;
 
 use super::{Applied, Asked, complete, results};
 use crate::{
@@ -654,10 +652,8 @@ pub fn rename(app: &mut Rove, id: u64, key: u32, title: &str) {
 			&& !title.is_empty()
 		{
 			title.clone_into(&mut x.tabs[i].title);
-			let label = tr!(
-				"sqlite.execute_tabs.sql_editor_title",
-				title = rove_i18n::Arg::display(&(title))
-			);
+			let label =
+				tr!("sqlite.execute_tabs.sql_editor_title", title = rove_i18n::Arg::display(&(title)));
 			let root = x.tabs[i].code.root();
 			app.ui.set_attr(root, "aria-label", label);
 		}

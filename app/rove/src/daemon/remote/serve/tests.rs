@@ -958,9 +958,9 @@ fn each_refusal_is_logged_with_its_cause_and_key_but_sounds_the_same_to_the_peer
 #[cfg(unix)]
 #[test]
 fn a_window_updates_a_users_service_over_its_link_from_the_build_index() {
-	use sha2::Digest as _;
 	use rove_encoding::hex;
 	use rove_net::pins::KnownHosts;
+	use sha2::Digest as _;
 
 	use super::super::{
 		HostSpec,

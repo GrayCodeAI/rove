@@ -38,11 +38,11 @@
 use std::{borrow::Cow, rc::Rc};
 
 use jiff::{SignedDuration, Timestamp, Zoned};
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
+use rove_carly::prompt::MentionKind;
 use rove_kit::{Chip, Composer, Empty, EmptySkin};
 use rove_ui::{Document, EventKind, NodeId, RetainedComponent, Tag, ui};
-use rove_carly::prompt::MentionKind;
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{Carly, FoldSteps, Kind, Past, Reply, StepsList, StepsProps, Turn, attach};
 use crate::view::{Rove, block::Factory, read::Caps};

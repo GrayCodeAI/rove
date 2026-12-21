@@ -3,9 +3,9 @@
 //! Updates are atomic and owner-only. Paste and ordinary keys never update a
 //! canvas; window callers validate the same [`Change`] before sending it.
 
-use serde_json::{Map, Value, json};
-use rove_term::surface::Kind;
 use rove_sdk::reconcile::{Doc, Tree};
+use rove_term::surface::Kind;
+use serde_json::{Map, Value, json};
 
 #[cfg(hosts)]
 use super::{

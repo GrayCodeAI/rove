@@ -4,11 +4,11 @@
 
 use std::time::Instant;
 
-use serde_json::Value;
 use rove_acp::{
 	acp,
 	ext::{self, SteerOutcome},
 };
+use serde_json::Value;
 
 use super::{
 	App, Status, Turn, Ui,

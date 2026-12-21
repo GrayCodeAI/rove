@@ -18,10 +18,10 @@
 //! the label and its keycaps (`"Refresh  R"`, [`tooltip`]); a `disabled`
 //! reason string wins over both. [`draw`] is shared with table button cells.
 
+use rove_app_icons::Icon;
 use rove_kit::{Button, Kbds};
 use rove_term::Node;
 use rove_ui::{Document, EventKind, NodeId, PointerButton, Tag};
-use rove_app_icons::Icon;
 
 use crate::{
 	icons,

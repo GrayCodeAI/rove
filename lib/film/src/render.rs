@@ -4,10 +4,10 @@
 
 use std::sync::LazyLock;
 
-use smallvec::{SmallVec, smallvec};
 use rove_color::{Rgb8, Rgba};
 use rove_gfx::{self as gfx, Filter, FilterKind, Layer, Rect, Scene};
 use rove_math::{Mat3, Mat4, Vec2, Vec3, Vec4};
+use smallvec::{SmallVec, smallvec};
 
 /// One instantaneous view. Coordinates are CSS px, y down, z toward the lens.
 #[derive(Clone, Copy, Debug)]

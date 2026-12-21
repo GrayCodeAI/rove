@@ -7,7 +7,6 @@
 //! per instance; opening another, or retiring the anchor, cancels the first.
 use std::rc::Rc;
 
-use serde::{Deserialize, Serialize};
 use rove_kit::popup::{
 	AlertSpec, MenuItemSpec, MenuRow, MenuSpec, PopupAction, PopupHandle, PopupPlace,
 };
@@ -17,6 +16,7 @@ use rove_ui::{
 	placement::Side,
 	top_layer::{Anchor, AnchorPlacement, InputTrap, LayerTier},
 };
+use serde::{Deserialize, Serialize};
 
 use super::{Tree, UiEvent, emit, input::NAME_LIMIT};
 

@@ -22,12 +22,12 @@
 
 use std::{cell::RefCell, rc::Rc};
 
-use serde_json::{Map, Value};
 use rove_code::{CodeHandle, Document, Layout, WrapMode};
 use rove_i18n::tr;
 use rove_kit::{Chip, ChipAction, Select, SelectAction, SelectOption};
 use rove_notebook::{CellKind, media::RawFormat};
 use rove_ui::{Document as UiDoc, Key, NodeId, RetainedComponent, Tag, ui};
+use serde_json::{Map, Value};
 
 use super::{CODE_KEYS, NotebookView, model};
 use crate::view::Rove;

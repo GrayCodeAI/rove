@@ -10,6 +10,7 @@
 
 use std::rc::Rc;
 
+use rove_app_icons::Icon;
 use rove_git::{
 	model::{Commit, CommitDetail, Oid, RangeDetail, RefKind, RefLabel, Snapshot, Stash, short},
 	ops::Op,
@@ -23,7 +24,6 @@ use rove_ui::{
 	css::{Keyword as K, Property as P},
 	ui,
 };
-use rove_app_icons::Icon;
 
 use super::{
 	super::changes::{

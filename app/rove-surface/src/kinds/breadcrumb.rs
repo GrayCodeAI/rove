@@ -38,7 +38,7 @@
 
 use std::{cell::Cell, ops::Range, rc::Rc};
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::{CrumbLimit, CrumbSlot, crumb_fold, crumb_plan};
 use rove_term::Node;
@@ -46,7 +46,7 @@ use rove_ui::{
 	Document, Event, EventKind, NodeId, PointerButton, Tag,
 	top_layer::{InputTrap, LayerTier},
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	icons,

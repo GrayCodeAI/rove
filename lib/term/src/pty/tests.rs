@@ -246,8 +246,7 @@ fn adoption_requires_a_positive_process_id() {
 	let (master, _slave) = spawn::open(80, 5).expect("a PTY");
 	// With an already-known status even a broken implementation that
 	// accepted zero cannot signal or wait for this test's process group.
-	let adopted =
-		Terminal::adopt(master, 0, Some(0), Screen::new(80, 5), rove_thread::Wake::Noop);
+	let adopted = Terminal::adopt(master, 0, Some(0), Screen::new(80, 5), rove_thread::Wake::Noop);
 	assert!(matches!(adopted, Err(TermError::Io(_))));
 }
 
@@ -728,15 +727,9 @@ fn child_gets_kitty_environment() {
 	)]
 	let script = "printf 'TERM=%s\\nCOLORTERM=%s\\nTERMINFO=%s\\nTERMINFO_X=%s\\nWINDOW=%s\\n' \
 	              \"$TERM\" \"$COLORTERM\" \"$TERMINFO\" \"${TERMINFO:+set}\" \"$KITTY_WINDOW_ID\"";
-	let mut term = Terminal::spawn_command(
-		"/bin/sh",
-		&["-c", script],
-		&dir,
-		200,
-		10,
-		rove_thread::Wake::Noop,
-	)
-	.expect("spawn /bin/sh");
+	let mut term =
+		Terminal::spawn_command("/bin/sh", &["-c", script], &dir, 200, 10, rove_thread::Wake::Noop)
+			.expect("spawn /bin/sh");
 	assert!(wait_for_text(&mut term, "WINDOW=", Duration::from_secs(10)));
 	let text = screen_text(&term);
 	assert!(text.contains("TERM=xterm-kitty"), "{text}");
@@ -2101,8 +2094,7 @@ fn a_style_picked_in_settings_reaches_a_running_zsh_without_powerlevel10k() {
 	if !Path::new("/bin/zsh").exists() {
 		return;
 	}
-	let fixture =
-		std::env::temp_dir().join(format!("rove-npp-live-plain-{}", std::process::id()));
+	let fixture = std::env::temp_dir().join(format!("rove-npp-live-plain-{}", std::process::id()));
 	let _ = std::fs::remove_dir_all(&fixture);
 	std::fs::create_dir_all(&fixture).unwrap();
 	std::fs::write(fixture.join(".zshrc"), "PROMPT='PLAIN> '\n").unwrap();

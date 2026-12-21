@@ -8,21 +8,21 @@ use std::{
 	rc::Rc,
 };
 
-use serde_json::{Value, json};
 use rove_markdown_view::{Answer, OnImage, Picture};
 use rove_math::{Size, Vec2};
-use rove_ui::{
-	Document, EditCommand, HostText, InputEvent, Modifiers, NodeId, Pointer, PointerButton,
-	ScrollBehavior, ScrollPhase, SvgElement, Tag, TextPos,
-	css::{self, FontFamily, GenericFamily, Keyword, Property},
-	gfx,
-};
 use rove_surface::{
 	Attachment, AttachmentKind, Chat, ChatWidth, Checkout, CommitCard, EditOp, EditSent, Edited,
 	Env, Intro, OMP_RICHTEXT_FLAVOR, Output, Place, Ran, RunId, Shell, Tags,
 	kinds::editing::EXPECT_MS,
 	view::{DESIGN_FONT, TAB_WIDTH, View},
 };
+use rove_ui::{
+	Document, EditCommand, HostText, InputEvent, Modifiers, NodeId, Pointer, PointerButton,
+	ScrollBehavior, ScrollPhase, SvgElement, Tag, TextPos,
+	css::{self, FontFamily, GenericFamily, Keyword, Property},
+	gfx,
+};
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 
@@ -1300,11 +1300,11 @@ fn console_thinking_stays_whole_then_folds_and_reopens() {
 /// Real bytes sent through the protocol's blob verb, and the id (their
 /// sha256) Rove names them by.
 fn image_blob(bytes: &[u8], mime: &str) -> (String, Vec<u8>) {
-	use sha2::{Digest as _, Sha256};
 	use rove_encoding::{
 		base64::{Engine as _, STANDARD},
 		hex,
 	};
+	use sha2::{Digest as _, Sha256};
 
 	let id = hex::encode(&Sha256::digest(bytes));
 	let data = STANDARD.encode(bytes);
@@ -11199,8 +11199,8 @@ fn a_section_focused_while_the_preview_is_hidden_shows_once_it_widens() {
 
 /// The host find's current match in a view (`rove_surface::find`).
 mod find {
-	use rove_ui::{NodeKind, gfx};
 	use rove_surface::find::{Hit, Query};
+	use rove_ui::{NodeKind, gfx};
 
 	use super::*;
 

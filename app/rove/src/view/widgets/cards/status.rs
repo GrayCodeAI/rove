@@ -23,10 +23,10 @@
 
 use std::{borrow::Cow, path::Path};
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::Kbds;
 use rove_ui::{Document, NodeId, RetainedComponent, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{
 	super::draw::{Act, FittedIcon},

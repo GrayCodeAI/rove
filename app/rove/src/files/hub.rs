@@ -656,8 +656,8 @@ impl Hub {
 		let watch = watcher(&tx);
 		let back = tx.clone();
 		let notes = Notes::new(journals.as_deref());
-		let thread = rove_thread::Builder::new("rove-files-hub", rove_thread::Qos::User)
-			.spawn(move || {
+		let thread =
+			rove_thread::Builder::new("rove-files-hub", rove_thread::Qos::User).spawn(move || {
 				tracing::info!("file hub started");
 				let mut state = State::new(back, pool, watch, journals, notes);
 				state.restore();
@@ -790,15 +790,13 @@ impl Pool {
 		let threads = (0..n)
 			.map(|_| {
 				let rx = rx.clone();
-				rove_thread::Builder::new("rove-files-disk", rove_thread::Qos::User).spawn(
-					move || {
-						tracing::debug!("file disk worker started");
-						while let Ok(job) = rx.recv() {
-							job();
-						}
-						tracing::debug!("file disk worker stopped");
-					},
-				)
+				rove_thread::Builder::new("rove-files-disk", rove_thread::Qos::User).spawn(move || {
+					tracing::debug!("file disk worker started");
+					while let Ok(job) = rx.recv() {
+						job();
+					}
+					tracing::debug!("file disk worker stopped");
+				})
 			})
 			.collect::<io::Result<_>>()?;
 		Ok(Self { tx: Some(tx), threads })
@@ -1946,8 +1944,8 @@ impl State {
 				// Step 2: update remaining unopened files on disk in a worker
 				// thread.
 				let to = sink.clone();
-				let worker = rove_thread::Builder::new("files-replace", rove_thread::Qos::User)
-					.spawn(move || {
+				let worker = rove_thread::Builder::new("files-replace", rove_thread::Qos::User).spawn(
+					move || {
 						replace_on_disk(
 							&to,
 							id,
@@ -1962,7 +1960,8 @@ impl State {
 							open_buffers_updated,
 							errors,
 						);
-					});
+					},
+				);
 				if let Err(error) = worker {
 					tracing::error!(error = %error, "cannot start project replace");
 					sink.send(Reply::Failed { id, error: error.into() });

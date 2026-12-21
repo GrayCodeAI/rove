@@ -727,9 +727,7 @@ fn arrive(
 			.panes
 			.first()
 			.and_then(|pane| panes.get_mut(&pane.key))
-			.ok_or_else(|| {
-				rove_i18n::tr!("daemon.cloud_apply.discovery_has_no_pane",).into_owned()
-			})?;
+			.ok_or_else(|| rove_i18n::tr!("daemon.cloud_apply.discovery_has_no_pane",).into_owned())?;
 		pane.typed = Some(String::from(discover::TYPED));
 	}
 	Ok(Landed { checkouts, panes, warnings: Vec::new() })
@@ -747,10 +745,7 @@ fn unpack(exe: &Path, archive: &Path, cwd: &Path) -> Result<String, String> {
 		.stdin(Stdio::null())
 		.stderr(Stdio::inherit());
 	let output = command.output().map_err(|e| {
-		rove_i18n::tr!(
-			"daemon.cloud_apply.run_omp_session_unpack",
-			e = rove_i18n::Arg::display(&e),
-		)
+		rove_i18n::tr!("daemon.cloud_apply.run_omp_session_unpack", e = rove_i18n::Arg::display(&e),)
 	})?;
 	if !output.status.success() {
 		return Err(rove_i18n::tr!(
@@ -1091,8 +1086,7 @@ mod tests {
 		fs::write(source.join("file"), "working tree\n").unwrap();
 		fs::write(source.join("untracked"), "also sent\n").unwrap();
 		let mut capture =
-			super::super::capture::Capture::new(&source, &[], rove_git::GitConfig::default())
-				.unwrap();
+			super::super::capture::Capture::new(&source, &[], rove_git::GitConfig::default()).unwrap();
 		let bundle = capture.bundle_against(&base).unwrap();
 		fs::copy(bundle, job.join(&capture.checkout.bundle)).unwrap();
 		capture.checkout.dir = "~/prepared".into();

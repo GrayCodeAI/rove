@@ -266,9 +266,7 @@ fn render_into(
 	for _ in 0..height {
 		let written = stream.write_to_buffer(scratch);
 		if written != row_len {
-			return Err(malformed(rove_i18n::tr!(
-				"error.decoded_pixels_do_not_match_the_image_size"
-			)));
+			return Err(malformed(rove_i18n::tr!("error.decoded_pixels_do_not_match_the_image_size")));
 		}
 		convert_row(format, channels, associated, scratch, &mut bitmap.pixels)?;
 	}

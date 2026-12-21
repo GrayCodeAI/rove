@@ -1,10 +1,10 @@
 //! The `split` kind: what a drag on a handle sends, the panes' minimums, a
 //! double click's reset and the program's `sizes` winning over local drags.
 
-use serde_json::{Value, json};
 use rove_math::Vec2;
-use rove_ui::NodeId;
 use rove_surface::Output;
+use rove_ui::NodeId;
+use serde_json::{Value, json};
 
 use crate::support::{Pane, apc};
 

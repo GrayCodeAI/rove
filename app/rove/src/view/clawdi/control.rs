@@ -2,17 +2,17 @@
 //! requests are answered by the pet's own window.
 
 use flume::{Receiver, TryRecvError};
-use serde_json::{Value, json};
+use rove_clawdi::pet::{
+	World,
+	world::{Control, Request},
+};
 use rove_i18n::tr;
 use rove_math::DVec2;
 use rove_window::{
 	Driver, Extension,
 	grammar::{CommandSet, Grammar, Token},
 };
-use rove_clawdi::pet::{
-	World,
-	world::{Control, Request},
-};
+use serde_json::{Value, json};
 
 use super::{PET, Rove, bring_out, close};
 

@@ -26,7 +26,6 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde_json::{Value, json};
 use rove_effects::screen::ScreenTransition;
 use rove_harness::{Awaiting, CommandError, Settle, scenario};
 use rove_kit::{cell::CellAdjust, chrome::controls::Controls, rail};
@@ -35,6 +34,7 @@ use rove_window::{
 	Mode,
 	grammar::{Arg, Grammar, OnOff},
 };
+use serde_json::{Value, json};
 
 use super::{Rove, find, fixture::Fixture, menus, palette, stage};
 use crate::{
@@ -681,8 +681,7 @@ impl scenario::World for World {
 			Self::Expect(text) | Self::ExpectGone(text) | Self::ExpectCursor(text) => {
 				if s.focused().and_then(|p| p.term.as_ref()).is_none() {
 					return Err(CommandError::Failed(
-						rove_i18n::tr!("core.world_scenario.expect_no_terminal_has_focus")
-							.into_owned(),
+						rove_i18n::tr!("core.world_scenario.expect_no_terminal_has_focus").into_owned(),
 					));
 				}
 				app.script.expect = Some(text.clone());
@@ -897,8 +896,7 @@ impl scenario::World for World {
 			Self::CrashPane(pane) => {
 				let pane = pane.or_else(|| s.focus_id()).ok_or_else(|| {
 					CommandError::Failed(
-						rove_i18n::tr!("core.world_scenario.crash_pane_no_pane_has_focus")
-							.into_owned(),
+						rove_i18n::tr!("core.world_scenario.crash_pane_no_pane_has_focus").into_owned(),
 					)
 				})?;
 				super::stage::crash_pane(app, pane, "Developer-triggered pane crash")

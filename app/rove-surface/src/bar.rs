@@ -880,10 +880,7 @@ mod tests {
 			<rove_effects::Effects as rove_ui::Plugin>::register();
 			let mut ui = UiDocument::new();
 			<rove_effects::Effects as rove_ui::Plugin>::install(&mut ui);
-			rove_kit::install(&mut ui, &[
-				&rove_theme_geist::GEIST,
-				&rove_theme_geist::PRODUCT,
-			]);
+			rove_kit::install(&mut ui, &[&rove_theme_geist::GEIST, &rove_theme_geist::PRODUCT]);
 			rove_kit::add_sheets(&mut ui, crate::SHEETS);
 			ui.set_viewport(900.0, 600.0, 1.0);
 			ui.set_lazy(false);

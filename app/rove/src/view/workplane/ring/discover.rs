@@ -4,11 +4,11 @@
 //! known by its id: the name its row shows, nesting drawn as `A>B` read as
 //! `A.B` (what omp's `focus:<id>` takes), or the `ref` of its tray card.
 
-use serde_json::Value;
 use rove_term::{
 	Document, Kind, Node,
 	surface::{EpochId, SurfaceId},
 };
+use serde_json::Value;
 
 /// How many of a subagent's latest tool events its card lists.
 const EVENTS: usize = 3;
@@ -226,8 +226,8 @@ fn plain(v: &Value) -> String {
 
 #[cfg(test)]
 mod tests {
-	use serde_json::json;
 	use rove_term::{Config, Screen};
+	use serde_json::json;
 
 	use super::*;
 

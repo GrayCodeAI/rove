@@ -90,7 +90,7 @@ use std::{
 	time::Duration,
 };
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_math::Vec2;
@@ -101,7 +101,7 @@ use rove_ui::{
 	gfx,
 	placement::{Side, place},
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	Haptic,

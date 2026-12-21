@@ -620,9 +620,7 @@ fn vk_layout(vk: u32) -> Result<Layout, Error> {
 			Plain::Components { sample: U8, order: [3, 0, 0, 0], channels: 1 },
 			Shape::Alpha,
 		)),
-		_ => {
-			Err(malformed(rove_i18n::tr!("error.unsupported_ktx2_vkformat", vk = vk.to_string())))
-		},
+		_ => Err(malformed(rove_i18n::tr!("error.unsupported_ktx2_vkformat", vk = vk.to_string()))),
 	}
 }
 

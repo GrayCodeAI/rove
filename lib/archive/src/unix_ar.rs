@@ -234,10 +234,7 @@ impl<'a> UnixArArchive<'a> {
 		}
 		check_entry_size(rec.size, limits, &rec.path)?;
 		let len = usize::try_from(rec.size).map_err(|_| {
-			Error::TooLarge(rove_i18n::tr!(
-				"error.entry_exceeds_size_limit",
-				name = rec.path.as_str()
-			))
+			Error::TooLarge(rove_i18n::tr!("error.entry_exceeds_size_limit", name = rec.path.as_str()))
 		})?;
 		let end = rec.offset.checked_add(len).ok_or_else(truncated)?;
 		let slice = self.bytes.get(rec.offset..end).ok_or_else(truncated)?;

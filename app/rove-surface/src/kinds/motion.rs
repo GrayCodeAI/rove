@@ -40,6 +40,7 @@ use std::{
 	hash::{Hash, Hasher},
 };
 
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_math::Vec2;
 use rove_term::{
@@ -49,7 +50,6 @@ use rove_term::{
 use rove_ui::{
 	Document, NodeId, PaintCx, Painted, Retention, SvgElement, Tag, color::Rgba, css::Property, gfx,
 };
-use rove_app_icons::Icon;
 
 use crate::{
 	clock::{self, Format, Rate, Timer},

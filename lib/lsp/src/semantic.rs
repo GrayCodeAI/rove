@@ -4,9 +4,9 @@
 
 use std::{borrow::Cow, ops::Range, sync::Arc};
 
+use rove_textbuf::Rope;
 use serde::Deserialize;
 use serde_json::Value;
-use rove_textbuf::Rope;
 
 /// What a server offers for `textDocument/semanticTokens`, from its
 /// `semanticTokensProvider`.

@@ -218,23 +218,21 @@ impl Socket {
 		let (frames, queue) = flume::unbounded::<Option<Bytes>>();
 		let queued = Arc::new(BoundedQueue::new(budget));
 		let writer = Arc::clone(&queued);
-		rove_thread::Builder::new("rove-daemon-writer", rove_thread::Qos::User).spawn(
-			move || {
-				// Every key typed into a pane crosses this thread.
-				while let Ok(frame) = queue.recv() {
-					let Some(frame) = frame else {
-						let _ = stream.shutdown(std::net::Shutdown::Both);
-						break;
-					};
-					writer.took(frame.len());
-					if let Err(error) = wire::write_frame(&mut stream, &frame) {
-						tracing::debug!(error = %error, "daemon connection writer ended");
-						break;
-					}
+		rove_thread::Builder::new("rove-daemon-writer", rove_thread::Qos::User).spawn(move || {
+			// Every key typed into a pane crosses this thread.
+			while let Ok(frame) = queue.recv() {
+				let Some(frame) = frame else {
+					let _ = stream.shutdown(std::net::Shutdown::Both);
+					break;
+				};
+				writer.took(frame.len());
+				if let Err(error) = wire::write_frame(&mut stream, &frame) {
+					tracing::debug!(error = %error, "daemon connection writer ended");
+					break;
 				}
-				writer.close();
-			},
-		)?;
+			}
+			writer.close();
+		})?;
 		Ok(Self { frames, queued, abort })
 	}
 }

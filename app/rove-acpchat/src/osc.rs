@@ -9,11 +9,11 @@ use std::{
 	time::{SystemTime, UNIX_EPOCH},
 };
 
-use sha2::{Digest as _, Sha256};
 use rove_encoding::{
 	base64::{Engine as _, STANDARD},
 	hex,
 };
+use sha2::{Digest as _, Sha256};
 
 /// OSC 9;4: the indeterminate progress ring while a turn runs.
 pub const BUSY: &[u8] = b"\x1b]9;4;3\x07";

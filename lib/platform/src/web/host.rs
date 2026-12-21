@@ -469,9 +469,7 @@ impl Host {
 	/// its developer tools inspect.
 	#[cfg(feature = "webview")]
 	pub fn inspect_webview(&mut self, _id: WebViewId) -> Option<crate::WebInspector> {
-		Some(crate::WebInspector::Unavailable(
-			rove_i18n::tr!("webview.inspector.web").into_owned(),
-		))
+		Some(crate::WebInspector::Unavailable(rove_i18n::tr!("webview.inspector.web").into_owned()))
 	}
 
 	/// Whether web views move in the same displayed frame as the canvas:

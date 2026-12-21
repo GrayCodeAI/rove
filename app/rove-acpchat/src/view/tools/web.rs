@@ -1,8 +1,8 @@
 //! `web_search` (Claude `WebSearch`, Codex `webSearch` with its
 //! `search` / `openPage` / `findInPage` actions, Antigravity `search_web`).
 
-use serde_json::Value;
 use rove_sdk::ui::{self, Node, Span};
+use serde_json::Value;
 
 use super::{Card, Cx, input, input_value, note_text, plain_title, texts, tool_response};
 use crate::{

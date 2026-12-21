@@ -286,9 +286,7 @@ fn proposal(ask: &Ask, proposal: &Proposal, field: Option<&Field>) -> ui::Col<Ms
 	let card = ui::row().key("card").align("center");
 	let Some(field) = field else {
 		let sign = match proposal.state {
-			Verdict::Open | Verdict::Used => {
-				verdict("check", "success", rove_i18n::tr!("view.used"))
-			},
+			Verdict::Open | Verdict::Used => verdict("check", "success", rove_i18n::tr!("view.used")),
 			Verdict::Revised => verdict("pen", "muted", rove_i18n::tr!("view.revised")),
 			Verdict::Dismissed => verdict("x", "muted", rove_i18n::tr!("view.dismissed")),
 		};

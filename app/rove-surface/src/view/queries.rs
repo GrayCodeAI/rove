@@ -377,11 +377,7 @@ impl View {
 
 	/// Resolve ←← at the grid receiving the key. Focus can return to the
 	/// composer between two events without an intervening frame.
-	pub fn double_left(
-		ui: &rove_ui::Document,
-		grid: NodeId,
-		live: &Surface,
-	) -> Option<DoubleLeft> {
+	pub fn double_left(ui: &rove_ui::Document, grid: NodeId, live: &Surface) -> Option<DoubleLeft> {
 		let state = Self::grid_state(ui, grid, live)?;
 		let st = state.borrow();
 		let doc = live.doc();

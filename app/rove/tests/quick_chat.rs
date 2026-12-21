@@ -1,9 +1,9 @@
 //! A model chooser in Summon gets room for its rows, not a window as tall as
 //! the display.
 
+use rove::view::Rove;
 use rove_harness::{Session, Viewport};
 use rove_window::Json;
-use rove::view::Rove;
 
 use crate::checkout;
 

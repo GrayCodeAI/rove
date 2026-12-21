@@ -203,11 +203,7 @@ impl<A: 'static> ColorSpectrum<A> {
 			label: rove_i18n::tr!("color.colors").into(),
 			swatches_label: rove_i18n::tr!("color.swatches").into(),
 			field_label: rove_i18n::tr!("color.custom").into(),
-			field_title: Some(rove_i18n::tr!(
-				"color.custom_help",
-				horizontal = "←→",
-				vertical = "↑↓"
-			)),
+			field_title: Some(rove_i18n::tr!("color.custom_help", horizontal = "←→", vertical = "↑↓")),
 			recent_label: rove_i18n::tr!("color.recent_colors").into(),
 			recent_text: rove_i18n::tr!("color.recent").into(),
 			_marker: PhantomData,
@@ -928,11 +924,7 @@ impl ColorPicker<()> {
 	/// explicit global open; use [`ColorPicker::open_below`] to hang it on a
 	/// control.
 	pub fn open(self, doc: &mut Document, x: f32, y: f32) -> ColorPickerHandle {
-		self.mount_at(
-			doc,
-			OverlayHome::window(doc),
-			rove_ui::top_layer::Anchor::Point([x, y].into()),
-		)
+		self.mount_at(doc, OverlayHome::window(doc), rove_ui::top_layer::Anchor::Point([x, y].into()))
 	}
 
 	/// Opens the picker below `anchor` under the slot that owns it, or `None`

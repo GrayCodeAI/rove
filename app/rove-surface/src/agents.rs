@@ -22,7 +22,6 @@
 //! - The menus answer with local actions (`agent:<verb>[:<id>]`, [`local`]):
 //!   they act on other nodes than the one the menu is for, or confirm first.
 
-use serde_json::{Value, json};
 use rove_hash::{HashMap, HashSet};
 use rove_i18n::tr;
 use rove_math::Vec2;
@@ -31,6 +30,7 @@ use rove_term::{
 	surface::part::{self, Chat},
 };
 use rove_ui::{Document as UiDocument, Event, EventKind, Modifiers, NodeId, PointerButton};
+use serde_json::{Value, json};
 
 use crate::{
 	Haptic,

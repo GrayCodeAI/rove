@@ -84,8 +84,8 @@ impl Writer {
 	/// Starts the writer on the first asynchronous save.
 	fn start() -> std::io::Result<Self> {
 		let (tx, rx) = flume::unbounded::<Write>();
-		let thread = rove_thread::Builder::new("files-save", rove_thread::Qos::Background)
-			.spawn(move || {
+		let thread = rove_thread::Builder::new("files-save", rove_thread::Qos::Background).spawn(
+			move || {
 				while let Ok(mut write) = rx.recv() {
 					while let Ok(next) = rx.try_recv() {
 						if next.dir != write.dir {
@@ -95,7 +95,8 @@ impl Writer {
 					}
 					write.save();
 				}
-			})?;
+			},
+		)?;
 		Ok(Self { tx, thread })
 	}
 

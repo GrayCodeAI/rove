@@ -2,8 +2,8 @@
 //! (aligned tables, packed columns, JSON trees, locations, human sizes).
 
 use mlua::{IntoLuaMulti, Lua, MultiValue, Table, Value};
-use serde_json::json;
 use rove_lens::parse;
+use serde_json::json;
 
 use crate::api::json::from_json;
 
@@ -84,8 +84,8 @@ fn strings(f: &str, v: &Value) -> mlua::Result<Vec<String>> {
 #[cfg(test)]
 mod tests {
 	use mlua::{Lua, Value};
-	use serde_json::{Value as Json, json};
 	use rove_lens::parse;
+	use serde_json::{Value as Json, json};
 
 	use super::install;
 	use crate::api::json::{from_json, to_json};

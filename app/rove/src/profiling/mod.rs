@@ -11,8 +11,8 @@
 //!   stack walked and its frames named by `DbgHelp` (PDBs found beside the
 //!   binaries or through `_NT_SYMBOL_PATH`).
 //! - Headless runs, whose process monitors show the synthetic process table
-//!   (`rove_procs::synthetic`): no profiler, the same folded profile every
-//!   time (its `synthetic` recorder).
+//!   (`rove_procs::synthetic`): no profiler, the same folded profile every time
+//!   (its `synthetic` recorder).
 //!
 //! Linux and Windows write the stacks as folded text ([`folded`]: one
 //! `thread;outer;…;inner count` line per distinct stack after a `# key: value`
@@ -35,8 +35,8 @@
 //! # {
 //! use std::time::Duration;
 //!
-//! use rove_thread::Wake;
 //! use rove::profiling::{Recording, Shape};
+//! use rove_thread::Wake;
 //!
 //! let out = std::env::temp_dir().join("rove.sample.txt");
 //! let recording = Recording::start(4242, Duration::from_secs(5), out, Wake::Noop);

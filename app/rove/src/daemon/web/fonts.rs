@@ -26,11 +26,11 @@ use std::{
 };
 
 use parking_lot::Mutex;
-use sha2::{Digest as _, Sha256};
 use rove_encoding::hex;
 use rove_hash::HashMap;
 use rove_kit::font::quoted_families;
 use rove_ui::text::{FaceData, FaceId, FontSystem, TextStyle};
+use sha2::{Digest as _, Sha256};
 
 use super::{Body, Head, Response, Server, log, origin_allowed, respond, send};
 use crate::{profile, settings::Settings};

@@ -21,7 +21,7 @@
 //! its sheet's omp first (`focus:<id>`, as omp's crumbs do), and leaving
 //! takes omp home again.
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_kit::motion::{DropRect, Keyframe, droplet::droplet};
 use rove_math::{Rect, Vec2};
@@ -32,7 +32,7 @@ use rove_ui::{
 	css::{FilterFn, Length, Property, TimingFunction, Transform},
 	ui,
 };
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use super::{Lens, PERSPECTIVE, Placed, Plan, Rove, WorkplaneView, apply, bar, ring, tab_of};
 

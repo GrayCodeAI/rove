@@ -2,9 +2,9 @@
 //! `Alt+F7`), Output Log, Patched Bytes manager (with Apply to File & Revert
 //! All), Expression Calculator (`?`), and Navigation & Undo History.
 
+use rove_app_icons::Icon;
 use rove_disasm::{DisasmOp, ExportKind, static_eval_expr};
 use rove_ui::{Document, Key, NodeId, RetainedComponent, ScrollBlock, Tag, ui};
-use rove_app_icons::Icon;
 
 use super::{ActiveModal, BackendPhase, DisasmView, DrawerState, PendingKind, ReplEntry};
 use crate::{

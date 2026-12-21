@@ -26,11 +26,11 @@
 //! local flip. A surface that does not listen draws the parts and does
 //! nothing on a click.
 
-use serde_json::{Value, json};
+use rove_app_icons::Icon;
 use rove_i18n::tr;
 use rove_term::{Node, surface::Derived};
 use rove_ui::{Document, EventKind, NodeId, PointerButton, Tag};
-use rove_app_icons::Icon;
+use serde_json::{Value, json};
 
 use crate::{
 	icons,

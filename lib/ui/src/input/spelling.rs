@@ -32,8 +32,8 @@
 
 use std::{ops::Range, sync::Arc};
 
-use smallvec::SmallVec;
 use rove_color::Rgba;
+use smallvec::SmallVec;
 
 use super::field;
 use crate::{Atom, AttrValue, Document, NodeId, Tag};

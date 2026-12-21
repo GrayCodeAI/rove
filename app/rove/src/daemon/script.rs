@@ -40,9 +40,9 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use serde::Serialize;
 use rove_math::Size;
 use rove_term::{CaptureFormat, Mods, MouseAction, MouseButton};
+use serde::Serialize;
 
 use super::{
 	client::{Client, EventFeed, Update},

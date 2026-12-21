@@ -24,12 +24,12 @@ use std::{
 	rc::Rc,
 };
 
-use serde_json::Value;
 use rove_markdown_view::{MarkdownAction, MarkdownHandle, MarkdownView};
 use rove_ui::{
 	Document, InlineStyle, InputEvent, Key, Modifiers, NodeId, NodeKind, Pointer, PointerButton,
 	ScrollBlock, css, input::selection_text,
 };
+use serde_json::Value;
 
 /// A normalized DOM node.
 #[derive(Debug, PartialEq)]

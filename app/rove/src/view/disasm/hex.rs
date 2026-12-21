@@ -7,13 +7,13 @@
 
 use std::{fmt::Write as _, rc::Rc};
 
+use rove_app_icons::Icon;
 use rove_disasm::{BytesChunk, DisasmOp, PatchedByte, SegmentInfo};
 use rove_hash::HashMap;
 use rove_kit::{MenuItem, ToastLevel};
 use rove_ui::{
 	Document, EventKind, Key, NodeId, PointerButton, RetainedComponent, ScrollBlock, Tag, ui,
 };
-use rove_app_icons::Icon;
 
 use super::{ActiveModal, BackendPhase, DisasmView, HexState, PendingKind};
 use crate::{

@@ -423,8 +423,7 @@ impl Files {
 		let set = Arc::new(Mutex::new(FileSet::new(os, feed)));
 		let thread = {
 			let (set, channel) = (Arc::clone(&set), Arc::clone(&channel));
-			Builder::new("rove-watch-inotify", Qos::User)
-				.spawn(move || run_files(&channel, &set))?
+			Builder::new("rove-watch-inotify", Qos::User).spawn(move || run_files(&channel, &set))?
 		};
 		Ok(Self { set, channel, thread: Some(thread) })
 	}

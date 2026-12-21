@@ -652,10 +652,7 @@ mod tests {
 	fn pointer_maps_display_px_to_the_stream() {
 		// A 2× monitor: 2560×1600 frames, a 1280×800 logical stream.
 		let hidpi = (Some((2560, 1600)), Some((1280, 800)));
-		assert_eq!(
-			to_stream(1000.0, 500.0, hidpi.0, hidpi.1),
-			rove_math::DVec2::new(500.0, 250.0)
-		);
+		assert_eq!(to_stream(1000.0, 500.0, hidpi.0, hidpi.1), rove_math::DVec2::new(500.0, 250.0));
 		// Kept on the stream.
 		assert_eq!(to_stream(-5.0, 5000.0, hidpi.0, hidpi.1), rove_math::DVec2::new(0.0, 799.0));
 		// Same size, or no logical size known: as is.
@@ -672,10 +669,7 @@ mod tests {
 			rove_math::DVec2::new(1919.0, 20.0)
 		);
 		// Before the first frame: nothing to scale by.
-		assert_eq!(
-			to_stream(10.0, 20.0, None, Some((1280, 800))),
-			rove_math::DVec2::new(10.0, 20.0)
-		);
+		assert_eq!(to_stream(10.0, 20.0, None, Some((1280, 800))), rove_math::DVec2::new(10.0, 20.0));
 		assert_eq!(to_stream(10.0, 20.0, None, None), rove_math::DVec2::new(10.0, 20.0));
 	}
 
