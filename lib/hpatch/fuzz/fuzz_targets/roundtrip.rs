@@ -154,9 +154,8 @@ fuzz_target!(|input: &[u8]| {
 	// A fixed writer also catches accidental overproduction without allocating.
 	let mut storage = [0u8; 2592];
 	let mut output = Cursor::new(storage.as_mut_slice());
-	let length =
-		rove_hpatch::apply(&mut Cursor::new(&old), &mut Cursor::new(&patch), &mut output)
-			.expect("generated valid patch must apply");
+	let length = rove_hpatch::apply(&mut Cursor::new(&old), &mut Cursor::new(&patch), &mut output)
+		.expect("generated valid patch must apply");
 	assert_eq!(length, expected.len() as u64);
 	assert_eq!(output.position(), length);
 	assert_eq!(&output.get_ref()[..length as usize], expected.as_slice());
