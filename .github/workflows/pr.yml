@@ -34,7 +34,10 @@ jobs:
          CARGO_TERM_COLOR: always
          CARGO_INCREMENTAL: '0'
          # The two rove targets alone can take 6 GiB each on a cold build.
-         CARGO_BUILD_JOBS: ${{ matrix.os == 'macos-latest' && '1' || '2' }}
+         # ubuntu-24.04 has 7 GiB, so Linux also builds one job at a time;
+         # two parallel rustc processes OOM-kill the runner mid-test-compile
+         # (the shutdown signal seen in the Check step).
+         CARGO_BUILD_JOBS: '1'
          NEXTEST_PROFILE: ci
       steps:
          - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -60,6 +63,19 @@ jobs:
               sudo apt-get update
               sudo apt-get install -y --no-install-recommends mold mesa-vulkan-drivers libvulkan1 libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-core jq
               echo 'COMPILER_PATH=/usr/libexec/mold' >>"$GITHUB_ENV"
+
+         # The test build links rove and its test harness side by side; a
+         # 7 GiB runner overflows without swap (the shutdown signal above).
+         - name: Add swap
+           if: matrix.os == 'ubuntu-24.04' && matrix.recipe == 'clippy'
+           run: |
+              if [[ -z $(swapon --noheadings --show) ]]; then
+                 sudo fallocate -l 16G /swapfile
+                 sudo chmod 600 /swapfile
+                 sudo mkswap /swapfile
+                 sudo swapon /swapfile
+              fi
+              free -g
 
          - name: Check
            env:
