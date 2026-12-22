@@ -231,11 +231,15 @@ impl Agent {
 fn scripted_model() -> String {
 	let listener = TcpListener::bind("127.0.0.1:0").expect("bind");
 	let url = format!("http://{}/v1", listener.local_addr().expect("address"));
-	std::thread::spawn(move || {
-		for stream in listener.incoming().flatten() {
-			std::thread::spawn(move || answer(stream));
-		}
-	});
+	rove_thread::Builder::new("scripted-model", rove_thread::Qos::User)
+		.spawn(move || {
+			for stream in listener.incoming().flatten() {
+				rove_thread::Builder::new("scripted-model-conn", rove_thread::Qos::User)
+					.spawn(move || answer(stream))
+					.expect("spawn");
+			}
+		})
+		.expect("spawn");
 	url
 }
 
