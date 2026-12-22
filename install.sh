@@ -660,14 +660,25 @@ uninstall_macos() {
 uninstall_linux() {
     dir="$(linux_install_dir)"
     bin="$(linux_bin_dir)"
-    if ! [ -x "$dir/rove" ]; then
+    # A link is another folder's install.
+    if ! [ -x "$dir/rove" ] || [ -L "$dir/rove" ]; then
         echo "No Rove install found in $dir."
         return
     fi
     # Takes back the desktop entry, icons and handlers Rove registered.
     "$dir/rove" unregister >/dev/null 2>&1 || echo "Couldn't remove Rove's desktop entries; delete ~/.local/share/applications/com.graycodeai.rove*.desktop by hand" >&2
     remove_links_into "$dir" "$bin"
-    remove_path "$dir"
+    # Only what the installer and Rove's updater put there: ROVE_INSTALL_DIR
+    # may name a folder that holds other programs by now.
+    for installed in rove LICENSE THIRD-PARTY-NOTICES.txt; do
+        for entry in "$dir/$installed" "$dir/.$installed".old-* "$dir/.$installed".new-*; do
+            if path_exists "$entry"; then remove_path "$entry"; fi
+        done
+    done
+    for entry in "$dir"/.rove-install.* "$dir"/.rove-update-*; do
+        if path_exists "$entry"; then remove_path "$entry"; fi
+    done
+    rmdir "$dir" 2>/dev/null || echo "Left $dir: it holds other files"
     echo ""
     echo "✓ Uninstalled Rove. Its settings, sessions and other data are kept."
 }
