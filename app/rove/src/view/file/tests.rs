@@ -1332,6 +1332,38 @@ fn a_reopened_file_raises_the_bar_only_over_a_real_conflict() {
 	assert_eq!(seen, expected, "{names:?}");
 }
 
+/// A save asked while the host is away goes with the buffer its hub let go
+/// of: a block and a handle hear that it failed, and can save again.
+#[test]
+fn a_save_lost_with_its_buffer_ends_as_failed() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let (mut app, block) = window_on(&hub(), dir.path());
+	let files = [file_in(dir.path(), "a.md", "one\n"), file_in(dir.path(), "b.md", "one\n")];
+	let shown = open(&mut app, Open::new(files[0].clone(), Where::Beside)).expect("a file block");
+	let h = open_document(&mut app, block, &files[1], false);
+	until(&mut app, "the loads", |app| settled_doc(app, shown).is_some() && loaded(app, h));
+	app.files.client.disconnect(LOCAL);
+	type_first(&mut app, shown, "mine\n");
+	save(&mut app, shown);
+	replace_document(&mut app, h, "mine\none\n");
+	save_document(&mut app, h, None, None, false);
+	app.files.client.in_process(LOCAL, &hub());
+	until(&mut app, "both failures", |app| {
+		settled_doc(app, shown).is_some_and(|d| d.saving.is_none() && d.save_failed.is_some())
+			&& matches!(document_save_state(app, h), SaveState::Failed(_))
+	});
+
+	action(&mut app, shown, FileAction::Retry);
+	save_document(&mut app, h, None, None, false);
+	until(&mut app, "both saves", |app| {
+		settled_doc(app, shown).is_some_and(|d| d.saved.is_some())
+			&& matches!(document_save_state(app, h), SaveState::Saved { .. })
+	});
+	for file in &files {
+		assert_eq!(std::fs::read_to_string(&file.path).expect("the file"), "mine\none\n");
+	}
+}
+
 /// A rename in Files takes an open file's buffer along: its unsaved text
 /// stays, and a save writes the new name instead of bringing the old back.
 #[test]

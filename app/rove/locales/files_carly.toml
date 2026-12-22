@@ -4545,6 +4545,9 @@ vi = "Bạn không có quyền thay đổi tệp này"
 zh-Hans = "你没有权限修改此文件"
 zh-Hant = "你沒有權限修改此檔案"
 
+[files_carly.file_events.the_connection_dropped_before_this_was_saved]
+en = "the connection dropped before this was saved"
+
 [files_carly.file_events.save]
 en = "Save"
 ar = "حفظ"

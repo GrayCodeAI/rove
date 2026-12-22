@@ -211,7 +211,9 @@ pub(super) fn apply(app: &mut Rove, event: FileEvent, now: f64) -> bool {
 			// The hub lost the buffer (a restart without its journal, a clean
 			// one let go while the link was down): the fresh text follows as
 			// chunks over this window's, kept until it has loaded.
+			let mut lost = 0;
 			if let Some(d) = app.files.doc_mut(doc) {
+				lost = d.savers.len();
 				if d.mine.is_none()
 					&& let Some(text) = &d.text
 				{
@@ -226,7 +228,20 @@ pub(super) fn apply(app: &mut Rove, event: FileEvent, now: f64) -> bool {
 				// Opened again by the name it goes by here: no move.
 				d.canonical.clone_from(&meta.path);
 			}
-			apply(app, FileEvent::Meta { doc, meta, version, size, first: false }, now)
+			let changed = apply(app, FileEvent::Meta { doc, meta, version, size, first: false }, now);
+			// The saves asked of that buffer went with it, unanswered: whoever
+			// waits on one hears that it failed.
+			for _ in 0..lost {
+				let error = wire::Error::Io(
+					rove_i18n::tr!(
+						"files_carly.file_events.the_connection_dropped_before_this_was_saved"
+					)
+					.into_owned(),
+				);
+				let failure = wire::SaveFailure::Error(error);
+				apply(app, FileEvent::SaveFailed { doc, failure }, now);
+			}
+			changed
 		},
 		FileEvent::Bytes { ticket, offset, bytes, size, last } => {
 			if let Some(at) = app.files.fetches.iter().position(|f| f.ticket == ticket) {
