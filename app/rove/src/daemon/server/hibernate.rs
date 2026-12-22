@@ -2495,9 +2495,13 @@ impl Daemon {
 	}
 
 	/// Removes the cold snapshots no pane holds (preserving any retained from
-	/// failed restores).
+	/// failed restores, and all of them while a state kept unread may name
+	/// some: [`Store::has_unreadable`]).
 	pub(super) fn gc_snapshots(&self) {
-		let Some(dir) = self.hibernate_dir() else {
+		let Some(dir) = self
+			.hibernate_dir()
+			.filter(|_| !self.saves.store.has_unreadable())
+		else {
 			return;
 		};
 		let mut keep: HashSet<String> = self

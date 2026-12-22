@@ -56,6 +56,9 @@
 //! crash may end one at any time. The daemon's own saves replace the file from
 //! then on.
 //!
+//! A file it cannot read (a newer build's, a damaged one, another user's) is
+//! moved aside with its shards instead ([`Store::set_aside`]).
+//!
 //! The same relaunch starts the pane a chat forks into, with `--fork` in
 //! place of `--resume` ([`Reopen`]).
 //!
@@ -1196,6 +1199,33 @@ fn marker_beside(state: &Path) -> PathBuf {
 	}
 }
 
+/// Where what a daemon could not read of the state at `path` (the state file,
+/// its pane shards' directory) is kept: `<path>.unreadable`.
+fn unreadable_beside(path: &Path) -> PathBuf {
+	path.with_added_extension("unreadable")
+}
+
+/// Moves the state file at `path` and its pane shards to where
+/// [`unreadable_beside`] says, in place of what an earlier daemon left there,
+/// and returns the file's new path. The shards go first: were this cut short,
+/// the next daemon finds a state file it still cannot read, and finishes.
+///
+/// # Errors
+/// When one of them cannot be moved.
+fn move_aside(path: &Path) -> io::Result<PathBuf> {
+	let panes = file::panes_dir(path);
+	if panes.is_dir() {
+		let aside = unreadable_beside(&panes);
+		if aside.is_dir() {
+			std::fs::remove_dir_all(&aside)?;
+		}
+		std::fs::rename(&panes, aside)?;
+	}
+	let aside = unreadable_beside(path);
+	std::fs::rename(path, &aside)?;
+	Ok(aside)
+}
+
 /// Writes the held marker `marker`: the Unix time now, in seconds.
 ///
 /// # Errors
@@ -1478,21 +1508,23 @@ impl Assembler {
 /// The state file and the thread writing it.
 pub(super) struct Store {
 	/// The file (`None`: nowhere to keep it).
-	path:   Option<PathBuf>,
+	path:       Option<PathBuf>,
 	/// Updates for the thread (started with the first save); deltas coalesce in
 	/// order.
-	tx:     Option<Sender<StateUpdate>>,
+	tx:         Option<Sender<StateUpdate>>,
 	/// The thread.
-	thread: Option<JoinHandle<()>>,
+	thread:     Option<JoinHandle<()>>,
 	/// Initial pane snapshots loaded on restore or handoff, moved into the
 	/// writer thread when it starts so an early layout-only delta keeps them.
-	seed:   Vec<PaneState>,
+	seed:       Vec<PaneState>,
+	/// This daemon found a state it could not read ([`Self::set_aside`]).
+	unreadable: bool,
 }
 
 impl Store {
 	/// A store keeping its state in `path`.
 	pub(super) const fn new(path: Option<PathBuf>) -> Self {
-		Self { path, tx: None, thread: None, seed: Vec::new() }
+		Self { path, tx: None, thread: None, seed: Vec::new(), unreadable: false }
 	}
 
 	/// Seeds the writer thread's pane cache with restored or handed-over panes
@@ -1581,6 +1613,33 @@ impl Store {
 				Err(error)
 			},
 		}
+	}
+
+	/// Moves a state [`Self::load`] could not read out of the way of this
+	/// daemon's saves, which would replace its file and delete its shards
+	/// ([`move_aside`]): put back, it restores in a build that reads it.
+	pub(super) fn set_aside(&mut self) {
+		self.unreadable = true;
+		let Some(path) = self.path.as_deref() else {
+			return;
+		};
+		match move_aside(path) {
+			Ok(aside) => tracing::warn!(path = %aside.display(), "unreadable daemon state kept"),
+			Err(error) => tracing::error!(
+				path = %path.display(), error = %error, "cannot set unreadable daemon state aside"
+			),
+		}
+	}
+
+	/// Whether a state no daemon could read is kept ([`Self::set_aside`], by
+	/// this daemon or one before it). Notes, canvases and sleeping panes'
+	/// snapshots nothing else names may be that state's: they are no orphans.
+	pub(super) fn has_unreadable(&self) -> bool {
+		self.unreadable
+			|| self
+				.path
+				.as_deref()
+				.is_some_and(|path| unreadable_beside(path).exists())
 	}
 
 	/// Hands `update` to the writing thread.
@@ -2861,6 +2920,27 @@ mod tests {
 		assert!(at_prompt(&screen));
 		screen.feed(b"ls\r\n\x1b]133;C\x07out\r\n");
 		assert!(!at_prompt(&screen));
+	}
+
+	#[test]
+	fn an_unreadable_state_is_kept_with_its_shards_until_the_next_one() {
+		let dir = tempfile::tempdir().expect("tmp");
+		let path = dir.path().join(FILE);
+		let shards = dir.path().join("panes");
+		assert!(!Store::new(Some(path.clone())).has_unreadable());
+		for text in ["first", "second"] {
+			std::fs::create_dir_all(&shards).expect("panes");
+			std::fs::write(shards.join("7"), text).expect("shard");
+			std::fs::write(&path, text).expect("state");
+			let mut store = Store::new(Some(path.clone()));
+			assert!(store.load().is_err());
+			store.set_aside();
+			assert!(matches!(store.load(), Ok(None)), "out of the way of the next save");
+			let kept = |at: &str| std::fs::read_to_string(dir.path().join(at)).expect("kept");
+			assert_eq!(kept("daemon.state.unreadable"), text);
+			assert_eq!(kept("panes.unreadable/7"), text);
+		}
+		assert!(Store::new(Some(path)).has_unreadable(), "a later daemon knows of it");
 	}
 
 	#[test]

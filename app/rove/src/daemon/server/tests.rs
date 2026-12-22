@@ -2873,6 +2873,58 @@ fn the_socket_is_private_and_requests_wait_for_the_hello() {
 	);
 }
 
+/// A state file that does not read (a newer build's after a downgrade, a
+/// damaged one) may be all that names a user's notes and old sessions. The
+/// daemon starts empty over it, but neither its saves nor the clean-up of
+/// orphans the first structure starts, in this run or the next, take them.
+#[cfg(unix)]
+#[test]
+fn a_state_that_does_not_read_keeps_its_file_its_scrollbacks_and_the_notes_it_names() {
+	let tmp = tempfile::tempdir().expect("tmp");
+	let socket = crate::daemon::private_socket(&tmp.path().join("d"));
+	let state = state::path(&socket).expect("a state file");
+	let shards = state.with_extension("panes");
+	let notes = files::hub::notes_dir(&state.with_extension("buffers"));
+	state::write(&state, b"TDSZ of a newer build").expect("state");
+	std::fs::create_dir_all(&shards).expect("panes");
+	std::fs::write(shards.join("7"), "scrollback").expect("shard");
+	std::fs::create_dir_all(&notes).expect("notes");
+	let note = notes.join("0a1b.md");
+	std::fs::write(&note, "a week of notes").expect("note");
+	std::fs::File::options()
+		.write(true)
+		.open(&note)
+		.expect("opens")
+		.set_modified(SystemTime::now() - files::hub::ORPHAN_AGE - Duration::from_secs(60))
+		.expect("ages");
+
+	for run in ["the run that could not read it", "the next one"] {
+		let path = socket.clone();
+		let daemon = rove_thread::Builder::new("test-daemon", rove_thread::Qos::User)
+			.spawn(move || serve(&path))
+			.expect("spawn");
+		let mut window = connect(&socket);
+		let hello = Request::Hello {
+			version:  wire::VERSION,
+			identity: None,
+			kind:     ClientKind::Window,
+			window:   String::new(),
+			fresh:    false,
+			every:    false,
+		};
+		let structure = Request::Layout(String::from(r#"{"panes":[]}"#));
+		for request in [hello, structure, Request::Stop] {
+			wire::write_frame(&mut window, &request.frame().expect("frame")).expect("write");
+		}
+		daemon.join().expect("no panic").expect("served");
+		assert!(note.exists(), "the note went in {run}");
+	}
+	let kept = |path: PathBuf| std::fs::read_to_string(path).expect("kept");
+	assert_eq!(kept(state.with_added_extension("unreadable")), "TDSZ of a newer build");
+	assert_eq!(kept(shards.with_added_extension("unreadable").join("7")), "scrollback");
+	assert!(state::read_state(&state).is_ok(), "the daemon's own saves go on");
+}
+
 /// Runs `daemon`'s loop for up to 20 seconds until `done` holds for
 /// what windows `rxs` heard (each window's replies so far).
 #[cfg(unix)]

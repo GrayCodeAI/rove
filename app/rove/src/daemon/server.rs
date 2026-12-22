@@ -834,7 +834,6 @@ fn serve_with(socket: &Path, host: Host<'_>) -> io::Result<Option<i32>> {
 		daemon.tray = tray::Tray::of(socket, settings.tray_icon, &daemon.notes);
 	}
 	accept(listener, Arc::clone(&daemon.notes))?;
-	let mut gc_ok = true;
 	match handoff {
 		#[cfg(unix)]
 		Some(handoff) => daemon.take_over(handoff),
@@ -849,13 +848,11 @@ fn serve_with(socket: &Path, host: Host<'_>) -> io::Result<Option<i32>> {
 			match daemon.saves.store.load() {
 				Ok(Some(saved)) => daemon.restore(saved),
 				Ok(None) => {},
-				Err(_) => gc_ok = false,
+				Err(_) => daemon.saves.store.set_aside(),
 			}
 		},
 	}
-	if gc_ok {
-		daemon.gc_snapshots();
-	}
+	daemon.gc_snapshots();
 	#[cfg(hosts)]
 	{
 		let keeper_notes = Arc::clone(&daemon.notes);
@@ -1215,9 +1212,14 @@ impl Daemon {
 	/// Hands the file hub the notes and the canvas hub the canvases the
 	/// structure names, the first time there is one (restored or
 	/// published): note files and canvases nothing names are orphans
-	/// ([`Hub::reconcile_notes`], [`canvas::hub::Hub::reconcile`]).
+	/// ([`Hub::reconcile_notes`], [`canvas::hub::Hub::reconcile`]), unless a
+	/// state kept unread may name them ([`Store::has_unreadable`]).
 	fn tell_notes(&mut self) {
 		if self.hubs.notes_told || self.windows.layouts.is_empty() {
+			return;
+		}
+		if self.saves.store.has_unreadable() {
+			self.hubs.notes_told = true;
 			return;
 		}
 		if let Some(hub) = &self.hubs.files {
