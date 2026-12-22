@@ -57,6 +57,8 @@ fn run_mock_server() {
 	let mut canceled_hover = false;
 	let mut held_hover = None;
 	let mut initialization_options = Value::Null;
+	// `calls.rs` as last read: again only once the client says it changed.
+	let mut calls: Option<String> = None;
 
 	while let Ok(Some(msg)) = read_frame(&mut reader) {
 		match msg {
@@ -246,7 +248,10 @@ fn run_mock_server() {
 							.get("newName")
 							.and_then(Value::as_str)
 							.unwrap_or("renamed");
-						json!({
+						if calls.is_none() {
+							calls = std::fs::read_to_string("calls.rs").ok();
+						}
+						let mut edit = json!({
 							"changes": {
 								doc_uri.clone(): [
 									{
@@ -265,7 +270,20 @@ fn run_mock_server() {
 									}
 								]
 							}
-						})
+						});
+						if let Some(line) = calls
+							.as_ref()
+							.and_then(|text| text.lines().position(|line| line.starts_with("greet")))
+						{
+							edit["changes"][doc_uri.replace("main.rs", "calls.rs")] = json!([{
+								"range": {
+									"start": { "line": line, "character": 0 },
+									"end": { "line": line, "character": 5 }
+								},
+								"newText": new_name
+							}]);
+						}
+						edit
 					},
 					"textDocument/codeAction" => json!([{
 						"title": "Fix typo",
@@ -360,6 +378,7 @@ fn run_mock_server() {
 					}
 					publish_diag(&mut writer, &doc_uri, &doc_text);
 				},
+				"workspace/didChangeWatchedFiles" => calls = None,
 				"exit" => break,
 				_ => {},
 			},
@@ -539,6 +558,25 @@ fn run_tests() {
 	let mut renamed = rope;
 	cs.apply(&mut renamed);
 	assert_eq!(renamed.to_string(), "fn hello() {\n    hello();\n}\n");
+
+	// 7b. A file no buffer shows, changed on disk behind the server's back, is
+	//     edited by its text now.
+	let calls = dir.join("calls.rs");
+	let rename_calls = || {
+		let edit = client
+			.rename(&file, Position::new(0, 4), "hello")
+			.expect("rename")
+			.expect("workspace edit");
+		let mut rope = Rope::from(std::fs::read_to_string(&calls).unwrap().as_str());
+		let edits = &edit.file_edits()[&rove_lsp::uri::path_to_uri(&calls)];
+		text_edits_to_changeset(&rope, edits).apply(&mut rope);
+		rope.to_string()
+	};
+	std::fs::write(&calls, "greet();\n").unwrap();
+	assert_eq!(rename_calls(), "hello();\n");
+	std::fs::write(&calls, "// By an agent.\ngreet();\n").unwrap();
+	assert_eq!(rename_calls(), "// By an agent.\nhello();\n");
+	std::fs::remove_file(&calls).unwrap();
 
 	// 8. Code actions, document symbols, workspace symbols, formatting, inlay
 	//    hints.

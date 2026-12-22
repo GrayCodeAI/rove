@@ -716,20 +716,44 @@ impl Queries<'_> {
 	}
 
 	/// `textDocument/rename`.
+	///
+	/// Nothing here watches the workspace, so a server that leaves watching
+	/// to its client (gopls) places its edits in a file changed on disk since
+	/// (by an agent, a checkout) by the text it read before, and they would
+	/// garble it. The other files its answer edits are therefore announced as
+	/// changed, for it to read them again, and the rename asked anew.
 	pub fn rename(
 		&self,
 		path: &Path,
 		position: Position,
 		new_name: &str,
 	) -> Result<Option<WorkspaceEdit>, LspError> {
-		self.request(
-			"textDocument/rename",
-			Some(json!({
-				"textDocument": { "uri": path_to_uri(path) },
-				"position": position,
-				"newName": new_name,
-			})),
-		)
+		let uri = path_to_uri(path);
+		let ask = || {
+			self.request(
+				"textDocument/rename",
+				Some(json!({
+					"textDocument": { "uri": uri },
+					"position": position,
+					"newName": new_name,
+				})),
+			)
+		};
+		let edit: Option<WorkspaceEdit> = ask()?;
+		// `"type": 2` is `FileChangeType.Changed`.
+		let others: Vec<Value> = edit
+			.iter()
+			.flat_map(WorkspaceEdit::file_edits)
+			.filter(|(file, _)| *file != uri)
+			.map(|(file, _)| json!({ "uri": file, "type": 2 }))
+			.collect();
+		if others.is_empty() {
+			return Ok(edit);
+		}
+		self
+			.client
+			.notify("workspace/didChangeWatchedFiles", Some(json!({ "changes": others })))?;
+		ask()
 	}
 
 	/// `textDocument/documentSymbol`.
