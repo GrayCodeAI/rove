@@ -4,12 +4,17 @@
 //! | op | record | undo | redo |
 //! |---|---|---|---|
 //! | commit, amend, reword | `Head` soft | `reset --soft before` | `reset --soft after` |
-//! | merge, fast-forward, pull, rebase, cherry-pick, revert | `Head` hard | `reset --hard before` | `reset --hard after` |
-//! | reset | `Head` with its mode | `reset --<mode> before` | `reset --<mode> after` |
+//! | merge, fast-forward, pull, rebase, cherry-pick, revert | `Head` hard | `reset --keep before` | `reset --keep after` |
+//! | reset | `Head` with its mode (hard: keep) | `reset --<mode> before` | `reset --<mode> after` |
 //! | checkout | `Checkout` | check out `previous` | check out `target` |
 //! | create branch | `BranchCreate` | back to `previous`, delete the branch if it still points at `target` | recreate and check out |
 //! | delete branches | `BranchDelete` | recreate each at its tip, all or none, tracking its upstream again | delete again |
 //! | rename branch | `BranchRename` | rename back | rename again |
+//!
+//! Neither asks first, so neither loses work: a `Head` record moves `HEAD`
+//! only from where the record left it, or commits made since (in a terminal,
+//! by an agent) would leave the branch, and `--keep` leaves uncommitted
+//! changes in place, refusing where one is in the way.
 
 use std::fmt::Write as _;
 
@@ -27,7 +32,7 @@ use crate::{
 /// The git error; a branch that moved since the record refuses deletion.
 pub fn undo(repo: &Repo, record: &Record) -> Result<(), GitError> {
 	match record {
-		Record::Head { before, mode, .. } => reset(repo, *mode, before),
+		Record::Head { before, after, mode, .. } => reset(repo, *mode, after, before),
 		Record::Checkout { previous, .. } => switch_to(repo, previous),
 		Record::BranchCreate { branch, target, previous } => {
 			if current_branch(repo)?.as_deref() == Some(branch.as_str()) {
@@ -63,7 +68,7 @@ pub fn undo(repo: &Repo, record: &Record) -> Result<(), GitError> {
 /// The git error.
 pub fn redo(repo: &Repo, record: &Record) -> Result<(), GitError> {
 	match record {
-		Record::Head { after, mode, .. } => reset(repo, *mode, after),
+		Record::Head { before, after, mode, .. } => reset(repo, *mode, before, after),
 		Record::Checkout { target, .. } => switch_to(repo, target),
 		Record::BranchCreate { branch, target, .. } => {
 			git(repo, &["switch", "-c", branch, target])?;
@@ -77,9 +82,21 @@ pub fn redo(repo: &Repo, record: &Record) -> Result<(), GitError> {
 	}
 }
 
-/// `git reset --<mode> <to>`.
-fn reset(repo: &Repo, mode: ResetMode, to: &str) -> Result<(), GitError> {
-	git(repo, &["reset", "-q", &format!("--{}", mode.as_str()), to])?;
+/// `git reset --<mode> <to>`, `--keep` for a hard one, while `HEAD` is at
+/// `from`.
+fn reset(repo: &Repo, mode: ResetMode, from: &str, to: &str) -> Result<(), GitError> {
+	if rev(repo, "HEAD")?.as_deref() != Some(from) {
+		return Err(GitError::Invalid(tr!("error.undo-moved-head").into_owned()));
+	}
+	let mode = if mode == ResetMode::Hard {
+		// Until the index is refreshed a file only touched counts as changed
+		// (it fails when others are).
+		let _ = git(repo, &["update-index", "-q", "--refresh"]);
+		"keep"
+	} else {
+		mode.as_str()
+	};
+	git(repo, &["reset", "-q", &format!("--{mode}"), to])?;
 	Ok(())
 }
 
@@ -162,6 +179,59 @@ mod tests {
 		redo(&t.repo, &record).unwrap();
 		assert_eq!(t.head(), first);
 		assert_eq!(t.read("a.txt").as_deref(), Some("one\n"));
+	}
+
+	/// Undo asks nothing, so what was never committed has to outlive it.
+	#[test]
+	fn undoing_a_merge_keeps_uncommitted_changes() {
+		let t = TempRepo::with_commit();
+		t.git(&["switch", "-q", "-c", "side"]);
+		t.write("side.txt", "s\n");
+		t.commit("side");
+		t.git(&["switch", "-q", "main"]);
+		let before = t.head();
+		t.write("a.txt", "edited\n");
+		let record = record_of(&t, Op::Merge(String::from("side")));
+		let merged = t.head();
+
+		// The file the merge brought is edited too: it would be lost.
+		t.write("side.txt", "edited\n");
+		assert!(undo(&t.repo, &record).is_err());
+		assert_eq!(t.head(), merged);
+		assert_eq!(t.read("side.txt").as_deref(), Some("edited\n"));
+
+		t.write("side.txt", "s\n");
+		undo(&t.repo, &record).unwrap();
+		assert_eq!(t.head(), before);
+		assert_eq!(t.read("side.txt"), None);
+		assert_eq!(t.read("a.txt").as_deref(), Some("edited\n"));
+		redo(&t.repo, &record).unwrap();
+		assert_eq!(t.head(), merged);
+		assert_eq!(t.read("a.txt").as_deref(), Some("edited\n"));
+	}
+
+	/// The commits and switches of a terminal or an agent are not journaled.
+	#[test]
+	fn undo_never_moves_a_head_that_moved_since() {
+		let t = TempRepo::with_commit();
+		let first = t.head();
+		t.write("b.txt", "b\n");
+		t.exec(Op::StageAll);
+		let record = record_of(&t, Op::Commit {
+			summary: String::from("b"),
+			body:    String::new(),
+			amend:   false,
+			push:    false,
+		});
+		t.write("c.txt", "c\n");
+		let third = t.commit("in a terminal");
+		assert!(matches!(undo(&t.repo, &record), Err(GitError::Invalid(_))));
+		assert_eq!(t.head(), third);
+
+		// Another branch, checked out since, is not the commit's.
+		t.git(&["switch", "-q", "-c", "other", &first]);
+		assert!(matches!(undo(&t.repo, &record), Err(GitError::Invalid(_))));
+		assert_eq!(t.head(), first);
 	}
 
 	#[test]

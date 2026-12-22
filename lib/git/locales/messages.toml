@@ -2878,6 +2878,9 @@ vi = "đã giữ {branch}: nhánh này đã di chuyển kể từ khi được t
 zh-Hans = "已保留 {branch}：该分支的指向在创建后已更改"
 zh-Hant = "已保留 {branch}：該分支的指向在建立後已更改"
 
+[error.undo-moved-head]
+en = "left as it is: HEAD has moved since"
+
 [error.unknown-branch]
 en = "no branch named {name}"
 ar = "لا يوجد فرع باسم {name}"
