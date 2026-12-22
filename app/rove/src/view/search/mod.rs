@@ -845,12 +845,16 @@ fn replace(app: &mut Rove, file: usize, line: Option<usize>) {
 }
 
 /// Asks before Replace All, Cancel taking the keyboard so a reflex ⏎
-/// never replaces; nothing while the matches still stream in or are an
-/// earlier query's.
+/// never replaces; nothing while the matches still stream in, are an
+/// earlier query's or are being replaced.
 fn ask_replace_all(app: &mut Rove) {
 	{
 		let mut results = app.search.results.borrow_mut();
-		if results.files.is_empty() || results.pending().is_some() || app.search.next.is_some() {
+		if results.files.is_empty()
+			|| results.pending().is_some()
+			|| app.search.next.is_some()
+			|| app.search.replacing.is_some()
+		{
 			return;
 		}
 		results.confirming = true;
@@ -861,35 +865,29 @@ fn ask_replace_all(app: &mut Rove) {
 	}
 }
 
-/// Replaces every match listed (the lines not dismissed), or every match in
-/// the project when a bound cut the list short.
+/// Replaces every match listed (the lines not dismissed).
 fn replace_all(app: &mut Rove) {
 	let targets = {
 		let mut results = app.search.results.borrow_mut();
 		results.confirming = false;
-		if results.capped {
-			Vec::new()
-		} else {
-			results
-				.files
-				.iter()
-				.map(|f| ReplaceTarget {
-					path:   f.path.clone(),
-					filter: ReplaceFilter::Lines(f.lines.iter().map(|l| l.number).collect()),
-				})
-				.collect()
-		}
+		results.targets()
 	};
 	render(app);
 	send_replace(app, targets);
 	focus(app, Field::Replace, false);
 }
 
-/// Sends a replace of the query's matches in `targets` (every file when
-/// empty) to the searched folder's hub.
+/// Sends a replace of the query's matches in `targets` to the searched
+/// folder's hub, which would take none for every file: nothing then, while
+/// the rows are an earlier query's, and while another replace runs (a
+/// replacement that holds the query would go into its lines twice).
 fn send_replace(app: &mut Rove, targets: Vec<ReplaceTarget>) {
 	let fields = Rc::clone(&app.search.fields);
-	if fields.query.is_empty() {
+	if fields.query.is_empty()
+		|| targets.is_empty()
+		|| app.search.next.is_some()
+		|| app.search.replacing.is_some()
+	{
 		return;
 	}
 	let Some((host, root)) = searched(app) else {
@@ -905,6 +903,7 @@ fn send_replace(app: &mut Rove, targets: Vec<ReplaceTarget>) {
 		targets,
 	);
 	app.search.replacing = Some(ticket);
+	render(app);
 }
 
 /// Moves the selection a row, bringing it into view.
@@ -1057,9 +1056,14 @@ fn render_into(app: &mut Rove, root: NodeId, column: NodeId) {
 	let asked = !fields.query.is_empty();
 	let listed = !results.files.is_empty();
 	let pending = results.pending().is_some();
+	let replacing = search.replacing.is_some();
 	// A held search pulses the dot before the tally it keeps listed.
-	let live = pending || (search.held().is_some() && results.error.is_none());
-	let status = results.status();
+	let live = pending || replacing || (search.held().is_some() && results.error.is_none());
+	let status = if replacing {
+		String::from("Replacing…")
+	} else {
+		results.status()
+	};
 	let question = results.question();
 	let empty = format!(
 		"No matches in {}",
@@ -1249,4 +1253,67 @@ fn show_rows(ui: &mut Document, list: NodeId, search: &Search) {
 			}
 		</VirtualList>
 	);
+}
+
+#[cfg(all(test, native))]
+mod tests {
+	use rove_files::search::Line;
+
+	use super::*;
+	use crate::{session::Session, settings::Settings};
+
+	/// A window whose bar found `old` on the first line of `a.txt` in `dir`,
+	/// with Replace All asking.
+	fn asking(dir: &std::path::Path) -> Rove {
+		std::fs::write(dir.join("a.txt"), "old\n").expect("the file");
+		let mut app = Rove::new(Session::new(Settings::default(), dir.to_owned(), true));
+		app.search.target = Some((hosts::LOCAL, dir.to_owned()));
+		let fields = Rc::make_mut(&mut app.search.fields);
+		fields.query = String::from("old");
+		fields.replacement = String::from("old and new");
+		let line = Line {
+			number: 1,
+			column: 1,
+			text:   String::from("old"),
+			ranges: vec![0..3],
+			before: Vec::new(),
+			after:  Vec::new(),
+		};
+		let mut files = vec![SearchFile { path: String::from("a.txt"), lines: vec![line] }];
+		let root = dir.to_str().expect("a UTF-8 path");
+		app.search
+			.results
+			.borrow_mut()
+			.stream(root, &mut files, true, false);
+		run(&mut app, Act::ReplaceAll);
+		assert!(app.search.results.borrow().confirming, "it asks");
+		app
+	}
+
+	/// The hub takes a replace without targets for the whole project.
+	#[test]
+	fn replace_all_with_every_row_dismissed_replaces_nothing() {
+		let dir = tempfile::tempdir().expect("temp dir");
+		let mut app = asking(dir.path());
+		let key = app.search.results.borrow().key(0);
+		run(&mut app, Act::Row { key, how: How::Dismiss });
+		run(&mut app, Act::Confirm);
+		assert_eq!(app.search.replacing, None);
+	}
+
+	/// The rows stay listed until the outcome comes, and `old and new` holds
+	/// `old`: a second go would make it `old and new and new`.
+	#[test]
+	fn a_replace_under_way_takes_no_second_one() {
+		let dir = tempfile::tempdir().expect("temp dir");
+		let mut app = asking(dir.path());
+		run(&mut app, Act::Confirm);
+		let sent = app.search.replacing;
+		assert!(sent.is_some());
+		let key = app.search.results.borrow().key(1);
+		run(&mut app, Act::Row { key, how: How::Replace });
+		run(&mut app, Act::ReplaceAll);
+		run(&mut app, Act::Confirm);
+		assert_eq!(app.search.replacing, sent);
+	}
 }

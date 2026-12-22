@@ -4,13 +4,14 @@
 
 use std::{borrow::Cow, cell::OnceCell, ops::Range, path::PathBuf};
 
-use rove_files::search::{File, Line, SearchOptions, preview_line_replacements};
+use rove_files::search::{File, Line, ReplaceFilter, SearchOptions, preview_line_replacements};
 use rove_highlight::Token;
 
 use super::{
 	Fields,
 	light::{Landed, Light},
 };
+use crate::files::wire::ReplaceTarget;
 
 /// One file's matching lines.
 pub(super) struct Group {
@@ -258,6 +259,19 @@ impl Results {
 		}
 	}
 
+	/// What Replace All replaces, as [`Self::question`] counts it: the
+	/// lines listed, so neither those dismissed nor any past a bound.
+	pub fn targets(&self) -> Vec<ReplaceTarget> {
+		self
+			.files
+			.iter()
+			.map(|group| ReplaceTarget {
+				path:   group.path.clone(),
+				filter: ReplaceFilter::Lines(group.lines.iter().map(|l| l.number).collect()),
+			})
+			.collect()
+	}
+
 	/// What Replace All asks before it replaces.
 	pub fn question(&self) -> String {
 		let matches = self.matches;
@@ -409,6 +423,19 @@ mod tests {
 			("ps-mark", "needle"),
 			("tk-string", "\""),
 			("", ";"),
+		]);
+	}
+
+	/// A list cut short at a bound is no leave to replace what it does not
+	/// show.
+	#[test]
+	fn replace_all_takes_the_lines_listed_even_from_a_list_cut_short() {
+		let mut results = Results::default();
+		results.stream("/p", &mut vec![file("a.rs", &[3, 9]), file("b.rs", &[1])], true, true);
+		results.edit(0, |r| drop(r.files[0].lines.remove(0)));
+		assert_eq!(results.targets(), [
+			ReplaceTarget { path: "a.rs".into(), filter: ReplaceFilter::Lines(vec![9]) },
+			ReplaceTarget { path: "b.rs".into(), filter: ReplaceFilter::Lines(vec![1]) },
 		]);
 	}
 
