@@ -1217,7 +1217,7 @@ pub(crate) fn heard_pane(
 }
 
 /// The TSP events `ev` the window wrote to the program since the last call.
-fn heard(written: &parking_lot::Mutex<Vec<u8>>, ev: &str) -> Vec<serde_json::Value> {
+pub(crate) fn heard(written: &parking_lot::Mutex<Vec<u8>>, ev: &str) -> Vec<serde_json::Value> {
 	let bytes = std::mem::take(&mut *written.lock());
 	String::from_utf8_lossy(&bytes)
 		.split("\x1b_tsp;e;")

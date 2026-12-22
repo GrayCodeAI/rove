@@ -189,6 +189,10 @@ pub struct Item {
 	/// The structured prompt it waits on, every option read
 	/// ([`attention::prompt_all`]).
 	pub prompt:   Option<Prompt>,
+	/// The number of the prompt it waits on, another once its program asks
+	/// something else and never one used before: an answer offered for one
+	/// prompt is told from the next's by it.
+	pub ask:      u64,
 	/// It waits on a notification: a Return answers it
 	/// ([`Needs::send_return`]).
 	pub notice:   bool,
@@ -325,6 +329,8 @@ pub struct Needs {
 	notices: Vec<Notice>,
 	/// Inbox entries numbered below it were read already.
 	next:    u64,
+	/// The last [`Item::ask`] given.
+	asks:    u64,
 	/// The structured prompt each waiting pane's live surface held when last
 	/// read: a sync reads a surface again only once its document changed.
 	asked:   rove_hash::HashMap<u64, Asked>,
@@ -497,12 +503,14 @@ impl Needs {
 	/// pane asked anew. True when anything shown changed.
 	fn put(&mut self, fresh: Fresh, again: bool, now: f64) -> bool {
 		let Some(item) = self.items.iter_mut().find(|i| i.key == fresh.key) else {
+			self.asks += 1;
 			self.items.push(Item {
 				key:      fresh.key,
 				group:    fresh.group,
 				alert:    fresh.alert,
 				title:    fresh.title,
 				prompt:   fresh.prompt,
+				ask:      self.asks,
 				notice:   fresh.notice,
 				reply:    fresh.reply,
 				since:    now,
@@ -525,6 +533,10 @@ impl Needs {
 			changed |= set(&mut item.later, false);
 			changed |= set(&mut item.snoozed, None);
 			changed |= set(&mut item.answered, None);
+		}
+		if fresh.prompt.is_some() && item.prompt != fresh.prompt {
+			self.asks += 1;
+			item.ask = self.asks;
 		}
 		changed |= set(&mut item.group, fresh.group);
 		changed |= set(&mut item.alert, fresh.alert);
@@ -691,10 +703,15 @@ impl Needs {
 
 	/// Answers the structured prompt item `key` waits on with `answer` at
 	/// document time `now`, as its card offered it: false when it waits on
-	/// none, its prompt changed since the last sync, or `answer` does not
-	/// apply.
+	/// none, was answered already (the program may read a second answer once
+	/// it asks something else), its prompt changed since the last sync, or
+	/// `answer` does not apply.
 	pub fn answer(&mut self, s: &mut Session, key: Key, answer: Answer, now: f64) -> bool {
-		let Some(item) = self.items.iter_mut().find(|i| i.key == key && i.live) else {
+		let Some(item) = self
+			.items
+			.iter_mut()
+			.find(|i| i.key == key && i.live && i.answered.is_none())
+		else {
 			return false;
 		};
 		let Some(asked) = s

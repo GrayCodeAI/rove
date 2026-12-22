@@ -35,7 +35,9 @@
 //!
 //! Cards land without motion while you type (`.quiet`,
 //! [`super::summon::typing`]); every card's buttons and keys take presses
-//! only [`ARM_MS`] after it lands or moves (`.armed`). An answer from a card
+//! only [`ARM_MS`] after it lands, moves or asks something else (`.armed`):
+//! the second press of a double click never answers what the pane asks next.
+//! Its Options menu answers only what it opened on. An answer from a card
 //! says so (✓) for [`crate::needs::ANSWERED_MS`] before the card leaves. One
 //! timer ticks the clocks while any shows; another wakes the model when a
 //! snooze ends or an outcome was said ([`crate::needs::Needs::next_wake`]).
@@ -109,8 +111,8 @@ impl Reaction for Needs {
 
 /// Most stacks on the stage; more show as one pill.
 pub const MAX_STACKS: usize = 4;
-/// A card's buttons and keys take presses this long after it lands or moves
-/// (ms).
+/// A card's buttons and keys take presses this long after it lands, moves or
+/// asks something else (ms).
 pub const ARM_MS: f64 = 400.0;
 /// Space between what stands above the stacks and them (px).
 const GAP: f32 = 10.0;
@@ -281,7 +283,8 @@ enum Action {
 	Expand(Key),
 	Options(Key, Option<(f32, f32)>),
 	Row(Key, usize),
-	Run(Key, Act),
+	/// An Options item, and which of the pane's asks it was offered for.
+	Run(Key, Act, u64),
 	Key(UiKey, Modifiers, NodeId),
 	Tick,
 	Wake,
@@ -332,8 +335,11 @@ fn dispatch(app: &mut Rove, shelf: Shelf, root: NodeId, action: Action) {
 			}
 		},
 		Action::Row(front, i) => pick_row(app, shelf, front, i),
-		Action::Run(front, act) => {
-			if armed(app, shelf, front) {
+		Action::Run(front, act, ask) => {
+			// What the pane asks may have changed under the open menu.
+			let stale = matches!(act, Act::Answer(_) | Act::AllowAll)
+				&& app.needs.model.item(front).is_none_or(|i| i.ask != ask);
+			if !stale && armed(app, shelf, front) {
 				run(app, shelf, front, act);
 			}
 		},
@@ -691,8 +697,10 @@ fn apply(app: &mut Rove, shelf: Shelf, plan: Plan, previous: &[Stack]) -> motion
 				app.ui.lift(c.root);
 				app.ui.append(holder, c.root);
 			}
-			let moved = !fresh && c.spot != (si, ci);
+			let ask = model.item(front).map_or(0, |i| i.ask);
+			let moved = !fresh && (c.spot != (si, ci) || c.ask != ask);
 			c.spot = (si, ci);
+			c.ask = ask;
 			if moved {
 				c.armed_at = now + ARM_MS;
 				app.ui.remove_class(c.root, "armed");
@@ -815,7 +823,8 @@ fn plate(app: &Rove, shelf: Shelf, front: Key) -> bool {
 		.is_some_and(|c| c.plate)
 }
 
-/// Whether card `front` takes presses ([`ARM_MS`] after it landed or moved).
+/// Whether card `front` takes presses ([`ARM_MS`] after it landed, moved or
+/// asked something else).
 fn armed(app: &Rove, shelf: Shelf, front: Key) -> bool {
 	surface(app, shelf)
 		.cards
@@ -1703,13 +1712,13 @@ fn options(app: &mut Rove, shelf: Shelf, front: Key, at: Option<(f32, f32)>) {
 	let Some(item) = app.needs.model.item(front) else {
 		return;
 	};
-	let group = item.group;
+	let (group, ask) = (item.group, item.ask);
 	let root = surface(app, shelf).root;
 	let panes = surface(app, shelf).keys_of(front).len();
 	let item_of = |c: Choice| {
 		let act = c.act;
 		let mut it = MenuItem::new(c.label).on_click(move |doc| {
-			doc.emit(root, Action::Run(front, act.clone()));
+			doc.emit(root, Action::Run(front, act.clone(), ask));
 		});
 		if !c.keys.is_empty() {
 			it = it.keys(&c.keys);
@@ -2037,9 +2046,122 @@ mod tests {
 
 	use super::*;
 	use crate::{
-		session::{Session, tests::Played},
+		session::{
+			Session,
+			tests::{Played, heard, heard_pane},
+		},
 		settings::{ReduceMotion, Settings},
 	};
+
+	/// A window whose only pane runs an agent asking for approvals.
+	struct Agent {
+		/// The window.
+		app:  Rove,
+		/// The agent's card.
+		key:  Key,
+		/// What the agent draws comes in here.
+		feed: Inbox,
+		/// What it was sent.
+		sent: std::sync::Arc<parking_lot::Mutex<Vec<u8>>>,
+		/// The approvals it asked for so far, `t1` first.
+		asks: u64,
+	}
+
+	impl Agent {
+		fn new() -> Self {
+			let settings = Settings { reduce_motion: ReduceMotion::On, ..Settings::default() };
+			let mut session = Session::new(settings, std::env::temp_dir(), true);
+			let pane = session.focus_id().expect("a pane");
+			let (feed, sent) = heard_pane(&mut session, pane);
+			let mut app = Rove::new(session);
+			app.ui.set_viewport(1280.0, 800.0, 1.0);
+			let open = serde_json::json!({"id": "s1", "mode": "inline"});
+			feed.push(b"\x1b]7501;state=blocked:kind=permission:app=omp\x07");
+			feed.push(format!("\x1b_tsp;o;{open}\x1b\\").as_bytes());
+			Self { app, key: Key::Waits(pane), feed, sent, asks: 0 }
+		}
+
+		/// What it asked for before is settled; it asks to run `command`.
+		fn ask(&mut self, command: &str) {
+			let was = format!("t{}", self.asks);
+			self.asks += 1;
+			let id = format!("t{}", self.asks);
+			let mut ops = vec![serde_json::json!(["add", id, "s1", null, {
+				"id": id, "k": "tool", "p": {"status": "ask", "title": "Bash", "target": command}
+			}])];
+			if self.asks > 1 {
+				ops.push(serde_json::json!(["set", was, {"status": "done"}]));
+			}
+			let frame = serde_json::json!({"sf": "s1", "s": self.asks, "ops": ops});
+			self.app.stage.reclaim_terms(&mut self.app.session);
+			self
+				.feed
+				.push(format!("\x1b_tsp;f;{frame}\x1b\\").as_bytes());
+			self.app.session.poll();
+			self.app.render();
+		}
+
+		/// The user clicks button `class` of its card.
+		fn click(&mut self, class: &str) {
+			let root = self.app.needs.stage.cards[&self.key].root;
+			self.press(inbox::child(&self.app.ui, root, class));
+		}
+
+		/// The user clicks Allow once in its expanded card.
+		fn allow(&mut self) {
+			let nodes = &self.app.needs.stage.cards[&self.key];
+			let button = card::buttons(&self.app.ui, nodes)[0];
+			self.press(button);
+		}
+
+		/// The user clicks `node`.
+		fn press(&mut self, node: NodeId) {
+			assert!(self.app.ui.click(node), "it takes clicks");
+			self.app.drain_deferred();
+		}
+
+		/// The approvals it was answered since the last call.
+		fn answered(&self) -> Vec<String> {
+			heard(&self.sent, "action")
+				.iter()
+				.map(|event| event["id"].as_str().expect("a node").to_owned())
+				.collect()
+		}
+	}
+
+	#[test]
+	fn the_second_press_of_a_double_click_leaves_the_next_approval_alone() {
+		let mut agent = Agent::new();
+		agent.ask("ls");
+		agent.app.ui.update(ARM_MS);
+		agent.click("tn-nd-more");
+		agent.allow();
+		assert_eq!(agent.answered(), ["t1"]);
+		agent.allow();
+		assert!(agent.answered().is_empty(), "the agent has its answer");
+		// Or the next approval is in the card by the second press.
+		agent.ask("rm -rf build");
+		agent.allow();
+		assert!(agent.answered().is_empty(), "nobody saw it yet");
+		agent.app.ui.update(2.0 * ARM_MS);
+		agent.allow();
+		assert_eq!(agent.answered(), ["t2"]);
+	}
+
+	#[test]
+	fn an_options_menu_leaves_an_approval_that_came_since_alone() {
+		let mut agent = Agent::new();
+		agent.ask("ls");
+		agent.app.ui.update(ARM_MS);
+		agent.click("tn-nd-opt");
+		let items = agent.app.ui.query_all(".tn-nd-menu .mi");
+		let allow = items.expect("a selector")[0];
+		// `ls` was answered in the pane or on a phone meanwhile.
+		agent.ask("rm -rf build");
+		agent.app.ui.update(2.0 * ARM_MS);
+		agent.press(allow);
+		assert!(agent.answered().is_empty(), "the menu offered to allow `ls`");
+	}
 
 	#[test]
 	fn a_wait_changing_stacks_keeps_its_reply_and_updates_its_actions() {
