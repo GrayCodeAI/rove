@@ -2698,6 +2698,9 @@ vi = "{path} là không gian làm việc Jujutsu không có bản làm việc gi
 zh-Hans = "{path} 是 Jujutsu 工作区，没有同目录的 Git 检出"
 zh-Hant = "{path} 是 Jujutsu 工作區，沒有同目錄的 Git 取出"
 
+[error.push-other-branch]
+en = "{branch} tracks {remote}/{upstream}, another branch, and was not pushed over it: push it as its own with `git push -u {remote} {branch}`, or set `push.default` to `upstream`"
+
 [error.refused]
 en = "git cannot open the repository at {path}: {reason}"
 ar = "لا يمكن لـ git فتح المستودع في {path}: {reason}"

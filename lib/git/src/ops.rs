@@ -182,8 +182,8 @@ pub enum Op {
 	},
 	/// Integrate the upstream.
 	Pull(PullMode),
-	/// Push the current branch to its upstream, or to `origin` setting the
-	/// upstream.
+	/// Push the current branch to its upstream (one of another name as
+	/// `push.default` says), or to `origin` setting the upstream.
 	Push {
 		/// `--force-with-lease`.
 		force: bool,

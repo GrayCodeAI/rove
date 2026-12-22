@@ -906,6 +906,11 @@ fn pull(repo: &Repo, mode: PullMode) -> Result<Outcome, GitError> {
 
 /// Pushes the current branch to its upstream, or to the default remote
 /// under the same name, setting the upstream.
+///
+/// An upstream of another name is as a rule where the branch began
+/// (`git switch -c topic origin/main` tracks `origin/main`), and pushing
+/// there would put its commits on that branch: `push.default` decides as it
+/// does for `git push`, whose default refuses.
 fn push(repo: &Repo, force: bool) -> Result<Outcome, GitError> {
 	let branch = current_branch(repo)?
 		.ok_or_else(|| GitError::Invalid(tr!("error.detached-push").into_owned()))?;
@@ -917,7 +922,25 @@ fn push(repo: &Repo, force: bool) -> Result<Outcome, GitError> {
 	}
 	let remote = match (remote, merge) {
 		(Some(remote), Some(merge)) if remote != "." => {
-			args.extend([remote.clone(), format!("HEAD:{merge}")]);
+			let own = format!("refs/heads/{branch}");
+			let to = if merge == own {
+				own
+			} else {
+				match config_value(repo, "push.default")?.as_deref() {
+					Some("upstream" | "tracking") => merge,
+					Some("current") => own,
+					_ => {
+						let upstream = merge.strip_prefix("refs/heads/").unwrap_or(&merge);
+						return Err(GitError::Invalid(tr!(
+							"error.push-other-branch",
+							branch = &branch,
+							remote = &remote,
+							upstream = upstream
+						)));
+					},
+				}
+			};
+			args.extend([remote.clone(), format!("HEAD:{to}")]);
 			remote
 		},
 		_ => {
@@ -1711,6 +1734,32 @@ pub mod tests {
 		t.git(&["fetch", "-q", "origin"]);
 		t.exec(Op::Push { force: true });
 		assert_eq!(bare.git(&["rev-parse", "feat"]).unwrap().trim(), t.head());
+	}
+
+	/// `main` is where `topic` began, not where it goes.
+	#[test]
+	fn push_leaves_an_upstream_of_another_name_alone() {
+		let t = TempRepo::with_commit();
+		let bare = Repo { root: t.with_origin(), config: GitConfig::default() };
+		let main = t.head();
+		t.git(&["config", "push.default", "simple"]);
+		t.git(&["switch", "-q", "-c", "topic", "--track", "origin/main"]);
+		t.write("f.txt", "f\n");
+		let topic = t.commit("f");
+		for force in [false, true] {
+			let refused = execute(&t.repo, &Op::Push { force });
+			assert!(matches!(refused, Err(GitError::Invalid(_))), "{refused:?}");
+			assert_eq!(rev(&bare, "main").unwrap().as_ref(), Some(&main));
+		}
+
+		t.git(&["config", "push.default", "current"]);
+		t.exec(Op::Push { force: false });
+		assert_eq!(rev(&bare, "topic").unwrap().as_ref(), Some(&topic));
+		assert_eq!(rev(&bare, "main").unwrap().as_ref(), Some(&main));
+
+		t.git(&["config", "push.default", "upstream"]);
+		t.exec(Op::Push { force: false });
+		assert_eq!(rev(&bare, "main").unwrap(), Some(topic));
 	}
 
 	#[test]
