@@ -18,7 +18,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
 use crate::{
-	agent_snapshot::{edit_stat, find_node, node_text, role, short_question, summarize_question},
+	agent_snapshot::{
+		edit_stat, find_node, node_text, role, short_question, summarize_approval, summarize_question,
+	},
 	session::Alert,
 };
 
@@ -506,7 +508,7 @@ fn find_tool_approval(doc: &Document, sf: &str, fallback_msg: &str) -> Option<Pr
 			} else {
 				node_text(doc, node)
 			};
-			let text = summarize_question(&raw, 96);
+			let text = summarize_approval(&raw, 96);
 			let detail = props
 				.get("meta")
 				.and_then(Value::as_array)
@@ -550,7 +552,7 @@ fn find_overlay_prompt(
 			.map(|n| node_text(doc, n))
 			.filter(|s| !s.is_empty())
 			.unwrap_or_else(|| fallback_msg.to_owned());
-		let text = summarize_question(&raw_q, 96);
+		let text = summarize_approval(&raw_q, 96);
 		let short = short_question(AskKind::Permission.as_str(), &text);
 		// Trailing first: the default answer leads, the rarest drop past the cap.
 		let buttons: Vec<&Node> = action_buttons(doc, overlay).collect();
@@ -941,6 +943,32 @@ mod tests {
 			json!({"ev": "select", "sf": "s1", "id": "ask.opts", "item": "ask.opts.1"}),
 			json!({"ev": "action", "sf": "s1", "id": "ask.actions.submit", "act": "click"}),
 		]);
+	}
+
+	#[test]
+	fn an_approval_shows_the_whole_command_it_allows() {
+		let command = "git add . && git push --force";
+		let tool = json!({
+			"id": "t1", "k": "tool", "p": {"status": "ask", "title": "Bash", "target": command}
+		});
+		let sheet = json!({
+			"id": "perm", "k": "col", "p": {"role": "omp.overlay.permission"}, "c": [
+				{"id": "perm.q", "k": "md", "p": {"role": "omp.ask.question", "md": command}}
+			]
+		});
+		for (ask, text) in [(tool, "Bash git add . && git push --force?"), (sheet, command)] {
+			let mut screen = Screen::with_config(80, 24, rove_term::Config {
+				surfaces: true,
+				..rove_term::Config::default()
+			});
+			for (verb, body) in [
+				("o", json!({"id": "s1", "mode": "inline", "role": "omp.session"})),
+				("f", json!({"sf": "s1", "s": 1, "ops": [["add", ask["id"], "s1", null, ask]]})),
+			] {
+				screen.feed(format!("\x1b_tsp;{verb};{body}\x1b\\").as_bytes());
+			}
+			assert_eq!(prompt(&screen, "").expect("an approval").text, text);
+		}
 	}
 
 	#[test]

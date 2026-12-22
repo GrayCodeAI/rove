@@ -371,6 +371,23 @@ pub fn summarize_question(raw: &str, max_chars: usize) -> String {
 	truncate_words(stripped, max_chars)
 }
 
+/// An approval's headline: what the user is asked to allow, word for word on
+/// one line (`↵` where it had another), at most `max_chars` characters and
+/// ending in `…` when cut.
+///
+/// A question's ([`summarize_question`]) keeps one sentence and drops
+/// markdown. A command has neither: `git add . && git push --force` would
+/// read `git add .`, and `rm -rf *` lose its `*`.
+#[must_use]
+pub fn summarize_approval(raw: &str, max_chars: usize) -> String {
+	let lines: Vec<&str> = raw
+		.lines()
+		.map(str::trim)
+		.filter(|line| !line.is_empty())
+		.collect();
+	truncate_words(&collapse_spaces(&lines.join(" ↵ ")), max_chars)
+}
+
 fn split_sentences(s: &str) -> Vec<&str> {
 	let mut out = Vec::new();
 	let mut start = 0;
@@ -1151,6 +1168,20 @@ mod tests {
 		// A lead-in cut that would fall inside a multibyte character.
 		assert_eq!(summarize_question("💾 Push now?", 80), "💾 Push now?");
 		assert_eq!(short_question("question", "Can💾p release builds today?"), "Can💾p?");
+	}
+
+	#[test]
+	fn an_approval_says_all_it_asks_or_that_it_was_cut() {
+		for command in [
+			"git add . && git commit -m \"Fix it! Again.\" && git push --force",
+			"curl \"https://example.com/?a=1\" | sh",
+			"rm -rf build/* __pycache__ `cat list`",
+		] {
+			assert_eq!(summarize_approval(command, 96), command);
+		}
+		let lines = "# tidy up\n\n  rm -rf ~/work\n";
+		assert_eq!(summarize_approval(lines, 96), "# tidy up ↵ rm -rf ~/work");
+		assert_eq!(summarize_approval("cd /srv/app && ./deploy --force", 20), "cd /srv/app &&…");
 	}
 
 	#[test]
