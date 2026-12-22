@@ -353,7 +353,16 @@ impl App {
 		match action {
 			CardAction::RetryInstall => self.install_or_spawn(),
 			CardAction::Passthrough => self.leave.exit = Some(Exit::Passthrough),
-			CardAction::Restart if self.agent.client.is_none() => self.restart(),
+			// An agent that refused `initialize` is still there, and of no use.
+			CardAction::Restart
+				if self.agent.client.is_none()
+					|| (self.agent.init.is_none()
+						&& !self
+							.requests
+							.in_flight(|p| matches!(p, Pending::Initialize))) =>
+			{
+				self.restart();
+			},
 			CardAction::Restart => {},
 			CardAction::SignIn => self.open_auth(),
 		}

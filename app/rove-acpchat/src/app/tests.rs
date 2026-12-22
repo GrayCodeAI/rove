@@ -643,6 +643,21 @@ impl Chat {
 		Self { app, ui, input, wakes, _watch: watch, _cwd: cwd }
 	}
 
+	/// The chat starts its agent itself from now on, a
+	/// [`silent_agent_main`].
+	fn starts_its_agent(&mut self) {
+		self.app.launch.agent.launch = Via::Command {
+			program: std::env::current_exe()
+				.expect("this test binary")
+				.display()
+				.to_string(),
+			args:    ["--exact", "app::tests::silent_agent_main", "--nocapture"]
+				.map(str::to_owned)
+				.to_vec(),
+			env:     vec![(SILENT_AGENT.to_owned(), "1".to_owned())],
+		};
+	}
+
 	/// The user runs `act` with `value` on node `id`, as Rove reports it.
 	fn act(&mut self, id: &str, act: &str, value: Value) {
 		self.app.render(&mut self.ui);
@@ -1050,16 +1065,7 @@ fn restarting_an_agent_that_ended_too_soon_reopens_the_session_asked_for() {
 	// A pane restored on session `s0`, whose agent the chat starts itself.
 	chat.app.session.id = None;
 	chat.app.launch.start = crate::Start::Resume("s0".to_owned());
-	chat.app.launch.agent.launch = Via::Command {
-		program: std::env::current_exe()
-			.expect("this test binary")
-			.display()
-			.to_string(),
-		args:    ["--exact", "app::tests::silent_agent_main", "--nocapture"]
-			.map(str::to_owned)
-			.to_vec(),
-		env:     vec![(SILENT_AGENT.to_owned(), "1".to_owned())],
-	};
+	chat.starts_its_agent();
 	// It ends before the session opened, and does so again once restarted.
 	for _ in 0..2 {
 		let gone = Event::Closed { status: None, stderr: Vec::new() };
@@ -1074,6 +1080,22 @@ fn restarting_an_agent_that_ended_too_soon_reopens_the_session_asked_for() {
 			"not an empty chat in its place"
 		);
 	}
+}
+
+#[test]
+fn restart_starts_an_agent_that_refused_to_initialize_again() {
+	let starting = |p: &Pending| matches!(p, Pending::Initialize);
+	let mut chat = Chat::with(json!({"protocolVersion": 1}));
+	chat.starts_its_agent();
+	chat.app.restart();
+	chat.reply(starting, Err(RpcError::new(-32603, "no configuration")));
+	let card = chat.app.transcript.items().last().expect("the error").id;
+	let restart = format!("main.e{card}.actions.restart");
+	chat.act(&restart, "restart", Value::Null);
+	assert!(chat.app.requests.in_flight(starting), "the button did nothing");
+	// Pressed again, it leaves the agent that is starting alone.
+	chat.act(&restart, "restart", Value::Null);
+	assert_eq!(chat.app.requests.ids(starting).len(), 1);
 }
 
 #[cfg(unix)]
