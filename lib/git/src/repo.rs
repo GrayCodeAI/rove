@@ -26,9 +26,9 @@ use crate::{
 	ai_stage,
 	asset::Blob,
 	model::{
-		Change, Commit, CommitDetail, DiffDoc, DiffRequest, FileDoc, LineSel, Oid, Progress,
-		RangeDetail, Record, RepoPrefs, Rev, ReviewDetail, ReviewSource, RowKind, Scope, Snapshot,
-		Update, Whitespace, Working, WorkingFile,
+		Change, Commit, CommitDetail, DiffDoc, DiffRequest, DiffRow, FileDoc, Line, LineSel, Oid,
+		Progress, RangeDetail, Record, RepoPrefs, Rev, ReviewDetail, ReviewSource, RowKind, Scope,
+		Snapshot, Update, Whitespace, Working, WorkingFile,
 	},
 	notes::{Level, Notes},
 	ops::{Op, Outcome},
@@ -379,6 +379,46 @@ impl Open {
 				new: row.new.as_ref().map(|l| l.no),
 			})
 			.collect()
+	}
+
+	/// Moves the pick to where its rows are in `next`, the diff's reload:
+	/// rows before or after everything that changed keep their pick, the
+	/// others lose it, so that Stage and Discard take the lines the user
+	/// picked and never those that came in their place.
+	fn carry_rows(&mut self, next: &DiffDoc) {
+		let Some(doc) = self
+			.doc
+			.as_ref()
+			.filter(|d| d.request.scope == next.request.scope)
+		else {
+			self.rows.clear();
+			self.anchor = None;
+			return;
+		};
+		let same = |(a, b): &(&DiffRow, &DiffRow)| {
+			a.kind == b.kind
+				&& a.old.as_ref().map(Line::source) == b.old.as_ref().map(Line::source)
+				&& a.new.as_ref().map(Line::source) == b.new.as_ref().map(Line::source)
+		};
+		let (was, now) = (doc.rows.len(), next.rows.len());
+		let head = doc.rows.iter().zip(&next.rows).take_while(same).count();
+		let tail = doc
+			.rows
+			.iter()
+			.rev()
+			.zip(next.rows.iter().rev())
+			.take(was.min(now) - head)
+			.take_while(same)
+			.count();
+		let moved = |row: usize| {
+			if row < head {
+				Some(row)
+			} else {
+				(was - tail..was).contains(&row).then(|| row + now - was)
+			}
+		};
+		self.rows = self.rows.iter().filter_map(|&row| moved(row)).collect();
+		self.anchor = self.anchor.and_then(moved);
 	}
 }
 
@@ -946,8 +986,7 @@ impl RepoSession {
 				if let Some(sides) = &mut open.sides {
 					sides.doc = sides.ticket == ticket;
 				}
-				let rows = doc.rows.len();
-				open.rows.retain(|&r| r < rows);
+				open.carry_rows(&doc);
 				open.hunk = open.hunk.min(doc.hunks.len().saturating_sub(1));
 				if std::mem::take(&mut open.land_last)
 					&& let Some(last) = doc.hunks.last()
@@ -2831,8 +2870,8 @@ mod tests {
 	use crate::{
 		GitConfig, ai_stage,
 		model::{
-			Change, Commit, DiffDoc, DiffRequest, DiffRow, Line, RowKind, Scope, Snapshot, Working,
-			WorkingFile,
+			Change, Commit, DiffDoc, DiffRequest, DiffRow, Line, LineSel, RowKind, Scope, Snapshot,
+			Working, WorkingFile,
 		},
 		notes::{Level, Notes},
 		ops::Op,
@@ -3566,6 +3605,55 @@ mod tests {
 			"the deletion of l6 stays unstaged"
 		);
 		assert!(s.open.as_ref().is_some_and(|o| o.rows.is_empty()), "applying clears the pick");
+	}
+
+	/// An agent edits the file while the user is asked to confirm a discard.
+	#[test]
+	fn a_pick_stays_on_its_lines_when_the_diff_reloads() {
+		let script = Script::default();
+		let mut s = script.session();
+		let request = DiffRequest {
+			path:       String::from("a"),
+			old_path:   None,
+			scope:      Scope::Unstaged,
+			whitespace: Default::default(),
+		};
+		let adding = |lines: &[&str]| {
+			let row = |(at, text): (usize, &&str)| DiffRow {
+				kind: RowKind::Added,
+				old:  None,
+				new:  Some(Line {
+					no:   at as u32 + 1,
+					text: (*text).to_owned(),
+					mark: None,
+					raw:  None,
+				}),
+			};
+			Event::Diff(Box::new(DiffDoc {
+				request:   request.clone(),
+				old_label: String::new(),
+				new_label: String::new(),
+				rows:      lines.iter().enumerate().map(row).collect(),
+				hunks:     Vec::new(),
+				binary:    false,
+				adds:      lines.len() as u32,
+				dels:      0,
+				patchable: true,
+				assets:    None,
+			}))
+		};
+		let picked = |s: &RepoSession| s.open.as_ref().expect("open").line_selection();
+		s.open_file(request.clone(), OpenMode::Diff);
+		let ticket = s.tickets.diff;
+		script.answer(&mut s, ticket, adding(&["one", "two", "three"]));
+		s.pick_row(1, false, false);
+		assert_eq!(picked(&s), [LineSel { old: None, new: Some(2) }]);
+
+		script.answer(&mut s, ticket, adding(&["zero", "one", "two", "three"]));
+		assert_eq!(picked(&s), [LineSel { old: None, new: Some(3) }], "\"two\" moved down");
+
+		script.answer(&mut s, ticket, adding(&["zero", "one", "2", "three"]));
+		assert!(picked(&s).is_empty(), "\"two\" is gone");
 	}
 
 	#[test]
