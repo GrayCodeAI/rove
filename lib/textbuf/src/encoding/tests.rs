@@ -155,6 +155,12 @@ fn damaged_input_is_marked_lossy() {
 	let bytes: Vec<u8> = enc.by_ref().flat_map(Cow::into_owned).collect();
 	assert_eq!(bytes, b"a&#20013;");
 	assert!(enc.unmappable());
+	let rope = Rope::from("caf\u{e9}\r\na中\r\n中");
+	assert_eq!(unmappable_line(&rope, &meta), Some(1));
+	assert_eq!(unmappable_line(&Rope::from("caf\u{e9}"), &meta), None);
+	for encoding in [UTF_8, UTF_16LE] {
+		assert_eq!(unmappable_line(&rope, &Meta { encoding, ..meta }), None);
+	}
 }
 
 #[test]

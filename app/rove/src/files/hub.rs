@@ -412,6 +412,12 @@ fn replace_on_disk(
 	sink.send(Reply::Replaced { id, files_changed, replacements, open_buffers_updated, errors });
 }
 
+/// Why text cannot be written as `text` says: `line` (from 0) has a
+/// character its encoding lacks ([`encoding::unmappable_line`]).
+fn unmappable(line: usize, text: &TextMeta) -> String {
+	format!("line {} has a character {} cannot store", line + 1, text.encoding.name())
+}
+
 /// Reads, replaces and atomically writes one unopened file on disk with a
 /// stat/hash safety check against concurrent external changes.
 fn replace_one_disk_file(
@@ -451,6 +457,7 @@ fn replace_one_disk_file(
 			break;
 		}
 	}
+	let lossy = decoder.lossy();
 	let text_meta = decoder.finish();
 	let base_disk = stat.disk(blocks.finish());
 
@@ -460,6 +467,14 @@ fn replace_one_disk_file(
 	else {
 		return Ok(0);
 	};
+	// Writing it back would change more than the matches.
+	if lossy {
+		return Err(format!("file has bytes {} cannot read", text_meta.encoding.name()));
+	}
+	let new_rope = Rope::from(computed.new_text.as_str());
+	if let Some(line) = encoding::unmappable_line(&new_rope, &text_meta) {
+		return Err(unmappable(line, &text_meta));
+	}
 
 	// Disk safety check: verify the file did not change between read and write.
 	let now_stat = disk::stat(path).map_err(|e| e.to_string())?;
@@ -470,7 +485,6 @@ fn replace_one_disk_file(
 		}
 	}
 
-	let new_rope = Rope::from(computed.new_text.as_str());
 	let target = disk::target(path).map_err(|e| e.to_string())?;
 	disk::save(&target, encoding::encode(&new_rope, &text_meta)).map_err(|e| e.to_string())?;
 	Ok(computed.count)
@@ -3295,6 +3309,11 @@ impl SaveJob {
 			bytes = self.rope.len())
 		.entered();
 		let failed = |error: io::Error| SaveFailure::Error(error.into());
+		// Encoding would put `&#N;` in place of a character the file's
+		// encoding lacks, and the save would count as clean.
+		if let Some(line) = encoding::unmappable_line(&self.rope, &self.text) {
+			return Err(SaveFailure::Error(Error::Io(unmappable(line, &self.text))));
+		}
 		if let Some(dir) = self.path.parent().filter(|d| !d.is_empty())
 			&& !dir.exists()
 		{

@@ -647,6 +647,39 @@ fn note_file(dir: &Path, id: &str) -> PathBuf {
 	super::hub::notes_dir(&dir.join("buffers")).join(format!("{id}.md"))
 }
 
+/// Encoded, a character Windows-1252 lacks would reach the disk as `&#8594;`
+/// while the window shows it as typed and calls the file saved.
+#[test]
+fn a_character_the_files_encoding_lacks_fails_the_save_and_leaves_the_file() {
+	let (_dir, path) = fixture("latin.txt", "");
+	std::fs::write(&path, b"caf\xe9\nend\n").unwrap();
+	let hub = hub();
+	let mut a = Window::open(&hub, &path);
+	assert_eq!(a.text(), "caf\u{e9}\nend\n");
+	let arrow = "→\n";
+	a.type_at(a.rope.len(), arrow);
+	a.files.save(a.doc, None, None);
+	a.until(|w| w.heard(|e| matches!(e, FileEvent::SaveFailed { .. })));
+	let why = a.heard.iter().find_map(|e| match e {
+		FileEvent::SaveFailed { failure: super::wire::SaveFailure::Error(error), .. } => {
+			Some(error.to_string())
+		},
+		_ => None,
+	});
+	assert_eq!(why.as_deref(), Some("line 3 has a character windows-1252 cannot store"));
+	assert_eq!(std::fs::read(&path).unwrap(), b"caf\xe9\nend\n");
+	assert!(a.files.dirty(a.doc), "the text is still to save");
+	// Without it, the file saves in its own encoding.
+	let len = a.rope.len();
+	let undo = ChangeSet::delete(len, len - arrow.len()..len);
+	undo.apply(&mut a.rope);
+	a.files.edit(a.doc, &undo);
+	a.type_at(0, "\u{e9} ");
+	a.files.save(a.doc, None, None);
+	a.until(|w| w.heard(|e| matches!(e, FileEvent::Saved { clean: true, .. })));
+	assert_eq!(std::fs::read(&path).unwrap(), b"\xe9 caf\xe9\nend\n");
+}
+
 #[test]
 fn a_note_saves_itself_and_is_never_dirty() {
 	let dir = tempfile::tempdir().unwrap();
@@ -935,6 +968,44 @@ fn lsp_is_off_by_default_and_workspace_edits_apply_to_open_and_closed_files() {
 	});
 	assert_eq!(w.text(), "fn new_name() {}\n");
 	assert_eq!(std::fs::read_to_string(&closed_path).unwrap(), "fn call() { new_name(); }\n");
+}
+
+/// A file whose bytes would not all come back, or whose encoding lacks a
+/// character of the replacement, is reported and left as it was.
+#[test]
+fn project_replace_leaves_a_file_it_cannot_write_back_whole() {
+	let dir = tempfile::tempdir().unwrap();
+	let damaged = b"\xef\xbb\xbfold \xff\n";
+	let latin = b"old caf\xe9\n";
+	std::fs::write(dir.path().join("damaged.txt"), damaged).unwrap();
+	std::fs::write(dir.path().join("latin.txt"), latin).unwrap();
+	std::fs::write(dir.path().join("plain.txt"), "old\n").unwrap();
+	let hub = hub();
+	let mut files = Files::new();
+	files.in_process(LOCAL, &hub);
+	let options = rove_files::search::SearchOptions::default();
+	let ticket = files.replace(LOCAL, dir.path(), "old", "→", options, Vec::new());
+	let mut events = Vec::new();
+	wait(
+		&mut files,
+		&mut events,
+		|e| matches!(e, FileEvent::Replaced { ticket: t, .. } if *t == ticket),
+	);
+	let (changed, mut failed) = events
+		.iter()
+		.find_map(|e| match e {
+			FileEvent::Replaced { files_changed, errors, .. } => {
+				Some((*files_changed, errors.iter().map(|e| e.path.as_str()).collect::<Vec<_>>()))
+			},
+			_ => None,
+		})
+		.expect("the outcome");
+	failed.sort_unstable();
+	assert_eq!((changed, failed), (1, vec!["damaged.txt", "latin.txt"]));
+	let read = |name: &str| std::fs::read(dir.path().join(name)).unwrap();
+	assert_eq!(read("damaged.txt"), damaged);
+	assert_eq!(read("latin.txt"), latin);
+	assert_eq!(read("plain.txt"), "→\n".as_bytes());
 }
 
 #[test]

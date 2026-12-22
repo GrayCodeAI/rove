@@ -610,6 +610,19 @@ pub fn encode<'a>(text: &'a Rope, meta: &Meta) -> Encode<'a> {
 	}
 }
 
+/// The first line of `text` (from 0) with a character the encoding `meta`
+/// names has no bytes for, which [`encode`] would write as `&#N;`; `None`
+/// when the text can be stored whole.
+#[must_use]
+pub fn unmappable_line(text: &Rope, meta: &Meta) -> Option<usize> {
+	let mut pieces = encode(text, meta);
+	pieces.by_ref().for_each(drop);
+	if !pieces.unmappable() {
+		return None;
+	}
+	(0..text.len_lines()).find(|&line| meta.encoding.encode(&text.line(line)).2)
+}
+
 impl<'a> Iterator for Encode<'a> {
 	type Item = Cow<'a, [u8]>;
 
