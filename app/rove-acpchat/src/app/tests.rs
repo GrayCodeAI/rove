@@ -1000,6 +1000,39 @@ fn the_folder_chip_reopens_the_session_there_and_the_chat_follows_once_it_opens(
 }
 
 #[test]
+fn restarting_an_agent_that_ended_too_soon_reopens_the_session_asked_for() {
+	let init = json!({"protocolVersion": 1, "agentCapabilities": {"loadSession": true}});
+	let mut chat = Chat::with(init.clone());
+	// A pane restored on session `s0`, whose agent the chat starts itself.
+	chat.app.session.id = None;
+	chat.app.launch.start = crate::Start::Resume("s0".to_owned());
+	chat.app.launch.agent.launch = Via::Command {
+		program: std::env::current_exe()
+			.expect("this test binary")
+			.display()
+			.to_string(),
+		args:    ["--exact", "app::tests::silent_agent_main", "--nocapture"]
+			.map(str::to_owned)
+			.to_vec(),
+		env:     vec![(SILENT_AGENT.to_owned(), "1".to_owned())],
+	};
+	// It ends before the session opened, and does so again once restarted.
+	for _ in 0..2 {
+		let gone = Event::Closed { status: None, stderr: Vec::new() };
+		chat.app.event(&mut chat.ui, gone);
+		chat.app.restart();
+		chat.reply(|p| matches!(p, Pending::Initialize), Ok(init.clone()));
+		assert!(
+			chat
+				.app
+				.requests
+				.in_flight(|p| matches!(p, Pending::Load(id) if &*id.0 == "s0")),
+			"not an empty chat in its place"
+		);
+	}
+}
+
+#[test]
 fn a_new_session_stands_in_for_one_the_agent_cant_reopen_once_it_opens() {
 	let new = |p: &Pending| matches!(p, Pending::New(..));
 	let mut chat = Chat::with(json!({"protocolVersion": 1}));

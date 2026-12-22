@@ -376,13 +376,12 @@ impl App {
 		self.requests.issue(client, request);
 	}
 
-	/// Respawns the agent and reopens the session it had.
+	/// Respawns the agent and reopens the session it had; while none opened
+	/// (it ended or failed to start before), the one the chat was to open.
 	pub(super) fn restart(&mut self) {
-		self.launch.start = self
-			.session
-			.id
-			.take()
-			.map_or(Start::New, |id| Start::Resume(id.0.to_string()));
+		if let Some(id) = self.session.id.take() {
+			self.launch.start = Start::Resume(id.0.to_string());
+		}
 		self.agent.init = None;
 		self.spawn();
 	}
