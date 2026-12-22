@@ -114,6 +114,8 @@ struct Saving {
 	json:  String,
 	/// What it does besides.
 	again: Again,
+	/// Where the document was written before it ([`file::document_path`]).
+	from:  Option<String>,
 }
 
 /// What a close question goes on with.
@@ -424,6 +426,7 @@ fn write(app: &mut Rove, id: u64, again: Again, over: Option<u64>) -> bool {
 	let json = nb.to_json();
 	let _span = tracing::debug_span!("notebook_save", id, bytes = json.len()).entered();
 	let to = again.to.clone().filter(|to| *to != at);
+	let from = file::document_path(app, h);
 	file::replace_document(app, h, &json);
 	file::save_document(app, h, to, over, false);
 	if let Some(view) = app
@@ -436,7 +439,7 @@ fn write(app: &mut Rove, id: u64, again: Again, over: Option<u64>) -> bool {
 		}
 		view.autosave_at = None;
 		if let Some(f) = &mut view.file {
-			f.saving = Some(Saving { json, again });
+			f.saving = Some(Saving { json, again, from });
 		}
 	}
 	app.render();
@@ -454,7 +457,7 @@ fn saved(app: &mut Rove, id: u64, state: SaveState) {
 	let Some(f) = &mut view.file else {
 		return;
 	};
-	let Some(Saving { json, again }) = f.saving.take() else {
+	let Some(Saving { json, again, from }) = f.saving.take() else {
 		return;
 	};
 	let h = f.handle;
@@ -483,7 +486,10 @@ fn saved(app: &mut Rove, id: u64, state: SaveState) {
 			}
 			tracing::info!(id, path = %target.path.display(), checkpoint = again.checkpoint, "notebook saved");
 			if let Some(to) = again.to {
-				moved(app, id, to, again.rename);
+				// The new name may be the same file's (its letters' case, a
+				// link to it): then nothing was left behind.
+				let old = again.rename.filter(|_| file::document_path(app, h) != from);
+				moved(app, id, to, old);
 			}
 		},
 		SaveState::Failed(message) => {

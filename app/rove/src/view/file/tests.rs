@@ -276,6 +276,57 @@ fn owning_hub_routes_the_contents_not_the_suffix_and_never_promotes_markup() {
 	}
 }
 
+/// A notebook renamed to a link to itself is written through the link: the
+/// old file is the one just saved, so the rename removes nothing.
+#[cfg(unix)]
+#[test]
+fn a_notebook_renamed_to_a_link_to_itself_is_kept() {
+	use crate::view::{keymap::notebook::Chord, notebook};
+
+	fn wait(app: &mut Rove, what: &str, done: impl Fn(&Rove) -> bool) {
+		let deadline = Instant::now() + Duration::from_secs(10);
+		while !done(app) {
+			assert!(Instant::now() < deadline, "gave up waiting for {what}");
+			poll(app);
+			notebook::poll(app);
+			app.render();
+			thread::sleep(Duration::from_millis(5));
+		}
+	}
+
+	let dir = tempfile::tempdir().expect("tmp");
+	let (mut app, _) = window_on(&hub(), dir.path());
+	let empty = r#"{"cells":[],"nbformat":4,"nbformat_minor":5,"metadata":{}}"#;
+	let file = file_in(dir.path(), "real.ipynb", empty);
+	let link = file.path.with_file_name("latest.ipynb");
+	std::os::unix::fs::symlink(&file.path, &link).expect("a link");
+	let nb = open(&mut app, Open::new(file.clone(), Where::Tab)).expect("block");
+	wait(&mut app, "the notebook", |app| {
+		app.stage
+			.registered::<notebook::NotebookView>(nb)
+			.is_some_and(|v| v.phase == notebook::Phase::Ready)
+	});
+
+	notebook::run_chord(&mut app, Chord::Rename);
+	let [id] = app.system.dialogs().collect::<Vec<_>>()[..] else {
+		panic!("one question about the new name");
+	};
+	let answer = DialogResult::Save(Some(link.clone()));
+	rove_window::system::answer_dialog(&mut app, id, answer);
+	wait(&mut app, "the new name", |app| {
+		app.session
+			.pane(nb)
+			.and_then(Pane::notebook)
+			.is_some_and(|b| b.path == link)
+	});
+	// A renamed notebook's old file goes on a thread of its own.
+	let deadline = Instant::now() + Duration::from_millis(300);
+	while Instant::now() < deadline {
+		assert!(file.path.exists(), "the notebook itself was removed");
+		thread::sleep(Duration::from_millis(5));
+	}
+}
+
 /// A file dropped on a document links relative to the document's folder
 /// when they share more than the root.
 #[test]

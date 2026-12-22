@@ -84,6 +84,13 @@ pub fn open_document(app: &mut Rove, block: u64, file: &FileRef, create: bool) -
 	handle
 }
 
+/// Where handle `h`'s document is written, as its host spells it (links
+/// followed); `None` until it has opened.
+pub fn document_path(app: &Rove, h: DocHandle) -> Option<String> {
+	let doc = app.files.doc_of_handle(h)?;
+	(!doc.canonical.is_empty()).then(|| doc.canonical.clone())
+}
+
 /// Handle `h`'s document as it stands (`None`: the handle was closed or
 /// went with its block); [`Load::Opening`] until its host's hub is linked.
 pub fn document(app: &Rove, h: DocHandle) -> Option<DocState> {
