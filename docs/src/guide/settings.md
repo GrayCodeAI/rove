@@ -25,8 +25,9 @@ Every change applies at once.
 Settings live in `settings.json`, which holds only what you changed from
 the defaults. **Open settings.json** opens it and **Reload settings**
 applies edits made by hand; Settings › Advanced › Settings file shows where
-it is. Custom CSS themes go in the themes folder shown there ([Custom
-Themes](../guides/themes.md)).
+it is. While an edit leaves it invalid JSON, Rove runs on the defaults and
+saves no preference over it, saying which line to fix. Custom CSS themes go
+in the themes folder shown there ([Custom Themes](../guides/themes.md)).
 
 Rove keeps window and sidebar sizes, the parked panes’ position, recent
 databases and other last-used view options in

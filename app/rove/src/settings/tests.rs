@@ -339,6 +339,32 @@ fn an_unreadable_value_defaults_alone_and_saves_keep_what_did_not_read() {
 	);
 }
 
+/// A slip in a hand edit (a comma left behind) loads as the defaults. The
+/// next save must not replace the user's file with those: it says where the
+/// slip is, and once that is mended the file is saved as ever.
+#[test]
+fn a_settings_file_that_does_not_parse_is_left_alone_and_the_save_says_where() {
+	let dir = tempfile::tempdir().expect("temp dir");
+	let config = dir.path().join(FILE);
+	let slip = "{\n\t\"font_size\": 15,\n\t\"keybinds\": {\"ctrl+j\": \"new_tab\"},\n}\n";
+	std::fs::write(&config, slip).expect("write");
+	let mut settings = Settings::load_from(dir.path());
+	assert!(settings.keybinds.is_empty(), "the defaults");
+	settings.tabs_width = Some(294);
+	settings.copy_on_select = !settings.copy_on_select;
+	let error = write(dir.path(), settings.changes().expect("json")).expect_err("not over a slip");
+	assert!(error.to_string().contains("line 4"), "{error}");
+	assert_eq!(std::fs::read_to_string(&config).expect("read"), slip);
+
+	std::fs::write(&config, slip.replace("},\n}", "}\n}")).expect("mended");
+	let mut settings = Settings::load_from(dir.path());
+	assert_eq!((settings.font_size, settings.tabs_width), (15, Some(294)));
+	settings.font_size = 16;
+	write(dir.path(), settings.changes().expect("json")).expect("save");
+	let saved = Settings::load_from(dir.path());
+	assert_eq!((saved.font_size, saved.keybinds.len()), (16, 1));
+}
+
 #[test]
 fn removed_layout_names_and_null_widgets_load_leniently() {
 	let loaded: Settings =

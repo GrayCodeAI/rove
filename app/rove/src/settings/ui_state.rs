@@ -105,17 +105,35 @@ fn overlay(values: &mut Object, state: Object) {
 	}
 }
 
-/// The JSON object in `path`: empty when there is none or it doesn't parse
-/// (the next save writes a good one, as `settings.json` always did).
+/// The JSON object in `path`: empty when there is none.
+///
+/// # Errors
+/// When the file cannot be read, or doesn't parse
+/// ([`io::ErrorKind::InvalidData`], saying where).
 fn read(path: &Path) -> io::Result<Object> {
-	match fs::read(path) {
-		Ok(bytes) => Ok(serde_json::from_slice(&bytes).unwrap_or_else(|error| {
-			tracing::warn!(path = %path.display(), %error, "cannot parse; rewriting it");
-			Object::new()
-		})),
-		Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(Object::new()),
-		Err(e) => Err(e),
+	let bytes = match fs::read(path) {
+		Ok(bytes) => bytes,
+		Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(Object::new()),
+		Err(e) => return Err(e),
+	};
+	if bytes.trim_ascii().is_empty() {
+		return Ok(Object::new());
 	}
+	serde_json::from_slice(&bytes).map_err(|error| {
+		io::Error::new(io::ErrorKind::InvalidData, format!("{}: {error}", path.display()))
+	})
+}
+
+/// [`read`] for `state.json`, which only Rove writes: one that doesn't parse
+/// is empty, and the next save writes a good one.
+fn read_state(path: &Path) -> io::Result<Object> {
+	read(path).or_else(|error| {
+		if error.kind() != io::ErrorKind::InvalidData {
+			return Err(error);
+		}
+		tracing::warn!(%error, "cannot parse; rewriting it");
+		Ok(Object::new())
+	})
 }
 
 /// Writes `values` to `path` atomically, through a symlink to the file it
@@ -133,7 +151,7 @@ fn replace(path: &Path, values: &Object) -> io::Result<()> {
 /// the state an older Rove kept in `settings.json` to `state.json`.
 pub(super) fn restore(dir: &Path, values: &mut Object) -> io::Result<()> {
 	let state_path = path(dir);
-	let mut state = read(&state_path)?;
+	let mut state = read_state(&state_path)?;
 	let legacy = take(values);
 	let moved = if legacy.is_empty() {
 		Ok(())
@@ -151,10 +169,15 @@ pub(super) fn restore(dir: &Path, values: &mut Object) -> io::Result<()> {
 /// the settings did not read ([`super::keep_unread`]). A file whose content
 /// would not change is not written, so moving a pane neither rewrites nor
 /// reformats a hand-edited `settings.json`.
+///
+/// # Errors
+/// When a file cannot be read or written, or `settings.json` doesn't parse:
+/// a slip in a hand edit loaded as the defaults, and writing those would
+/// lose everything else it holds.
 pub(super) fn save(dir: &Path, mut changes: Object) -> io::Result<()> {
 	let local = take(&mut changes);
 	let state_path = path(dir);
-	let mut state = read(&state_path)?;
+	let mut state = read_state(&state_path)?;
 	if take(&mut state) != local {
 		overlay(&mut state, local);
 		replace(&state_path, &state)?;

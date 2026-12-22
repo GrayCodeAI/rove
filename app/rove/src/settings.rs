@@ -7,8 +7,9 @@
 //! (`writer`); a browser tab keeps the same JSON in the page's local storage.
 //! The file keeps only the values off their defaults (`Settings::changes`), so
 //! a default a later version changes reaches everyone who never picked that
-//! setting. A missing, unreadable or unparsable file yields the defaults;
-//! headless sessions never read or write it.
+//! setting. A missing, unreadable or unparsable file yields the defaults; an
+//! unparsable one is never written over (the save fails and says where the
+//! slip is). Headless sessions never read or write it.
 
 use std::{
 	cell::RefCell,
