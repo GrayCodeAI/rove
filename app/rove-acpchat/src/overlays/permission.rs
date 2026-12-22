@@ -18,11 +18,10 @@ use crate::{
 	view::tools::{diff_text, lang_of},
 };
 
-/// The permission sheet's key (one shows at a time; the rest queue).
-pub const KEY: &str = "permission";
-
-/// One permission request on screen.
+/// One permission request on screen (one shows at a time; the rest queue).
 pub struct Permission {
+	/// The overlay key.
+	key:      String,
 	/// The JSON-RPC id to answer.
 	id:       Value,
 	/// The request.
@@ -47,7 +46,8 @@ impl Permission {
 			.unwrap_or_else(|| {
 				rove_i18n::tr!("overlays_permission.allow_this_tool_call").into_owned()
 			});
-		let mut sheet = Self { id, request, question, order: Vec::new() };
+		let key = Self::key_for(&id);
+		let mut sheet = Self { key, id, request, question, order: Vec::new() };
 		let default = sheet.default();
 		let mut order: Vec<usize> = (0..sheet.request.options.len()).collect();
 		order.sort_by_key(|&i| {
@@ -59,6 +59,16 @@ impl Permission {
 		});
 		sheet.order = order;
 		sheet
+	}
+
+	/// The overlay key of the sheet for request `id`, its own: a click on its
+	/// buttons, or an answer from its card or a phone, that comes after it
+	/// closed never reaches the next request's sheet.
+	pub fn key_for(id: &Value) -> String {
+		let id = id
+			.to_string()
+			.replace(|c: char| !c.is_ascii_alphanumeric(), "-");
+		format!("permission-{id}")
 	}
 
 	/// The option Enter picks: the first `allow_once`, else `allow_always`.
@@ -160,7 +170,7 @@ fn path_text(path: &Path) -> String {
 
 impl Overlay for Permission {
 	fn key(&self) -> &str {
-		KEY
+		&self.key
 	}
 
 	fn docked(&self) -> bool {
@@ -215,7 +225,7 @@ impl Overlay for Permission {
 			})
 			.collect();
 		ui::col()
-			.key(KEY)
+			.key(self.key.as_str())
 			.role("omp.overlay.permission")
 			.child(
 				ui::col()
@@ -228,7 +238,7 @@ impl Overlay for Permission {
 					)
 					.children(self.detail()),
 			)
-			.child(actions_row(KEY, &buttons))
+			.child(actions_row(&self.key, &buttons))
 			.into()
 	}
 

@@ -9,13 +9,22 @@
 //! [`Step`], and the [`Effect`] a step carries is what the app does (answer
 //! the agent, switch a setting, open a session, open another overlay).
 
-use std::path::PathBuf;
+use std::{
+	path::PathBuf,
+	time::{Duration, Instant},
+};
 
 use rove_acp::{acp, traffic};
 use rove_sdk::{Key, Node, spans, ui, wire::Edit};
 use serde_json::Value;
 
 use crate::{Target, msg::Msg};
+
+/// How long nothing is pressed after a question of the agent's opens until it
+/// takes presses: one on its way by then was for the composer, or for the
+/// question before it. Less than Rove's needs-you cards wait (400 ms), which
+/// say it is answered once one of them is pressed.
+pub const REST: Duration = Duration::from_millis(350);
 
 /// What a node of an overlay reported, routed to the overlay by its key.
 #[derive(Clone, Debug)]
@@ -247,6 +256,9 @@ pub struct Stack {
 	/// The composer holds the keys under the docked question on top (a
 	/// click on its folded row lent them).
 	composer: bool,
+	/// When the agent's question on top opened, or was last pressed too soon
+	/// after that ([`REST`]); `None` once it takes presses.
+	unrested: Option<Instant>,
 }
 
 impl Stack {
@@ -257,6 +269,24 @@ impl Stack {
 		self.list.retain(|o| o.key() != overlay.key());
 		self.list.push(overlay);
 		self.composer = false;
+		self.unrested = None;
+	}
+
+	/// [`open`](Self::open) for a question of the agent's, which comes
+	/// unasked: it takes presses after a [`REST`].
+	pub fn ask(&mut self, question: impl Into<Box<dyn Overlay>>) {
+		self.open(question);
+		self.unrested = Some(Instant::now());
+	}
+
+	/// Whether a press at `now` comes too soon to answer the question on top
+	/// ([`REST`]).
+	fn early(&mut self, now: Instant) -> bool {
+		let early = self
+			.unrested
+			.is_some_and(|at| now.duration_since(at) < REST);
+		self.unrested = early.then_some(now);
+		early
 	}
 
 	/// Closes the overlay `key`; whether one was open.
@@ -309,16 +339,20 @@ impl Stack {
 		}
 	}
 
-	/// A key for the top overlay, unless it lent the composer the keys.
+	/// A key for the top overlay, unless it lent the composer the keys. A
+	/// question the agent just asked takes Esc alone, which refuses.
 	pub fn key_press(&mut self, key: &Key) -> Outcome {
 		if self.lent() {
 			return Outcome::Pass;
 		}
-		let Some(top) = self.list.last_mut() else {
+		let Some(top) = self.list.len().checked_sub(1) else {
 			return Outcome::Pass;
 		};
-		let step = top.key_press(key);
-		Outcome::Taken(self.apply(self.list.len() - 1, step))
+		if !key.is("escape") && self.early(Instant::now()) {
+			return Outcome::Taken(None);
+		}
+		let step = self.list[top].key_press(key);
+		Outcome::Taken(self.apply(top, step))
 	}
 
 	/// Pasted text for the top overlay's field, unless it lent the composer
@@ -333,6 +367,10 @@ impl Stack {
 		let at = self.list.iter().position(|o| o.key() == key)?;
 		if self.list[at].docked() {
 			self.composer = false;
+		}
+		let pressed = matches!(action, Action::Act(_) | Action::Activate(_));
+		if pressed && at + 1 == self.list.len() && self.early(Instant::now()) {
+			return None;
 		}
 		let step = self.list[at].action(action);
 		self.apply(at, step)
@@ -571,12 +609,19 @@ mod tests {
 			ui::col().key(self.key).into()
 		}
 
-		fn key_press(&mut self, _key: &Key) -> Step {
-			Step::Stay
+		fn key_press(&mut self, key: &Key) -> Step {
+			if key.is("enter") || key.is("escape") {
+				Step::Close
+			} else {
+				Step::Stay
+			}
 		}
 
-		fn action(&mut self, _action: Action) -> Step {
-			Step::Stay
+		fn action(&mut self, action: Action) -> Step {
+			match action {
+				Action::Act(_) => Step::Close,
+				_ => Step::Stay,
+			}
 		}
 	}
 
@@ -618,5 +663,27 @@ mod tests {
 			Some("dialog.ask.field"),
 			"the question has the keys again once the picker over it closes"
 		);
+	}
+
+	#[test]
+	fn a_press_on_its_way_as_the_agent_asks_is_no_answer() {
+		let enter = Key::named("enter");
+		let mut stack = Stack::default();
+		stack.ask(Sheet { key: "first", docked: true });
+		assert!(taken(stack.key_press(&enter)), "nor does the composer send its draft");
+		assert!(stack.contains("first"));
+		std::thread::sleep(REST);
+		stack.key_press(&enter);
+		assert!(!stack.contains("first"), "answered once it could be read");
+
+		stack.ask(Sheet { key: "next", docked: true });
+		stack.action("next", Action::Act("allow".into()));
+		assert!(stack.contains("next"), "the second click of a double click");
+		stack.key_press(&Key::named("escape"));
+		assert!(!stack.contains("next"), "Esc refuses at any time");
+
+		stack.open(Sheet { key: "opened", docked: true });
+		stack.key_press(&enter);
+		assert!(!stack.contains("opened"), "the user opened this one");
 	}
 }

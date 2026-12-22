@@ -33,6 +33,7 @@ use super::{
 };
 use crate::{
 	model::{Block, Tone},
+	overlay::REST,
 	transcript::End,
 	view::dock::Delivery,
 };
@@ -645,17 +646,23 @@ impl Chat {
 	/// The user runs `act` with `value` on node `id`, as Rove reports it.
 	fn act(&mut self, id: &str, act: &str, value: Value) {
 		self.app.render(&mut self.ui);
+		let input = self.reported(id, act, value);
+		assert!(matches!(input, rove_sdk::Input::Msg(..)), "nothing on {id} takes {act}");
+		self.app.input(&mut self.ui, input);
+	}
+
+	/// Rove's report that the user ran `act` with `value` on node `id`, read
+	/// by what the chat drew last.
+	fn reported(&mut self, id: &str, act: &str, value: Value) -> rove_sdk::Input<Msg> {
 		let event = json!({"ev": "action", "sf": SURFACE, "id": id, "act": act, "value": value});
 		let bytes = format!("\x1b_tsp;e;{event}\x1b\\").into_bytes();
 		self.input.send(bytes).expect("the terminal");
-		let input = self
+		self
 			.ui
 			.rove
 			.next(Some(Duration::ZERO))
 			.expect("reading the terminal")
-			.expect("the action");
-		assert!(matches!(input, rove_sdk::Input::Msg(..)), "nothing on {id} takes {act}");
-		self.app.input(&mut self.ui, input);
+			.expect("the action")
 	}
 
 	/// The user picks `dir` from the composer bar's folder chip.
@@ -715,6 +722,13 @@ impl Chat {
 		let asked = Event::Permission { id: json!(id), request };
 		self.app.event(&mut self.ui, asked);
 		self.app.show_waiting();
+	}
+
+	/// The Allow button of the permission sheet open.
+	fn allow_button(&self) -> String {
+		let sheet = self.app.overlays.dialog(DIALOG_ID).expect("a sheet");
+		let key = sheet.props().get("key").and_then(Value::as_str);
+		format!("{DIALOG_ID}.{}.actions.0", key.expect("its key"))
 	}
 
 	/// What the chat answered the agent's request `id`.
@@ -1076,6 +1090,28 @@ fn a_request_that_crosses_with_esc_is_cancelled_instead_of_asked() {
 	chat.submit("B", Delivery::Interrupt);
 	chat.ask(8, "ls");
 	assert!(chat.app.requests.blocker().is_some());
+}
+
+#[test]
+fn a_double_click_on_allow_leaves_the_next_request_alone() {
+	let allowed = json!({"outcome": {"outcome": "selected", "optionId": "allow"}});
+	let mut chat = Chat::agy();
+	chat.submit("A", Delivery::Interrupt);
+	chat.ask(7, "ls");
+	chat.ask(8, "rm -rf build");
+	std::thread::sleep(REST);
+	chat.app.render(&mut chat.ui);
+	let allow = chat.allow_button();
+	// Both clicks come before the chat draws the next request.
+	for _ in 0..2 {
+		let click = chat.reported(&allow, "click", Value::Null);
+		chat.app.input(&mut chat.ui, click);
+	}
+	assert!(chat.app.requests.blocker().is_some(), "nobody read the next one yet");
+	assert_eq!(chat.reply_to(7), allowed);
+	std::thread::sleep(REST);
+	chat.press("enter");
+	assert_eq!(chat.reply_to(8), allowed);
 }
 
 #[test]
