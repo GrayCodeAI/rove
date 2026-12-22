@@ -46,12 +46,15 @@
 //! scopes), Deny and Open in Rove. An answer goes to the program as the
 //! approval's own buttons send it, without bringing Rove forward, and the
 //! notification is replaced by the outcome ("Allowed once · omp
-//! continues"). Only a notification posted here answers ([`clicked`]): one
-//! a host pushed is whatever the push gateway sent, and a click on it, on
-//! any button, only opens its pane ([`bring_forward`]). A phone holds that by
-//! more than the id, which a push can choose: a button answers only for a pane
-//! this process posted a notification about and has not shown since
-//! ([`own`]).
+//! continues"). It answers the approval the notification showed alone: once
+//! that was answered in the pane and the program asks something else, a press
+//! on the notification still on show opens the pane instead
+//! ([`Notices::offered`]). Only a notification posted here answers
+//! ([`clicked`]): one a host pushed is whatever the push gateway sent, and a
+//! click on it, on any button, only opens its pane ([`bring_forward`]). A
+//! phone holds that by more than the id, which a push can choose: a button
+//! answers only for a pane this process posted a notification about and has
+//! not shown since ([`own`]).
 //!
 //! **Plugins post their own** (`cx:notify`, [`post_for_plugin`]), under
 //! Rove's name and only while Rove is not the active app, whatever the
@@ -130,6 +133,10 @@ pub struct Notices {
 	/// a phone answers an approval from a notification's button only for
 	/// these ([`own`]).
 	shown:   Vec<u64>,
+	/// The approval each pane's last notification offered to answer. The
+	/// notification may stay on show long after that one was answered in the
+	/// pane, so its buttons are held to it ([`answer_approval`]).
+	offered: HashMap<u64, Prompt>,
 	/// Permission to notify was asked for ahead ([`asks_ahead`]).
 	#[cfg(not(hosts))]
 	asked:   bool,
@@ -254,12 +261,18 @@ pub fn sync(app: &mut Rove) {
 	};
 	#[cfg(wasm)]
 	let pushed: Vec<(HostId, Pushes)> = Vec::new();
+	app.notices
+		.offered
+		.retain(|&pane, _| app.session.pane(pane).is_some());
 	for notification in due(&app.session, from, active, &pushed, &mut app.notices.posted) {
-		if app.notices.phase.is_some()
-			&& let Some(pane) = pane_of(&notification.id)
-			&& !app.notices.shown.contains(&pane)
-		{
-			app.notices.shown.push(pane);
+		if let Some(pane) = pane_of(&notification.id) {
+			match approval(&app.session, pane) {
+				Some(asked) => app.notices.offered.insert(pane, asked),
+				None => app.notices.offered.remove(&pane),
+			};
+			if app.notices.phase.is_some() && !app.notices.shown.contains(&pane) {
+				app.notices.shown.push(pane);
+			}
 		}
 		app.system.notify(notification);
 	}
@@ -518,9 +531,13 @@ fn approval(s: &Session, pane: u64) -> Option<Prompt> {
 }
 
 /// Answers the approval pane `pane` waits on from its notification; false
-/// when it no longer asks.
+/// when it no longer asks, or asks something else than the notification
+/// offered to answer ([`Notices::offered`]).
 fn answer_approval(app: &mut Rove, pane: u64, answer: Answer) -> bool {
-	let Some(asked) = approval(&app.session, pane) else {
+	let offered = app.notices.offered.get(&pane);
+	let Some(asked) =
+		approval(&app.session, pane).filter(|asked| offered.is_none_or(|offered| offered == asked))
+	else {
 		return false;
 	};
 	if !crate::needs::deliver(&mut app.session, pane, &asked, answer) {

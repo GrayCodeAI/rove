@@ -822,6 +822,11 @@ mod tests {
 	/// Makes pane `pane`'s program one that waits on an approval (a surface
 	/// node with `status:"ask"`): what it is sent from now on.
 	fn asking(session: &mut Session, pane: u64) -> Sent {
+		asking_to(session, pane, "Allow edit?")
+	}
+
+	/// The same, asking `question`.
+	fn asking_to(session: &mut Session, pane: u64, question: &str) -> Sent {
 		let sent = Sent::default();
 		let mut screen = rove_term::Screen::with_config(80, 24, rove_term::Config {
 			surfaces: true,
@@ -835,7 +840,7 @@ mod tests {
 			"ops": [["add", "ask", "s1", null, {
 				"id": "ask",
 				"k": "text",
-				"p": { "text": "Allow edit?", "status": "ask" },
+				"p": { "text": question, "status": "ask" },
 			}]],
 		});
 		for (verb, body) in [("q", hello), ("o", open), ("f", frame)] {
@@ -953,6 +958,45 @@ mod tests {
 		asking(&mut window.session, local);
 		assert!(notices::clicked(&mut window, &format!("pane:{local}"), Some("allow-once")));
 		assert!(!notices::take_raise(&mut window), "answered without coming forward");
+	}
+
+	#[test]
+	fn a_button_answers_only_the_approval_its_notification_showed() {
+		use rove_window::system::AppPhase;
+
+		use super::super::notices;
+		use crate::session::Alert;
+
+		// With Rove in the background a pane waits on an approval, and the
+		// window posts a notification with its buttons.
+		let mut app = desktop();
+		let pane = app.session.focus_id().expect("a pane");
+		asking(&mut app.session, pane);
+		notices::phase(&mut app, AppPhase::Background);
+		app.session
+			.record(pane, Alert::Waiting, String::from("Allow edit?"));
+		notices::sync(&mut app);
+
+		// That one was answered in the pane, and the program asks about
+		// something else by now. The notification is still on show, and
+		// "Allow once" is pressed on it, twice.
+		let sent = asking_to(&mut app.session, pane, "Allow push?");
+		let allowed = || String::from_utf8_lossy(&sent.lock()).contains(r#""act":"allow""#);
+		let id = format!("pane:{pane}");
+		for _ in 0..2 {
+			assert!(notices::clicked(&mut app, &id, Some("allow-once")));
+			assert!(!allowed(), "the user never saw this one");
+			assert!(asks(&app, pane), "it is still the user's to answer");
+			assert!(notices::take_raise(&mut app), "Rove comes forward on it instead");
+		}
+
+		// Once a notification showed the new one, its button answers it.
+		app.session
+			.record(pane, Alert::Waiting, String::from("Allow push?"));
+		notices::sync(&mut app);
+		assert!(notices::clicked(&mut app, &id, Some("allow-once")));
+		assert!(!notices::take_raise(&mut app), "answered: Rove stays where it is");
+		assert!(allowed(), "the answer went to the program");
 	}
 
 	#[test]
