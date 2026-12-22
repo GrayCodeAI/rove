@@ -1530,12 +1530,26 @@ fn open_to(session: &mut Session, rel: RelPath, focus: bool) {
 	session.files.generation += 1;
 }
 
-/// Runs a file operation; its outcome arrives through [`poll`].
+/// Runs a file operation on the shown root's host; its outcome arrives
+/// through [`poll`].
 pub fn run_op(session: &mut Session, op: Op, label: String, open: bool, rename: bool) {
-	let _span = tracing::debug_span!("filetree_operation").entered();
 	let Some(host) = session.files.root().map(|r| r.key.host) else {
 		return;
 	};
+	run_op_on(session, host, op, label, open, rename);
+}
+
+/// [`run_op`] on `host`, for paths chosen before a question or another wait:
+/// the root shown by then may be on another host.
+pub fn run_op_on(
+	session: &mut Session,
+	host: HostId,
+	op: Op,
+	label: String,
+	open: bool,
+	rename: bool,
+) {
+	let _span = tracing::debug_span!("filetree_operation").entered();
 	let files = &mut session.files;
 	files.next_op += 1;
 	let id = files.next_op;

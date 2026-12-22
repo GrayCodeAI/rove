@@ -81,12 +81,13 @@ enum Edit {
 	},
 }
 
-/// A question asked by a message box.
+/// A question asked by a message box, about items on a host: Files may show
+/// another one by the answer.
 enum Ask {
 	/// Trash these although some are dirty in an editor block.
-	TrashDirty(Vec<PathBuf>),
+	TrashDirty(hosts::HostId, Vec<PathBuf>),
 	/// Delete these permanently (the host has no trash).
-	Delete(Vec<PathBuf>),
+	Delete(hosts::HostId, Vec<PathBuf>),
 }
 
 /// Shows an operation's toast: errors in `--bad`, successes offering
@@ -98,8 +99,7 @@ pub fn toast(app: &mut Rove, text: &str, sub: &str, error: bool, undo: bool) {
 		&& sub.to_lowercase().contains("trash")
 	{
 		// The host has no trash: offer the permanent delete instead.
-		let _ = host;
-		confirm_delete(app, items);
+		confirm_delete(app, host, items);
 		return;
 	}
 	if super::super::phone::on(app) {
@@ -553,7 +553,7 @@ pub fn trash_selection(app: &mut Rove) {
 		checkbox: None,
 	};
 	crate::view::ask::message_box_then(app, message, move |app: &mut Rove, result| {
-		answer(app, Ask::TrashDirty(paths), &result);
+		answer(app, Ask::TrashDirty(host, paths), &result);
 	});
 }
 
@@ -568,13 +568,13 @@ fn trash(app: &mut Rove, host: hosts::HostId, items: Vec<PathBuf>) {
 	let label =
 		rove_i18n::tr!("files_carly.files_ops.moved_items_to_trash", items = count_label(&items));
 	app.tree.ops.trashing = (host != hosts::LOCAL).then(|| (host, items.clone()));
-	filetree::run_op(&mut app.session, Op::Trash { items }, label, false, false);
+	filetree::run_op_on(&mut app.session, host, Op::Trash { items }, label, false, false);
 	super::sync(app);
 }
 
-/// Asks before deleting `items` permanently (on the phone, in a sheet that
-/// names them, a warning tick as it asks).
-fn confirm_delete(app: &mut Rove, items: Vec<PathBuf>) {
+/// Asks before deleting `items` on `host` permanently (on the phone, in a
+/// sheet that names them, a warning tick as it asks).
+fn confirm_delete(app: &mut Rove, host: hosts::HostId, items: Vec<PathBuf>) {
 	if super::super::phone::on(app) {
 		let what = count_label(&items);
 		let spec = phone_sheet::Spec::new(rove_i18n::tr!(
@@ -601,7 +601,7 @@ fn confirm_delete(app: &mut Rove, items: Vec<PathBuf>) {
 				let items = items.clone();
 				crate::view::defer(doc, move |app| {
 					phone_sheet::close(app);
-					answer(app, Ask::Delete(items), &DialogResult::Message {
+					answer(app, Ask::Delete(host, items), &DialogResult::Message {
 						button:  0,
 						checked: false,
 					});
@@ -630,22 +630,19 @@ fn confirm_delete(app: &mut Rove, items: Vec<PathBuf>) {
 		checkbox: None,
 	};
 	crate::view::ask::message_box_then(app, message, move |app: &mut Rove, result| {
-		answer(app, Ask::Delete(items), &result);
+		answer(app, Ask::Delete(host, items), &result);
 	});
 }
 
 /// Message box `ask` answered `result`.
 fn answer(app: &mut Rove, ask: Ask, result: &DialogResult) {
 	let yes = matches!(result, DialogResult::Message { button: 0, .. });
-	let Some(host) = app.session.files.root().map(|r| r.key.host) else {
-		return;
-	};
 	match ask {
-		Ask::TrashDirty(items) if yes => trash(app, host, items),
-		Ask::Delete(items) if yes => {
+		Ask::TrashDirty(host, items) if yes => trash(app, host, items),
+		Ask::Delete(host, items) if yes => {
 			let label =
 				rove_i18n::tr!("files_carly.files_ops.deleted_items", items = count_label(&items));
-			filetree::run_op(&mut app.session, Op::Delete { items }, label, false, false);
+			filetree::run_op_on(&mut app.session, host, Op::Delete { items }, label, false, false);
 			super::sync(app);
 		},
 		_ => {},
@@ -1005,7 +1002,44 @@ pub fn toggle_glimpse(app: &mut Rove, row: usize) {
 
 #[cfg(test)]
 mod tests {
+	use std::time::{Duration, Instant};
+
 	use super::*;
+	use crate::{filetree::RootKey, session::Session, settings::Settings};
+
+	/// Files follows the focused block: once a host answers that it has no
+	/// trash, the tree may show another host, with a file at the same path.
+	#[test]
+	fn a_permanent_delete_stays_on_the_host_it_was_asked_about() {
+		let dir = tempfile::tempdir().expect("temp dir");
+		let (kept, next) = (dir.path().join("kept.txt"), dir.path().join("next"));
+		std::fs::write(&kept, "mine").expect("file");
+		let mut app = Rove::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+		app.session.set_wake(rove_thread::Wake::Noop);
+		filetree::show_root(&mut app.session, RootKey {
+			host: hosts::LOCAL,
+			path: dir.path().to_path_buf(),
+		});
+
+		app.tree.ops.trashing = Some((hosts::LOCAL + 1, vec![kept.clone()]));
+		toast(&mut app, "Couldn't move", "kept.txt has no trash", true, false);
+		let [id] = app.system.dialogs().collect::<Vec<_>>()[..] else {
+			panic!("one question");
+		};
+		let delete = DialogResult::Message { button: 0, checked: false };
+		rove_window::system::answer_dialog(&mut app, id, delete);
+
+		// A host runs its operations in order: once this one is done, so
+		// would be a delete sent here.
+		let op = Op::Create { path: next.clone(), dir: true };
+		filetree::run_op(&mut app.session, op, String::new(), false, false);
+		let start = Instant::now();
+		while !next.is_dir() {
+			assert!(start.elapsed() < Duration::from_secs(10), "the folder was never made");
+			std::thread::sleep(Duration::from_millis(5));
+		}
+		assert!(kept.exists(), "the other host's file was meant");
+	}
 
 	#[test]
 	fn free_names_count_up_from_two() {
