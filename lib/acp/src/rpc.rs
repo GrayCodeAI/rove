@@ -10,7 +10,7 @@
 //! and written is recorded ([`traffic`](crate::traffic),
 //! [`Connection::traffic_since`]), and wakes the caller too while a
 //! [`traffic::Watch`] lives. Dropping the connection closes stdin and kills
-//! the agent if it is still there after [`GRACE`].
+//! the agent, with what it started, if it is still there after [`GRACE`].
 //!
 //! The agent is kept out of the signals of the terminal its caller runs in:
 //! a closing pane hangs up on the caller, which then closes the session and
@@ -29,7 +29,7 @@ use std::{
 
 use flume::{Receiver, Sender};
 use parking_lot::Mutex;
-use rove_os::process::{read_lines, reap};
+use rove_os::process::read_lines;
 use rove_thread::{Qos, Wake};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -356,7 +356,7 @@ impl Connection {
 		if let Some(child) = child {
 			let (done, waited) = flume::bounded(1);
 			rove_os::io(Qos::Background).spawn(async move {
-				let _ = done.send_async(reap(child, GRACE).await.ok()).await;
+				let _ = done.send_async(reap(child).await.ok()).await;
 			});
 			let status = waited.recv().ok().flatten();
 			tracing::debug!(?status, "agent shut down");
@@ -376,7 +376,7 @@ impl Drop for Connection {
 		// closes stdin; a writer stuck on a full pipe is unstuck by the kill.
 		let child = self.shared.child.lock().take();
 		if let Some(child) = child {
-			rove_os::io(Qos::Background).spawn(reap(child, GRACE));
+			rove_os::io(Qos::Background).spawn(reap(child));
 		}
 	}
 }
@@ -481,7 +481,7 @@ async fn read(
 		Some(child) => {
 			let (done, waited) = flume::bounded(1);
 			rove_os::io(Qos::Background).spawn(async move {
-				let _ = done.send_async(reap(child, GRACE).await.ok()).await;
+				let _ = done.send_async(reap(child).await.ok()).await;
 			});
 			waited.recv_async().await.ok().flatten()
 		},
@@ -493,6 +493,25 @@ async fn read(
 	let stderr = shared.stderr.lock().iter().cloned().collect();
 	tracing::debug!(?status, "agent ended");
 	shared.push(Incoming::Closed { status, stderr });
+}
+
+/// Waits up to [`GRACE`] for `agent` to exit, then kills and reaps it.
+///
+/// What it started is killed with it: a hung agent no longer ends the
+/// commands its tools run, and behind a launcher (`npx`) it is the agent
+/// itself that would be left running. On Unix they share the process group
+/// it leads.
+async fn reap(mut agent: Child) -> io::Result<ExitStatus> {
+	if let Ok(Ok(status)) = tokio::time::timeout(GRACE, agent.wait()).await {
+		return Ok(status);
+	}
+	// Not reaped yet (it still has its id), so the group's id is not reused.
+	#[cfg(unix)]
+	if let Some(group) = agent.id() {
+		let _ = rove_os::process::signal_group(group, rove_os::process::Signal::Kill);
+	}
+	let _ = agent.start_kill();
+	agent.wait().await
 }
 
 /// The stderr task: keeps the last [`STDERR_LINES`] lines; `said` drops
@@ -570,21 +589,27 @@ mod tests {
 
 	const REAP_POLL: Duration = Duration::from_millis(20);
 
+	/// The pid the agent said on its stderr.
+	fn said_pid(conn: &Connection) -> u32 {
+		let deadline = Instant::now() + Duration::from_secs(10);
+		loop {
+			let said = conn.stderr_tail();
+			if let Some(pid) = said.first().and_then(|line| line.parse().ok()) {
+				return pid;
+			}
+			assert!(Instant::now() < deadline, "the agent never said a pid");
+			thread::sleep(REAP_POLL);
+		}
+	}
+
 	#[test]
 	fn shutdown_waits_for_the_reader_reaping_an_agent_that_closed_its_stdout() {
 		// Says its pid on stderr, closes stdout and reads until stdin closes.
 		let mut command = Command::new("sh");
 		command.args(["-c", "echo $$ >&2; exec >&-; read -r line; exec sleep 0.05"]);
 		let conn = spawn(command, Wake::Noop).unwrap();
+		let pid = said_pid(&conn);
 		let deadline = Instant::now() + Duration::from_secs(10);
-		let pid = loop {
-			let said = conn.stderr_tail();
-			if let Some(pid) = said.first().and_then(|line| line.parse::<u32>().ok()) {
-				break pid;
-			}
-			assert!(Instant::now() < deadline, "the agent never said its pid");
-			thread::sleep(REAP_POLL);
-		};
 		// The reader takes the agent once stdout closes and reaps it once
 		// shutdown closes its stdin.
 		while conn.shared.child.lock().is_some() {
@@ -593,6 +618,20 @@ mod tests {
 		}
 		conn.shutdown();
 		assert!(!rove_os::process::alive(pid), "shutdown returned while the agent still ran");
+	}
+
+	#[test]
+	fn killing_a_hung_agent_ends_what_it_started() {
+		// Doesn't look at its stdin closing while a command of its tools runs.
+		let mut command = Command::new("sh");
+		command.args(["-c", "sleep 30 & echo $! >&2; wait"]);
+		let conn = spawn(command, Wake::Noop).unwrap();
+		let tool = said_pid(&conn);
+		conn.shutdown();
+		assert!(
+			rove_os::process::exited_within(tool, Duration::from_secs(5)),
+			"the command outlived its agent"
+		);
 	}
 
 	#[test]
