@@ -754,12 +754,14 @@ impl Daemon {
 			return false;
 		};
 		tracing::info!(pane, id = cast.id, kept = to.is_some(), "pane recording ended");
+		// Before the recorder has the job: its thread sends the clip itself,
+		// and a window hears the recording ended before it gets the clip.
+		self.tell_cast(pane);
 		if !self.casts.send(Job::End { id: cast.id, to: to.clone() })
 			&& let Some(to) = &to
 		{
 			queue(to, &failed(pane, "the daemon's recorder stopped"));
 		}
-		self.tell_cast(pane);
 		self.update_sleep_state(pane);
 		true
 	}
