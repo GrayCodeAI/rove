@@ -666,6 +666,8 @@ pub struct AiStaging {
 	/// While the accepted units are staged: the op's ticket and the outcome
 	/// it reports once it succeeds.
 	applying:        Option<(u64, ai_stage::Outcome)>,
+	/// The files with accepted units ([`RepoSession::undo_ai_stage`]).
+	paths:           Vec<String>,
 }
 
 /// A file's diff read beside the open one ([`RepoSession::peek_file`]): the
@@ -695,7 +697,15 @@ impl AiStaging {
 		progress: String,
 		done: Option<Result<ai_stage::Outcome, String>>,
 	) -> Self {
-		Self { instruction, progress, done, reading: None, judge: None, applying: None }
+		Self {
+			instruction,
+			progress,
+			done,
+			reading: None,
+			judge: None,
+			applying: None,
+			paths: Vec::new(),
+		}
 	}
 }
 
@@ -2363,6 +2373,7 @@ impl RepoSession {
 			reading:     Some((ticket, ai)),
 			judge:       None,
 			applying:    None,
+			paths:       Vec::new(),
 		});
 		self.touch();
 	}
@@ -2374,6 +2385,21 @@ impl RepoSession {
 			self.canceled.extend(judge.tickets());
 		}
 		self.touch();
+	}
+
+	/// Unstages the files a finished AI staging staged, wholly or in part,
+	/// and dismisses its outcome. Staging journals no [`Record`], so
+	/// [`Self::undo`] would reverse the commit or pull before it.
+	pub fn undo_ai_stage(&mut self, notes: &mut Notes) {
+		let paths = self
+			.staging
+			.as_mut()
+			.map(|staging| std::mem::take(&mut staging.paths))
+			.unwrap_or_default();
+		if !paths.is_empty() {
+			self.run(Op::Unstage(paths), notes);
+		}
+		self.dismiss_ai_stage();
 	}
 
 	/// The AI staging tickets whose answers are no longer wanted, for the
@@ -2439,9 +2465,19 @@ impl RepoSession {
 		}
 		// `ai_stage` refuses to start unready, and `ready` never resets.
 		if let Some((op, outcome)) = stage {
+			let paths = match &op {
+				Op::StageSelection { lines, files } => lines
+					.iter()
+					.map(|(path, _)| path)
+					.chain(files)
+					.cloned()
+					.collect(),
+				_ => Vec::new(),
+			};
 			let ticket = self.submit(op);
 			if let Some(staging) = &mut self.staging {
 				staging.applying = Some((ticket, outcome));
+				staging.paths = paths;
 			}
 		}
 		if changed {
@@ -2789,11 +2825,11 @@ mod tests {
 	};
 
 	use super::{
-		HunkMove, NAV_DEPTH, Open, OpenMode, Quiet, RepoPlace, RepoSession, Selection, Travel,
-		adjacent, diff_hits, graph_hits, hunk_move,
+		AiStaging, HunkMove, NAV_DEPTH, Open, OpenMode, Quiet, RepoPlace, RepoSession, Selection,
+		Travel, adjacent, diff_hits, graph_hits, hunk_move,
 	};
 	use crate::{
-		GitConfig,
+		GitConfig, ai_stage,
 		model::{
 			Change, Commit, DiffDoc, DiffRequest, DiffRow, Line, RowKind, Scope, Snapshot, Working,
 			WorkingFile,
@@ -3380,6 +3416,34 @@ mod tests {
 		s.redo(&mut notes);
 		settle(&mut s, &mut notes, |s| s.running.is_empty() && !s.snap.working.is_dirty());
 		assert_eq!((s.undo.len(), s.redo.len()), (1, 0));
+	}
+
+	#[test]
+	fn undoing_an_ai_staging_unstages_its_files_and_reverses_nothing_else() {
+		let repo = TempRepo::new("ai-undo", 1);
+		let (mut s, mut notes) = open(&repo);
+		repo.write("new.txt", "hello\n");
+		s.run(Op::Stage(vec![String::from("new.txt")]), &mut notes);
+		settle(&mut s, &mut notes, |s| s.running.is_empty() && s.snap.working.staged().count() == 1);
+		s.set_summary("add new");
+		s.commit(false, &mut notes);
+		settle(&mut s, &mut notes, |s| s.running.is_empty() && !s.snap.working.is_dirty());
+		let head = repo.git(&["rev-parse", "HEAD"]);
+
+		repo.write("new.txt", "hello again\n");
+		s.run(Op::Stage(vec![String::from("new.txt")]), &mut notes);
+		settle(&mut s, &mut notes, |s| s.running.is_empty() && s.snap.working.staged().count() == 1);
+		let staged = Some(Ok(ai_stage::Outcome { staged_hunks: 1, ..ai_stage::Outcome::default() }));
+		s.staging = Some(AiStaging {
+			paths: vec![String::from("new.txt")],
+			..AiStaging::shown(String::from("greetings"), String::new(), staged)
+		});
+		s.undo_ai_stage(&mut notes);
+		settle(&mut s, &mut notes, |s| s.running.is_empty() && s.snap.working.staged().count() == 0);
+		assert_eq!(repo.git(&["rev-parse", "HEAD"]), head, "the commit before it stays");
+		assert_eq!((s.undo.len(), s.redo.len()), (1, 0));
+		assert_eq!(s.snap.working.unstaged().count(), 1);
+		assert!(s.staging.is_none());
 	}
 
 	#[test]

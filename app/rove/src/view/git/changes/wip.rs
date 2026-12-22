@@ -63,10 +63,9 @@ fn handle_action(app: &mut Rove, act: &WipAction) -> bool {
 		},
 		WipAction::UndoAiStage(sheet) => {
 			if let Some(origin) = sheet.origin(app) {
-				app.session.repos.with(&origin.root, |repo, notes| {
-					repo.undo(notes);
-					repo.dismiss_ai_stage();
-				});
+				app.session
+					.repos
+					.with(&origin.root, |repo, notes| repo.undo_ai_stage(notes));
 			}
 			touch::haptic(app, Haptic::Light);
 			app.render();
