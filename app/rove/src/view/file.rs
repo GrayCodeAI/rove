@@ -870,6 +870,11 @@ struct Doc {
 	saved_undo:  usize,
 	/// The last save failed (the block shows why, with the fix).
 	save_failed: Option<SaveFailed>,
+	/// Where the last save asked to go when it was a Save As: the name its
+	/// blocks take once the hub wrote it, and where a retry goes.
+	save_to:     Option<PathBuf>,
+	/// Its path as its hub last spelled it (canonical): where a save goes.
+	canonical:   String,
 	/// Blocks leaving once this save finishes.
 	leaving:     Vec<(u64, Leave)>,
 	/// The user kept their text over this disk version (its hash): the next
@@ -955,6 +960,8 @@ impl Doc {
 			saved: None,
 			saved_undo: 0,
 			save_failed: None,
+			save_to: None,
+			canonical: String::new(),
 			leaving: Vec::new(),
 			over: None,
 			size: 0,

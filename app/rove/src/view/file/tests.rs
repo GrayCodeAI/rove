@@ -1305,6 +1305,56 @@ fn a_file_renamed_while_open_saves_under_its_new_name() {
 	assert!(!old.path.exists(), "the old name stays gone");
 }
 
+/// A Save As that fails leaves its block on the file it shows, and Create
+/// folders then writes the place asked for, not the file it came from.
+#[test]
+fn a_failed_save_as_leaves_the_file_it_came_from_alone() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let (mut app, _) = window_on(&hub(), dir.path());
+	let file = file_in(dir.path(), "plan.md", "one\n");
+	let shown = open(&mut app, Open::new(file.clone(), Where::Beside)).expect("a file block");
+	until(&mut app, "the load", |app| settled_doc(app, shown).is_some());
+	type_first(&mut app, shown, "mine\n");
+	let to = file.path.with_file_name("missing").join("plan.md");
+
+	answer(&mut app, Ask::SaveAs(shown), &DialogResult::Save(Some(to.clone())));
+	until(&mut app, "the failure", |app| {
+		settled_doc(app, shown).is_some_and(|d| d.save_failed.is_some())
+	});
+	assert_eq!(shown_path(&app, shown), Some(file.path.clone()), "still the old file's block");
+	action(&mut app, shown, FileAction::CreateFolders);
+	until(&mut app, "the save", |app| settled_doc(app, shown).is_some_and(|d| d.saved.is_some()));
+	assert_eq!(std::fs::read_to_string(&to).expect("the copy"), "mine\none\n");
+	assert_eq!(std::fs::read_to_string(&file.path).expect("the file"), "one\n");
+	assert_eq!(shown_path(&app, shown), Some(to));
+}
+
+/// Save As moves the one buffer every window shares: a block in another
+/// window takes the new name too, as that is where its next save goes.
+#[test]
+fn a_save_as_in_another_window_renames_the_block_here() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let hub = hub();
+	let (mut app, _) = window_on(&hub, dir.path());
+	let file = file_in(dir.path(), "plan.md", "one\n");
+	let shown = open(&mut app, Open::new(file.clone(), Where::Beside)).expect("a file block");
+	until(&mut app, "the load", |app| settled_doc(app, shown).is_some());
+
+	let mut other = client::Files::new();
+	other.in_process(LOCAL, &hub);
+	let doc = other.open(&file, false);
+	hear(&mut other, "the other window's load", |e| matches!(e, FileEvent::Loaded { .. }));
+	let to = file.path.with_file_name("copy.md");
+	other.save(doc, Some(to.clone()), None);
+	until(&mut app, "the new name here", |app| shown_path(app, shown).as_ref() == Some(&to));
+}
+
+/// The path file block `block` shows.
+fn shown_path(app: &Rove, block: u64) -> Option<PathBuf> {
+	let shown = app.session.pane(block).and_then(Pane::file)?;
+	Some(shown.file.path.clone())
+}
+
 /// File block `block`'s document once it loaded, with unsaved text put
 /// back on a reopened one.
 fn settled_doc(app: &Rove, block: u64) -> Option<&Doc> {

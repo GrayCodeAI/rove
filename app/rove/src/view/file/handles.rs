@@ -274,9 +274,9 @@ pub(super) fn flush_handles(app: &mut Rove) -> bool {
 	changed
 }
 
-/// Saves document `doc` for the handle at `at` in [`Files::handles`]
-/// (moving it, the other handles on the document and the blocks showing
-/// it to `to` for Save As).
+/// Saves document `doc` for the handle at `at` in [`Files::handles`] (to
+/// `to` for Save As: everything on the document moves there once it is
+/// written, [`rebind`]).
 pub(super) fn save_handle(
 	app: &mut Rove,
 	at: usize,
@@ -289,24 +289,11 @@ pub(super) fn save_handle(
 	if let Some(d) = app.files.doc_mut(doc) {
 		let created = d.disk.is_none();
 		d.savers.push_back(Some((handle, created)));
+		d.save_to.clone_from(&to);
 	}
 	if create_dirs {
-		app.files.client.save_creating(doc, to.clone(), over);
+		app.files.client.save_creating(doc, to, over);
 	} else {
-		app.files.client.save(doc, to.clone(), over);
-	}
-	let Some(path) = to else {
-		return;
-	};
-	let from = app.files.handles[at].file.clone();
-	let to = FileRef { host: from.host, path };
-	follow(app, &from, &to);
-	if let Some(d) = app.files.doc_mut(doc) {
-		d.file = to.clone();
-	}
-	for b in &mut app.files.handles {
-		if b.doc == Some(doc) {
-			b.file = to.clone();
-		}
+		app.files.client.save(doc, to, over);
 	}
 }

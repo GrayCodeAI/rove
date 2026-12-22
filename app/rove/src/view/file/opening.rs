@@ -695,9 +695,27 @@ pub fn moved(app: &mut Rove, from: &FileRef, to: &FileRef) {
 	app.render();
 }
 
-/// Rebinds the blocks showing `from` to `to`, whose buffer the hub moves by
-/// itself (Save As): whether any block followed.
-pub(super) fn follow(app: &mut Rove, from: &FileRef, to: &FileRef) -> bool {
+/// Document `doc`'s buffer is `to`'s at its hub now (Save As, here or in
+/// another window): the blocks and handles on it go along, so the name they
+/// show is the one a save writes.
+pub(super) fn rebind(app: &mut Rove, doc: u64, to: PathBuf) {
+	let Some(from) = app.files.doc(doc).map(|d| d.file.clone()) else {
+		return;
+	};
+	let to = FileRef { host: from.host, path: to };
+	follow(app, &from, &to);
+	if let Some(d) = app.files.doc_mut(doc) {
+		d.file = to.clone();
+	}
+	for b in &mut app.files.handles {
+		if b.doc == Some(doc) {
+			b.file = to.clone();
+		}
+	}
+}
+
+/// Rebinds the blocks showing `from` to `to`: whether any followed.
+fn follow(app: &mut Rove, from: &FileRef, to: &FileRef) -> bool {
 	app.files.jumps.follow_rename(from, to);
 	let moved = app.session.file_moved(from, to);
 	if moved.is_empty() {

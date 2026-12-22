@@ -102,7 +102,10 @@ pub fn action(app: &mut Rove, id: u64, action: FileAction) {
 					.is_some_and(|d| d.save_failed.is_some())
 			}) =>
 		{
-			save(app, id);
+			match doc.and_then(|doc| app.files.doc(doc)?.save_to.clone()) {
+				Some(to) => save_to(app, id, Some(to)),
+				None => save(app, id),
+			}
 		},
 		FileAction::Retry => {
 			if let Some(doc) = doc {
@@ -143,13 +146,13 @@ pub fn action(app: &mut Rove, id: u64, action: FileAction) {
 		FileAction::Share => phone::share(app, id),
 		FileAction::CreateFolders => {
 			if let Some(doc) = doc {
-				let over = app.files.doc_mut(doc).and_then(|d| {
+				let (to, over) = app.files.doc_mut(doc).map_or_default(|d| {
 					d.saving = Some(app.ui.now);
 					d.savers.push_back(None);
 					d.save_failed = None;
-					d.over.take()
+					(d.save_to.clone(), d.over.take())
 				});
-				app.files.client.save_creating(doc, None, over);
+				app.files.client.save_creating(doc, to, over);
 			}
 		},
 	}

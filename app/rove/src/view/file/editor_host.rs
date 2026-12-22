@@ -224,6 +224,7 @@ pub(in crate::view) fn save(app: &mut Rove, id: u64, req: SaveRequest) {
 		d.saving = Some(now);
 		d.savers.push_back(None);
 		d.save_failed = None;
+		d.save_to.clone_from(&req.as_path);
 		d.over.take()
 	});
 	app.files.client.save(doc, req.as_path, over);

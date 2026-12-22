@@ -233,6 +233,7 @@ pub(super) fn save_block(app: &mut Rove, block: u64) -> Option<u64> {
 	if let Some(d) = app.files.doc_mut(doc) {
 		d.saving = Some(now);
 		d.savers.push_back(None);
+		d.save_to = None;
 	}
 	Some(doc)
 }
@@ -328,30 +329,7 @@ pub(super) fn answer(app: &mut Rove, ask: Ask, result: &DialogResult) {
 	}
 	match (ask, result) {
 		(Ask::SaveAs(block), DialogResult::Save(Some(path))) => {
-			if let Some(doc) = app.files.doc_of_block(block).map(|d| d.id) {
-				let to = path.clone();
-				app.files.client.save(doc, Some(to.clone()), None);
-				if let Some(d) = app.files.doc_mut(doc) {
-					d.saving = Some(app.ui.now);
-					d.savers.push_back(None);
-				}
-				let host = app
-					.session
-					.pane(block)
-					.and_then(Pane::file)
-					.map_or_default(|b| b.file.host);
-				let file = FileRef { host, path: to };
-				let from = app
-					.session
-					.pane(block)
-					.and_then(Pane::file)
-					.map(|b| b.file.clone());
-				if let Some(from) = from
-					&& follow(app, &from, &file)
-				{
-					app.render();
-				}
-			}
+			save_to(app, block, Some(path.clone()));
 		},
 		// Save, then close once it is written (a new file is created).
 		(Ask::Close(block), DialogResult::Message { button: 0, .. }) => {

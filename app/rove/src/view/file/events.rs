@@ -86,6 +86,16 @@ pub(super) fn apply(app: &mut Rove, event: FileEvent, now: f64) -> bool {
 			if clean && d.bar == Bar::Conflict {
 				d.bar = Bar::None;
 			}
+			// Saved As elsewhere, here or in another window: the hub's buffer
+			// is that file's now. The name asked for reads better than its
+			// canonical one.
+			let moved = (!first && d.canonical != meta.path).then(|| {
+				let asked = d.save_to.take();
+				asked
+					.filter(|to| d.save_failed.is_none() && to.is_absolute())
+					.unwrap_or_else(|| PathBuf::from(&meta.path))
+			});
+			d.canonical.clone_from(&meta.path);
 			d.size = size;
 			d.new_file = meta.disk.is_none() && first;
 			d.disk = meta.disk;
@@ -123,6 +133,9 @@ pub(super) fn apply(app: &mut Rove, event: FileEvent, now: f64) -> bool {
 			if clean {
 				let dirty = app.files.client.dirty(doc);
 				mark_dirty(app, doc, dirty);
+			}
+			if let Some(to) = moved {
+				rebind(app, doc, to);
 			}
 			true
 		},
@@ -210,6 +223,8 @@ pub(super) fn apply(app: &mut Rove, event: FileEvent, now: f64) -> bool {
 					});
 				}
 				d.disk_seq += 1;
+				// Opened again by the name it goes by here: no move.
+				d.canonical.clone_from(&meta.path);
 			}
 			apply(app, FileEvent::Meta { doc, meta, version, size, first: false }, now)
 		},
@@ -385,6 +400,7 @@ pub(super) fn apply(app: &mut Rove, event: FileEvent, now: f64) -> bool {
 			}
 			d.saving = None;
 			d.save_failed = None;
+			d.save_to = None;
 			if clean {
 				d.saved = Some(app.ui.now);
 				d.saved_undo = d.text.as_ref().map_or(0, |t| t.borrow().history.undo_len());
@@ -428,6 +444,7 @@ pub(super) fn apply(app: &mut Rove, event: FileEvent, now: f64) -> bool {
 			};
 			// A handle's save tells its handle only: no box, no bar.
 			if let Some((handle, _)) = d.savers.pop_front().flatten() {
+				d.save_to = None;
 				let state = match failure {
 					wire::SaveFailure::Changed(disk) => SaveState::Changed(disk),
 					wire::SaveFailure::Error(error) => {

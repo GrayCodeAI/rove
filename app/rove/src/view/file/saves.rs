@@ -16,13 +16,19 @@ pub fn save(app: &mut Rove, id: u64) {
 /// Immediately dispatches the save for file block `id` without re-triggering
 /// Format on Save.
 pub(super) fn save_now(app: &mut Rove, id: u64) {
+	save_to(app, id, None);
+}
+
+/// [`save_now`], to `to` for Save As: the blocks take that name once it is
+/// written ([`rebind`]), and a failed one leaves them on their file.
+pub(super) fn save_to(app: &mut Rove, id: u64, to: Option<PathBuf>) {
 	let _span = tracing::debug_span!("file_save", id).entered();
 	let version = app
 		.files
 		.doc_of_block(id)
 		.and_then(|d| d.text.as_ref())
 		.map_or_default(|t| t.borrow().version);
-	super::editor_host::save(app, id, SaveRequest { version, as_path: None, ask: false });
+	super::editor_host::save(app, id, SaveRequest { version, as_path: to, ask: false });
 }
 
 /// A local edit changed document `doc` (`dirty`: it now differs from the
