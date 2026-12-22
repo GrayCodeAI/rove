@@ -1781,21 +1781,24 @@ impl Settings {
 	}
 
 	/// Queues the settings to be written to [`config_dir`] off this thread
-	/// (a newer save replaces one still waiting).
+	/// (a newer save replaces one still waiting). Those still as in `base`,
+	/// what the saver last read or saved, are left as the file has them by
+	/// then ([`keep_theirs`]).
 	///
 	/// # Errors
 	/// No configuration directory, or the settings do not serialize. A failed
 	/// write comes later from [`save_failure`], waking `wake`.
 	#[cfg(native)]
-	pub fn save(&self, wake: rove_thread::Wake) -> io::Result<()> {
+	pub fn save(&self, base: &Self, wake: rove_thread::Wake) -> io::Result<()> {
 		let dir = config_dir().ok_or_else(|| {
 			io::Error::new(
 				io::ErrorKind::NotFound,
 				rove_i18n::tr!("core.settings_io.no_config_directory").into_owned(),
 			)
 		})?;
+		let base = base.changes().map_err(io::Error::other)?;
 		let changes = self.changes().map_err(io::Error::other)?;
-		writer::queue(writer::Save { dir, changes, wake });
+		writer::queue(writer::Save { dir, base, changes, wake });
 		Ok(())
 	}
 
@@ -1818,14 +1821,14 @@ impl Settings {
 		write(&dir, self.changes().map_err(io::Error::other)?)
 	}
 
-	/// Writes the settings to the page's local storage (`wake` is unused: the
-	/// write is done on return).
+	/// Writes the settings to the page's local storage, whole (`base` and
+	/// `wake` are unused: the write is done on return).
 	///
 	/// # Errors
 	/// No local storage, or the browser refused the write.
 	#[cfg(wasm)]
-	pub fn save(&self, wake: rove_thread::Wake) -> io::Result<()> {
-		let _ = wake;
+	pub fn save(&self, base: &Self, wake: rove_thread::Wake) -> io::Result<()> {
+		let _ = (base, wake);
 		let storage = local_storage().ok_or_else(|| {
 			io::Error::new(
 				io::ErrorKind::NotFound,
@@ -1911,6 +1914,60 @@ fn keep_unread(
 	}
 }
 
+/// Gives back to every preference that `changes` has as `base` does (both what
+/// [`Settings::changes`] keeps, at the dotted `path`) its value in `old`, the
+/// file's now, or none when that has none. What differs there was changed by
+/// others since the saver read it (the tray, the daemon for another machine's
+/// window, a hand edit) and is not this save's to undo.
+#[cfg(native)]
+fn keep_theirs(
+	changes: &mut Map<String, Value>,
+	base: &Map<String, Value>,
+	old: &Map<String, Value>,
+	path: &str,
+) {
+	// What a retired setting became is not in the file yet: this save adds it.
+	if path.is_empty() && RETIRED.iter().any(|&key| old.contains_key(key)) {
+		return;
+	}
+	let none = Map::new();
+	let mut keys: Vec<&String> = base.keys().chain(old.keys()).collect();
+	keys.sort_unstable();
+	keys.dedup();
+	for key in keys {
+		let dotted = if path.is_empty() {
+			key.clone()
+		} else {
+			format!("{path}.{key}")
+		};
+		if schema::is_section(&dotted) {
+			let base = base.get(key).and_then(Value::as_object).unwrap_or(&none);
+			let old = old.get(key).and_then(Value::as_object).unwrap_or(&none);
+			let section = changes
+				.entry(key.clone())
+				.or_insert_with(|| Value::Object(Map::new()));
+			if let Value::Object(fields) = section {
+				keep_theirs(fields, base, old, &dotted);
+				if fields.is_empty() {
+					changes.shift_remove(key);
+				}
+			}
+			continue;
+		}
+		if changes.get(key) != base.get(key) {
+			continue;
+		}
+		match old.get(key) {
+			Some(value) => {
+				changes.insert(key.clone(), value.clone());
+			},
+			None => {
+				changes.shift_remove(key);
+			},
+		}
+	}
+}
+
 /// Root keys earlier releases wrote that [`Settings::migrate`] carried over:
 /// a save drops them, so a successor the user changed since (an emptied
 /// widget bar) is not migrated again. `chat_work` and `chat_thinking` never
@@ -1974,11 +2031,18 @@ fn prune(values: &mut Map<String, Value>, defaults: &Map<String, Value>, path: &
 /// Write both parts of the snapshot, leaving unchanged files alone.
 #[cfg(native)]
 fn write(dir: &Path, changes: Value) -> io::Result<()> {
+	write_since(dir, None, changes)
+}
+
+/// [`write`] that also leaves alone what others changed in `settings.json`
+/// since the settings were `base` ([`keep_theirs`]).
+#[cfg(native)]
+fn write_since(dir: &Path, base: Option<&Value>, changes: Value) -> io::Result<()> {
 	let _span = tracing::debug_span!("settings_save", path = %dir.display()).entered();
 	let Value::Object(changes) = changes else {
 		unreachable!("settings serialize as an object")
 	};
-	ui_state::save(dir, changes)
+	ui_state::save(dir, base.and_then(Value::as_object), changes)
 }
 
 /// The window's own settings a plugin UI's `settings` capability reads

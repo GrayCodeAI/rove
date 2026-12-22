@@ -196,6 +196,9 @@ pub struct Session {
 	/// settings include: those up to its own last save or the last it took
 	/// on ([`Self::follow_saved`]).
 	saves_seen:            u64,
+	/// The settings as last read from the file, saved or taken on: a save
+	/// writes what differs from them ([`Settings::save`]).
+	settings_read:         Settings,
 	/// The private home an ephemeral session's programs run in, removed
 	/// with the session ([`rove_login::home`], [`home_dir`],
 	/// [`scratch_dir`]).
@@ -688,6 +691,7 @@ impl Session {
 			},
 			panes: Vec::new(),
 			stage_size: rove_math::Size::new(1.0, 1.0),
+			settings_read: settings.clone(),
 			settings,
 			themes,
 			out: Outbox {
@@ -4199,6 +4203,7 @@ impl Session {
 	pub fn reload_settings(&mut self) {
 		if !self.ephemeral {
 			self.settings = Settings::load();
+			self.settings_read = self.settings.clone();
 		}
 		self.apply_reloaded();
 	}
@@ -4209,6 +4214,7 @@ impl Session {
 	pub fn follow_saved(&mut self) -> Option<Settings> {
 		let (saves, settings) = crate::settings::saved_since(self.saves_seen)?;
 		self.saves_seen = saves;
+		self.settings_read = settings.clone();
 		let old = std::mem::replace(&mut self.settings, settings);
 		self.apply_reloaded();
 		Some(old)
@@ -4284,10 +4290,14 @@ impl Session {
 		if self.ephemeral {
 			return;
 		}
-		if let Err(error) = self.settings.save(self.wakes.wake.clone()) {
+		if let Err(error) = self
+			.settings
+			.save(&self.settings_read, self.wakes.wake.clone())
+		{
 			tracing::error!(error = %error, "cannot save session settings");
 			self.out.toasts.push(unsaved_toast(error.to_string()));
 		}
+		self.settings_read = self.settings.clone();
 		self.saves_seen = crate::settings::publish(&self.settings);
 	}
 

@@ -584,6 +584,86 @@ fn a_first_run_answer_survives_a_save_that_has_not_answered() {
 	assert_eq!(saved["font_size"], serde_json::json!(16));
 }
 
+/// The tray turning Share Sessions off, the daemon saving another machine's
+/// window's edit and a hand edit all change the file under a window that
+/// holds what it read before. The window's next save writes what it changed
+/// itself and undoes none of theirs.
+#[test]
+fn a_save_undoes_nothing_others_changed_in_the_file_since() {
+	let dir = tempfile::tempdir().expect("temp dir");
+	let config = dir.path().join(FILE);
+	let put = |json: Value| std::fs::write(&config, json.to_string()).expect("write");
+	let get =
+		|| serde_json::from_slice::<Value>(&std::fs::read(&config).expect("read")).expect("json");
+	let save = |base: &Settings, window: &Settings| {
+		let base = base.changes().expect("json");
+		write_since(dir.path(), Some(&base), window.changes().expect("json")).expect("save");
+	};
+	put(serde_json::json!({
+		"font_size": 15, "copy_on_select": true, "cursor": {"blink": false}, "from_a_newer_rove": 1
+	}));
+	let read = Settings::load_from(dir.path());
+	put(serde_json::json!({
+		"font_size": 15, "share_sessions": false, "cursor": {"blink": false, "glide": 90},
+		"from_a_newer_rove": 2
+	}));
+	let mut window = Settings { font_size: 16, ..read.clone() };
+	save(&read, &window);
+	assert_eq!(
+		get(),
+		serde_json::json!({
+			"font_size": 16, "share_sessions": false, "cursor": {"blink": false, "glide": 90},
+			"from_a_newer_rove": 2
+		})
+	);
+	// It still holds its old copy at its next save; its own changes win.
+	let last = window.clone();
+	window.cursor.blink = true;
+	window.cursor.glide = 60;
+	save(&last, &window);
+	assert_eq!(
+		get(),
+		serde_json::json!({
+			"font_size": 16, "share_sessions": false, "cursor": {"glide": 60}, "from_a_newer_rove": 2
+		})
+	);
+
+	// What replaced a retired setting is in no file until a save puts it there.
+	put(serde_json::json!({"dim_unfocused": false}));
+	let read = Settings::load_from(dir.path());
+	save(&read, &Settings { font_size: 16, ..read.clone() });
+	assert_eq!(get(), serde_json::json!({"unfocused_dim": 0, "font_size": 16}));
+}
+
+/// The window takes a queued save for done. One that fails leaves its
+/// changes to the next, which would otherwise take them for the file's.
+#[test]
+fn what_a_failed_save_had_to_write_goes_with_the_next_one() {
+	let root = tempfile::tempdir().expect("temp dir");
+	let dir = root.path().join("config");
+	std::fs::write(&dir, "in the way").expect("a file where the folder goes");
+	let queue = |base: &Settings, window: &Settings| {
+		writer::queue(writer::Save {
+			dir:     dir.clone(),
+			base:    base.changes().expect("json"),
+			changes: window.changes().expect("json"),
+			wake:    rove_thread::Wake::Noop,
+		});
+		flush();
+	};
+	let read = Settings::default();
+	let first = Settings { font_size: 16, ..read.clone() };
+	queue(&read, &first);
+	assert!(save_failure().is_some());
+	std::fs::remove_file(&dir).expect("out of the way");
+	std::fs::create_dir(&dir).expect("the folder");
+	std::fs::write(dir.join(FILE), br#"{"share_sessions": false}"#).expect("write");
+	queue(&first, &Settings { copy_on_select: true, ..first.clone() });
+	assert_eq!(save_failure(), None);
+	let saved = Settings::load_from(&dir);
+	assert_eq!((saved.font_size, saved.copy_on_select, saved.share_sessions), (16, true, false));
+}
+
 #[test]
 fn old_fold_switches_carry_over_to_the_fold_switches() {
 	let dir = std::env::temp_dir().join(format!("rove-settings-chat-{}", std::process::id()));

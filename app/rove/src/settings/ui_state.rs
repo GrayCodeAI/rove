@@ -166,15 +166,17 @@ pub(super) fn restore(dir: &Path, values: &mut Object) -> io::Result<()> {
 
 /// Saves `changes` ([`Settings::changes`]) for `dir`: the state to
 /// `state.json`, the rest to `settings.json` with what that file held that
-/// the settings did not read ([`super::keep_unread`]). A file whose content
-/// would not change is not written, so moving a pane neither rewrites nor
-/// reformats a hand-edited `settings.json`.
+/// the settings did not read ([`super::keep_unread`]) and what others changed
+/// in it since the settings were `base` ([`super::keep_theirs`]; a file that
+/// is gone is written whole). A file whose content would not change is not
+/// written, so moving a pane neither rewrites nor reformats a hand-edited
+/// `settings.json`.
 ///
 /// # Errors
 /// When a file cannot be read or written, or `settings.json` doesn't parse:
 /// a slip in a hand edit loaded as the defaults, and writing those would
 /// lose everything else it holds.
-pub(super) fn save(dir: &Path, mut changes: Object) -> io::Result<()> {
+pub(super) fn save(dir: &Path, base: Option<&Object>, mut changes: Object) -> io::Result<()> {
 	let local = take(&mut changes);
 	let state_path = path(dir);
 	let mut state = read_state(&state_path)?;
@@ -186,6 +188,11 @@ pub(super) fn save(dir: &Path, mut changes: Object) -> io::Result<()> {
 	let mut old = read(&config)?;
 	let previous = old.clone();
 	take(&mut old);
+	if let Some(base) = base
+		&& config.exists()
+	{
+		super::keep_theirs(&mut changes, base, &old, "");
+	}
 	super::keep_unread(&mut changes, old, &[], &Settings::default());
 	if previous != changes {
 		replace(&config, &changes)?;

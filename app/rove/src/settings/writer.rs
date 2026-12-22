@@ -15,6 +15,9 @@ use serde_json::Value;
 pub(super) struct Save {
 	/// The folder `settings.json` goes in.
 	pub dir:     PathBuf,
+	/// [`Self::changes`] as the window last read or saved them: what this
+	/// save adds is the difference.
+	pub base:    Value,
 	/// The settings off their defaults (`Settings::changes`).
 	pub changes: Value,
 	/// Woken when the write fails.
@@ -30,6 +33,9 @@ struct State {
 	writing: bool,
 	/// Why the last write failed, until a window takes it.
 	failure: Option<String>,
+	/// The [`Save::base`] of the last write, when it failed: the next save
+	/// has its difference to write too.
+	unsaved: Option<Value>,
 }
 
 /// The shared state and its signal (a save queued, a write done).
@@ -44,14 +50,22 @@ static STARTED: LazyLock<bool> = LazyLock::new(|| {
 		.is_ok()
 });
 
-/// Hands `save` to the thread.
-pub(super) fn queue(save: Save) {
-	if !*STARTED {
+/// Hands `save` to the thread. What the save it replaces or the one that
+/// failed before it still had to write goes with it.
+pub(super) fn queue(mut save: Save) {
+	let started = *STARTED;
+	let (state, signal) = &*STATE;
+	let mut guard = state.lock();
+	let replaced = guard.queued.take().map(|replaced| replaced.base);
+	if let Some(base) = guard.unsaved.take().or(replaced) {
+		save.base = base;
+	}
+	if !started {
+		drop(guard);
 		write(save);
 		return;
 	}
-	let (state, signal) = &*STATE;
-	state.lock().queued = Some(save);
+	guard.queued = Some(save);
 	signal.notify_all();
 }
 
@@ -87,10 +101,18 @@ fn run() {
 
 /// Writes `save`, keeping and reporting a failure.
 fn write(save: Save) {
-	let Err(error) = super::write(&save.dir, save.changes) else {
+	let Save { dir, base, changes, wake } = save;
+	let Err(error) = super::write_since(&dir, Some(&base), changes) else {
 		return;
 	};
 	tracing::error!(%error, "cannot save settings");
-	STATE.0.lock().failure = Some(error.to_string());
-	save.wake.wake();
+	{
+		let mut state = STATE.0.lock();
+		state.failure = Some(error.to_string());
+		match &mut state.queued {
+			Some(next) => next.base = base,
+			None => state.unsaved = Some(base),
+		}
+	}
+	wake.wake();
 }
