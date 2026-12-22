@@ -572,10 +572,14 @@ impl Needs {
 			let cards = &mut stacks[at].cards;
 			let fold = fold(&item.title);
 			let pane = item.key.pane();
-			match cards
-				.iter_mut()
-				.find(|c| c.fold == fold && !c.keys.iter().any(|k| k.pane() == pane))
-			{
+			match cards.iter_mut().find(|c| {
+				let front = self.item(c.front()).and_then(|i| i.prompt.as_ref());
+				c.fold == fold
+					&& !c.keys.iter().any(|k| k.pane() == pane)
+					&& front
+						.zip(item.prompt.as_ref())
+						.is_none_or(|(front, prompt)| same_ask(front, prompt))
+			}) {
 				Some(card) => card.keys.push(item.key),
 				None => cards.push(Card { keys: vec![item.key], fold }),
 			}
@@ -806,6 +810,16 @@ fn fold(title: &str) -> String {
 	out
 }
 
+/// Whether prompts `a` and `b`, whose titles fold, are one ask: an answer
+/// to their card goes to both, an option by its place. All the card shows of
+/// them is the same to the letter then, and none of it was cut.
+fn same_ask(a: &Prompt, b: &Prompt) -> bool {
+	let cut = std::iter::once(&a.text)
+		.chain(&a.options)
+		.any(|text| text.ends_with('…'));
+	!cut && (&a.text, &a.detail, &a.options) == (&b.text, &b.detail, &b.options)
+}
+
 /// Sets `slot` to `value`; true when that changed it.
 fn set<T: PartialEq>(slot: &mut T, value: T) -> bool {
 	if *slot == value {
@@ -986,6 +1000,62 @@ mod tests {
 		assert_eq!(shows(&needs, Shelf::Stage), [(Group::Approvals, vec![
 			vec![fed[0].0, fed[1].0],
 			vec![fed[2].0]
+		])]);
+	}
+
+	#[test]
+	fn asks_that_differ_in_an_option_a_letter_or_what_was_cut_never_share_a_card() {
+		/// Pane `pane`'s program asks `question` with `options` in a sheet.
+		fn ask(s: &mut Session, pane: u64, question: &str, options: [&str; 2]) {
+			let screen = Screen::with_config(80, 24, rove_term::Config {
+				surfaces: true,
+				..rove_term::Config::default()
+			});
+			let feed = Inbox::new();
+			s.pane_mut(pane).expect("a pane").term = Some(Terminal::remote(screen, Played, &feed));
+			let row = |i: usize| {
+				serde_json::json!({
+					"id": format!("ask.{i}"), "k": "item",
+					"p": {"role": "omp.ask.option", "spans": [{"t": options[i]}]}
+				})
+			};
+			let open = serde_json::json!({"id": "s1", "mode": "inline", "role": "omp.session"});
+			let frame = serde_json::json!({"sf": "s1", "s": 1, "ops": [[
+				"add", "ask", "s1", null,
+				{"id": "ask", "k": "col", "p": {"role": "omp.overlay.ask"}, "c": [
+					{"id": "ask.q", "k": "md", "p": {"role": "omp.ask.question", "md": question}},
+					{"id": "ask.l", "k": "list", "p": {"role": "omp.ask.options"}, "c": [row(0), row(1)]}
+				]}
+			]]});
+			let said = format!("\x1b_tsp;o;{open}\x1b\\\x1b_tsp;f;{frame}\x1b\\");
+			play(s, &(pane, feed), &[QUESTION, said.as_bytes()].concat());
+		}
+
+		let (mut s, fed) = session();
+		let mut needs = Needs::default();
+		let [a, b, c, d] = [0, 1, 2, 3].map(|at| fed[at].0);
+		let proceed = "How should I proceed?";
+		ask(&mut s, a, proceed, ["Keep the data", "Stop"]);
+		ask(&mut s, b, proceed, ["Drop the table", "Stop"]);
+		ask(&mut s, c, proceed, ["Keep the data", "Stop"]);
+		ask(&mut s, d, "How should I PROCEED?", ["Keep the data", "Stop"]);
+		needs.sync(&s, 0.0);
+		assert_eq!(shows(&needs, Shelf::Stage), [(Group::Questions, vec![
+			vec![a, c],
+			vec![b],
+			vec![d]
+		])]);
+		// Cut short, they may go on differently.
+		let long = format!("{}?", "May I ".repeat(40));
+		for pane in [a, b, c, d] {
+			ask(&mut s, pane, &long, ["Yes", "No"]);
+		}
+		needs.sync(&s, 1.0);
+		assert_eq!(shows(&needs, Shelf::Stage), [(Group::Questions, vec![
+			vec![a],
+			vec![b],
+			vec![c],
+			vec![d]
 		])]);
 	}
 
