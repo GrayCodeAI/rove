@@ -306,6 +306,13 @@ impl Host {
 		Ok(None)
 	}
 
+	/// Kills the commands still running; their terminals stay.
+	pub(crate) fn kill_all(&self) {
+		for terminal in self.terminals.values() {
+			terminal.kill();
+		}
+	}
+
 	/// The unreleased terminal `id`, synced.
 	fn live(&mut self, id: &acp::TerminalId) -> Result<&mut Terminal, RpcError> {
 		let terminal = self
@@ -320,9 +327,7 @@ impl Host {
 
 impl Drop for Host {
 	fn drop(&mut self) {
-		for terminal in self.terminals.values() {
-			terminal.kill();
-		}
+		self.kill_all();
 	}
 }
 

@@ -170,6 +170,13 @@ impl Client {
 			.notify(CANCEL_REQUEST, &json!({ "requestId": id }));
 	}
 
+	/// Kills the commands still running in the agent's terminals; the
+	/// terminals stay. Dropping the client does so too, but after a
+	/// [`shutdown`](Self::shutdown) that is once the agent is gone.
+	pub fn kill_terminals(&self) {
+		self.host.kill_all();
+	}
+
 	/// Closes the agent's stdin and waits up to [`rpc::GRACE`] for it to
 	/// exit, then kills it, so the agent never outlives the caller.
 	pub fn shutdown(self) {

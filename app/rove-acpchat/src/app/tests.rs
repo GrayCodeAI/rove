@@ -1076,6 +1076,40 @@ fn restarting_an_agent_that_ended_too_soon_reopens_the_session_asked_for() {
 	}
 }
 
+#[cfg(unix)]
+#[test]
+fn leaving_ends_the_agents_commands_before_it_waits_for_the_agent() {
+	let mut chat = Chat::with(json!({
+		"protocolVersion": 1,
+		"agentCapabilities": {"sessionCapabilities": {"close": {}}},
+	}));
+	let dir = chat.app.launch.cwd.clone();
+	// Runs a command in the chat's terminal and, told to close its session,
+	// looks for a second whether the command ends.
+	let run = json!({"jsonrpc": "2.0", "id": 1, "method": "terminal/create", "params": {
+		"sessionId": "s1", "command": "echo $$ > command; exec sleep 30"}});
+	let script = format!(
+		r#"printf '%s\n' '{run}'
+		while read -r line; do case $line in *session/close*) break ;; esac; done
+		for _ in 1 2 3 4 5 6 7 8 9 10; do
+			kill -0 "$(cat command)" || exec touch ended
+			sleep 0.1
+		done"#
+	);
+	let mut agent = Command::new("sh");
+	agent.current_dir(&dir).args(["-c", script.as_str()]);
+	let client = Client::spawn(agent, dir.clone(), Wake::Noop).expect("the agent");
+	chat.app.agent.client = Some(client);
+	let deadline = Instant::now() + Duration::from_secs(10);
+	while !dir.join("command").exists() {
+		assert!(Instant::now() < deadline, "the command never ran");
+		chat.app.poll(&mut chat.ui);
+		std::thread::sleep(Duration::from_millis(10));
+	}
+	chat.app.stop_agent();
+	assert!(dir.join("ended").exists(), "it ran on while the chat waited for the agent");
+}
+
 #[test]
 fn a_request_that_crosses_with_esc_is_cancelled_instead_of_asked() {
 	let mut chat = Chat::agy();

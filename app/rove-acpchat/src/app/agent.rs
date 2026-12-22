@@ -411,10 +411,15 @@ impl App {
 	/// Stops the agent: `session/close` for the open session when supported
 	/// (its answer awaited up to [`CLOSE_WAIT`]), then its stdin closes and it
 	/// is reaped (killed if it lingers), so it never outlives the chat.
+	///
+	/// The commands it runs in the chat's terminals end first: a closed
+	/// pane's program is killed 200 ms after its hangup, waiting or not, and
+	/// nothing else ends them.
 	pub(super) fn stop_agent(&mut self) {
 		let Some(mut client) = self.agent.client.take() else {
 			return;
 		};
+		client.kill_terminals();
 		if self.agent.can_close()
 			&& let Some(session) = &self.session.id
 		{
