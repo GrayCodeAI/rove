@@ -82,6 +82,13 @@ pub(super) fn run(cli: &str, args: &[String]) -> ExitCode {
 	}
 }
 
+/// Whether agent CLI `cli` typed with `args` opens a session and waits there
+/// for its user: the arguments hold no prompt, and [`grammar`] knows them
+/// all. `false` for a CLI it doesn't know.
+pub fn waits(cli: &str, args: &[String]) -> bool {
+	grammar::chat(cli, args).is_some_and(|chat| chat.prompt.is_none())
+}
+
 /// Saves the user's answer to whether typed agent CLIs open in Rove's chat
 /// (`agents.auto_acp`), re-read so the file's other settings stand.
 fn answer(opens_chats: bool) {

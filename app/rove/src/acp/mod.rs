@@ -40,6 +40,7 @@ use rove_acp::{
 use rove_acpchat::{Exit, ForkHook, ForkRequest, Forward, Launch, Start, Target};
 
 use self::args::Invocation;
+pub use self::typed::waits;
 use crate::{
 	daemon::identity::{PANE_ENV, PANE_SOCKET_ENV},
 	exec,

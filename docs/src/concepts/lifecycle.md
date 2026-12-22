@@ -145,7 +145,9 @@ and then restores the saved panes. Shells come back as login shells; one
 that was running an agent CLI (`claude`, `codex`, `omp`, …), a terminal
 editor, a monitor or a pager runs that command line again at its first
 prompt, and agent sessions that reported their id resume. Anything else
-(builds, servers, scripts) is not run again. A plugin block comes back as
+(builds, servers, scripts) is not run again, and neither is an agent CLI's
+command line that may hold a task (`claude "fix the tests"`, `codex exec
+…`), so no agent does its work twice. A plugin block comes back as
 the same block type, started from the state its
 `save` returned last, at its last size, on a blank screen. Nothing outside
 the block's view is kept, and a block is never restored as a shell. If no

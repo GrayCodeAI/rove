@@ -1061,7 +1061,9 @@ pub(super) fn typed_rerun(args: &[String], command: Option<&str>) -> Option<Stri
 /// or control character, which could do more than start it) whose program
 /// is interactive and does nothing until asked: an agent CLI, a terminal
 /// editor, a monitor, a pager, lazygit. Builds, servers and scripts are
-/// not: running them again unasked could repeat what they did.
+/// not: running them again unasked could repeat what they did. Nor is an
+/// agent CLI whose arguments may hold a task (`claude "fix it"`, `codex
+/// exec …`), which it would do a second time.
 pub(super) fn restartable(line: &str) -> bool {
 	use crate::program::Program;
 	if line.trim().is_empty()
@@ -1084,8 +1086,19 @@ pub(super) fn restartable(line: &str) -> bool {
 		| Program::CursorAgent
 		| Program::Opencode
 		| Program::Antigravity
-		| Program::Agent
-		| Program::Vim
+		| Program::Agent => {
+			let words = rove_lens::command::words(line);
+			let args = words.get(1..).unwrap_or_default();
+			#[cfg(desktop)]
+			if crate::acp::waits(&name, args) {
+				return true;
+			}
+			// Of any other arguments, only switches can't be a task.
+			args
+				.iter()
+				.all(|arg| arg.starts_with('-') && !arg.contains('='))
+		},
+		Program::Vim
 		| Program::Helix
 		| Program::Btop
 		| Program::Htop
@@ -2588,6 +2601,44 @@ mod tests {
 		assert_eq!(rerun("/bin/zsh", &own(&["-l"])), None);
 		assert_eq!(typed_rerun(&own(&["-l", "-c", "claude"]), Some("claude")), None);
 		assert_eq!(typed_rerun(&own(&["-l"]), None), None);
+	}
+
+	#[cfg(desktop)]
+	#[test]
+	fn a_restore_never_gives_an_agent_its_task_again() {
+		let login = words(&["-l"]);
+		for line in [
+			"claude \"fix the failing tests\"",
+			"claude -p 'fix it'",
+			"claude --dangerously-skip-permissions fix",
+			"claude -c 'go on'",
+			"codex --yolo 'fix it'",
+			"codex exec 'fix it'",
+			"codex resume --last 'go on'",
+			"FOO=1 npx codex 'fix it'",
+			"reflect 'fix it'",
+			"copilot -i 'fix it'",
+			"gemini -p 'fix it'",
+			"gemini --prompt='fix it'",
+			"opencode run 'fix it'",
+			"omp -p 'fix it'",
+			"aider --message 'fix it'",
+		] {
+			assert_eq!(typed_rerun(&login, Some(line)), None, "{line:?}");
+			assert_eq!(rerun("/bin/zsh", &words(&["-l", "-c", line])), None, "{line:?}");
+		}
+		// Arguments that ask for nothing yet leave the agent waiting for its
+		// user, as it was.
+		for line in [
+			"claude --model opus",
+			"claude --resume 0193d7a2-5c1e-7f00-8a6b-3c2d1e0f9a8b",
+			"codex resume --last",
+			"codex --full-auto",
+			"reflect -c",
+			"opencode --continue",
+		] {
+			assert_eq!(typed_rerun(&login, Some(line)).as_deref(), Some(line));
+		}
 	}
 
 	#[test]
