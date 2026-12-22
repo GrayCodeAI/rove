@@ -694,6 +694,36 @@ impl Chat {
 		self.app.event(&mut self.ui, Event::Update(note));
 	}
 
+	/// The user presses `key`.
+	fn press(&mut self, key: &str) {
+		self
+			.app
+			.input(&mut self.ui, rove_sdk::Input::Key(chord(key)));
+	}
+
+	/// The agent asks, as its request `id`, whether it may run `command`.
+	fn ask(&mut self, id: u64, command: &str) {
+		let request = serde_json::from_value(json!({
+			"sessionId": "s1",
+			"toolCall": {"toolCallId": format!("t{id}"), "title": command},
+			"options": [
+				{"optionId": "allow", "name": "Allow", "kind": "allow_once"},
+				{"optionId": "reject", "name": "Reject", "kind": "reject_once"},
+			],
+		}))
+		.expect("a permission request");
+		let asked = Event::Permission { id: json!(id), request };
+		self.app.event(&mut self.ui, asked);
+		self.app.show_waiting();
+	}
+
+	/// What the chat answered the agent's request `id`.
+	fn reply_to(&self, id: u64) -> Value {
+		let to = |m: &Value| m["id"] == id && m["method"].is_null();
+		let sent = self.wire_until(|sent| sent.iter().any(to));
+		sent.into_iter().find(to).expect("the answer")["result"].clone()
+	}
+
 	/// The user signs in from the sheet the chat opened.
 	fn sign_in(&mut self) {
 		assert!(self.app.overlays.contains(auth::KEY), "the sign-in sheet is open");
@@ -1030,6 +1060,22 @@ fn restarting_an_agent_that_ended_too_soon_reopens_the_session_asked_for() {
 			"not an empty chat in its place"
 		);
 	}
+}
+
+#[test]
+fn a_request_that_crosses_with_esc_is_cancelled_instead_of_asked() {
+	let mut chat = Chat::agy();
+	chat.submit("A", Delivery::Interrupt);
+	chat.press("escape");
+	// The agent asked before it heard of the stop.
+	chat.ask(7, "rm -rf build");
+	assert!(chat.app.requests.blocker().is_none(), "no sheet holds the stopped turn");
+	assert_eq!(chat.reply_to(7), json!({"outcome": {"outcome": "cancelled"}}));
+	// A turn that goes on asks.
+	chat.answer(Some("A"), Ok(json!({"stopReason": "cancelled"})));
+	chat.submit("B", Delivery::Interrupt);
+	chat.ask(8, "ls");
+	assert!(chat.app.requests.blocker().is_some());
 }
 
 #[test]

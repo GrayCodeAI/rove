@@ -543,14 +543,19 @@ impl App {
 		let Some(client) = &self.agent.client else {
 			return;
 		};
-		client.notify(
-			acp::AGENT_METHOD_NAMES.session_cancel,
-			&acp::CancelNotification::new(session.clone()),
-		);
-		let prompts = self.requests.ids(|p| matches!(p, Pending::Prompt(_)));
-		self.cancel_scoped(&Cancel { session: Some(&*session.0), requests: &prompts });
+		client.notify(acp::AGENT_METHOD_NAMES.session_cancel, &acp::CancelNotification::new(session));
+		self.cancel_asks();
 		if agent {
 			self.end_agent_turn(ui, (osc::State::Idle, None));
 		}
+	}
+
+	/// Ends the agent requests the stopped turn scopes, answered cancelled.
+	pub(super) fn cancel_asks(&mut self) {
+		let Some(session) = self.session.id.clone() else {
+			return;
+		};
+		let prompts = self.requests.ids(|p| matches!(p, Pending::Prompt(_)));
+		self.cancel_scoped(&Cancel { session: Some(&*session.0), requests: &prompts });
 	}
 }

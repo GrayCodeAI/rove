@@ -160,20 +160,14 @@ impl App {
 				}
 			},
 			Event::Permission { id, request } => {
-				self
-					.requests
-					.wait(Waiting::Permission(id, Box::new(request)));
+				self.wait(Waiting::Permission(id, Box::new(request)));
 			},
 			Event::Elicitation { id, request } => match request.mode {
 				acp::ElicitationMode::Form(form) => {
-					self
-						.requests
-						.wait(Waiting::Ask(id, request.message, Box::new(form)));
+					self.wait(Waiting::Ask(id, request.message, Box::new(form)));
 				},
 				acp::ElicitationMode::Url(url) => {
-					self
-						.requests
-						.wait(Waiting::Link(id, request.message, Box::new(url)));
+					self.wait(Waiting::Link(id, request.message, Box::new(url)));
 				},
 				_ => {
 					if let Some(client) = &self.agent.client {
@@ -269,6 +263,16 @@ impl App {
 		);
 	}
 
+	/// Queues the agent's request `waiting` for its sheet. One that crossed
+	/// with the `session/cancel` of its turn opens none: it ends as those the
+	/// agent had made by then did.
+	fn wait(&mut self, waiting: Waiting) {
+		self.requests.wait(waiting);
+		if self.prompts.turn.as_ref().is_some_and(|turn| turn.stopping) {
+			self.cancel_asks();
+		}
+	}
+
 	/// The user cancelled `cancel`: the agent requests it scopes close and
 	/// are answered `cancel` (cancelled for permissions and Cursor's asks).
 	pub(super) fn cancel_scoped(&mut self, cancel: &Cancel<'_>) {
@@ -340,7 +344,7 @@ impl App {
 			},
 		};
 		if let Some(waiting) = waiting {
-			self.requests.wait(waiting);
+			self.wait(waiting);
 		} else {
 			tracing::warn!(method, "the agent sent a request Rove couldn't read");
 			if let Some(client) = &self.agent.client {
