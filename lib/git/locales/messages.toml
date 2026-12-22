@@ -1258,6 +1258,9 @@ vi = "HEAD đang tách rời: không có gì để push"
 zh-Hans = "HEAD 处于分离状态：没有可推送的内容"
 zh-Hant = "HEAD 處於分離狀態：沒有可推送的內容"
 
+[error.discard-repository]
+en = "{path} is a repository of its own, whose commits would go too: delete it in Files or a terminal"
+
 [error.empty-branch-name]
 en = "the branch name is empty"
 ar = "اسم الفرع فارغ"
@@ -7203,6 +7206,9 @@ ur = "{count, plural, one {{count} فائل} other {{count} فائلوں}} کی 
 vi = "Đã hủy bỏ thay đổi trong {count, plural, other {{count} tệp}}"
 zh-Hans = "已丢弃 {count, plural, other {{count} 个文件}}中的更改"
 zh-Hant = "已丟棄 {count, plural, other {{count} 個檔案}}中的更改"
+
+[outcome.discarded-files-but]
+en = "Discarded changes in {count, plural, one {{count} file} other {{count} files}}, but kept {path}, a repository of its own"
 
 [outcome.discarded-lines]
 en = "Discarded {count, plural, one {{count} line} other {{count} lines}} in {path}"

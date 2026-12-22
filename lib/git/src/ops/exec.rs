@@ -409,7 +409,10 @@ fn unstage(repo: &Repo, paths: &[String]) -> Result<Outcome, GitError> {
 	Ok(toast(tr!("outcome.unstaged-files", count = paths.len())))
 }
 
-/// Restores tracked `paths` from the index and removes untracked ones.
+/// Restores tracked `paths` from the index and removes untracked ones, but,
+/// as `git clean -fd`, no repository nested in this one (a clone, a linked
+/// worktree): status lists it as one untracked entry (`vendor/tool/`), and
+/// its commits and changes are not this repository's to discard.
 fn discard(repo: &Repo, paths: &[String]) -> Result<Outcome, GitError> {
 	if paths.is_empty() {
 		return Ok(toast(tr!("outcome.nothing-to-discard")));
@@ -420,13 +423,30 @@ fn discard(repo: &Repo, paths: &[String]) -> Result<Outcome, GitError> {
 		.iter()
 		.cloned()
 		.partition(|path| indexed.contains(path.trim_end_matches('/')));
+	let (nested, untracked): (Vec<String>, Vec<String>) = untracked
+		.into_iter()
+		.partition(|path| is_repository(&repo.abs(path)));
+	let count = tracked.len() + untracked.len();
+	if count == 0 {
+		return Err(GitError::Invalid(tr!("error.discard-repository", path = nested.join(", "))));
+	}
 	if !tracked.is_empty() {
 		git(repo, &with_paths(&["checkout", "-q"], &tracked))?;
 	}
 	for path in &untracked {
 		remove_path(&repo.abs(path))?;
 	}
-	Ok(toast(tr!("outcome.discarded-files", count = paths.len())))
+	Ok(toast(if nested.is_empty() {
+		tr!("outcome.discarded-files", count = count)
+	} else {
+		tr!("outcome.discarded-files-but", count = count, path = nested.join(", "))
+	}))
+}
+
+/// Whether `path` is the top of a repository or of a linked worktree, whose
+/// `.git` is a file.
+fn is_repository(path: &Path) -> bool {
+	std::fs::symlink_metadata(path).is_ok_and(|meta| meta.is_dir()) && path.join(".git").exists()
 }
 
 /// Removes a file, symlink or directory tree; a missing path is fine.
@@ -1853,6 +1873,24 @@ pub mod tests {
 
 		t.exec(Op::DeleteFile(String::from("keep.txt")));
 		assert_eq!(t.read("keep.txt"), None);
+	}
+
+	#[test]
+	fn discard_leaves_repositories_nested_in_this_one() {
+		let t = TempRepo::with_commit();
+		t.git(&["worktree", "add", "-q", "--detach", "linked"]);
+		t.write("linked/work.txt", "not committed\n");
+		t.write("new.txt", "new\n");
+		let listed = t.git(&["status", "--porcelain", "--untracked-files=all"]);
+		assert_eq!(listed, "?? linked/\n?? new.txt\n");
+		let nested = String::from("linked/");
+		t.exec(Op::Discard(vec![nested.clone(), String::from("new.txt")]));
+		assert_eq!(t.read("new.txt"), None);
+		assert_eq!(t.read("linked/work.txt").as_deref(), Some("not committed\n"));
+
+		let alone = execute(&t.repo, &Op::Discard(vec![nested]));
+		assert!(matches!(alone, Err(GitError::Invalid(_))), "{alone:?}");
+		assert_eq!(t.read("linked/work.txt").as_deref(), Some("not committed\n"));
 	}
 
 	#[test]
