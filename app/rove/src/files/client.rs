@@ -86,8 +86,8 @@ pub enum Origin {
 	Remote,
 	/// The file on disk (a reload, a revert, a reopen).
 	Disk,
-	/// A project-wide replace applied to an open buffer (undoable in open
-	/// editors).
+	/// A project-wide replace, or a language server's rename or fix, applied
+	/// to an open buffer (undoable in open editors).
 	Replace,
 }
 

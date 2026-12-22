@@ -967,6 +967,10 @@ fn lsp_is_off_by_default_and_workspace_edits_apply_to_open_and_closed_files() {
 			)
 	});
 	assert_eq!(w.text(), "fn new_name() {}\n");
+	assert!(
+		w.heard(|e| matches!(e, FileEvent::Edited { origin: Origin::Replace, .. })),
+		"undo takes the rename back"
+	);
 	assert_eq!(std::fs::read_to_string(&closed_path).unwrap(), "fn call() { new_name(); }\n");
 }
 

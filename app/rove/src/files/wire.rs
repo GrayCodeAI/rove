@@ -81,8 +81,9 @@ use crate::{daemon::wire::DecodeError, pb::files as pb};
 /// The origin of changes that came from the disk (reloads, reverts).
 pub const DISK: u64 = 0;
 
-/// The origin of changes applied by a project-wide replace on an open buffer
-/// (applied as an undoable edit in open editors while staying OT-synced).
+/// The origin of changes applied by a project-wide replace or a language
+/// server's rename or fix on an open buffer (applied as an undoable edit in
+/// open editors while staying OT-synced).
 pub const REPLACE: u64 = u64::MAX;
 
 /// Bytes of text per [`Reply::Chunk`] and of file per [`Reply::Bytes`].

@@ -2146,12 +2146,12 @@ impl State {
 				let changes = rove_lsp::position::text_edits_to_changeset(&entry.rope, &edits);
 				if !changes.is_empty() {
 					let version = entry.server.commit(changes.clone());
-					entry.apply(&self.lsp, version, DISK, 0, changes.clone());
+					entry.apply(&self.lsp, version, REPLACE, 0, changes.clone());
 					self.after_edit(handle);
 					self.broadcast(handle, &Reply::Edited {
 						handle,
 						version,
-						origin: DISK,
+						origin: REPLACE,
 						seq: 0,
 						changes,
 					});
