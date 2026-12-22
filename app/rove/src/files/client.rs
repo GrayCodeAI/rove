@@ -1059,18 +1059,38 @@ impl Files {
 	/// as after a lost buffer ([`FileEvent::Reopened`]), and the text here
 	/// becomes the conflict's "mine". Applying the change anyway crashed.
 	pub fn resync(&mut self, doc: u64) {
+		tracing::warn!(id = doc, "file replica out of step with its host; reading it again");
+		self.read_again(doc);
+	}
+
+	/// `doc`'s file moved to `to` on its host: the hub opens it there and
+	/// lets go of the buffer it had, which a save would write to the old
+	/// path. Unsaved text comes along ([`FileEvent::Reopened`]).
+	pub fn moved(&mut self, doc: u64, to: &Path) {
+		let Some(d) = self.docs.get_mut(&doc) else {
+			return;
+		};
+		d.path = path_string(to);
+		self.read_again(doc);
+	}
+
+	/// Opens `doc`'s path at its hub as after a lost buffer
+	/// ([`FileEvent::Reopened`]), closing the buffer it had. A file gone by
+	/// then opens empty, as for a resume, and the text here goes back on it.
+	fn read_again(&mut self, doc: u64) {
 		let ticket = self.ticket();
 		let Some(d) = self.docs.get_mut(&doc) else {
 			return;
 		};
-		tracing::warn!(id = doc, "file replica out of step with its host; reading it again");
 		let host = d.host;
 		let old = d.handle.take();
-		d.resuming = Some(ticket);
-		let request = Request::Open { id: ticket, path: d.path.clone(), create: d.create };
+		// An open not answered yet: its answer only lets go of its buffer.
+		let before = d.resuming.replace(ticket).unwrap_or(doc);
+		let request = Request::Open { id: ticket, path: d.path.clone(), create: true };
 		if let Some(handle) = old {
 			self.by_handle.remove(&(host, handle));
 		}
+		self.tickets.remove(&before);
 		self.tickets.insert(ticket, Ticket::Resume(doc));
 		self.ask(host, ticket, request);
 		// After the open: closing the last replica first would drop the hub's
@@ -1259,8 +1279,13 @@ impl Files {
 		for doc in docs {
 			let d = &self.docs[&doc];
 			let Some(handle) = d.handle else {
-				let request = Request::Open { id: doc, path: d.path.clone(), create: d.create };
-				self.ask(host, doc, request);
+				if d.resuming.is_some() {
+					self.read_again(doc);
+				} else {
+					let request =
+						Request::Open { id: doc, path: d.path.clone(), create: d.create };
+					self.ask(host, doc, request);
+				}
 				continue;
 			};
 			let ticket = self.ticket();

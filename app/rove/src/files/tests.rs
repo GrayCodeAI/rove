@@ -295,6 +295,27 @@ fn a_window_that_was_away_catches_up_and_resends_what_it_typed() {
 	assert!(!a.heard(|e| matches!(e, FileEvent::Reopened { .. })));
 }
 
+/// A file that moved is read under its new name even when the link drops
+/// before the hub answers, and a save goes there.
+#[test]
+fn a_moved_file_saves_under_its_new_name_after_the_link_dropped() {
+	let (_dir, old) = fixture("old.txt", "one\n");
+	let new = old.with_file_name("new.txt");
+	let hub = hub();
+	let mut w = Window::open(&hub, &old);
+	std::fs::rename(&old, &new).expect("the rename");
+	w.files.moved(w.doc, &new);
+	w.files.disconnect(LOCAL);
+	w.loaded = false;
+	w.files.in_process(LOCAL, &hub);
+	w.until(|w| w.loaded);
+	w.type_at(0, "mine ");
+	w.files.save(w.doc, None, None);
+	w.until(|w| w.heard(|e| matches!(e, FileEvent::Saved { .. })));
+	assert_eq!(std::fs::read_to_string(&new).expect("the new name"), "mine one\n");
+	assert!(!old.exists(), "the old name stays gone");
+}
+
 /// A stat the link dropped fails rather than staying asked forever (a
 /// terminal link hovered during an outage would never be checked again); once
 /// the link is back, asking again is answered.

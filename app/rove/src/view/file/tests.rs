@@ -1281,6 +1281,47 @@ fn a_reopened_file_raises_the_bar_only_over_a_real_conflict() {
 	assert_eq!(seen, expected, "{names:?}");
 }
 
+/// A rename in Files takes an open file's buffer along: its unsaved text
+/// stays, and a save writes the new name instead of bringing the old back.
+#[test]
+fn a_file_renamed_while_open_saves_under_its_new_name() {
+	let dir = tempfile::tempdir().expect("tmp");
+	let (mut app, _) = window_on(&hub(), dir.path());
+	let old = file_in(dir.path(), "old.md", "one\n");
+	let new = FileRef::local(old.path.with_file_name("new.md"));
+	let shown = open(&mut app, Open::new(old.clone(), Where::Beside)).expect("a file block");
+	until(&mut app, "the load", |app| settled_doc(app, shown).is_some());
+	type_first(&mut app, shown, "mine\n");
+	let seq = settled_doc(&app, shown).expect("loaded").disk_seq;
+
+	std::fs::rename(&old.path, &new.path).expect("the rename");
+	moved(&mut app, &old, &new);
+	until(&mut app, "the hub taking the new name", |app| {
+		settled_doc(app, shown).is_some_and(|d| d.disk_seq > seq)
+	});
+	save(&mut app, shown);
+	until(&mut app, "the save", |app| settled_doc(app, shown).is_some_and(|d| d.saved.is_some()));
+	assert_eq!(std::fs::read_to_string(&new.path).expect("the new name"), "mine\none\n");
+	assert!(!old.path.exists(), "the old name stays gone");
+}
+
+/// File block `block`'s document once it loaded, with unsaved text put
+/// back on a reopened one.
+fn settled_doc(app: &Rove, block: u64) -> Option<&Doc> {
+	app.files
+		.doc_of_block(block)
+		.filter(|d| d.load == Load::Ready && d.mine.is_none())
+}
+
+/// Types `text` at the start of file block `block`'s document.
+fn type_first(app: &mut Rove, block: u64, text: &str) {
+	let doc = settled_doc(app, block).expect("loaded");
+	let (id, buffer) = (doc.id, doc.text.clone().expect("a text"));
+	let changes = ChangeSet::insert(buffer.borrow().text.len(), 0, text);
+	buffer.borrow_mut().apply_remote(&changes);
+	remote_edit(app, id, &changes);
+}
+
 /// A document stays open while a file block or a handle binds it, and
 /// closes with the last; a handle goes with its block.
 #[test]

@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use rove_files::ops::Op;
+use rove_files::ops::{Op, UndoRecord};
 use rove_kit::ToastLevel;
 
 use super::{ExplorerClipboard, backend::OpFinished, model::EntryItem};
@@ -316,17 +316,13 @@ pub fn commit_rename(app: &mut Rove, pane_id: u64, from: PathBuf, new_name: &str
 		app.render();
 		return;
 	}
-	let host = hosts::host_of(pane_id);
 	if let Some(view) = app
 		.stage
 		.registered_mut::<crate::view::explorer::ExplorerView>(pane_id)
 	{
 		view.pending_select = Some(to.clone());
-		view
-			.backend
-			.run_op(Op::Rename { from: from.clone(), to: to.clone() });
+		view.backend.run_op(Op::Rename { from, to });
 	}
-	file::moved(app, &FileRef { host, path: from }, &FileRef { host, path: to });
 	app.render();
 }
 
@@ -403,8 +399,27 @@ pub fn open_in_default_app(app: &mut Rove, host: HostId, path: &Path) {
 	}
 }
 
-/// Surfaces the outcome of a finished file operation as a toast.
-pub fn handle_op_done(app: &mut Rove, done: OpFinished) {
+/// Surfaces the outcome of a file operation finished on `host` as a toast;
+/// open file blocks follow what it did.
+pub fn handle_op_done(app: &mut Rove, host: HostId, done: OpFinished) {
+	let at = |path: PathBuf| FileRef { host, path };
+	match done.outcome.record {
+		Some(UndoRecord::Renamed { from, to }) => file::moved(app, &at(from), &at(to)),
+		Some(UndoRecord::Moved { pairs }) => {
+			for (from, to) in pairs {
+				file::moved(app, &at(from), &at(to));
+			}
+		},
+		Some(UndoRecord::Trashed { items }) => {
+			for item in items {
+				file::removed(app, &at(item.from));
+			}
+		},
+		Some(
+			UndoRecord::Created { .. } | UndoRecord::Copied { .. } | UndoRecord::Restored { .. },
+		)
+		| None => {},
+	}
 	if let Some((_, err)) = done.outcome.errors.first() {
 		toast(app, ToastLevel::Error, err.clone());
 		return;
@@ -462,4 +477,41 @@ fn plural<'a>(n: usize, one: &'a str, many: &'a str) -> &'a str {
 fn toast(app: &mut Rove, level: ToastLevel, text: impl Into<String>) {
 	let msg = text.into();
 	rove_kit::toast_level(&mut app.ui, level, &msg, "");
+}
+
+#[cfg(test)]
+mod tests {
+	use rove_files::ops::Outcome;
+
+	use super::*;
+	use crate::{
+		session::{Pane, Session},
+		settings::Settings,
+	};
+
+	/// The new name may be taken: an open file's block shows it only once
+	/// the file has it.
+	#[test]
+	fn an_open_file_follows_a_rename_once_it_is_done() {
+		let settings = Settings { shell: String::from("/bin/sh"), ..Settings::default() };
+		let mut app = Rove::new(Session::new(settings, std::env::temp_dir(), true));
+		let (from, to) = (FileRef::local("/tmp/a.md"), FileRef::local("/tmp/b.md"));
+		let block = app
+			.session
+			.open_file(&Open::new(from.clone(), Where::Beside))
+			.expect("this machine is attached")
+			.id;
+		let shown = |app: &Rove| {
+			let file = app.session.pane(block).and_then(Pane::file);
+			file.map(|b| b.file.clone())
+		};
+		commit_rename(&mut app, block, from.path.clone(), "b.md");
+		assert_eq!(shown(&app), Some(from.clone()), "not renamed yet");
+
+		let record = UndoRecord::Renamed { from: from.path, to: to.path.clone() };
+		let outcome = Outcome { record: Some(record), ..Outcome::default() };
+		let done = OpFinished { outcome, was_undo: false, was_redo: false };
+		handle_op_done(&mut app, hosts::LOCAL, done);
+		assert_eq!(shown(&app), Some(to));
+	}
 }

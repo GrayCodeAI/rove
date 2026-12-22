@@ -676,15 +676,27 @@ pub fn open_files(app: &mut Rove, paths: &[PathBuf]) {
 }
 
 /// A file the tree renamed or moved (or a directory holding open files):
-/// blocks showing it follow to `to`, keeping their text, dirty state and
-/// view; the hub learns the new path at the next save.
+/// blocks showing it follow to `to`, keeping their text and dirty state,
+/// and so do their buffers at the hub, which would save to the old path.
 pub fn moved(app: &mut Rove, from: &FileRef, to: &FileRef) {
-	if follow(app, from, to) {
-		app.render();
+	if !follow(app, from, to) {
+		return;
 	}
+	let Files { docs, client, .. } = &mut app.files;
+	for doc in docs {
+		if doc.file.host == to.host && doc.file.path.starts_with(&to.path) {
+			client.moved(doc.id, &doc.file.path);
+			// The hub's watch may have missed the old path already.
+			if matches!(doc.bar, Bar::Deleted { .. }) {
+				doc.bar = Bar::None;
+			}
+		}
+	}
+	app.render();
 }
 
-/// [`moved`] without the render: whether any block followed.
+/// Rebinds the blocks showing `from` to `to`, whose buffer the hub moves by
+/// itself (Save As): whether any block followed.
 pub(super) fn follow(app: &mut Rove, from: &FileRef, to: &FileRef) -> bool {
 	app.files.jumps.follow_rename(from, to);
 	let moved = app.session.file_moved(from, to);
@@ -701,9 +713,8 @@ pub(super) fn follow(app: &mut Rove, from: &FileRef, to: &FileRef) -> bool {
 			doc.file = FileRef { host: to.host, path: to.path.join(rest) };
 		}
 	}
-	// The hub keys buffers by path: rebinding keeps the text (the moved
-	// file's contents are identical) and the edits stay local until a
-	// save writes them at the new path.
+	// The moved file's contents are identical: the blocks keep their views
+	// on the same document instead of opening another.
 	for id in moved {
 		if let Some(shown) = app.files.block_mut(id)
 			&& let Some(block) = app.session.pane(id).and_then(Pane::file)
