@@ -145,7 +145,12 @@ pub(super) fn config_pick(
 			let current = select.current_value.0.split_once('/').map(|(p, _)| p);
 			values
 				.iter()
-				.filter(|v| v.value.0.split_once('/').is_some_and(|(_, id)| id == wanted))
+				.filter(|v| {
+					v.value
+						.0
+						.split_once('/')
+						.is_some_and(|(_, id)| id == wanted)
+				})
 				.min_by_key(|v| v.value.0.split_once('/').map(|(p, _)| p) != current)
 		})?;
 	Some((option.id.clone(), hit.value.clone(), hit.value == select.current_value))
