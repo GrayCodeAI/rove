@@ -1570,6 +1570,9 @@ pub fn poll_close(app: &mut Rove) -> bool {
 
 /// Goes on with the close or quit `then` once its question was settled.
 fn go_on(app: &mut Rove, then: Then) {
+	// The databases had their questions first; asked anew, they and the
+	// notebooks would take turns forever.
+	app.sqlite.continuing = true;
 	app.notebooks.continuing = true;
 	match then {
 		Then::Close(guard::Target::Window) => {
@@ -1582,6 +1585,7 @@ fn go_on(app: &mut Rove, then: Then) {
 		},
 		Then::Quit(command) => command.run(app),
 	}
+	app.sqlite.continuing = false;
 	app.notebooks.continuing = false;
 	app.render();
 }

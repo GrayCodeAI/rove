@@ -122,31 +122,32 @@ pub struct Sqlite {
 	/// The window's wake (`Doc::waker`), for in-process engines (a
 	/// daemon session wakes through its connection).
 	#[cfg(native)]
-	wake:        rove_thread::Wake,
+	wake:                  rove_thread::Wake,
 	/// The folder dialogs used last while Rove runs (the Session location
 	/// policy).
-	session_dir: Option<String>,
+	session_dir:           Option<String>,
 	/// Dialogs and message boxes open, not answered yet (their answers run
 	/// continuations: [`message_box_then`] and its siblings).
-	asking:      usize,
+	asking:                usize,
 	/// Project files waiting for their block to mount: block id → the
 	/// project's path and XML.
-	projects:    HashMap<u64, (PathBuf, String)>,
+	projects:              HashMap<u64, (PathBuf, String)>,
 	/// SQL scripts waiting for the new database block they go into to open.
-	pending:     dialogs::Pending,
+	pending:               dialogs::Pending,
 	/// The identifier quotes last handed to the engines.
-	quotes:      Option<Quotes>,
-	/// A close goes on after a question it asked was answered: the guard
-	/// keeps what the sequence settled so far ([`guard_close`]).
-	continuing:  bool,
+	quotes:                Option<Quotes>,
+	/// A close goes on after a question it asked, or the notebooks' after
+	/// it, was answered: the guard keeps what the sequence settled so far
+	/// ([`guard_close`]).
+	pub(super) continuing: bool,
 	/// Shift was held at the last key or pointer event (DB4S inverts a
 	/// recent entry's read-only mode with Shift).
-	shift:       bool,
+	shift:                 bool,
 	/// The listener tracking [`Sqlite::shift`] is on the document.
-	listening:   bool,
+	listening:             bool,
 	/// Another host opened a database without the extensions Preferences
 	/// name (this machine's files): said once.
-	warned:      bool,
+	warned:                bool,
 }
 
 #[cfg(native)]

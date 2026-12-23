@@ -396,4 +396,52 @@ mod tests {
 			assert!(!super::super::file::note_undo_pending(&app), "the note went with the window");
 		}
 	}
+
+	/// A window with a changed database and an unsaved notebook asks once
+	/// about each, also when both are to be dropped.
+	#[test]
+	fn quitting_asks_once_about_a_database_and_once_about_a_notebook() {
+		use rove_window::system::{DialogResult, answer_dialog};
+
+		use crate::{
+			session::{
+				file::Where,
+				sqlite::{Start, Target as Database},
+			},
+			view::{
+				keymap::notebook::Chord,
+				notebook,
+				sqlite::{Phase, SqliteView},
+			},
+		};
+
+		let mut app = app();
+		app.ui.set_viewport(1280.0, 800.0, 1.0);
+		app.session.settings.sqlite.reopen_on_restore = false;
+		let db = app
+			.session
+			.new_sqlite(Database::Memory, Start::Restored, Where::Beside);
+		notebook::new_notebook(&mut app);
+		app.render();
+		notebook::poll(&mut app);
+		notebook::run_chord(&mut app, Chord::InsertBelow);
+		let view = app
+			.stage
+			.registered_mut::<SqliteView>(db)
+			.expect("the database's view");
+		view.set_phase(Phase::Open);
+		view.status.dirty = true;
+
+		Command::Quit.run(&mut app);
+		for what in ["the database", "the notebook"] {
+			assert!(!app.quit, "{what} is still to be answered");
+			let [id] = app.system.dialogs().collect::<Vec<_>>()[..] else {
+				panic!("one question about {what}");
+			};
+			// Discard, then Don't Save.
+			answer_dialog(&mut app, id, DialogResult::Message { button: 1, checked: false });
+		}
+		assert!(app.quit, "both were answered");
+		assert_eq!(app.system.dialogs().count(), 0);
+	}
 }
