@@ -876,6 +876,8 @@ impl Perf {
 		}
 		if EXIT_WHEN_INTERACTIVE.load(Ordering::Relaxed) {
 			rove_trace::outln!("{marks}");
+			#[cfg(native)]
+			crate::boot::settle();
 			std::process::exit(0);
 		}
 		true

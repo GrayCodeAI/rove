@@ -10,9 +10,10 @@ use std::{
 	rc::Rc,
 	sync::Arc,
 	thread,
+	time::Duration,
 };
 
-use parking_lot::Mutex;
+use parking_lot::{Condvar, Mutex};
 use rove_platform::{App as _, Event, Host, Proxy, WindowOptions};
 use rove_thread::{Builder, Qos};
 use rove_ui::gfx::{Gpu, GpuOptions};
@@ -48,6 +49,42 @@ pub struct GpuOpening {
 	/// The app's GPU settings if the first API cannot present to the window.
 	#[cfg(target_os = "linux")]
 	options:    fn() -> GpuOptions,
+}
+
+/// How long [`settle`] waits: past what a device takes to open and warm on
+/// a busy machine, short enough for a driver that hangs.
+const SETTLE: Duration = Duration::from_secs(5);
+
+/// How many threads are in the graphics driver to open a device.
+static OPENING: (Mutex<usize>, Condvar) = (Mutex::new(0), Condvar::new());
+
+/// One of [`OPENING`], until it drops.
+struct Opening;
+
+impl Opening {
+	fn start() -> Self {
+		*OPENING.0.lock() += 1;
+		Self
+	}
+}
+
+impl Drop for Opening {
+	fn drop(&mut self) {
+		*OPENING.0.lock() -= 1;
+		OPENING.1.notify_all();
+	}
+}
+
+/// Waits for the threads opening a device to end, [`SETTLE`] at most.
+///
+/// For a process about to exit: exiting runs the graphics driver's own exit
+/// handlers, which free what those threads are using, and the process would
+/// crash instead.
+pub fn settle() {
+	let mut opening = OPENING.0.lock();
+	OPENING
+		.1
+		.wait_while_for(&mut opening, |opening| *opening > 0, SETTLE);
 }
 
 type OpeningResult<T> = thread::Result<Result<T, String>>;
@@ -238,6 +275,7 @@ fn open_selected_gpu(
 ) -> std::io::Result<GpuOpening> {
 	let warming = Arc::new(Warming::default());
 	let (finished, gone) = (Arc::clone(&warming), Arc::clone(&warming));
+	let opening = Opening::start();
 	let completion = Completion::spawn_then(
 		Proxy::wake,
 		move || {
@@ -279,7 +317,10 @@ fn open_selected_gpu(
 			};
 			(gpu, Some(then))
 		},
-		move || gone.finish(false),
+		move || {
+			gone.finish(false);
+			drop(opening);
+		},
 	)?;
 	Ok(GpuOpening {
 		completion,
@@ -440,6 +481,9 @@ fn run_window<D: Doc, F: FnOnce(Rc<Gpu>, &WindowOptions) -> DocWindow<D> + 'stat
 	build: F,
 ) -> ! {
 	crate::i18n::init_system_locale();
+	// Someone may close the window while its device still warms.
+	#[cfg(any(target_os = "macos", target_os = "linux", windows))]
+	rove_platform::before_exit(settle);
 	let options = crate::window::shown(&options);
 	// A pending Launch can queue platform events but cannot answer AppKit's
 	// synchronous key equivalent and text input queries. Don't make its view
@@ -653,6 +697,7 @@ impl<D: Doc, F: FnOnce(Rc<Gpu>, &WindowOptions) -> DocWindow<D>> Launch<D, F> {
 		} else {
 			rove_trace::errln!("{}: {message}", self.name);
 		}
+		settle();
 		std::process::exit(1);
 	}
 }
@@ -921,6 +966,23 @@ mod tests {
 		// SAFETY: Darwin's `pthread_exit` ends only this thread without
 		// unwinding it; nothing touches its frames again.
 		unsafe { libc::pthread_exit(std::ptr::null_mut()) }
+	}
+
+	#[test]
+	fn an_exit_waits_for_the_thread_opening_the_device() {
+		let opening = Opening::start();
+		let (settled, done) = flume::bounded(1);
+		let waiting = rove_thread::Builder::new("exit", Qos::Utility)
+			.spawn(move || {
+				settle();
+				let _ = settled.send(());
+			})
+			.unwrap();
+		let early = done.recv_timeout(Duration::from_millis(100));
+		assert_eq!(early, Err(flume::RecvTimeoutError::Timeout));
+		drop(opening);
+		assert_eq!(done.recv_timeout(WAIT), Ok(()));
+		waiting.join().unwrap();
 	}
 
 	#[test]

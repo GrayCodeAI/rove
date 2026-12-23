@@ -1917,6 +1917,26 @@ impl Launch {
 	}
 }
 
+/// Why this process's arguments open no window: they name a folder or file
+/// that isn't there, as a mistyped command does.
+#[cfg(any(windows, target_os = "linux", target_os = "macos"))]
+pub fn launch_problem() -> Option<String> {
+	let args = rove_platform::split_launch(std::env::args().skip(1).collect()).args;
+	problem(args, Path::new(""))
+}
+
+/// [`launch_problem`] of launch `args`, relative paths from `base`.
+#[cfg(any(windows, target_os = "linux", target_os = "macos"))]
+fn problem(args: Vec<String>, base: &Path) -> Option<String> {
+	let launch = match Launch::parse(&exec_argv(args), base) {
+		Ok(launch) => launch,
+		Err(problem) => return Some(problem),
+	};
+	let (dir, _) = launch.named_dir()?;
+	let missing = dunce::canonicalize(&dir).err()?;
+	Some(format!("{}: {missing}", dir.display()))
+}
+
 /// Opens a launch's `rove FILE[:LINE[:COL]]` in a tab of its own.
 pub(super) fn open_file(
 	app: &mut Rove,
@@ -2583,6 +2603,28 @@ mod tests {
 		assert_eq!(own(&[], &cwd, true, true), Ok(None));
 		assert_eq!(own(&["-e", "htop"], &home, false, true), Ok(None));
 		assert!(own(&["missing"], &cwd, false, false).is_err());
+	}
+
+	#[test]
+	#[cfg(any(windows, target_os = "linux", target_os = "macos"))]
+	fn only_a_launch_naming_something_missing_is_a_problem() {
+		let tmp = tempfile::tempdir().expect("tempdir");
+		std::fs::write(tmp.path().join("notes.md"), "x").expect("write");
+		let problem = |words: &[&str]| problem(strings(words), tmp.path());
+		for fine in
+			[&[][..], &["."], &["notes.md"], &["notes.md:3"], &["-e", "agents"], &["--new-window"]]
+		{
+			assert_eq!(problem(fine), None, "{fine:?}");
+		}
+		// `rove agents` names a command there is not, and no folder either.
+		for (wrong, named) in [
+			(&["agents"][..], "agents"),
+			(&["agents", "--help"], "agents"),
+			(&["--dir", "gone"], "gone"),
+		] {
+			assert!(problem(wrong).is_some_and(|said| said.contains(named)), "{wrong:?}");
+		}
+		assert!(problem(&["--dir"]).is_some());
 	}
 
 	#[test]

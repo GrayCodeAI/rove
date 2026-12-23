@@ -145,6 +145,20 @@ fn main() -> ExitCode {
 		use rove_window::App as _;
 		rove_platform::set_app_identity(rove::view::Rove::identity());
 	}
+	// A mistyped command reads as a folder that isn't there. Say so before the
+	// launch leaves this terminal, goes to the running Rove or counts as a
+	// window that died early (`rove::launch_guard`).
+	#[cfg(any(windows, target_os = "linux", target_os = "macos"))]
+	if opens_window(&std::env::args().skip(1).collect::<Vec<_>>())
+		&& let Some(problem) = rove::view::world::launch_problem()
+	{
+		rove::i18n::init_locale(&rove::settings::Settings::saved_language());
+		rove_os::console::alert(<rove::view::Rove as rove_window::App>::DISPLAY_NAME, &problem);
+		return rove_window::cli::finish::<rove::view::Rove>(
+			Err(rove_window::cli::Usage(problem)),
+			"help",
+		);
+	}
 	// A `rove` typed in a shell leaves it: its window runs as a process of
 	// its own, as `rove.com` has it on Windows.
 	#[cfg(any(target_os = "linux", target_os = "macos"))]
@@ -455,24 +469,29 @@ const DETACHED_ENV: &str = "ROVE_DETACHED";
 
 /// Whether launch `args` (without the program) restarts detached from the
 /// shell it was typed in ([`detach`]): a window launch from a terminal
-/// (`typed`, which a Launch Services or desktop launch is not), unless it is
-/// a command-line command ([`is_command_line`], `ssh`), runs a command (`-e`)
-/// or is for automation and measurement (`--control`, `--out`,
-/// `--exit-after-first-frame`), whose output and exit the caller follows.
+/// (`typed`, which a Launch Services or desktop launch is not), unless it
+/// runs a command (`-e`), whose output and exit the caller follows.
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 fn detaches(args: &[String], typed: bool) -> bool {
-	typed
-		&& !args
-			.first()
-			.is_some_and(|command| command == "ssh" || is_command_line(command))
+	typed && opens_window(args) && !args.iter().any(|arg| arg == "-e")
+}
+
+/// Whether launch `args` (without the program) open a window for a person:
+/// neither a command-line command ([`is_command_line`], `ssh`) nor a launch
+/// for automation and measurement (`--control`, `--out`,
+/// `--exit-after-first-frame`), whose output and exit the caller follows.
+#[cfg(any(windows, target_os = "linux", target_os = "macos"))]
+fn opens_window(args: &[String]) -> bool {
+	!args
+		.first()
+		.is_some_and(|command| command == "ssh" || is_command_line(command))
 		&& !args.iter().any(|arg| {
-			arg == "-e"
-				|| ["--control", "--out", "--exit-after-first-frame"]
-					.iter()
-					.any(|flag| {
-						arg.strip_prefix(flag)
-							.is_some_and(|rest| rest.is_empty() || rest.starts_with('='))
-					})
+			["--control", "--out", "--exit-after-first-frame"]
+				.iter()
+				.any(|flag| {
+					arg.strip_prefix(flag)
+						.is_some_and(|rest| rest.is_empty() || rest.starts_with('='))
+				})
 		})
 }
 

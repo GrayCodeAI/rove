@@ -261,12 +261,15 @@ pub fn window<A: App>(args: Vec<String>, mut launcher: impl Launcher) -> Result<
 	let booting = tracing::debug_span!("app_boot").entered();
 	let app = booted::<A>(&app_args).map_err(|message| {
 		rove_os::console::alert(A::DISPLAY_NAME, &message);
+		boot::settle();
 		Usage(message)
 	})?;
 	drop(booting);
 	crate::perf::launch_mark("boot");
 	if let Err(err) = launcher.launch() {
-		return Ok(fail_window::<A>(err));
+		let failed = fail_window::<A>(err);
+		boot::settle();
+		return Ok(failed);
 	}
 	boot::run(app, gpu, opens)
 }
