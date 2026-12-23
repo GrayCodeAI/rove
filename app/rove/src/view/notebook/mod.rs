@@ -1942,6 +1942,14 @@ pub fn guard_close(app: &mut Rove, target: guard::Target) -> bool {
 	io::ask_close(app, &blocks, io::Then::Close(target))
 }
 
+/// The first notebook block with unsaved changes.
+pub fn unsaved(app: &Rove) -> Option<u64> {
+	app.stage
+		.registered_views::<crate::view::notebook::NotebookView>()
+		.find(|v| v.dirty())
+		.map(|v| v.id)
+}
+
 /// [`guard_close`] for quitting, or starting Rove again, with `command`:
 /// true while it asks (the answer runs it again).
 pub fn guard_quit(app: &mut Rove, command: Command) -> bool {

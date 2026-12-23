@@ -2821,13 +2821,25 @@ pub fn toggle_read_only(app: &mut Rove, id: u64) {
 	reopen(app, id);
 }
 
-/// Whether block `id` needs asking before it closes: unwritten changes,
-/// or an in-memory database with something in it.
+/// Whether block `id` needs asking before it closes: it would lose
+/// something ([`loses`]) that no answer gave up yet.
 fn needs_asking(view: &SqliteView, block: &SqliteBlock) -> bool {
-	if view.settled || !view.is_open() {
-		return false;
-	}
-	view.status.dirty || (matches!(block.target, Target::Memory) && !view.schema.is_empty())
+	!view.settled && loses(view, block)
+}
+
+/// Whether closing `block` loses something: unwritten changes, or an
+/// in-memory database with something in it.
+fn loses(view: &SqliteView, block: &SqliteBlock) -> bool {
+	view.is_open()
+		&& (view.status.dirty || (matches!(block.target, Target::Memory) && !view.schema.is_empty()))
+}
+
+/// The first SQLite block that closing would lose something of.
+pub fn unsaved(app: &Rove) -> Option<u64> {
+	app.stage
+		.registered_views::<crate::view::sqlite::SqliteView>()
+		.find(|view| block_of(&app.session, view.id).is_some_and(|block| loses(view, block)))
+		.map(|view| view.id)
 }
 
 /// The guard's SQLite part: asks before closing `target` drops anything.

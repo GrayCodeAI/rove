@@ -56673,6 +56673,9 @@ vi = "Không thể mở lại cửa sổ"
 zh-Hans = "无法重新打开窗口"
 zh-Hant = "無法重新開啟視窗"
 
+[stage.windows.has_unsaved_notebooks_or_databases]
+en = "“{name}” has unsaved notebooks or databases. Save or close them, then try again."
+
 [stage.windows.no_global_hotkey]
 en = "No global hotkey"
 ar = "لا يوجد اختصار عام"
@@ -56852,6 +56855,9 @@ ur = "فوری ٹرمینل"
 vi = "Terminal nhanh"
 zh-Hans = "快捷终端"
 zh-Hant = "快捷終端機"
+
+[stage.windows.rove_stays_open]
+en = "Rove stays open"
 
 [stage.windows.this_machine_s_session_daemon_runs_another]
 en = "This machine's session daemon runs another build: restart it first"

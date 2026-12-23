@@ -2027,6 +2027,11 @@ impl Command {
 			tracing::debug!(kind = self.id(), "view operation requested");
 		}
 		menus::close(app);
+		// The other windows go along unasked: one with a database or notebook
+		// to ask about keeps Rove open.
+		if self.ends_rove() && super::windows::unsaved_elsewhere(app) {
+			return;
+		}
 		// Unwritten database changes ask first; the answer goes on.
 		if self.ends_rove() && super::sqlite::guard_quit(app, self) {
 			return;

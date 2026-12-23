@@ -6,9 +6,10 @@
 //! replacement too, the empty key's among them when the windows that
 //! restarted showed other keys; `rove reopen KEY` and the tray's Reopen
 //! Window open one any time), and ⌘Q in any
-//! window has every window run its quit before the app quits. A window opens
-//! only once this machine's daemon took it: a daemon from before windows of
-//! their own hangs up on its hello, and a toast offers to restart it.
+//! window has every window run its quit before the app quits, unless another
+//! holds an unsaved notebook or database ([`unsaved_elsewhere`]). A window
+//! opens only once this machine's daemon took it: a daemon from before windows
+//! of their own hangs up on its hello, and a toast offers to restart it.
 //!
 //! The first window has the empty key, unless that window was closed for
 //! good: then the daemon gives it the lowest kept window's instead of an
@@ -123,6 +124,12 @@ struct Registry {
 	/// New windows opened to take panes moved to them ([`move_to`]): the
 	/// tab each opened with gives way to those panes.
 	opened_for: BTreeSet<u64>,
+	/// The windows with a notebook or database that quitting would lose
+	/// something of, as each last said ([`sync_unsaved`]).
+	unsaved:    BTreeSet<u64>,
+	/// The one of them a quit asked elsewhere stopped at
+	/// ([`unsaved_elsewhere`]).
+	stopped_at: Option<u64>,
 }
 
 /// The process-wide settings ([`sync_global`]), each `None` until a window
@@ -373,6 +380,7 @@ impl Registry {
 		self.open.retain(|(open, _)| *open != slot);
 		self.titles.remove(&slot);
 		self.opened_for.remove(&slot);
+		self.unsaved.remove(&slot);
 		if let Some(key) = self.open_keys.remove(&slot)
 			&& !self.open_keys.values().any(|open| *open == key)
 		{
@@ -1188,6 +1196,7 @@ pub fn sync(app: &mut Rove, host: &mut Host) {
 	let _ = host;
 	follow_saves(app);
 	sync_global(app);
+	sync_unsaved(app);
 	let session = &app.session;
 	let titled = app
 		.plugins
@@ -1404,6 +1413,59 @@ fn show(
 	let _ = rove_window::open_app(host, app, &super::window::options(), TARGET);
 }
 
+/// Tells the process's other windows whether quitting would lose something
+/// of a notebook or database in window `app`. One that a quit stopped at
+/// ([`unsaved_elsewhere`]) comes forward on that block, saying so.
+fn sync_unsaved(app: &mut Rove) {
+	let Some(id) = slot_of(app) else {
+		return;
+	};
+	let unsaved = super::sqlite::unsaved(app).or_else(|| super::notebook::unsaved(app));
+	let stopped = REGISTRY.with_borrow_mut(|r| {
+		if unsaved.is_some() {
+			r.unsaved.insert(id);
+		} else {
+			r.unsaved.remove(&id);
+		}
+		let stopped = r.stopped_at.take_if(|at| *at == id).is_some();
+		(stopped && unsaved.is_some()).then(|| r.titles.get(&id).cloned().unwrap_or_default())
+	});
+	if let Some(name) = stopped {
+		super::notices::bring_forward(app, unsaved);
+		say_unsaved(app, &name);
+	}
+}
+
+/// Whether another window keeps the process open, asked to quit in window
+/// `app`: a quit asks only about the notebooks and databases of the window
+/// it was asked in, and takes the others along. The one with something to
+/// lose comes forward ([`sync_unsaved`]).
+pub fn unsaved_elsewhere(app: &mut Rove) -> bool {
+	let id = slot_of(app);
+	let found = REGISTRY.with_borrow_mut(|r| {
+		let other = r.unsaved.iter().copied().find(|&slot| Some(slot) != id)?;
+		r.stopped_at = Some(other);
+		Some((r.wake_of(other)?, r.titles.get(&other).cloned().unwrap_or_default()))
+	});
+	let Some((wake, name)) = found else {
+		return false;
+	};
+	wake.wake();
+	say_unsaved(app, &name);
+	app.render();
+	true
+}
+
+/// Says in window `app` that the window titled `name` keeps Rove open.
+fn say_unsaved(app: &mut Rove, name: &str) {
+	rove_kit::toast_level(
+		&mut app.ui,
+		ToastLevel::Info,
+		&tr!("stage.windows.rove_stays_open"),
+		&tr!("stage.windows.has_unsaved_notebooks_or_databases", name = name),
+	);
+}
+
 /// What window `app` does about quitting now; `asked`: ⌘Q (or a restart)
 /// asked here, which begins it: every other window is woken to run its
 /// quit, and this one runs its own last.
@@ -1559,5 +1621,53 @@ mod tests {
 		assert_eq!(lowest_free(&r.keys), "3", "another window still shows 2");
 		r.closed(mirror);
 		assert_eq!(lowest_free(&r.keys), "2");
+	}
+
+	/// Quitting ends every window of the process, so an unsaved notebook in
+	/// another one keeps Rove open and brings that window forward on it;
+	/// with nothing unsaved left there the quit goes through.
+	#[test]
+	fn quitting_stops_at_another_windows_unsaved_notebook() {
+		use crate::{
+			session::Session,
+			settings::{ConfirmClose, Settings},
+			view::{commands::Command, guard, keymap::notebook::Chord, notebook, notices},
+		};
+
+		let window = || {
+			let settings = Settings {
+				shell: String::from("/bin/sh"),
+				confirm_close: ConfirmClose::Never,
+				..Default::default()
+			};
+			let mut app = Rove::new(Session::new(settings, std::env::temp_dir(), true));
+			app.ui.set_viewport(1280.0, 800.0, 1.0);
+			attach(&mut app, rove_thread::Wake::Noop);
+			app
+		};
+		let toasts = |app: &Rove| app.ui.query_all(".toast").expect("toasts").len();
+		let (mut asked, mut other) = (window(), window());
+		let shell = other.session.focus_id().expect("the first pane");
+		notebook::new_notebook(&mut other);
+		other.render();
+		notebook::poll(&mut other);
+		notebook::run_chord(&mut other, Chord::InsertBelow);
+		let block = notebook::focused(&other).expect("the notebook");
+		other.session.focus(shell);
+		sync_unsaved(&mut other);
+		assert!(!notices::take_raise(&mut other) && toasts(&other) == 0);
+
+		Command::Quit.run(&mut asked);
+		assert!(!asked.quit, "the other window's notebook would be lost");
+		assert_eq!(toasts(&asked), 1);
+		sync_unsaved(&mut other);
+		assert!(notices::take_raise(&mut other), "the other window comes forward");
+		assert_eq!((other.session.focus_id(), toasts(&other)), (Some(block), 1));
+
+		guard::perform(&mut other, guard::Target::Pane(block));
+		other.render();
+		sync_unsaved(&mut other);
+		Command::Quit.run(&mut asked);
+		assert!(asked.quit);
 	}
 }
