@@ -17,7 +17,54 @@ versions (`src/changelog.rs`).
 
 #### Agents
 
-- Reflect is a built-in agent: with ACP chats on, typing `reflect` opens it in Rove's chat; `reflect exec` and other commands run as typed.
+- Reflect is a built-in agent: with ACP chats on, typing `reflect` opens it in Rove's chat, with `--model`, `--continue` and other flags applied; `reflect exec` and other commands run as typed
+
+### Fixed
+
+- `rove` with a mistyped command, such as `rove agents`, said nothing and could crash; now it names what it can't find and exits with an error
+- Finnish, Estonian, Hungarian, Croatian, Czech, Slovak, Polish and other translations still used an old name for Rove, and several more a wrong possessive
+
+#### Files & notebooks
+
+- Quitting or restarting Rove, or closing its last window, could drop unsaved notebooks and databases without asking
+- Discarding both a database and a notebook asked again and again
+- A failed Save As could lead to overwriting the original file
+- Saving a file renamed in the meantime brought its old name back
+- A permanent delete could run on another machine than the one shown
+- A save the remote host lost stayed pending forever; now it is reported
+- Saving a file that isn't UTF-8 replaced characters its encoding lacks; now the save fails and names the line
+- Rename in a notebook deleted the notebook when the new name was its own
+- Autosave of a notebook overwrote changes another program had made
+- Undo now takes back a language server's rename or fix, and Rename Symbol no longer garbles files changed outside Rove
+- Replace All could replace text it hadn't listed, or the same match twice
+
+#### Git
+
+- Undo could wipe uncommitted changes and later commits, and after AI staging reverse the last commit or pull
+- Push could put a new branch's commits on the default branch
+- Discard could delete repositories nested in this one, and Discard lines take other lines after the file changed
+- Review comments disappeared when a second window opened the same repository
+- Diffs and job logs from GitHub piled up in memory
+
+#### Agents
+
+- Allow on an old notification could approve a newer request
+- Approval cards and notifications showed only the first part of a command
+- Agents asking the same question with different options shared one card, and one answer went to all of them
+- Double-clicking Allow on a card could also allow the agent's next request
+- In an agent chat, a key or click meant for something else could allow a tool as its question appeared
+- A permission request that crossed with Esc still asked for approval
+- Commands of an agent that hung, or whose pane was closed, kept running
+- After a restart, Rove typed an agent's command line again with the task in it
+- Restart could open an empty chat instead of the pane's session, or do nothing after an agent refused to start
+- Installed agents were missing from the palette and Settings when the login shell was slow to start
+
+#### Settings, sessions & remote
+
+- A typo in a hand-edited `settings.json` erased the file, and a window's save undid settings changed outside it
+- An unreadable state file cost all sessions and notes; now it is kept and named in the log
+- `rove remote setup` could break the last key in a host's `authorized_keys` when the file didn't end in a line break
+- The uninstaller deleted other programs' files when Rove was installed into a shared folder
 
 ## 1.0.1
 
