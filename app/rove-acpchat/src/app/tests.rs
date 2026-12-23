@@ -1126,6 +1126,34 @@ fn restarting_an_agent_that_ended_too_soon_reopens_the_session_asked_for() {
 }
 
 #[test]
+fn a_message_to_an_agent_that_exited_starts_it_again() {
+	let init = json!({"protocolVersion": 1, "agentCapabilities": {"loadSession": true}});
+	let gone = || Event::Closed { status: None, stderr: Vec::new() };
+	let mut chat = Chat::with(init.clone());
+	chat.starts_its_agent();
+	chat.app.event(&mut chat.ui, gone());
+	chat.submit("are you there?", Delivery::Interrupt);
+	// Nobody has it yet: it waits, and no turn runs that nothing would end.
+	assert_eq!(texts(&chat.app.prompts.queue), ["are you there?"]);
+	assert!(chat.app.prompts.turn.is_none());
+	assert_eq!(chat.cards(), 0);
+	// The agent reopens the session first, then takes the message.
+	chat.reply(|p| matches!(p, Pending::Initialize), Ok(init));
+	chat.reply(|p| matches!(p, Pending::Load(id) if &*id.0 == "s1"), Ok(json!({})));
+	assert!(chat.app.prompts.queue.is_empty());
+	assert!(
+		chat
+			.app
+			.requests
+			.in_flight(|p| matches!(p, Pending::Prompt(Some(text)) if text == "are you there?"))
+	);
+	// It ends again, on its own this time: nothing starts it but the user.
+	chat.app.event(&mut chat.ui, gone());
+	assert!(chat.app.agent.client.is_none());
+	assert!(chat.app.prompts.turn.is_none());
+}
+
+#[test]
 fn restart_starts_an_agent_that_refused_to_initialize_again() {
 	let starting = |p: &Pending| matches!(p, Pending::Initialize);
 	let mut chat = Chat::with(json!({"protocolVersion": 1}));

@@ -57,6 +57,7 @@ versions (`src/changelog.rs`).
 - Commands of an agent that hung, or whose pane was closed, kept running
 - After a restart, Rove typed an agent's command line again with the task in it
 - Restart could open an empty chat instead of the pane's session, or do nothing after an agent refused to start
+- A message sent after the agent had exited was lost, and the chat waited for its answer forever; now it starts the agent again, which gets the message
 - Installed agents were missing from the palette and Settings when the login shell was slow to start
 - `rove capture --surfaces` left out the question a chat was waiting on, so a script couldn't tell that an agent needed an answer
 

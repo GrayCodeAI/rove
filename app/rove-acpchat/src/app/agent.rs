@@ -107,6 +107,11 @@ impl Agent {
 		self.init.as_ref().map(|i| &i.agent_capabilities)
 	}
 
+	/// Whether the agent ran and is gone. A message starts it again.
+	pub(super) const fn exited(&self) -> bool {
+		self.client.is_none() && self.last_run.is_some()
+	}
+
 	/// Whether the agent can list sessions.
 	pub(super) fn can_list(&self) -> bool {
 		self

@@ -77,7 +77,7 @@ pub(super) enum Lane {
 /// What decides where a submission goes and whether the queue drains.
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Gate {
-	/// A session exists.
+	/// A session is open, and its agent runs.
 	pub(super) session:  bool,
 	/// A turn runs.
 	pub(super) turn:     bool,
@@ -290,7 +290,12 @@ impl App {
 				enqueue(&mut self.prompts.queue, prompt);
 				self.preempt_turn(ui);
 			},
-			Lane::Queue => enqueue(&mut self.prompts.queue, prompt),
+			Lane::Queue => {
+				enqueue(&mut self.prompts.queue, prompt);
+				if self.agent.exited() {
+					self.restart();
+				}
+			},
 			Lane::Prompt => self.prompt(ui, prompt),
 		}
 	}
@@ -311,8 +316,11 @@ impl App {
 	fn gate(&self) -> Gate {
 		Gate {
 			// A promptly edited message must not reach the old session while
-			// its replacement is still opening.
-			session:  self.session.id.is_some() && !self.opening_session(),
+			// its replacement is still opening, and a session whose agent is
+			// gone takes none.
+			session:  self.agent.client.is_some()
+				&& self.session.id.is_some()
+				&& !self.opening_session(),
 			turn:     self.prompts.turn.is_some(),
 			stopping: self.prompts.turn.as_ref().is_some_and(|t| t.stopping),
 			steering: self.prompts.steering.is_some(),

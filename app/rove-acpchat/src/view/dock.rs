@@ -104,7 +104,7 @@ pub struct Dock<'a> {
 	pub placeholder: ui::Text,
 	/// Whether Rove may submit through the composer.
 	pub sendable:    bool,
-	/// Whether the composer is read-only (no session, signed out, exited).
+	/// Whether the composer is read-only (no agent yet, signed out).
 	pub readonly:    bool,
 	/// The working row, while a turn runs.
 	pub busy:        Option<Busy<'a>>,
