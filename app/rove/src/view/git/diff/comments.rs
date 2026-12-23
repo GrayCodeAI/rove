@@ -266,8 +266,14 @@ fn submit(app: &mut Rove, id: u64) {
 		if let Some(comment) = editing {
 			n.edit(comment, text, at)
 		} else {
-			let text = text.to_owned();
-			n.add(Comment { id: 0, source, path, lines: target, text, at });
+			n.add(Comment {
+				id: 0,
+				source: source.clone(),
+				path: path.clone(),
+				lines: target.clone(),
+				text: text.to_owned(),
+				at,
+			});
 			true
 		}
 	});

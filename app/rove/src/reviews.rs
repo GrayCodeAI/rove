@@ -5,12 +5,12 @@
 //! One JSON file per repository in `reviews/` beside `settings.json`, named
 //! by a hash of the host's identity and the worktree root. A repository's
 //! file is read when a review of it opens ([`Reviews::open`], again on
-//! every opening: another window may have written it since) and written
-//! whole after every change, atomically (temp file, then rename) and off
-//! the UI thread: one shared writer serializes every window's saves,
-//! coalescing queued ones for the same file; quitting drains it
-//! ([`finish`]). A repository left with nothing loses its file. Headless
-//! sessions keep everything in memory.
+//! every opening and before every change is written: another window may
+//! have written it since) and written whole after every change, atomically
+//! (temp file, then rename) and off the UI thread: one shared writer
+//! serializes every window's saves, coalescing queued ones for the same
+//! file; quitting drains it ([`finish`]). A repository left with nothing
+//! loses its file. Headless sessions keep everything in memory.
 //!
 //! Both belong to what the review read ([`Source`]): the working tree, a
 //! branch (by name, so they stay as it gains commits), a commit or a range.
@@ -230,13 +230,16 @@ impl Notes {
 		self.comments.iter().find(|c| c.id == id)
 	}
 
+	/// The id the next comment gets.
+	fn next_id(&self) -> u64 {
+		let past = self.comments.iter().map(|c| c.id + 1).max();
+		self.next.max(past.unwrap_or(0))
+	}
+
 	/// Adds `comment` under a new id, which it returns.
 	pub fn add(&mut self, mut comment: Comment) -> u64 {
-		self.next = self
-			.next
-			.max(self.comments.iter().map(|c| c.id + 1).max().unwrap_or(0));
-		comment.id = self.next;
-		self.next += 1;
+		comment.id = self.next_id();
+		self.next = comment.id + 1;
 		self.comments.push(comment);
 		self.next - 1
 	}
@@ -295,6 +298,26 @@ impl Notes {
 			.read
 			.retain(|r| r.part != *part || stamp(&r.path) == Some(r.stamp));
 		self.read.len() != before
+	}
+
+	/// Takes over `now`, the file's notes with this window's change made on
+	/// them too, and keeps what they lack (its last save failed, or another
+	/// window deleted what it just rewrote): marks, and the comments
+	/// numbered below `next`, which that change did not add.
+	fn rebase(&mut self, now: Self, next: u64) {
+		self.next = now.next;
+		for c in std::mem::replace(&mut self.comments, now.comments) {
+			if c.id < next && self.comment(c.id).is_none() {
+				self.comments.push(c);
+			}
+		}
+		self.comments.sort_by_key(|c| c.id);
+		for r in std::mem::replace(&mut self.read, now.read) {
+			let marked = |n: &Read| n.path == r.path && n.part == r.part;
+			if !self.read.iter().any(marked) {
+				self.read.push(r);
+			}
+		}
 	}
 
 	/// Whether it holds nothing worth a file.
@@ -360,14 +383,29 @@ impl Reviews {
 	/// Applies `change` to repository `root`'s notes (once
 	/// [opened](Self::open)) and, when it says it changed them, saves
 	/// them. Says whether they changed.
-	pub fn change(&mut self, root: &Place, change: impl FnOnce(&mut Notes) -> bool) -> bool {
+	///
+	/// What another window saved since they were read stays: `change` runs
+	/// once more, on what the file holds by now.
+	pub fn change(&mut self, root: &Place, mut change: impl FnMut(&mut Notes) -> bool) -> bool {
 		let Some(notes) = self.repos.get_mut(root) else {
 			return false;
 		};
+		let next = notes.next_id();
 		if !change(notes) {
 			return false;
 		}
 		let host = notes.host.clone();
+		let file = self.file(&host, root);
+		let (Some(path), Some(notes)) = (file, self.repos.get_mut(root)) else {
+			return true;
+		};
+		// This window's own last change must be on disk before it is read.
+		finish();
+		if let Some(mut now) = read(&path) {
+			now.next = now.next_id().max(next);
+			change(&mut now);
+			notes.rebase(now, next);
+		}
 		let text = if notes.is_empty() {
 			None
 		} else {
@@ -379,9 +417,7 @@ impl Reviews {
 				},
 			}
 		};
-		if let Some(path) = self.file(&host, root) {
-			save(path, text);
-		}
+		save(path, text);
 		true
 	}
 }
@@ -639,5 +675,68 @@ mod tests {
 		assert!(again.change(&root, |n| n.remove(id) && n.set_read("a.rs", &Part::Staged, 5, false)));
 		finish();
 		assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
+	}
+
+	#[cfg(native)]
+	#[test]
+	fn windows_reviewing_one_repository_keep_each_others_notes() {
+		let dir = tempfile::tempdir().unwrap();
+		let root = Place::local(PathBuf::from("/work/repo"));
+		let window = || {
+			let mut reviews = Reviews::new(Some(dir.path().to_path_buf()));
+			reviews.open(&root, "local");
+			reviews
+		};
+		let says = |reviews: &Reviews| {
+			let notes = reviews.get(&root).unwrap();
+			let mut said: Vec<_> = notes
+				.comments
+				.iter()
+				.map(|c| (c.id, c.text.clone()))
+				.collect();
+			said.sort();
+			said
+		};
+		let note = |text: &str| Comment { text: text.to_owned(), ..comment(1, 1, "x") };
+		// Both opened before either wrote anything.
+		let (mut one, mut two) = (window(), window());
+		one.change(&root, |n| {
+			n.add(note("one's"));
+			n.set_read("a.rs", &Part::Unstaged, 1, true)
+		});
+		two.change(&root, |n| {
+			n.add(note("two's"));
+			true
+		});
+		let both = [(0, "one's".to_owned()), (1, "two's".to_owned())];
+		assert_eq!(says(&two), both);
+		// A mark of the second window's going takes nothing of the first's.
+		two.change(&root, |n| n.set_read("b.rs", &Part::Unstaged, 2, true));
+		one.change(&root, |n| {
+			n.add(note("more"));
+			true
+		});
+		two.change(&root, |n| n.prune(&Part::Unstaged, |path| (path == "a.rs").then_some(1)));
+		finish();
+		let after = window();
+		let more = [both[0].clone(), both[1].clone(), (2, "more".to_owned())];
+		assert_eq!(says(&after), more);
+		assert!(
+			after
+				.get(&root)
+				.unwrap()
+				.is_read("a.rs", &Part::Unstaged, 1)
+		);
+		assert!(
+			!after
+				.get(&root)
+				.unwrap()
+				.is_read("b.rs", &Part::Unstaged, 2)
+		);
+		// Deleted in one window while the other rewrites it: the text stays.
+		two.change(&root, |n| n.remove(0));
+		one.change(&root, |n| n.edit(0, "one's, again", 1));
+		finish();
+		assert_eq!(says(&window())[0], (0, "one's, again".to_owned()));
 	}
 }
