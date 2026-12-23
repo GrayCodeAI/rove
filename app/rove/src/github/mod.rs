@@ -11,7 +11,8 @@
 //! answer lands on the UI thread at the next [`GitHub::poll`] (the
 //! worker wakes the window), which the views then draw. Changes
 //! ([`GitHub::act`]) run the same way; once one lands, what it changed is
-//! asked again. Older answers stay shown while newer ones are fetched.
+//! asked again. Older answers stay shown while newer ones are fetched;
+//! diffs and logs go some time after the last block showing them.
 
 pub mod model;
 pub mod query;
@@ -26,6 +27,9 @@ pub use self::{
 	query::{Act, Answer, Data, Fail, Query, Source},
 	target::{Page, PullTab, Repo, RunFilter, State, Target},
 };
+
+/// How long a diff or log no block shows is kept for the next visit (ms).
+const KEPT: f64 = 600_000.0;
 
 /// What the cache knows of one query.
 #[derive(Clone, Debug, Default)]
@@ -190,6 +194,7 @@ impl GitHub {
 			self.rev += 1;
 			match done {
 				Done::Fetched(query, result) => {
+					self.let_go(now);
 					let slot = self.slots.entry(query).or_default();
 					slot.busy = false;
 					slot.at = Some(now);
@@ -211,6 +216,22 @@ impl GitHub {
 			}
 		}
 		acted
+	}
+
+	/// Lets go of the diffs and logs, tens of megabytes at times, that no
+	/// block holds and none wanted lately.
+	fn let_go(&mut self, now: f64) {
+		let lately = |at: f64| now - at < KEPT;
+		self.slots.retain(|query, slot| {
+			!matches!(query, Query::Diff(..) | Query::Log { .. })
+				|| slot.busy
+				|| lately(slot.wanted)
+				|| slot.at.is_some_and(lately)
+				|| slot
+					.data
+					.as_ref()
+					.is_some_and(|data| Arc::strong_count(data) > 1)
+		});
 	}
 
 	/// Marks what `act` changed stale and asks the pages showing it again:
@@ -376,6 +397,26 @@ mod tests {
 		github.want(&diff, 700.0, 1000.0);
 		settle(&mut github, 700.0);
 		assert_eq!(github.get::<String>(&diff).map(String::as_str), Some("second"));
+	}
+
+	#[test]
+	fn a_diff_no_block_shows_goes_once_none_wanted_it_lately() {
+		let (dir, mut github) = fixtures();
+		for n in 2..=3 {
+			let file = dir.path().join(format!("o/r/pull-{n}.diff"));
+			std::fs::write(file, "more").expect("fixture");
+		}
+		let diff = |n| Query::Diff(Repo::new("o", "r"), n);
+		github.want(&diff(1), 0.0, 1000.0);
+		github.want(&diff(2), 0.0, 1000.0);
+		settle(&mut github, 0.0);
+		// A block still shows the second, without having asked since.
+		let shown = github.slot(&diff(2)).and_then(|slot| slot.data.clone());
+		github.want(&diff(3), KEPT, 1000.0);
+		settle(&mut github, KEPT);
+		let kept = [1, 2, 3].map(|n| github.get::<String>(&diff(n)).is_some());
+		assert_eq!(kept, [false, true, true]);
+		drop(shown);
 	}
 
 	#[test]
