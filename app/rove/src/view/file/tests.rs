@@ -283,29 +283,11 @@ fn owning_hub_routes_the_contents_not_the_suffix_and_never_promotes_markup() {
 fn a_notebook_renamed_to_a_link_to_itself_is_kept() {
 	use crate::view::{keymap::notebook::Chord, notebook};
 
-	fn wait(app: &mut Rove, what: &str, done: impl Fn(&Rove) -> bool) {
-		let deadline = Instant::now() + Duration::from_secs(10);
-		while !done(app) {
-			assert!(Instant::now() < deadline, "gave up waiting for {what}");
-			poll(app);
-			notebook::poll(app);
-			app.render();
-			thread::sleep(Duration::from_millis(5));
-		}
-	}
-
 	let dir = tempfile::tempdir().expect("tmp");
 	let (mut app, _) = window_on(&hub(), dir.path());
-	let empty = r#"{"cells":[],"nbformat":4,"nbformat_minor":5,"metadata":{}}"#;
-	let file = file_in(dir.path(), "real.ipynb", empty);
+	let (nb, file) = notebook_in(&mut app, dir.path());
 	let link = file.path.with_file_name("latest.ipynb");
 	std::os::unix::fs::symlink(&file.path, &link).expect("a link");
-	let nb = open(&mut app, Open::new(file.clone(), Where::Tab)).expect("block");
-	wait(&mut app, "the notebook", |app| {
-		app.stage
-			.registered::<notebook::NotebookView>(nb)
-			.is_some_and(|v| v.phase == notebook::Phase::Ready)
-	});
 
 	notebook::run_chord(&mut app, Chord::Rename);
 	let [id] = app.system.dialogs().collect::<Vec<_>>()[..] else {
@@ -313,7 +295,7 @@ fn a_notebook_renamed_to_a_link_to_itself_is_kept() {
 	};
 	let answer = DialogResult::Save(Some(link.clone()));
 	rove_window::system::answer_dialog(&mut app, id, answer);
-	wait(&mut app, "the new name", |app| {
+	until_notebook(&mut app, "the new name", |app| {
 		app.session
 			.pane(nb)
 			.and_then(Pane::notebook)
@@ -323,6 +305,75 @@ fn a_notebook_renamed_to_a_link_to_itself_is_kept() {
 	let deadline = Instant::now() + Duration::from_millis(300);
 	while Instant::now() < deadline {
 		assert!(file.path.exists(), "the notebook itself was removed");
+		thread::sleep(Duration::from_millis(5));
+	}
+}
+
+/// Another program rewrites a notebook that has unsaved cells: autosave
+/// leaves the question about it to the user, and after Keep Mine a save asks
+/// again before it replaces what the other program wrote.
+#[test]
+fn a_notebook_never_replaces_another_programs_change_unasked() {
+	use crate::view::{keymap::notebook::Chord, notebook};
+
+	let question = |app: &Rove, what: &str| {
+		let [id] = app.system.dialogs().collect::<Vec<_>>()[..] else {
+			panic!("one question {what}");
+		};
+		id
+	};
+	let button = |button| DialogResult::Message { button, checked: false };
+
+	let dir = tempfile::tempdir().expect("tmp");
+	let (mut app, _) = window_on(&hub(), dir.path());
+	app.session.settings.notebook.autosave_secs = 1;
+	let (_, file) = notebook_in(&mut app, dir.path());
+	notebook::run_chord(&mut app, Chord::InsertBelow);
+	let theirs = r#"{"cells":[],"nbformat":4,"nbformat_minor":5,"metadata":{"by":"them"}}"#;
+	std::fs::write(&file.path, theirs).expect("another program's change");
+	until_notebook(&mut app, "the question", |app| app.system.dialogs().next().is_some());
+
+	// The autosave armed by the new cell comes due with the question open.
+	app.ui.update(2000.0);
+	app.ui.run_callbacks();
+	app.drain_deferred();
+	let deadline = Instant::now() + Duration::from_millis(300);
+	until_notebook(&mut app, "the autosave", |_| Instant::now() > deadline);
+	let on_disk = || std::fs::read_to_string(&file.path).unwrap_or_default();
+	assert_eq!(on_disk(), theirs, "autosave answered for the user");
+
+	let id = question(&app, "about the change on disk");
+	rove_window::system::answer_dialog(&mut app, id, button(1));
+	notebook::run_chord(&mut app, Chord::Save);
+	let id = question(&app, "before the save overwrites");
+	assert_eq!(on_disk(), theirs);
+	rove_window::system::answer_dialog(&mut app, id, button(0));
+	until_notebook(&mut app, "the save", |_| on_disk().contains("cell_type"));
+}
+
+/// An empty notebook in folder `dir`, opened in a tab of `app` and loaded.
+fn notebook_in(app: &mut Rove, dir: &Path) -> (u64, FileRef) {
+	use crate::view::notebook::{NotebookView, Phase};
+
+	let empty = r#"{"cells":[],"nbformat":4,"nbformat_minor":5,"metadata":{}}"#;
+	let file = file_in(dir, "real.ipynb", empty);
+	let nb = open(app, Open::new(file.clone(), Where::Tab)).expect("block");
+	until_notebook(app, "the notebook", |app| {
+		app.stage
+			.registered::<NotebookView>(nb)
+			.is_some_and(|v| v.phase == Phase::Ready)
+	});
+	(nb, file)
+}
+
+/// [`until`], polling the notebooks too.
+fn until_notebook(app: &mut Rove, what: &str, done: impl Fn(&Rove) -> bool) {
+	let deadline = Instant::now() + Duration::from_secs(10);
+	while !done(app) {
+		assert!(Instant::now() < deadline, "gave up waiting for {what}");
+		poll(app);
+		crate::view::notebook::poll(app);
+		app.render();
 		thread::sleep(Duration::from_millis(5));
 	}
 }

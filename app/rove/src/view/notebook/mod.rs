@@ -1155,13 +1155,16 @@ fn schedule_autosaves(app: &mut Rove) {
 }
 
 /// An armed autosave of block `id` came due: saves it (no checkpoint) if
-/// still dirty.
+/// still dirty. An open question about the disk is the user's to answer
+/// first; the next one saves.
 fn autosave(app: &mut Rove, id: u64) {
 	let now = app.ui.now;
 	let due = app
 		.stage
 		.registered::<crate::view::notebook::NotebookView>(id)
-		.is_some_and(|v| v.dirty() && v.autosave_at.is_some_and(|at| now + 1.0 >= at));
+		.is_some_and(|v| {
+			v.dirty() && !v.asking_disk && v.autosave_at.is_some_and(|at| now + 1.0 >= at)
+		});
 	if let Some(view) = app
 		.stage
 		.registered_mut::<crate::view::notebook::NotebookView>(id)

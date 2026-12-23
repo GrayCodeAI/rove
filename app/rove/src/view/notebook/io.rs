@@ -380,32 +380,45 @@ pub fn save(app: &mut Rove, id: u64, checkpoint_too: bool) {
 	if view.phase != Phase::Ready {
 		return;
 	}
-	let Some(f) = view.file.as_ref().filter(|f| f.saving.is_none()) else {
+	if view.file.as_ref().is_none_or(|f| f.saving.is_some()) {
 		return;
-	};
+	}
 	let again = Again { checkpoint: checkpoint_too, to: None, rename: None };
-	// Another window typing into the file (a text block on it): its
-	// unsaved text is never merged with this JSON unasked.
-	let theirs = file::document(app, f.handle).is_some_and(|state| {
-		!state.clean
+	if !ask_over_theirs(app, id, &again) {
+		write(app, id, again, None);
+	}
+}
+
+/// Asks before the save `again` of block `id` replaces text that isn't this
+/// notebook's; whether it asked. The document holds such text when another
+/// program changed the file (it follows the disk while the unsaved cells are
+/// only here) or another window types into it (a text block on it).
+fn ask_over_theirs(app: &mut Rove, id: u64, again: &Again) -> bool {
+	let Some(f) = app
+		.stage
+		.registered::<crate::view::notebook::NotebookView>(id)
+		.and_then(|v| v.file.as_ref())
+	else {
+		return false;
+	};
+	let Some(state) = file::document(app, f.handle).filter(|state| {
+		state.load == Load::Ready
 			&& state.text.as_ref().is_some_and(|text| {
 				[&f.text, &f.replaced]
 					.into_iter()
 					.flatten()
 					.all(|ours| *text != ours.as_str())
 			})
-	});
-	if theirs {
-		ask_overwrite(
-			app,
-			id,
-			again,
-			None,
-			&tr!("blocks.notebook.has_unsaved_changes_in_another_view_of_it"),
-		);
-		return;
-	}
-	write(app, id, again, None);
+	}) else {
+		return false;
+	};
+	let what = if state.clean {
+		tr!("blocks.notebook.changed_on_disk_since_it_was_opened")
+	} else {
+		tr!("blocks.notebook.has_unsaved_changes_in_another_view_of_it")
+	};
+	ask_overwrite(app, id, again.clone(), None, &what);
+	true
 }
 
 /// Writes block `id`'s notebook to its document and saves it (over the
@@ -742,6 +755,12 @@ fn poll_checkpoint(app: &mut Rove, id: u64) -> bool {
 /// The file changed on disk, or holds another view's unsaved changes
 /// (`what` says which), before a save: Overwrite / Reload / Cancel.
 fn ask_overwrite(app: &mut Rove, id: u64, again: Again, over: Option<u64>, what: &str) {
+	if let Some(view) = app
+		.stage
+		.registered_mut::<crate::view::notebook::NotebookView>(id)
+	{
+		view.asking_disk = true;
+	}
 	let name = name_of(app, id);
 	let message = MessageBox {
 		kind:     MessageKind::Warning,
@@ -1477,6 +1496,16 @@ fn answer_close(app: &mut Rove, blocks: &[u64], then: Then, button: usize) {
 				return;
 			}
 			let again = Again { checkpoint: true, to: None, rename: None };
+			if ask_over_theirs(app, id, &again) {
+				// A question of its own, like an untitled one's.
+				if let Some(view) = app
+					.stage
+					.registered_mut::<crate::view::notebook::NotebookView>(id)
+				{
+					view.closing = None;
+				}
+				return;
+			}
 			if !write(app, id, again, None) {
 				return;
 			}
@@ -1565,6 +1594,13 @@ pub fn ask_message(app: &mut Rove, message: MessageBox, ask: Ask) {
 
 /// The message box asking `ask` answered `result`.
 fn answer(app: &mut Rove, ask: Ask, result: &DialogResult) {
+	if let Ask::Overwrite(block, ..) | Ask::Changed(block) = ask
+		&& let Some(view) = app
+			.stage
+			.registered_mut::<crate::view::notebook::NotebookView>(block)
+	{
+		view.asking_disk = false;
+	}
 	match (ask, result) {
 		(Ask::Restart(block, after), DialogResult::Message { button: 0, checked }) => {
 			if *checked {
@@ -1580,25 +1616,14 @@ fn answer(app: &mut Rove, ask: Ask, result: &DialogResult) {
 			1 => reload(app, block),
 			_ => {},
 		},
-		(Ask::Changed(block), DialogResult::Message { button, .. }) => {
+		// Any other answer keeps the cells: the next save asks before
+		// overwriting ([`ask_over_theirs`]).
+		(Ask::Changed(block), DialogResult::Message { button: 0, .. }) => {
 			if let Some(view) = app
 				.stage
 				.registered_mut::<crate::view::notebook::NotebookView>(block)
 			{
-				view.asking_disk = false;
-				if *button == 0 {
-					view.phase = Phase::Loading;
-				} else {
-					// Kept: the next save asks before overwriting.
-				}
-			}
-		},
-		(Ask::Changed(block), _) => {
-			if let Some(view) = app
-				.stage
-				.registered_mut::<crate::view::notebook::NotebookView>(block)
-			{
-				view.asking_disk = false;
+				view.phase = Phase::Loading;
 			}
 		},
 		(Ask::Revert(block), DialogResult::Message { button: 0, .. }) => revert(app, block),
