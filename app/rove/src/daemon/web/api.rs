@@ -406,7 +406,7 @@ struct CaptureParams {
 	/// Under its scrollback.
 	#[serde(default)]
 	scrollback: bool,
-	/// Include surface main-region text for text and HTML.
+	/// Include surface main-region text and open questions for text and HTML.
 	#[serde(default)]
 	surfaces:   bool,
 }

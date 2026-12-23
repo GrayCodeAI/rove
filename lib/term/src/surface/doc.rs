@@ -893,6 +893,19 @@ impl Document {
 		out
 	}
 
+	/// The text of the question and permission overlays shown, as
+	/// [`Self::text`] writes the `main` region's: what the program waits for.
+	#[must_use]
+	pub fn questions_text(&self) -> String {
+		let mut shown: Vec<_> = self.overlays.iter().filter(|id| self.shown(id)).collect();
+		shown.sort_unstable();
+		let mut out = String::new();
+		for id in shown {
+			self.collect_text(&self.nodes[id], &mut out);
+		}
+		out
+	}
+
 	/// Appends the text of `node`'s subtree to `out`.
 	fn collect_text(&self, node: &Node, out: &mut String) {
 		let before = out.len();

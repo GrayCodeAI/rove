@@ -35,7 +35,8 @@ pub enum CaptureFormat {
 pub struct Capture {
 	/// Include the active screen's scrollback.
 	pub scrollback: bool,
-	/// Include surface main-region text for text and HTML.
+	/// Include surface main-region text for text and HTML, and that of the
+	/// questions a surface waits on.
 	pub surfaces:   bool,
 }
 
@@ -49,7 +50,7 @@ impl Screen {
 			&& !raw
 			&& let Some(surface) = self.tsp.surfaces.page()
 		{
-			let text = surface.doc.text();
+			let text = surface.doc.text() + &surface.doc.questions_text();
 			let lines = text.lines().map(Captured::Raw).collect::<Vec<_>>();
 			return match format {
 				CaptureFormat::Text => capture_text(&lines),
@@ -143,7 +144,7 @@ impl Screen {
 					lines.push(Captured::Cells(std::mem::take(&mut current)));
 					open = false;
 				}
-				let mut text = surface.doc.text();
+				let mut text = surface.doc.text() + &surface.doc.questions_text();
 				if text.ends_with('\n') {
 					text.pop();
 				}
@@ -432,6 +433,43 @@ mod tests {
 			screen.capture(CaptureFormat::Ansi, what),
 			screen.capture(CaptureFormat::Ansi, Capture::default()),
 		);
+	}
+
+	/// A script that drives an agent has to see that the agent waits, and for
+	/// what.
+	#[test]
+	fn an_open_question_is_part_of_the_captured_surface() {
+		for mode in ["inline", "screen"] {
+			let mut screen = surfaced(mode);
+			let what = Capture { surfaces: true, ..Capture::default() };
+			let before = screen.capture(CaptureFormat::Text, what);
+			let ask = |hidden: bool| {
+				serde_json::json!({"sf": "s1", "s": if hidden { 3 } else { 2 }, "ops": [if hidden {
+					serde_json::json!(["set", "ask", {"hidden": true}])
+				} else {
+					serde_json::json!(["add", "ask", "dock", null, {
+						"id": "ask", "k": "col", "p": {"role": "omp.overlay.permission"}, "c": [
+							{"id": "ask.q", "k": "md", "p": {"text": "Run this?"}},
+							{"id": "ask.d", "k": "code", "p": {"text": "make <all>"}}
+						]
+					}])
+				}]})
+			};
+			screen.feed(format!("\x1b_tsp;f;{}\x1b\\", ask(false)).as_bytes());
+			assert_eq!(
+				screen.capture(CaptureFormat::Text, what),
+				format!("{before}Run this?\nmake <all>\n"),
+				"{mode}"
+			);
+			assert!(
+				screen
+					.capture(CaptureFormat::Html, what)
+					.contains("Run this?\nmake &lt;all&gt;"),
+				"{mode}"
+			);
+			screen.feed(format!("\x1b_tsp;f;{}\x1b\\", ask(true)).as_bytes());
+			assert_eq!(screen.capture(CaptureFormat::Text, what), before, "{mode}");
+		}
 	}
 
 	#[test]

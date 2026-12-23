@@ -240,7 +240,7 @@ pub enum Request {
 		format:     CaptureFormat,
 		/// Its scrollback too.
 		scrollback: bool,
-		/// Include surface main-region text.
+		/// Include surface main-region text and open questions.
 		surfaces:   bool,
 	},
 	/// A key press for pane `pane`, encoded as its program's keyboard modes

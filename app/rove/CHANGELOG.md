@@ -58,6 +58,7 @@ versions (`src/changelog.rs`).
 - After a restart, Rove typed an agent's command line again with the task in it
 - Restart could open an empty chat instead of the pane's session, or do nothing after an agent refused to start
 - Installed agents were missing from the palette and Settings when the login shell was slow to start
+- `rove capture --surfaces` left out the question a chat was waiting on, so a script couldn't tell that an agent needed an answer
 
 #### Settings, sessions & remote
 
