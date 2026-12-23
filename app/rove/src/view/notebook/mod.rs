@@ -91,7 +91,9 @@ use self::{
 /// The keymap's notebook module, by a name that reads here.
 use super::keymap::notebook as keymap_notebook;
 use super::{
-	Rove, ShellMode, guard,
+	Rove, ShellMode,
+	commands::Command,
+	guard,
 	keymap::{self, NotebookChord},
 	menus,
 	services::Capability,
@@ -1940,14 +1942,15 @@ pub fn guard_close(app: &mut Rove, target: guard::Target) -> bool {
 	io::ask_close(app, &blocks, io::Then::Close(target))
 }
 
-/// [`guard_close`] for quitting: true while it asks (the answer quits).
-pub fn guard_quit(app: &mut Rove) -> bool {
+/// [`guard_close`] for quitting, or starting Rove again, with `command`:
+/// true while it asks (the answer runs it again).
+pub fn guard_quit(app: &mut Rove, command: Command) -> bool {
 	let blocks: Vec<u64> = app
 		.stage
 		.registered_views::<crate::view::notebook::NotebookView>()
 		.map(|v| v.id)
 		.collect();
-	io::ask_close(app, &blocks, io::Then::Quit)
+	io::ask_close(app, &blocks, io::Then::Quit(command))
 }
 
 /// File menu item ids.

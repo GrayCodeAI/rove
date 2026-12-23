@@ -16,7 +16,7 @@
 //! confirmation applies either way, to quitting (⌘Q, Quit Rove) too
 //! ([`quit`]). SQLite blocks with
 //! unwritten changes (or in-memory data) ask Write / Discard / Cancel before
-//! any of these, the window and quitting included
+//! any of these, the window, quitting and starting Rove again included
 //! (`super::sqlite::guard_close`); notebooks with unsaved changes ask Save
 //! / Don't Save / Cancel the same way (`super::notebook::guard_close`).
 //! File blocks with unsaved text the close would lose ask Save / Don't Save

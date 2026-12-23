@@ -39,6 +39,7 @@ use crate::{
 	},
 	view::{
 		Rove,
+		commands::Command,
 		file::{self, DocHandle, SaveState},
 		guard,
 		pathask::{self, PathAsk, PathKind},
@@ -123,8 +124,8 @@ struct Saving {
 pub enum Then {
 	/// Closing.
 	Close(guard::Target),
-	/// Quitting.
-	Quit,
+	/// Quitting, or starting Rove again: the command that asked.
+	Quit(Command),
 }
 
 /// What a native dialog asks.
@@ -1579,7 +1580,7 @@ fn go_on(app: &mut Rove, then: Then) {
 		Then::Close(target) => {
 			guard::close(app, target);
 		},
-		Then::Quit => crate::view::commands::Command::Quit.run(app),
+		Then::Quit(command) => command.run(app),
 	}
 	app.notebooks.continuing = false;
 	app.render();

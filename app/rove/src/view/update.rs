@@ -44,7 +44,9 @@ use rove_window::grammar::{Arg, Grammar};
 use serde_json::{Value, json};
 
 use super::{
-	Rove, inbox,
+	Rove,
+	commands::Command,
+	inbox,
 	reactive::{self, Change, Phase, Reaction},
 	services::Capability,
 };
@@ -295,7 +297,7 @@ fn announce(app: &mut Rove, release: &Release) {
 		},
 		&rove_i18n::tr!("core.update_view.restart"),
 		"",
-		|doc| crate::view::defer(doc, restart),
+		|doc| crate::view::defer(doc, |app| Command::RestartToUpdate.run(app)),
 	);
 }
 
@@ -363,6 +365,8 @@ pub fn check(app: &mut Rove) {
 }
 
 /// Restart to Update: installs the ready build, starts it and quits.
+/// Buttons run [`Command::RestartToUpdate`], which asks about unsaved work
+/// first.
 pub fn restart(app: &mut Rove) {
 	let _span = tracing::debug_span!("update_restart").entered();
 	if app.desktop.update.updater.is_none() {
@@ -673,7 +677,7 @@ impl RetainedComponent for RestartPill {
 		}
 		ui!(patch doc, pill =>
 			<button class="tn-up" title={state.title} aria-label={rove_i18n::tr!("core.update_view.restart_to_update")}
-				on:click={|doc, _| crate::view::defer(doc, restart)}>
+				on:click={|doc, _| crate::view::defer(doc, |app| Command::RestartToUpdate.run(app))}>
 				<span class="tn-up-fx" aria-hidden="true"/>
 				<i:download/><span class="lbl">{rove_i18n::tr!("core.update_view.restart_to_update")}</span>
 			</button>
@@ -864,7 +868,7 @@ pub fn section<M: PrefsModel<Settings = crate::settings::Settings>>(
 /// pending, else Check for Updates.
 fn press(app: &mut Rove) {
 	if pending(app).is_some() {
-		restart(app);
+		Command::RestartToUpdate.run(app);
 	} else {
 		check(app);
 	}
@@ -958,7 +962,7 @@ impl RetainedComponent for UpdateControl {
 		let back = state.back.unwrap_or_default();
 		ui!(retain doc, ctl =>
 			<button class="btn sm quiet" hidden={hidden}
-				on:click={|doc, _| crate::view::defer(doc, go_back)}>
+				on:click={|doc, _| crate::view::defer(doc, |app| Command::GoBackToPreviousVersion.run(app))}>
 				<i:undo/>{back}
 			</button>
 		);
@@ -1201,5 +1205,40 @@ mod tests {
 		installed(&mut app);
 		assert!(app.quit);
 		assert_eq!(app.desktop.update.relaunch, Some(Relaunch::Update));
+	}
+
+	/// Starting Rove again ends the window as quitting does, so it asks about
+	/// unsaved notebooks first: Cancel keeps the window, Don't Save goes on.
+	#[test]
+	fn starting_rove_again_asks_about_unsaved_notebooks_first() {
+		use rove_window::system::{DialogResult, answer_dialog};
+
+		use crate::view::{keymap::notebook::Chord, notebook};
+
+		let dir = tempfile::tempdir().expect("tmp");
+		let mut app = Rove::new(Session::new(Settings::default(), dir.path().to_path_buf(), true));
+		app.ui.set_viewport(1280.0, 800.0, 1.0);
+		notebook::new_notebook(&mut app);
+		app.render();
+		notebook::poll(&mut app);
+		notebook::run_chord(&mut app, Chord::InsertBelow);
+
+		let answered = |app: &mut Rove, command: Command, button| {
+			command.run(app);
+			assert!(!app.quit, "{command:?} waits for the answer");
+			let [id] = app.system.dialogs().collect::<Vec<_>>()[..] else {
+				panic!("{command:?} asks one question");
+			};
+			answer_dialog(app, id, DialogResult::Message { button, checked: false });
+			assert_eq!(app.system.dialogs().count(), 0);
+		};
+		let restarts =
+			[Command::RestartToUpdate, Command::GoBackToPreviousVersion, Command::RestartTern];
+		for command in restarts {
+			answered(&mut app, command, 2);
+			assert!(!app.quit && !relaunches(&app), "Cancel keeps the window");
+		}
+		answered(&mut app, Command::RestartTern, 1);
+		assert!(app.quit && relaunches(&app), "Don't Save starts Rove again");
 	}
 }

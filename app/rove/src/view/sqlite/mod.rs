@@ -94,7 +94,9 @@ use rove_window::system::{
 };
 
 use super::{
-	Rove, guard,
+	Rove,
+	commands::Command,
+	guard,
 	keymap::{SqliteChord, sqlite::tools::Key as ToolsKey},
 	menus,
 	pathask::{self, PathAsk, PathKind},
@@ -190,8 +192,8 @@ enum Then {
 	/// Closing this (through the regular guard, which may ask about
 	/// running programs).
 	Close(guard::Target),
-	/// Quitting Rove.
-	Quit,
+	/// Quitting Rove, or starting it again: the command that asked.
+	Quit(Command),
 	/// Showing this block's file as text in its place ([`show_text`]).
 	Text(u64),
 }
@@ -2843,14 +2845,15 @@ pub fn guard_close(app: &mut Rove, target: guard::Target) -> bool {
 	sequence(app, &blocks, Then::Close(target))
 }
 
-/// [`guard_close`] for quitting: true while it asks (the answer quits).
-pub fn guard_quit(app: &mut Rove) -> bool {
+/// [`guard_close`] for quitting, or starting Rove again, with `command`:
+/// true while it asks (the answer runs it again).
+pub fn guard_quit(app: &mut Rove, command: Command) -> bool {
 	let blocks: Vec<u64> = app
 		.stage
 		.registered_views::<crate::view::sqlite::SqliteView>()
 		.map(|v| v.id)
 		.collect();
-	sequence(app, &blocks, Then::Quit)
+	sequence(app, &blocks, Then::Quit(command))
 }
 
 /// The close sequence over `blocks` toward `then`: a fresh close starts
@@ -3139,7 +3142,7 @@ fn continue_close(app: &mut Rove, then: Then) {
 		Then::Close(target) => {
 			guard::close(app, target);
 		},
-		Then::Quit => super::commands::Command::Quit.run(app),
+		Then::Quit(command) => command.run(app),
 		Then::Text(id) => swap_to_text(app, id),
 	}
 	// A guard that returned before reaching the sequence (a locked

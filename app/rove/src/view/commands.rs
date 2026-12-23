@@ -1994,6 +1994,15 @@ impl Command {
 		matches!(self, Self::ClosePane | Self::CloseTab | Self::CloseSession | Self::Quit)
 	}
 
+	/// Whether the command ends this process, for good or to start Rove
+	/// again, and with it what only its windows hold.
+	const fn ends_rove(self) -> bool {
+		matches!(
+			self,
+			Self::Quit | Self::RestartToUpdate | Self::GoBackToPreviousVersion | Self::RestartTern
+		)
+	}
+
 	/// Runs the command and re-renders.
 	pub fn run(self, app: &mut Rove) {
 		let _span = tracing::trace_span!("ui_command", kind = self.id()).entered();
@@ -2018,12 +2027,12 @@ impl Command {
 			tracing::debug!(kind = self.id(), "view operation requested");
 		}
 		menus::close(app);
-		// Unwritten database changes ask first; the answer quits.
-		if self == Self::Quit && super::sqlite::guard_quit(app) {
+		// Unwritten database changes ask first; the answer goes on.
+		if self.ends_rove() && super::sqlite::guard_quit(app, self) {
 			return;
 		}
 		// Unsaved notebooks ask first too.
-		if self == Self::Quit && super::notebook::guard_quit(app) {
+		if self.ends_rove() && super::notebook::guard_quit(app, self) {
 			return;
 		}
 		// Busy programs ask as closing the last window does
