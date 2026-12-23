@@ -7,12 +7,12 @@
 //! thread; its answers arrive over a channel, wake the window, and
 //! [`Agents::poll`] takes them.
 
-use std::{ffi::OsString, time::SystemTime};
-#[cfg(unix)]
 use std::{
-	thread,
-	time::{Duration, Instant},
+	ffi::OsString,
+	time::{Duration, SystemTime},
 };
+#[cfg(unix)]
+use std::{thread, time::Instant};
 
 use flume::{Receiver, Sender};
 use rove_acp::{
@@ -27,8 +27,11 @@ use crate::settings::agents::AgentSettings;
 
 /// How long detection waits for the login shell's `PATH` before it uses
 /// the process's and the fallback's ([`with_fallback`]).
-#[cfg(unix)]
 const PATH_WAIT: Duration = Duration::from_secs(3);
+
+/// How much longer detection waits for the `PATH` of a login shell slow to
+/// start, to look under that too.
+const PATH_RETRY: Duration = Duration::from_secs(30);
 
 /// How often detection looks for the login shell's `PATH` meanwhile.
 #[cfg(unix)]
@@ -149,14 +152,15 @@ impl Agents {
 		let tx = self.tx.clone();
 		let spawned =
 			rove_thread::Builder::new("acp-agents", rove_thread::Qos::User).spawn(move || {
-				let path = path.unwrap_or_else(login_path);
-				let (agents, omp) = detect(&path, &custom);
-				if tx
-					.send(Msg::Detected { generation, agents, omp, path })
-					.is_ok()
-				{
-					wake.wake();
-				}
+				look_under(path, login_path, |path| {
+					let (agents, omp) = detect(&path, &custom);
+					if tx
+						.send(Msg::Detected { generation, agents, omp, path })
+						.is_ok()
+					{
+						wake.wake();
+					}
+				});
 			});
 		if let Err(error) = spawned {
 			tracing::warn!(error = %error, "cannot start agent detection");
@@ -305,24 +309,44 @@ impl Agents {
 	}
 }
 
-/// The login shell's `PATH`, waited for up to [`PATH_WAIT`], else the
-/// process's ([`with_fallback`]).
-fn login_path() -> OsString {
-	#[cfg(unix)]
-	{
-		rove_login::env::warm();
-		let deadline = Instant::now() + PATH_WAIT;
-		loop {
-			if let Some(path) = rove_login::env::shell_path() {
-				return path.into();
-			}
-			if Instant::now() >= deadline {
-				break;
-			}
-			thread::sleep(PATH_POLL);
-		}
+/// Has `look` look for agents under `known`, the `PATH` it used last, else
+/// under the login shell's, which `login` waits for, else the process's
+/// ([`with_fallback`]). When that was not the login shell's, `look` looks
+/// again once the shell answers: only its startup files may name the
+/// directories agents are installed in.
+fn look_under(
+	known: Option<OsString>,
+	login: impl Fn(Duration) -> Option<OsString>,
+	mut look: impl FnMut(OsString),
+) {
+	let path = known
+		.or_else(|| login(PATH_WAIT))
+		.unwrap_or_else(|| with_fallback(std::env::var_os("PATH").unwrap_or_default()));
+	look(path.clone());
+	if let Some(own) = login(PATH_RETRY).filter(|own| *own != path) {
+		look(own);
 	}
-	with_fallback(std::env::var_os("PATH").unwrap_or_default())
+}
+
+/// The login shell's `PATH`, waited for up to `wait`.
+#[cfg(unix)]
+fn login_path(wait: Duration) -> Option<OsString> {
+	let deadline = Instant::now() + wait;
+	loop {
+		if let Some(path) = rove_login::env::shell_path() {
+			return Some(path.into());
+		}
+		if Instant::now() >= deadline {
+			return None;
+		}
+		thread::sleep(PATH_POLL);
+	}
+}
+
+/// There is no login shell to ask.
+#[cfg(not(unix))]
+const fn login_path(_: Duration) -> Option<OsString> {
+	None
 }
 
 /// `process` followed by the directories of the `PATH` a program gets until
@@ -373,4 +397,43 @@ fn detect(path: &OsString, custom: &[Custom]) -> (Vec<Agent>, bool) {
 		custom,
 	});
 	(agents, omp)
+}
+
+#[cfg(test)]
+mod tests {
+	use std::cell::Cell;
+
+	use super::*;
+
+	/// The directory only the login shell's `PATH` has.
+	const OWN: &str = "/home/me/.local/bin";
+
+	/// The `PATH`s agents are looked for under, `known` the one used last,
+	/// when the login shell lets the first `late` waits for it pass.
+	fn looked(known: Option<&str>, late: u32) -> Vec<OsString> {
+		let waits = Cell::new(0);
+		let login = |_| {
+			waits.set(waits.get() + 1);
+			(waits.get() > late).then(|| OsString::from(OWN))
+		};
+		let mut looked = Vec::new();
+		look_under(known.map(OsString::from), login, |path| looked.push(path));
+		looked
+	}
+
+	#[test]
+	fn agents_only_a_slow_login_shell_finds_show_once_it_answers() {
+		let late = looked(None, 1);
+		assert_eq!(late.len(), 2, "{late:?}");
+		assert_ne!(late[0], OWN, "what Rove has meanwhile");
+		assert_eq!(late[1], OWN);
+		// One that answers in time is looked under alone.
+		assert_eq!(looked(None, 0), [OWN]);
+		// So is one known from before; another used before it answered is not
+		// kept.
+		assert_eq!(looked(Some(OWN), 0), [OWN]);
+		assert_eq!(looked(Some("/usr/bin"), 0), ["/usr/bin", OWN]);
+		// A shell that never answers leaves what was found.
+		assert_eq!(looked(Some("/usr/bin"), 1), ["/usr/bin"]);
+	}
 }
