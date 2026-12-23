@@ -363,8 +363,12 @@ main() {
 	if ! awk -v t="$1" -v b="$2" \
 		'{ for (i = 1; i < NF; i++) if ($i == t && $(i + 1) == b) found = 1 }
 		END { exit !found }' "$keys" 2>/dev/null; then
+		# A last line without its end would run into the key, spoiling both.
 		if { [ -d "$dir" ] || mkdir -m 700 "$dir"; } 2>/dev/null &&
-			(umask 077 && printf '%s\n' "$key" >>"$keys") 2>/dev/null; then
+			(umask 077 && {
+				[ -z "$(tail -c 1 "$keys" 2>/dev/null)" ] || echo
+				printf '%s\n' "$key"
+			} >>"$keys") 2>/dev/null; then
 			echo "@authorized=1"
 		else
 			echo "@unauthorized=$keys"
@@ -2771,6 +2775,34 @@ mod tests {
 		assert!(sh_never_ran(&ran(1, Vec::new())));
 		assert!(!sh_never_ran(&ran(255, Vec::new())));
 		assert!(!sh_never_ran(&ran(1, vec![("os".into(), "Linux".into())])));
+	}
+
+	#[cfg(unix)]
+	#[test]
+	fn the_devices_key_goes_on_a_line_of_its_own() {
+		let home = tempfile::tempdir().expect("tmp");
+		let keys = home.path().join(".ssh/authorized_keys");
+		let key = "ssh-ed25519 AAAAnew rove";
+		// The file once the script let the key in, on a host whose service
+		// runs already (`true` stands in for its rove).
+		let serve = || {
+			let script = format!("key={}\nrove=true\nstart=running\nlinger=no\n{SERVICE}", quote(key));
+			let out = Command::new("/bin/sh")
+				.args(["-c", &script])
+				.env("HOME", home.path())
+				.output()
+				.expect("sh");
+			assert!(out.status.success(), "{out:?}");
+			fs::read_to_string(&keys).expect("authorized_keys")
+		};
+		assert_eq!(serve(), format!("{key}\n"), "a new file");
+		assert_eq!(serve(), format!("{key}\n"), "in already");
+		// Editors may leave the last line without its end.
+		let old = "ssh-ed25519 AAAAold";
+		for was in [old.to_owned(), format!("{old}\n")] {
+			fs::write(&keys, &was).expect("writes");
+			assert_eq!(serve(), format!("{old}\n{key}\n"), "{was:?}");
+		}
 	}
 
 	#[test]
