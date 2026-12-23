@@ -126,8 +126,8 @@ fn merge_into(base: &mut acp::Meta, extra: acp::Meta) {
 }
 
 /// The value of `config`'s select option of `category` matching `wanted` by
-/// id, else by name (case-insensitively): the option's id, the value, and
-/// whether it is the current one.
+/// id, else by name (case-insensitively), else by id without its provider:
+/// the option's id, the value, and whether it is the current one.
 pub(super) fn config_pick(
 	config: &[acp::SessionConfigOption],
 	category: &acp::SessionConfigOptionCategory,
@@ -138,7 +138,16 @@ pub(super) fn config_pick(
 	let hit = values
 		.iter()
 		.find(|v| &*v.value.0 == wanted)
-		.or_else(|| values.iter().find(|v| v.name.eq_ignore_ascii_case(wanted)))?;
+		.or_else(|| values.iter().find(|v| v.name.eq_ignore_ascii_case(wanted)))
+		.or_else(|| {
+			// Reflect's ids are `provider/model`, but its CLI takes the model
+			// alone. The provider in use goes first.
+			let current = select.current_value.0.split_once('/').map(|(p, _)| p);
+			values
+				.iter()
+				.filter(|v| v.value.0.split_once('/').is_some_and(|(_, id)| id == wanted))
+				.min_by_key(|v| v.value.0.split_once('/').map(|(p, _)| p) != current)
+		})?;
 	Some((option.id.clone(), hit.value.clone(), hit.value == select.current_value))
 }
 

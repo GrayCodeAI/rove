@@ -424,6 +424,49 @@ fn launch_options_pick_config_values_by_id_then_name() {
 }
 
 #[test]
+fn a_model_is_found_without_its_provider() {
+	// Reflect's: the same model from two providers.
+	let config: Vec<acp::SessionConfigOption> = serde_json::from_value(json!([
+		{"id": "model", "name": "Model", "category": "model", "type": "select",
+			"currentValue": "azure/gpt-4o-mini", "options": [
+				{"value": "openai/gpt-4o", "name": "GPT-4o"},
+				{"value": "azure/gpt-4o", "name": "GPT-4o on Azure"},
+				{"value": "azure/gpt-4o-mini", "name": "GPT-4o mini"},
+				{"value": "openrouter/meta/llama-4", "name": "Llama 4"}]},
+	]))
+	.expect("config");
+	let pick = |wanted| {
+		config_pick(&config, &acp::SessionConfigOptionCategory::Model, wanted)
+			.map(|(_, value, current)| (value.0.to_string(), current))
+	};
+	let hit = |value: &str, current| Some((value.to_owned(), current));
+	assert_eq!(pick("openai/gpt-4o"), hit("openai/gpt-4o", false));
+	assert_eq!(pick("gpt-4o-mini"), hit("azure/gpt-4o-mini", true));
+	assert_eq!(pick("meta/llama-4"), hit("openrouter/meta/llama-4", false));
+	assert_eq!(pick("llama-4"), None);
+	// The name says OpenAI's; without it the provider in use goes first.
+	assert_eq!(pick("GPT-4o"), hit("openai/gpt-4o", false));
+}
+
+#[test]
+fn a_model_two_providers_have_comes_from_the_one_in_use() {
+	let config: Vec<acp::SessionConfigOption> = serde_json::from_value(json!([
+		{"id": "model", "name": "Model", "category": "model", "type": "select",
+			"currentValue": "b/one", "options": [
+				{"value": "a/two", "name": "Two (A)"}, {"value": "b/one", "name": "One"},
+				{"value": "b/two", "name": "Two (B)"}, {"value": "c/three", "name": "Three (C)"},
+				{"value": "d/three", "name": "Three (D)"}]},
+	]))
+	.expect("config");
+	let pick = |wanted| {
+		config_pick(&config, &acp::SessionConfigOptionCategory::Model, wanted)
+			.map(|(_, value, _)| value.0.to_string())
+	};
+	assert_eq!(pick("two").as_deref(), Some("b/two"));
+	assert_eq!(pick("three").as_deref(), Some("c/three"));
+}
+
+#[test]
 fn saved_antigravity_model_resolves_orchestrators_and_separate_effort() {
 	let dir = tempfile::tempdir().expect("home");
 	let folder = dir.path().join(".gemini/antigravity-cli");

@@ -313,7 +313,7 @@ function __ksi_setup --on-event fish_prompt --description "Turns the integration
 	# With `ROVE_ACP` set (Rove's executable), ACP agent CLIs open as ACP
 	# chats, unless the user defines their own.
 	if test -n "$ROVE_ACP"
-		for cli in claude codex copilot agy
+		for cli in claude codex copilot agy reflect
 			functions -q $cli; or eval "function $cli --wraps $cli; __ksi_acp $cli \$argv; end"
 		end
 	end

@@ -229,10 +229,10 @@ __rove_acp_resolve() {
 		__rove_acp_unquote "$tok"
 		cmd=$_rove_acp_word
 		case $cmd in
-			claude|codex|copilot|agy)
+			claude|codex|copilot|agy|reflect)
 				cli=$cmd
 				;;
-			/*/claude|/*/codex|/*/copilot|/*/agy)
+			/*/claude|/*/codex|/*/copilot|/*/agy|/*/reflect)
 				cli=${cmd##*/}
 				rewrote=1
 				;;

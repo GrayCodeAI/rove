@@ -217,9 +217,9 @@ function __rove_acp_resolve --description "Resolves a command line into __rove_a
 
 		set --local cmd (__rove_acp_unquote $tok)
 		switch $cmd
-			case claude codex copilot agy
+			case claude codex copilot agy reflect
 				set cli $cmd
-			case '/*/claude' '/*/codex' '/*/copilot' '/*/agy'
+			case '/*/claude' '/*/codex' '/*/copilot' '/*/agy' '/*/reflect'
 				set cli (string replace -r '^.*/' '' -- $cmd)
 				set rewrote 1
 			case '*'

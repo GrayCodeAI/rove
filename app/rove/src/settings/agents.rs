@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// The built-in agent ids a custom agent can't take: `rove_acp`'s built-in
 /// table, which the wasm and iOS builds lack.
-const BUILT_IN: &[&str] = &["claude", "codex", "copilot", "agy"];
+const BUILT_IN: &[&str] = &["claude", "codex", "copilot", "agy", "reflect"];
 
 /// The agents section of `settings.json`: the agents run on the host whose
 /// shell they are typed in, which reads these from its own file, all but the
@@ -502,6 +502,38 @@ mod tests {
 		McpServer {
 			transport: McpTransport::Http { url: url.into(), headers: BTreeMap::new() },
 			..stdio(name, "")
+		}
+	}
+
+	/// An agent missing from one of these lists works everywhere but there:
+	/// typed in that shell it runs its own interface, or a custom agent can
+	/// take its id.
+	#[test]
+	#[cfg(desktop)]
+	fn the_settings_and_every_shell_know_each_built_in_agent() {
+		let ids: Vec<&str> = rove_acp::catalog::BUILTINS
+			.iter()
+			.map(|agent| agent.id)
+			.collect();
+		assert_eq!(BUILT_IN, ids);
+		let shells = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lib/term/shell");
+		for script in [
+			"bash/kitty.bash",
+			"bash/rove-acp.bash",
+			"fish/rove-acp.fish",
+			"fish/vendor_conf.d/kitty-shell-integration.fish",
+			"nu/acp.nu",
+			"powershell/kitty-integration.ps1",
+			"powershell/rove-acp.ps1",
+			"xonsh/rove-integration.xsh",
+			"zsh/kitty-integration",
+			"zsh/rove-acp",
+		] {
+			let text = std::fs::read_to_string(shells.join(script)).expect(script);
+			let words: HashSet<&str> = text.split(|c: char| !c.is_ascii_alphanumeric()).collect();
+			for id in &ids {
+				assert!(words.contains(id), "{script} doesn't name {id}");
+			}
 		}
 	}
 

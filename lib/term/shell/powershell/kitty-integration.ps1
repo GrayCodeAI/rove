@@ -540,7 +540,7 @@ if ($global:__ksi.ssh -and -not (Get-Command ssh -CommandType Function, Alias -E
 # through `rove acp`, unless the profiles defined a function or alias of that
 # name.
 if ($env:ROVE_ACP) {
-	foreach ($cli in 'claude', 'codex', 'copilot', 'agy') {
+	foreach ($cli in 'claude', 'codex', 'copilot', 'agy', 'reflect') {
 		if (Get-Command $cli -CommandType Function, Alias -ErrorAction Ignore) { continue }
 		Set-Item "function:global:$cli" ([scriptblock]::Create(@"
 if (`$env:ROVE_ACP -and (Get-Command `$env:ROVE_ACP -CommandType Application -ErrorAction Ignore)) {

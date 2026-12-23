@@ -334,7 +334,7 @@ def _ksi_setup(rc_file, ctx):
 	# through `rove acp`.
 	rove = str(env.get("ROVE_ACP", ""))
 	if rove and shutil.which(rove):
-		for cli in ("claude", "codex", "copilot", "agy"):
+		for cli in ("claude", "codex", "copilot", "agy", "reflect"):
 			if cli not in XSH.aliases:
 				XSH.aliases[cli] = [rove, "acp", f"--typed={cli}"]
 

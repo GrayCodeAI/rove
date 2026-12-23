@@ -159,10 +159,10 @@ _rove_acp_resolve() {
 
 		cmd=${(Q)tok}
 		case $cmd in
-			(claude|codex|copilot|agy)
+			(claude|codex|copilot|agy|reflect)
 				cli=$cmd
 				;;
-			(/*/(claude|codex|copilot|agy))
+			(/*/(claude|codex|copilot|agy|reflect))
 				cli=${cmd:t}
 				rewrote=1
 				;;

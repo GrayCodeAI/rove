@@ -14,7 +14,7 @@
 
 Set-StrictMode -Off
 
-# Returns the built-in CLI id (`claude`, `codex`, `copilot`, `agy`) when
+# Returns the built-in CLI id (`claude`, `codex`, `copilot`, `agy`, `reflect`) when
 # `$name` names one directly, with a Windows executable extension, or as a
 # rooted path; `$null` otherwise. Sets `$isDirect` to `$true` only for a bare
 # name with no path or extension.
@@ -23,16 +23,16 @@ function global:__ksi_acp_match_cli([string] $name, [ref] $isDirect) {
 	$isDirect.Value = $false
 	if (-not $name) { return $null }
 	$lower = $name.ToLowerInvariant()
-	if ($lower -in 'claude', 'codex', 'copilot', 'agy') {
+	if ($lower -in 'claude', 'codex', 'copilot', 'agy', 'reflect') {
 		$isDirect.Value = $true
 		return $lower
 	}
-	if ($lower -match '^(claude|codex|copilot|agy)\.(exe|cmd|bat)$') {
+	if ($lower -match '^(claude|codex|copilot|agy|reflect)\.(exe|cmd|bat)$') {
 		return $Matches[1]
 	}
 	if ([System.IO.Path]::IsPathRooted($name)) {
 		$leaf = [System.IO.Path]::GetFileName($name).ToLowerInvariant()
-		if ($leaf -match '^(claude|codex|copilot|agy)(\.(exe|cmd|bat))?$') {
+		if ($leaf -match '^(claude|codex|copilot|agy|reflect)(\.(exe|cmd|bat))?$') {
 			return $Matches[1]
 		}
 	}

@@ -812,11 +812,11 @@ impl Grammar for Agy {
 	}
 }
 
-/// `reflect`: the session (`-c`, `-r ID`), `--cwd`, and the system prompt and
-/// harness flags `reflect acp` takes itself. Its ACP server can't switch the
-/// model, add folders, fork a session or take permission rules, so those
-/// flags run the CLI, and so does any word: a bare prompt prints an answer
-/// and exits.
+/// `reflect`: the session (`-c`, `-r ID`), `--model`, `--cwd`, and the flags
+/// for keys, the system prompt and the harness `reflect acp` takes itself.
+/// Its ACP server can't add folders, fork a session or take permission rules,
+/// so those flags run the CLI, and so does any word: a bare prompt prints an
+/// answer and exits.
 #[derive(Default)]
 struct Reflect;
 
@@ -824,8 +824,10 @@ impl Grammar for Reflect {
 	const FLAGS: &'static [Flag] = &[
 		flag(&["--continue", "-c"], Nothing, Continue),
 		flag(&["--resume", "-r"], One, Own),
+		flag(&["--model", "-m"], One, Model),
 		flag(&["--cwd"], One, Cwd),
 		flag(&["--quiet", "-q"], Nothing, Ignore),
+		flag(&["--env-keys"], Nothing, Agent),
 		flag(&["--system-prompt"], One, Agent),
 		flag(&["--system-prompt-file"], One, Agent),
 		flag(&["--append-system-prompt"], One, Agent),
@@ -837,8 +839,12 @@ impl Grammar for Reflect {
 	const STYLE: Style = Style::Gnu;
 
 	fn agent(&mut self, chat: &mut Chat, flag: &'static Flag, values: Vec<String>) -> Option<()> {
+		let args = &mut chat.forward.args;
+		if values.is_empty() {
+			args.push(flag.name().to_owned());
+		}
 		// One argument, so a value starting with a dash stays a value.
-		chat.forward.args.extend(
+		args.extend(
 			values
 				.iter()
 				.map(|value| format!("{}={value}", flag.name())),
@@ -1034,8 +1040,12 @@ mod tests {
 			("copilot", &["--plan", "--autopilot"], None),
 			(
 				"reflect",
-				&["--cwd", "../app"],
-				Some(Chat { cwd: Some(PathBuf::from("../app")), ..Chat::default() }),
+				&["--cwd", "../app", "-m", "my-model"],
+				Some(Chat {
+					cwd: Some(PathBuf::from("../app")),
+					model: text("my-model"),
+					..Chat::default()
+				}),
 			),
 			(
 				"agy",
@@ -1080,8 +1090,21 @@ mod tests {
 			("copilot", &["--bash-env", "--mouse", "off"], Some(serving(&["--bash-env"]))),
 			(
 				"reflect",
-				&["--append-system-prompt", "- be terse", "--preset=a", "--preset", "b", "-q"],
-				Some(serving(&["--append-system-prompt=- be terse", "--preset=a", "--preset=b"])),
+				&[
+					"--append-system-prompt",
+					"- be terse",
+					"--preset=a",
+					"--env-keys",
+					"--preset",
+					"b",
+					"-q",
+				],
+				Some(serving(&[
+					"--append-system-prompt=- be terse",
+					"--preset=a",
+					"--env-keys",
+					"--preset=b",
+				])),
 			),
 		];
 		for (cli, args, want) in cases {
@@ -1190,7 +1213,7 @@ mod tests {
 			("reflect", &["--cwd", "/w", "exec", "fix it"]),
 			("reflect", &["acp"]),
 			("reflect", &["trust", "add"]),
-			("reflect", &["--model", "x"]),
+			("reflect", &["--provider", "x"]),
 			("reflect", &["--add-dir", "/x"]),
 			("reflect", &["-r", ID, "--fork-session"]),
 			("reflect", &["--allowed-tools", "Edit"]),
