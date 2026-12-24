@@ -248,6 +248,15 @@ jobs:
            if: steps.cache.outputs.cache-matched-key != ''
            run: tools/build/cache-mtimes.py apply
 
+         # The C and C++ the build scripts hold is archived with llvm-ar
+         # (AR_aarch64_apple_darwin in `just check-macos`), which the
+         # runner's LLVM keeps off PATH.
+         - name: Put llvm-ar on PATH
+           run: |
+              llvm=$(ls -d /usr/lib/llvm-*/bin | sort -V | tail -n 1)
+              "$llvm/llvm-ar" --version
+              echo "$llvm" >> "$GITHUB_PATH"
+
          # The SDK is $ROVE_MACOS_SDK (package-rove.sh's pin).
          - name: Clippy for aarch64-apple-darwin
            run: just check-macos
@@ -451,6 +460,15 @@ jobs:
          - name: Restore unchanged files' mtimes
            if: steps.cache.outputs.cache-matched-key != ''
            run: tools/build/cache-mtimes.py apply
+
+         # The C and C++ the build scripts hold is archived with llvm-lib
+         # (cc-rs's default for the MSVC target), which the runner's LLVM
+         # keeps off PATH.
+         - name: Put llvm-lib on PATH
+           run: |
+              llvm=$(ls -d /usr/lib/llvm-*/bin | sort -V | tail -n 1)
+              "$llvm/llvm-lib" --version
+              echo "$llvm" >> "$GITHUB_PATH"
 
          # cargo-xwin's clang-cl and MSVC sysroot compile the C and C++
          # the build scripts hold; `cargo xwin clippy` is the wrapper
