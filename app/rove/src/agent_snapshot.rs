@@ -765,7 +765,15 @@ fn infer_app(program: &str, title: &str) -> String {
 	let app = normalize_app(base);
 	if matches!(
 		app.as_str(),
-		"omp" | "claude" | "codex" | "gemini" | "hermes" | "opencode" | "cursor" | "copilot"
+		"omp"
+			| "claude"
+			| "codex"
+			| "gemini"
+			| "hermes"
+			| "opencode"
+			| "cursor"
+			| "copilot"
+			| "reflect"
 	) {
 		return app;
 	}

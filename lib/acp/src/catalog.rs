@@ -166,6 +166,13 @@ pub const BUILTINS: &[Builtin] = &[
 		registry: "antigravity-acp",
 		icon:     None,
 	},
+	Builtin {
+		id:       "reflect",
+		name:     "Reflect",
+		launch:   BuiltinLaunch::Native(&["acp"]),
+		registry: "reflect",
+		icon:     None,
+	},
 ];
 
 impl Builtin {
@@ -310,6 +317,38 @@ pub struct Custom {
 #[cfg(test)]
 mod tests {
 	use super::*;
+
+	/// Reflect speaks ACP itself: its CLI on `PATH` is all it needs, no node.
+	#[cfg(unix)]
+	#[test]
+	fn reflect_needs_only_its_own_cli() {
+		use std::os::unix::fs::PermissionsExt as _;
+
+		let root = tempfile::tempdir().unwrap();
+		let dirs = Dirs { agents: root.path().join("agents"), cache: root.path().join("cache") };
+		let bin = root.path().join("bin");
+		std::fs::create_dir(&bin).unwrap();
+		let reflect = || {
+			detect(&Inputs {
+				path:     bin.as_os_str(),
+				dirs:     &dirs,
+				registry: None,
+				custom:   &[],
+			})
+			.into_iter()
+			.find(|agent| agent.id == "reflect")
+			.unwrap()
+		};
+		assert!(!reflect().available, "not installed");
+
+		let cli = bin.join("reflect");
+		std::fs::write(&cli, "#!/bin/sh\n").unwrap();
+		std::fs::set_permissions(&cli, std::fs::Permissions::from_mode(0o755)).unwrap();
+		let agent = reflect();
+		assert!(agent.available);
+		assert_eq!(agent.cli_path.as_deref(), Some(cli.as_path()));
+		assert_eq!(agent.launch, Launch::Native { args: vec!["acp".to_owned()] });
+	}
 
 	#[test]
 	fn builtin_adapters_follow_the_registry_version() {

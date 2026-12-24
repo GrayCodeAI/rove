@@ -13,6 +13,12 @@ versions (`src/changelog.rs`).
 
 ## Unreleased
 
+### Added
+
+#### Agents
+
+- Reflect is a built-in agent: with ACP chats on, typing `reflect` opens it in Rove's chat; `reflect exec` and other commands run as typed.
+
 ## 1.0.1
 
 ### Breaking Changes

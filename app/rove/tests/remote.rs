@@ -566,9 +566,10 @@ fn wait_memo(dir: &Path, what: &str, done: impl Fn(&str) -> bool) {
 	}
 }
 
-/// The direct address a punched connection learned outlives the client
-/// that learned it: a later process (a fresh state directory with the same
-/// files) dials it first and logs in straight there, not through the relay.
+/// The direct address a connection learned, punched or moved to after a
+/// login through the relay, outlives the client that learned it: a later
+/// process (a fresh state directory with the same files) dials it first and
+/// logs in straight there, not through the relay.
 #[test]
 fn a_direct_address_one_process_learned_is_dialed_first_by_the_next() {
 	if !has_network_address() {
@@ -582,9 +583,8 @@ fn a_direct_address_one_process_learned_is_dialed_first_by_the_next() {
 	let server = serve_at(&dir, "0.0.0.0:0", &["--relay", &relay.url], &[]);
 	server.logged("its relay link up", |l| l.contains("relay link up"));
 	let spec: HostSpec = server.endpoint_id.parse().expect("an endpoint id");
-	let (client, welcome) =
-		connect_with(&spec, &options(&dir, &dir.join("id_me"))).expect("punches directly");
-	assert_ne!(welcome.identity.acting().from, "relay", "punched directly on first connect");
+	// Either way in is right here: the relay may win the race to log in.
+	let (client, _) = connect_with(&spec, &options(&dir, &dir.join("id_me"))).expect("logs in");
 	wait_memo(&dir, "the direct address", |memo| memo.contains(&server.endpoint_id));
 	client.detach();
 

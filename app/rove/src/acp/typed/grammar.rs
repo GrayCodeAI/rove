@@ -4,8 +4,8 @@
 //! Each CLI's table lists every flag it documents that doesn't need its own
 //! interface: those the chat honors (the session to open, a first prompt,
 //! the model, effort and mode, directories), those its agent gets as typed
-//! ([`Does::Agent`]: Antigravity's and Copilot's ACP servers take their
-//! own flags, Claude Code its CLI's through `_meta.claudeCode.options`,
+//! ([`Does::Agent`]: Antigravity's, Copilot's and Reflect's ACP servers take
+//! their own flags, Claude Code its CLI's through `_meta.claudeCode.options`,
 //! Codex config overrides through `CODEX_CONFIG`), and those only the CLI's
 //! own screen shows. Anything else (print modes, subcommands, background,
 //! cloud and worktree sessions, flags of a newer version) runs the CLI.
@@ -26,6 +26,7 @@ pub(super) fn chat(cli: &str, args: &[String]) -> Option<Chat> {
 		"codex" => read::<Codex>(args),
 		"copilot" => read::<Copilot>(args),
 		"agy" => read::<Agy>(args),
+		"reflect" => read::<Reflect>(args),
 		_ => None,
 	}
 }
@@ -263,7 +264,8 @@ fn resume(value: Option<String>) -> Start {
 	}
 }
 
-/// Whether `text` is a UUID, as every built-in agent's session ids are.
+/// Whether `text` is a UUID, as the session ids of every built-in agent but
+/// Reflect are.
 fn is_uuid(text: &str) -> bool {
 	text.len() == 36
 		&& text.char_indices().all(|(at, c)| match at {
@@ -810,6 +812,47 @@ impl Grammar for Agy {
 	}
 }
 
+/// `reflect`: the session (`-c`, `-r ID`), `--cwd`, and the system prompt and
+/// harness flags `reflect acp` takes itself. Its ACP server can't switch the
+/// model, add folders, fork a session or take permission rules, so those
+/// flags run the CLI, and so does any word: a bare prompt prints an answer
+/// and exits.
+#[derive(Default)]
+struct Reflect;
+
+impl Grammar for Reflect {
+	const FLAGS: &'static [Flag] = &[
+		flag(&["--continue", "-c"], Nothing, Continue),
+		flag(&["--resume", "-r"], One, Own),
+		flag(&["--cwd"], One, Cwd),
+		flag(&["--quiet", "-q"], Nothing, Ignore),
+		flag(&["--system-prompt"], One, Agent),
+		flag(&["--system-prompt-file"], One, Agent),
+		flag(&["--append-system-prompt"], One, Agent),
+		flag(&["--append-system-prompt-file"], One, Agent),
+		flag(&["--profile"], One, Agent),
+		flag(&["--preset"], One, Agent),
+		flag(&["--patch"], One, Agent),
+	];
+	const STYLE: Style = Style::Gnu;
+
+	fn agent(&mut self, chat: &mut Chat, flag: &'static Flag, values: Vec<String>) -> Option<()> {
+		// One argument, so a value starting with a dash stays a value.
+		chat.forward.args.extend(
+			values
+				.iter()
+				.map(|value| format!("{}={value}", flag.name())),
+		);
+		Some(())
+	}
+
+	fn own(&mut self, chat: &mut Chat, _flag: &'static Flag, values: Vec<String>) -> Option<()> {
+		// `--resume` takes an id only, and Reflect's aren't UUIDs.
+		let id = values.into_iter().next().filter(|id| !id.is_empty())?;
+		set_start(chat, Start::Resume(id))
+	}
+}
+
 #[cfg(test)]
 mod tests {
 	use rove_acpchat::Forward;
@@ -883,6 +926,16 @@ mod tests {
 			("agy", &["-conversation", ID], Some(at(Start::Resume(ID.into())))),
 			("agy", &["--conversation=", "-c"], None),
 			("agy", &["-c=false", "-r", ID], Some(at(Start::Resume(ID.into())))),
+			("reflect", &[], Some(at(Start::New))),
+			("reflect", &["-c"], Some(at(Start::Continue))),
+			(
+				"reflect",
+				&["--resume", "SXSDUGLVU5UVVENQAQCC3MWQJ7"],
+				Some(at(Start::Resume("SXSDUGLVU5UVVENQAQCC3MWQJ7".into()))),
+			),
+			("reflect", &["--resume"], None),
+			("reflect", &["--resume="], None),
+			("reflect", &["-c", "-r", ID], None),
 		];
 		for (cli, args, want) in cases {
 			assert_eq!(typed(cli, args), want, "{cli} {args:?}");
@@ -980,6 +1033,11 @@ mod tests {
 			("copilot", &["--plan", "--mode", "autopilot"], None),
 			("copilot", &["--plan", "--autopilot"], None),
 			(
+				"reflect",
+				&["--cwd", "../app"],
+				Some(Chat { cwd: Some(PathBuf::from("../app")), ..Chat::default() }),
+			),
+			(
 				"agy",
 				&["-mode", "plan", "--model=gemini-4-neon", "-i", "go", "-add-dir", "../lib"],
 				Some(Chat {
@@ -1020,6 +1078,11 @@ mod tests {
 				])),
 			),
 			("copilot", &["--bash-env", "--mouse", "off"], Some(serving(&["--bash-env"]))),
+			(
+				"reflect",
+				&["--append-system-prompt", "- be terse", "--preset=a", "--preset", "b", "-q"],
+				Some(serving(&["--append-system-prompt=- be terse", "--preset=a", "--preset=b"])),
+			),
 		];
 		for (cli, args, want) in cases {
 			assert_eq!(typed(cli, args), want, "{cli} {args:?}");
@@ -1121,6 +1184,19 @@ mod tests {
 			("agy", &["--project", "x"]),
 			("agy", &["-sandbox=maybe"]),
 			("gemini", &["--model", "pro"]),
+			("reflect", &["-p", "hi"]),
+			("reflect", &["fix it"]),
+			("reflect", &["exec", "fix it"]),
+			("reflect", &["--cwd", "/w", "exec", "fix it"]),
+			("reflect", &["acp"]),
+			("reflect", &["trust", "add"]),
+			("reflect", &["--model", "x"]),
+			("reflect", &["--add-dir", "/x"]),
+			("reflect", &["-r", ID, "--fork-session"]),
+			("reflect", &["--allowed-tools", "Edit"]),
+			("reflect", &["--dangerously-skip-permissions"]),
+			("reflect", &["--dry-run"]),
+			("reflect", &["--watch"]),
 		];
 		for (cli, args) in cases {
 			assert_eq!(typed(cli, args), None, "{cli} {args:?}");

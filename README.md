@@ -69,7 +69,7 @@ Markdown edits like a document, with Mermaid, math, callouts and wikilinks. Code
 
 ### 05 · Every app you ⌘-Tab to, _a block beside your shell._
 
-A git client, a browser, Jupyter notebooks, a SQLite and data-file browser, a kanban board over your `TODO.md`, an infinite canvas, a task manager and screen sharing. Agent chats too: omp drawn natively, and Claude Code, Codex, Copilot, Antigravity or any ACP agent in Rove's own chat. Each block is native, a ⌘K away, and splits, tabs, floats and parks like any pane.
+A git client, a browser, Jupyter notebooks, a SQLite and data-file browser, a kanban board over your `TODO.md`, an infinite canvas, a task manager and screen sharing. Agent chats too: omp drawn natively, and Claude Code, Codex, Copilot, Antigravity, Reflect or any ACP agent in Rove's own chat. Each block is native, a ⌘K away, and splits, tabs, floats and parks like any pane.
 
 ### 06 · If you can click it, _you can script it._
 

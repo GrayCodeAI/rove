@@ -44,8 +44,8 @@ session in a new tab (`omp --resume`).
 ### Other agents (ACP)
 
 With Settings › Agents › ACP chats › Open agent commands as ACP chats on,
-typing `claude`, `codex`, `copilot` or `agy` (Antigravity) in a new Rove
-shell opens that agent in Rove's chat over ACP, even through an alias, a
+typing `claude`, `codex`, `copilot`, `agy` (Antigravity) or `reflect` in a new
+Rove shell opens that agent in Rove's chat over ACP, even through an alias, a
 wrapper function, `env`, `command` or a full path; `rove plain claude` or
 `ROVE_TSP=0 claude` runs its own interface. The chat
 takes the agent's interactive flags as typed: the session to open (`-c`,
@@ -59,6 +59,13 @@ commands, such as `claude -p` or `codex exec`, run the agent's own
 interface. Settings › Agents › Custom agents adds any command that
 speaks ACP over stdio, and Settings › Agents › MCP servers gives agents in
 Rove's chat more tools.
+
+[**Reflect**](https://github.com/GrayCodeAI/reflect) speaks ACP itself, so its
+CLI on your `PATH` is all it needs. The chat takes `reflect -c`,
+`reflect --resume ID`, `--cwd` and the system prompt and profile flags; a
+prompt, a subcommand such as `reflect exec` or any other flag runs Reflect's own
+interface. Trust the folder first with `reflect trust add`. Continuing and
+resuming sessions needs a Reflect release newer than 1.3.1.
 
 In **Claude Code**, **Codex** and local **Antigravity** chats, each subagent
 gets a card above the composer. Click one to follow its tool calls and
