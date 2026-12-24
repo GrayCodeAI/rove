@@ -435,9 +435,8 @@ impl Program {
 			"cursor-agent" => Self::CursorAgent,
 			"opencode" => Self::Opencode,
 			"agy" | "antigravity" => Self::Antigravity,
-			"aider" | "amp" | "goose" | "qwen" | "crush" | "droid" | "auggie" | "plandex" => {
-				Self::Agent
-			},
+			"aider" | "amp" | "goose" | "qwen" | "crush" | "droid" | "auggie" | "plandex"
+			| "reflect" => Self::Agent,
 			"cargo" | "rustc" | "cango" | "bacon" | "rust-analyzer" | "rustup" | "rustfmt"
 			| "rustdoc" | "clippy-driver" => Self::Cargo,
 			"node" | "npm" | "npx" | "pnpm" | "yarn" | "vite" | "next" | "nx" | "turbo" | "tsx"

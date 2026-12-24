@@ -1492,11 +1492,13 @@ fn process_names_the_job_in_front_of_the_shell() {
 	// An interactive shell gives each job the terminal.
 	script.start(pane(id, "/bin/sh", &["-i"]));
 	script.input(id, b"sleep 30\r");
+	// Right after `exec` a process has its new name but no arguments yet.
 	let process = eventually("sleep in front", || {
-		script
-			.process(id)
-			.ok()
-			.filter(|p| p.foreground.as_ref().is_some_and(|f| f.name == "sleep"))
+		script.process(id).ok().filter(|p| {
+			p.foreground
+				.as_ref()
+				.is_some_and(|f| f.name == "sleep" && !f.argv.is_empty())
+		})
 	});
 	let child = process.child.expect("the shell");
 	let front = process.foreground.expect("the job");

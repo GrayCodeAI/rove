@@ -314,7 +314,9 @@ fn a_memory_warning_sheds_panes_out_of_sight_but_awake_drafts() {
 /// its transcript again from its program's screen once it shows.
 #[test]
 fn panes_shed_on_a_memory_warning_mount_again_as_they_show() {
-	let settings = Settings { shell: String::from("/bin/sh"), ..Settings::default() };
+	// Silent, unlike a shell: a prompt drawn mid-test takes the pane back from
+	// the program whose chat it holds, and the chat goes.
+	let settings = Settings { shell: String::from("/bin/cat"), ..Settings::default() };
 	let mut app = Rove::new(Session::new(settings, std::env::temp_dir(), true));
 	app.session.set_wake(rove_thread::Wake::Noop);
 	app.ui.set_viewport(1280.0, 800.0, 1.0);

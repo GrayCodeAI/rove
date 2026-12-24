@@ -163,6 +163,6 @@ own renderer. omp starts this way.
 - `ROVE_TSP=0` is the user's switch for running one program with its own
   interface (`ROVE_TSP=0 omp`, `ROVE_TSP=0 claude`; `rove plain omp` sets it
   in any shell): with it set, don't probe. The [SDKs](sdks.md) report no
-  TSP, Rove's `claude`, `codex`, `copilot` and `agy` wrappers run the CLI
+  TSP, Rove's `claude`, `codex`, `copilot`, `agy` and `reflect` wrappers run the CLI
   itself rather than Rove's chat, and omp draws its text interface. A switch
   of your own may force your ANSI renderer too (omp has `PI_TUI_NATIVE=0`).
